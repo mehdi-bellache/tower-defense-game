@@ -8,10 +8,10 @@ N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du proje
 
 # Equipe
 
-- prénom1 NOM1
-- prénom2 NOM2
-- prénom3 NOM3
-- prénom4 NOM4
+- BORIS MUTAGOMA
+- SERIGNE CISSE 
+- Mehdi Bellache 
+- Hélio DEQUEKER
 
 # Sujet
 
@@ -71,9 +71,20 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+Réfléxion sur la mise en place du plateau et ses relations avec les différents objets (Tours, ballons)
+
 ### Difficultés rencontrées
+Réussir à correctement définir les attributs pour les classes, autrement dit, est-ce que nous avons besoin de tel ou tel méthode pour cette classe
 
 ### Objectifs pour la semaine et répartition du travail par membre
+
+**Objectif :** N'avoir plus qu'à réfléchir à l'algorithme de génération de chemin
+
+**Répartition :**
+- Hélio : Faire l'UML des plateaux et partiellement le code
+- Boris : Code sur les cellules et UML
+- Mehdi : Code sur les cellules et UML
+- Serigne : Création du code pour les plateaux et la documentation.
 
 ## Semaine 2
 
