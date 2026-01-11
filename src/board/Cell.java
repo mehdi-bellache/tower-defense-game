@@ -2,8 +2,12 @@ package board ;
 
 import java.util.* ;
 
+
+/** class for Cell */
 public class Cell{
+  /** position the position of the Cell object */
   private Position position ;
+  /** */
   private boolean isPath ;
   private ArrayList<Ballon> ballons ;
   private ArrayList<Tower> towers ;
