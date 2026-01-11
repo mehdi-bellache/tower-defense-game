@@ -1,4 +1,4 @@
-package towerdefense.board;
+package towerdefense.boards;
 
 /**
  * Represent a random borad where all ballons will move hirontally or vertically 

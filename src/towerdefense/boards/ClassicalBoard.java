@@ -1,4 +1,4 @@
-package  towerdefense.board;
+package  towerdefense.boards;
 
 /**
  * Represent a classical borad where all ballons follow the same predefined path
