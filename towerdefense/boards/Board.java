@@ -31,49 +31,71 @@ public abstract class Board {
      * @param rows desired number of rows
      * @param columns desired number of columns
      */
-    public Board(int rows, int columns){}
+    public Board(int rows, int columns){
+        this.rows = rows;
+        this.columns = columns;
+        this.spawnCell = null;
+        this.endCell = null;
+        this.activeBalloonsList = new ArrayList<>();
+        this.activeTowersList = new ArrayList<>();
+        this.generateGrid();
+    }
 
     /**
      * Get the number of rows in this
      * @return the number of rows in this
      */
-    public int getRows(){}
+    public int getRows(){
+        return this.rows;
+    }
 
     /**
      * Get the number of columns in this
      * @return the number of columns in this
      */
-    public int getColums(){}
+    public int getColums(){
+        return this.columns;
+    }
 
     /**
      * Get the spawn cell, where balloons will appear 
      * @return the spawn cell
      */
-    public Cell getSpawnCell(){}
+    public Cell getSpawnCell(){
+        return this.spawnCell;
+    }
 
     /**
      * Get the end cell, where balloons will disappear
      * @return the end cell
      */
-    public Cell getEndCell(){}
+    public Cell getEndCell(){
+        return this.endCell;
+    }
     
     /**
      * Get the full grid of this
      * @return the full grid of this
      */
-    public Cell[][] getGrid(){}
+    public Cell[][] getGrid(){
+        return this.grid;
+    }
 
     /**
      * Get the list of all active balloons
      * @return the list of all active balloons
      */
-    public List<Balloon> getActiveBalloons(){}
+    public List<Balloon> getActiveBalloons(){
+        return this.activeBalloonsList;
+    }
 
     /**
      * Get the list of all active towers
      * @return the list of all active towers
      */
-    public List<Tower> getActiveTowers(){}
+    public List<Tower> getActiveTowers(){
+        return this.activeTowersList;
+    }
 
     /**
      * Initialize the board according to the "variant" of the game
