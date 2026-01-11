@@ -2,7 +2,7 @@ package board ;
 
 import java.util.* ;
 
-public class Cell{
+public class Cell {
   private Position position ;
   private boolean isPath ;
   private ArrayList<Ballon> ballons ;
