@@ -24,6 +24,7 @@ Les paragraphes concernant les livrables doivent être remplis avant la date de 
 Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML fait à la main est suffisant).
 
 ## Livrable 1
+![alt text](image.png)
 
 ### Atteinte des objectifs
 
