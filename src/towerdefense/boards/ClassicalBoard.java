@@ -3,6 +3,7 @@ import towerdefense.cell.*;
 import towerdefense.*;
 import java.util.*;
 
+
 /**
  * Represent a classical borad where all ballons follow the same predefined path
  */
@@ -77,8 +78,31 @@ public class ClassicalBoard extends Board{
         }
         return potentialNeighbours.get((int)(Math.random() * potentialNeighbours.size()));
     }
+
+    /**
+     * Make sure we're not on the borad's edge
+     * @param cell the cell to check
+     * @return true if the cell is on the border , false otherwise.
+     */
+    public boolean  isOnBorder(Cell cell){
+        int x = cell.getPosition().getX();
+        int y = cell.getPosition().getY();
+        return x == 0 || x ==this.rows - 1 ||
+                y==0 || y== this.columns-1;
+    }
     
     public void generatePath(){
+        List<Cell> pahtlist = new ArrayList<>();
+        int startRow = (int) (Math.random() * this.rows);
+        Cell currCell = this.grid[startRow][0];
+        currCell.setPath();
+        pahtlist.add(currCell);
+        while(!isOnBorder(currCell)){
+            Cell nextCell = getNextCellPath(currCell);
+            nextCell.setPath();
+            pahtlist.add(nextCell);
+            currCell = nextCell;
+        }
 
     }
     
