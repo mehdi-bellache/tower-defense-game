@@ -94,6 +94,21 @@ Réussir à correctement définir les attributs pour les classes, autrement dit,
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+**Objectif :**
+- Finir les UMLs
+- Créer l'algorithme de chemin
+- Afficher le plateau 
+
+**Répartition :**
+- Hélio & Serigne :
+    - Compléter l'algorithme de chemin avec les méthodes faites par l'autre partie de l'équipe + documentation
+    - Afficher le plateau
+        
+- Boris & Mehdi : 
+    - Calcul des voisins (Dans la classe Position)
+    - Finir les UMLs
+  
+
 ## Semaine 3
 
 ### Ce qui a été réalisé
