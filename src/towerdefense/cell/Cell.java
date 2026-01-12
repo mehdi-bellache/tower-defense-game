@@ -23,11 +23,11 @@ public class Cell{
     return this.position ;
   }
   /**
-   * let us know if position can be Occupied
-    @return true if position can be Occupied
+   * let us know if cell is on the path
+    @return true if position is on the path
    */
-  public boolean canBeOccupied(){
-    return !(this.isPath) ; 
+  public boolean isOnPath(){
+    return this.isPath ; 
   }
   /**
    * set the cell in path

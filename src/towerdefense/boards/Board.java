@@ -2,7 +2,7 @@ package towerdefense.boards;
 
 import java.util.*;
 
-import towerdefense.cells.*;
+import towerdefense.cell.*;
 import towerdefense.balloons.*;
 import towerdefense.towers.*;
 
