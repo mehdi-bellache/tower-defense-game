@@ -1,11 +1,5 @@
 # l2s4-projet-2026
 
-Vous devez *forker* ce projet dans votre espace de travail Gitlab (bouton `Fork`) et vidéo sur le [portail](https://www.fil.univ-lille.fr/portail/index.php?dipl=L&sem=S4&ue=Projet&label=Documents)
-Un unique fork doit être réalisé par équipe.
-
-Une fois cela réalisé, supprimer ces premières lignes et remplir les noms des membres de votre équipe.
-N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du projet, ainsi que votre enseignant·e (statut Maintainer).
-
 # Equipe
 
 - BORIS MUTAGOMA
@@ -25,6 +19,12 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ## Livrable 1
 ![alt text](image.png)
+
+### Liste des UML
+
+[Board](/UMLs/BoardUML.png)
+![Board](/UMLs/BoardUML.png)
+
 
 ### Atteinte des objectifs
 
@@ -94,6 +94,21 @@ Réussir à correctement définir les attributs pour les classes, autrement dit,
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine et répartition du travail par membre
+
+**Objectif :**
+- Finir les UMLs
+- Créer l'algorithme de chemin
+- Afficher le plateau 
+
+**Répartition :**
+- Hélio & Serigne :
+    - Compléter l'algorithme de chemin avec les méthodes faites par l'autre partie de l'équipe + documentation
+    - Afficher le plateau
+        
+- Boris & Mehdi : 
+    - Calcul des voisins (Dans la classe Position)
+    - Finir les UMLs
+  
 
 ## Semaine 3
 
