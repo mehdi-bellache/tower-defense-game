@@ -10,7 +10,7 @@ import java.util.*;
 public class ClassicalBoard extends Board{
 
     /** Path followed by all ballons */
-    private  Cell[] path;
+    private List<Cell> path;
 
     /**
      * Create a classical board and generates its path
@@ -19,14 +19,13 @@ public class ClassicalBoard extends Board{
      */
     public ClassicalBoard(int rows, int columns){
         super(rows, columns);
-        
     }
 
     /**
      * Get the path of this
      * @return the path of this
      */
-    public Cell[] getPath(){
+    public List<Cell> getPath(){
         return this.path;
     }
 
@@ -99,19 +98,23 @@ public class ClassicalBoard extends Board{
                 y==0 || y== this.getColumns()-1;
     }
     
+    /**
+     * @see Board#generatePath()
+     */
     public void generatePath(){
-        List<Cell> pahtlist = new ArrayList<>();
+        /* Implementation of first cell */
+        this.path = new ArrayList<>();
         int startRow = (int) (Math.random() * this.getRows());
         Cell currCell = this.getGrid()[startRow][0];
         currCell.setPath();
         this.getPath().add(currCell);
+        /* Create the whole path */
         while(!isOnBorder(currCell)){
             Cell nextCell = getNextCellPath(currCell);
             nextCell.setPath();
-            pahtlist.add(nextCell);
+            this.getPath().add(nextCell);
             currCell = nextCell;
         }
-
     }
     
 }

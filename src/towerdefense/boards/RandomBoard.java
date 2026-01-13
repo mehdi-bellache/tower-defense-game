@@ -34,8 +34,7 @@ public class RandomBoard extends Board{
     /**
      * @see Board#generatePath()
      */
-    protected void generatePath() {
-    }
+    protected void generatePath(){return;}
 
 
     
