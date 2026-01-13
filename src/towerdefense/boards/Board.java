@@ -1,10 +1,9 @@
 package towerdefense.boards;
 
-import java.util.*;
 
 import towerdefense.cell.*;
-import towerdefense.balloons.*;
-import towerdefense.towers.*;
+// import towerdefense.balloons.*;
+// import towerdefense.towers.*;
 
 /**
  * Representate a board for the Bloons Tower Defense Game
@@ -21,10 +20,10 @@ public abstract class Board {
     private Cell spawnCell;
     /* Cell on the grid where balloons will disappear  */
     private Cell endCell;
-    /* List of all active balloons on the board */
-    private List<Balloon> activeBalloonsList;
-    /* List of all active towers on the board */
-    private List<Tower> activeTowersList;
+    // /* List of all active balloons on the board */
+    // private List<Balloon> activeBalloonsList;
+    // /* List of all active towers on the board */
+    // private List<Tower> activeTowersList;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -36,8 +35,8 @@ public abstract class Board {
         this.columns = columns;
         this.spawnCell = null;
         this.endCell = null;
-        this.activeBalloonsList = new ArrayList<>();
-        this.activeTowersList = new ArrayList<>();
+        // this.activeBalloonsList = new ArrayList<>();
+        // this.activeTowersList = new ArrayList<>();
         this.generateGrid();
         this.generatePath();
     }
@@ -82,21 +81,21 @@ public abstract class Board {
         return this.grid;
     }
 
-    /**
-     * Get the list of all active balloons
-     * @return the list of all active balloons
-     */
-    public List<Balloon> getActiveBalloons(){
-        return this.activeBalloonsList;
-    }
+    // /**
+    //  * Get the list of all active balloons
+    //  * @return the list of all active balloons
+    //  */
+    // public List<Balloon> getActiveBalloons(){
+    //     return this.activeBalloonsList;
+    // }
 
-    /**
-     * Get the list of all active towers
-     * @return the list of all active towers
-     */
-    public List<Tower> getActiveTowers(){
-        return this.activeTowersList;
-    }
+    // /**
+    //  * Get the list of all active towers
+    //  * @return the list of all active towers
+    //  */
+    // public List<Tower> getActiveTowers(){
+    //     return this.activeTowersList;
+    // }
 
     /**
      * Initialize the board according to the "variant" of the game
