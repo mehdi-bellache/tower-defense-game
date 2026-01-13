@@ -37,6 +37,7 @@ public abstract class Board {
         this.endCell = null;
         // this.activeBalloonsList = new ArrayList<>();
         // this.activeTowersList = new ArrayList<>();
+        this.grid = new Cell[rows][columns];
         this.generateGrid();
         this.generatePath();
     }
