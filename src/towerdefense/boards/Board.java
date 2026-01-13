@@ -12,19 +12,19 @@ import towerdefense.towers.*;
 public abstract class Board {
 
     /* The 2-dimensional grid containing cells */
-    protected Cell[][] grid;
+    private Cell[][] grid;
     /* Number of rows in this */
-    protected int rows;
+    private int rows;
     /* Number of columns in this */
-    protected int columns;
+    private int columns;
     /* Cell on the grid where balloons will appear */
-    protected Cell spawnCell;
+    private Cell spawnCell;
     /* Cell on the grid where balloons will disappear  */
-    protected Cell endCell;
+    private Cell endCell;
     /* List of all active balloons on the board */
-    protected List<Balloon> activeBalloonsList;
+    private List<Balloon> activeBalloonsList;
     /* List of all active towers on the board */
-    protected List<Tower> activeTowersList;
+    private List<Tower> activeTowersList;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -53,7 +53,7 @@ public abstract class Board {
      * Get the number of columns in this
      * @return the number of columns in this
      */
-    public int getColums(){
+    public int getColumns(){
         return this.columns;
     }
 
@@ -101,4 +101,9 @@ public abstract class Board {
      * Initialize the board according to the "variant" of the game
      */
     protected abstract void generateGrid();
+
+    /**
+     * Initialize the path according to the "variant" of the game
+     */
+    protected abstract void generatePath();
 }
