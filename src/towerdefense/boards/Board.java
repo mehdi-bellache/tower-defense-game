@@ -39,6 +39,7 @@ public abstract class Board {
         this.activeBalloonsList = new ArrayList<>();
         this.activeTowersList = new ArrayList<>();
         this.generateGrid();
+        this.generatePath();
     }
 
     /**
@@ -106,4 +107,26 @@ public abstract class Board {
      * Initialize the path according to the "variant" of the game
      */
     protected abstract void generatePath();
+
+    /**
+     * Display a graphical representation of the board
+     */
+    public void display(){
+        String dataOfALine = "";
+        String displayLettersAbove = "";
+        for(int k = 0; k < this.grid[0].length; k ++){
+            displayLettersAbove += "    " + (char) (65 + k);
+        }
+        System.out.println(displayLettersAbove);
+        for(int i = 0; i < this.grid.length; i++){
+            System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
+            for(int j = 0; j < this.grid[0].length; j++){
+                dataOfALine += ("| " + this.getGrid()[i][j] + " |");
+            }
+            System.out.println((i + 1) + " " + dataOfALine);
+            dataOfALine = "";  
+        }
+        System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));        
+    }
+
 }

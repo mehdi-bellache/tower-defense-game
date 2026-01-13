@@ -36,4 +36,15 @@ public class Cell{
     this.isPath = true ; 
   }
   
+  /**
+     * A String representation of this (Path or not)
+     * @return a representation of this
+     */
+    public String toString() {
+      if (this.isOnPath()){
+        return "P";
+      }
+      return " ";
+    }
+  
 }
