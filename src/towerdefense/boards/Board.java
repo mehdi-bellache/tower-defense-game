@@ -1,10 +1,9 @@
 package towerdefense.boards;
 
-import java.util.*;
 
 import towerdefense.cell.*;
-import towerdefense.balloons.*;
-import towerdefense.towers.*;
+// import towerdefense.balloons.*;
+// import towerdefense.towers.*;
 
 /**
  * Representate a board for the Bloons Tower Defense Game
@@ -12,19 +11,19 @@ import towerdefense.towers.*;
 public abstract class Board {
 
     /* The 2-dimensional grid containing cells */
-    protected Cell[][] grid;
+    private Cell[][] grid;
     /* Number of rows in this */
-    protected int rows;
+    private int rows;
     /* Number of columns in this */
-    protected int columns;
+    private int columns;
     /* Cell on the grid where balloons will appear */
-    protected Cell spawnCell;
+    private Cell spawnCell;
     /* Cell on the grid where balloons will disappear  */
-    protected Cell endCell;
-    /* List of all active balloons on the board */
-    protected List<Balloon> activeBalloonsList;
-    /* List of all active towers on the board */
-    protected List<Tower> activeTowersList;
+    private Cell endCell;
+    // /* List of all active balloons on the board */
+    // private List<Balloon> activeBalloonsList;
+    // /* List of all active towers on the board */
+    // private List<Tower> activeTowersList;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -36,9 +35,11 @@ public abstract class Board {
         this.columns = columns;
         this.spawnCell = null;
         this.endCell = null;
-        this.activeBalloonsList = new ArrayList<>();
-        this.activeTowersList = new ArrayList<>();
+        // this.activeBalloonsList = new ArrayList<>();
+        // this.activeTowersList = new ArrayList<>();
+        this.grid = new Cell[rows][columns];
         this.generateGrid();
+        this.generatePath();
     }
 
     /**
@@ -53,7 +54,7 @@ public abstract class Board {
      * Get the number of columns in this
      * @return the number of columns in this
      */
-    public int getColums(){
+    public int getColumns(){
         return this.columns;
     }
 
@@ -81,24 +82,51 @@ public abstract class Board {
         return this.grid;
     }
 
-    /**
-     * Get the list of all active balloons
-     * @return the list of all active balloons
-     */
-    public List<Balloon> getActiveBalloons(){
-        return this.activeBalloonsList;
-    }
+    // /**
+    //  * Get the list of all active balloons
+    //  * @return the list of all active balloons
+    //  */
+    // public List<Balloon> getActiveBalloons(){
+    //     return this.activeBalloonsList;
+    // }
 
-    /**
-     * Get the list of all active towers
-     * @return the list of all active towers
-     */
-    public List<Tower> getActiveTowers(){
-        return this.activeTowersList;
-    }
+    // /**
+    //  * Get the list of all active towers
+    //  * @return the list of all active towers
+    //  */
+    // public List<Tower> getActiveTowers(){
+    //     return this.activeTowersList;
+    // }
 
     /**
      * Initialize the board according to the "variant" of the game
      */
     protected abstract void generateGrid();
+
+    /**
+     * Initialize the path according to the "variant" of the game
+     */
+    protected abstract void generatePath();
+
+    /**
+     * Display a graphical representation of the board
+     */
+    public void display(){
+        String dataOfALine = "";
+        String displayLettersAbove = "";
+        for(int k = 0; k < this.grid[0].length; k ++){
+            displayLettersAbove += "    " + (char) (65 + k);
+        }
+        System.out.println(displayLettersAbove);
+        for(int i = 0; i < this.grid.length; i++){
+            System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
+            for(int j = 0; j < this.grid[0].length; j++){
+                dataOfALine += ("| " + this.getGrid()[i][j] + " |");
+            }
+            System.out.println((i + 1) + " " + dataOfALine);
+            dataOfALine = "";  
+        }
+        System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));        
+    }
+
 }

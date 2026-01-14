@@ -3,32 +3,40 @@ import towerdefense.cell.*;
 import towerdefense.*;
 import java.util.*;
 
+
 /**
  * Represent a classical borad where all ballons follow the same predefined path
  */
 public class ClassicalBoard extends Board{
 
-    /**path followed by all ballons */
-    private  Cell[] path;
+    /** Path followed by all ballons */
+    private List<Cell> path;
 
     /**
-     * Createsa classical board and generates its paths a
+     * Create a classical board and generates its path
      * @param rows number of rows
      * @param columns number of columns
      */
     public ClassicalBoard(int rows, int columns){
         super(rows, columns);
-        
     }
 
-    public Cell[] getPath(){
+    /**
+     * Get the path of this
+     * @return the path of this
+     */
+    public List<Cell> getPath(){
         return this.path;
     }
+
     @Override
+    /**
+     * @see Board#generateGrid()
+     */
     public void generateGrid(){
-        for (int i = 0; i < this.rows; i++) {
-            for(int j= 0; j< this.columns; j++){
-                this.grid [i][j] = new Cell(new Position(i,j));
+        for (int i = 0; i < this.getRows(); i++) {
+            for(int j= 0; j< this.getColumns(); j++){
+                this.getGrid() [i][j] = new Cell(new Position(i,j));
             }
         }
     }
@@ -46,7 +54,7 @@ public class ClassicalBoard extends Board{
             int newX = x + d.getDx();
             int newY = y + d.getDy();
             if (inBounds(newX, newY)){
-                neighbours.add(this.grid[newX][newY]);
+                neighbours.add(this.getGrid()[newX][newY]);
             }
         }
         return neighbours;
@@ -59,7 +67,7 @@ public class ClassicalBoard extends Board{
      * @return true if (x,y) is within the board
      */
     private boolean inBounds(int x, int y){
-        return x >= 0 && x < this.rows && y >= 0 && y < this.columns;
+        return x >= 0 && x < this.getRows() && y >= 0 && y < this.getColumns();
     }
 
     /**
@@ -77,9 +85,36 @@ public class ClassicalBoard extends Board{
         }
         return potentialNeighbours.get((int)(Math.random() * potentialNeighbours.size()));
     }
-    
-    public void generatePath(){
 
+    /**
+     * Make sure we're not on the borad's edge
+     * @param cell the cell to check
+     * @return true if the cell is on the border , false otherwise.
+     */
+    public boolean  isOnBorder(Cell cell){
+        int x = cell.getPosition().getX();
+        int y = cell.getPosition().getY();
+        return x == 0 || x ==this.getRows() - 1 ||
+                y==0 || y== this.getColumns()-1;
+    }
+    
+    /**
+     * @see Board#generatePath()
+     */
+    public void generatePath(){
+        /* Implementation of first cell */
+        this.path = new ArrayList<>();
+        int startRow = (int) (Math.random() * this.getRows());
+        Cell currCell = this.getGrid()[startRow][0];
+        currCell.setPath();
+        this.getPath().add(currCell);
+        /* Create the whole path */
+        while(!isOnBorder(currCell)){
+            Cell nextCell = getNextCellPath(currCell);
+            nextCell.setPath();
+            this.getPath().add(nextCell);
+            currCell = nextCell;
+        }
     }
     
 }

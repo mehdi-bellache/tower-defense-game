@@ -8,6 +8,7 @@ public enum Direction {
 
     private final int dx;
     private final int dy;
+    
     /**
      * constructor for the direction
      * @param dx
