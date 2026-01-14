@@ -1,9 +1,0 @@
-{
-    "java.project.sourcePaths": [
-        "src",
-        "test"
-    ],
-    "java.project.referencedLibraries": [
-        "/Users/serignecisse/Documents/projet-blond/l2s4-projet-2026/junit-console.jar"
-    ]
-}
