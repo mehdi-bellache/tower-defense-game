@@ -102,14 +102,13 @@ public class ClassicalBoard extends Board{
      * @see Board#generatePath()
      */
     public void generatePath(){
-        /* Implementation of first cell */
         this.path = new ArrayList<>();
         int startRow = (int) (Math.random() * this.getRows());
         Cell currCell = this.getGrid()[startRow][0];
         currCell.setPath();
         this.getPath().add(currCell);
-        /* Create the whole path */
-        while(!isOnBorder(currCell)){
+         int minLength = this.getRows();
+        while(this.getPath().size() < minLength || !isOnBorder(currCell)){
             Cell nextCell = getNextCellPath(currCell);
             nextCell.setPath();
             this.getPath().add(nextCell);
