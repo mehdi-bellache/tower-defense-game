@@ -4,11 +4,11 @@ package towerdefense.boards;
 import java.util.ArrayList;
 import java.util.List;
 
-import towerdefense.Direction;
-import towerdefense.Position;
 import towerdefense.cell.*;
 // import towerdefense.balloons.*;
 // import towerdefense.towers.*;
+import towerdefense.utils.Direction;
+import towerdefense.utils.Position;
 
 /**
  * Representate a board for the Bloons Tower Defense Game
