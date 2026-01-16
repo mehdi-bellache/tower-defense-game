@@ -1,6 +1,11 @@
 package towerdefense.boards;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
+import towerdefense.Direction;
+import towerdefense.Position;
 import towerdefense.cell.*;
 // import towerdefense.balloons.*;
 // import towerdefense.towers.*;
@@ -41,6 +46,10 @@ public abstract class Board {
         this.generateGrid();
         this.generatePath();
     }
+
+
+    // ### GETTERS ###
+
 
     /**
      * Get the number of rows in this
@@ -98,15 +107,73 @@ public abstract class Board {
     //     return this.activeTowersList;
     // }
 
+
+    // ### TOOLS ###
+
+
     /**
-     * Initialize the board according to the "variant" of the game
+     * tells us if we are withing the board limits
+     * @param x 
+     * @param y 
+     * @return true if (x,y) is within the board
      */
-    protected abstract void generateGrid();
+    protected boolean inBounds(int x, int y){
+        return x >= 0 && x < this.getRows() && y >= 0 && y < this.getColumns();
+    }
+
+    /**
+     * Make sure we're not on the board's edge
+     * @param cell the cell to check
+     * @return true if the cell is on the border , false otherwise.
+     */
+    protected boolean  isOnBorder(Cell cell){
+        int x = cell.getPosition().getX();
+        int y = cell.getPosition().getY();
+        return x == 0 || x ==this.getRows() - 1 ||
+                y==0 || y== this.getColumns()-1;
+    }
+
+     /**
+     * return the possible neighbours of a cell
+     * @param currentCell the cell we are at
+     * @return the neighbours of the cell
+     */
+    protected List<Cell> getAdjacentCells(Cell currentCell){
+        List<Cell> neighbours = new ArrayList<>();
+        int x = currentCell.getPosition().getX();
+        int y = currentCell.getPosition().getY();
+        for (Direction d : Direction.values()){
+            int newX = x + d.getDx();
+            int newY = y + d.getDy();
+            if (inBounds(newX, newY)){
+                neighbours.add(this.getGrid()[newX][newY]);
+            }
+        }
+        return neighbours;
+    }
+
+
+    // ### INITIALIZATION ###
+
+    /**
+     * Initialize the board
+     */
+    public void generateGrid(){
+        for (int i = 0; i < this.getRows(); i++) {
+            for(int j= 0; j< this.getColumns(); j++){
+                this.getGrid() [i][j] = new Cell(new Position(i,j));
+            }
+        }
+    }
 
     /**
      * Initialize the path according to the "variant" of the game
      */
     protected abstract void generatePath();
+
+
+
+    // ### OTHER ###
 
     /**
      * Display a graphical representation of the board
