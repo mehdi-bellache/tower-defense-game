@@ -1,5 +1,4 @@
 package towerdefense.cell;
-import towerdefense.*;
 import towerdefense.utils.Position;
 
 
