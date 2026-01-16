@@ -1,4 +1,4 @@
-package towerdefence.cell ;
+package towerdefense.cell ;
 
 import java.util.* ;
 
@@ -25,6 +25,11 @@ public class Cell{
 
   public void setPath(){
     this.isPath = true ; 
+  }
+
+
+  public String toString(){
+    return " cell(x= "+this.position.getX()+", y= "+this.position.getY()+")" ;
   }
   
 }
