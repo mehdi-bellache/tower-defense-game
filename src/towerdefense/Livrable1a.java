@@ -1,8 +1,9 @@
-package towerdefence ; 
+package towerdefense ;
+
+import towerdefense.board.* ;
 
 
-import java.util.* ; 
-
+import java.util.* ;
 
 
 public class Livrable1a{
@@ -11,26 +12,57 @@ public class Livrable1a{
 
 
 
-        if( args.length == 0){
-            System.out.println("you didn't enter a parameter ");
+        if( args.length == 0 || args.length > 2){
+            System.out.println("error, you must one or two parameter");
+            return ;
         }
+
         else if (args.length == 1){
-            // on doit aussi verifier que c'est un entier pas un String et on doit aussi verifier que c'est positif
 
-            int rowCol = Integer.parseInt(args[0]) ;  
-            if(rowCol <= 0 ){
-                
+            int rowCol ; 
+
+            try{
+                rowCol = Integer.parseInt(args[0]) ;
+                if(rowCol <= 0 ){
+                System.out.println("error, you must enter a positive number ");
+                return ;
+                }
             }
-            ClassicalBoard board = new ClassicalBoard(rowCol, rowCol);          
+            catch(NumberFormatException  e){
+                System.out.println("error, an integer number needed ");
+                return ;
+            }
+
+
+            ClassicalBoard board = new ClassicalBoard(rowCol, rowCol); 
+            System.out.println("A Textual Representation of the Board :");
+            System.out.println(board.getTextualRepresentation());
+            System.out.println("A Graphical Representation of the Board : ");
+            board.displayGraphicalBoard() ; 
         }
 
-        else if(args.length == 2){
-            int row = Integer.parseInt(args[0]) ;
-            int col = Integer.parseInt(args[1]) ;
-            if( row <=0 || col<= 0 ){
+        else if (args.length == 2){
+            int row ; 
+            int col ;
+            try{
+                row = Integer.parseInt(args[0]) ;
+                col = Integer.parseInt(args[1]) ;
+                if( row <=0 || col<= 0 ){
+                    System.out.println("error, two positve integer number needed");
+                    return;
+                }
+            } 
+            catch(NumberFormatException e){
+                System.out.println("error, you must provide integer numbers");
+                return;
+            }    
 
-            }
             ClassicalBoard board = new ClassicalBoard(row, col);
+            System.out.println("A Textual Representation of the Board :");
+            System.out.println(board.getTextualRepresentation());
+            System.out.println("A Graphical Representation of the Board : ");
+            board.displayGraphicalBoard() ; 
+
         }
 
     }

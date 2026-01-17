@@ -1,4 +1,4 @@
-package towerdefence ; 
+package towerdefense.util ; 
 
 
 public class Position{
