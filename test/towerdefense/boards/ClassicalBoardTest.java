@@ -60,14 +60,15 @@ public class ClassicalBoardTest {
     }
 
 
-    // /** TO DO SERIGNE
-    //  * Tests that the path starts and ends on a border.
-    //  */
-    // @Test
-    // public void testPathStartsAndEndsOnBorder() {
-    //     assertTrue(isOnBorder(board.getSpawnCell()));
-    //     assertTrue(isOnBorder(board.getEndCell()));
-    // }
+    
+    /**
+     *  Tests that the path starts and ends on a border.
+     */
+    @Test
+    public void testPathStartsAndEndsOnBorder() {
+        assertTrue(board.isOnBorder(board.getSpawnCell()));
+        assertTrue(board.isOnBorder(board.getEndCell()));
+    }
 
 }
 
