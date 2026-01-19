@@ -3,7 +3,7 @@ package towerdefense.boards;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.*;
-import towerdefense.boards.*;
+
 
 import towerdefense.cell.*;
 
