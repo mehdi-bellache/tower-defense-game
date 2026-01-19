@@ -18,6 +18,7 @@ Les paragraphes concernant les livrables doivent être remplis avant la date de 
 Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML fait à la main est suffisant).
 
 ## Livrable 1
+![alt text](image.png)
 
 ### Liste des UML
 
@@ -113,10 +114,40 @@ Réussir à correctement définir les attributs pour les classes, autrement dit,
 
 ### Ce qui a été réalisé
 
+Nous avons réglé des conflits de fichiers et nous avons réfléchi à l'UML de Balloon ainsi que le pseudo-code de la méthode update
+
 ### Difficultés rencontrées
+
+Le conflits entre les fichiers, nous a pris beaucoup de temps. Nous avons donc mis en place de nouvelles règles entre nous afin d'éviter ce genre de désagrément à l'avenir :
+- Merge plus souvent sur le main afin d'éviter le merge de branche en branche
+- Plus communiquer entre nous, sur qui a fait quoi de manière précise (Via notre discussion privé)
+- Se mettre d'accord avant de créer de nouveaux packages
+- Faire la doc en même temps que la construction des méthodes (L'ayant construit, il est plus simple de décrire ce qu'elle fait pour les autres)
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+**Objectif :**
+- Rendre le livrable en temps et en heures
+- Construire la classe Balloon
+
+**Répartition :**
+*Répartition temporaire en vue d'une autre réunion ensemble*
+
+- Serigne
+    - UML de la classe Balloon
+    - Faire les méthodes "simple" de Balloon
+
+- Boris
+    - Faire la méthode update 
+
+- Mehdi
+    - Faire les tests de la classe Balloon
+
+
+- Hélio
+    - Refaire les UML
+    - Finir d'écrire le ReadMe
+       
 ## Semaine 4
 
 ### Ce qui a été réalisé

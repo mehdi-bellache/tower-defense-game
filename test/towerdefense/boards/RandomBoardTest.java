@@ -1,9 +1,9 @@
 package towerdefense.boards;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.BeforeEach;
+import towerdefense.cell.*;
 
 public class RandomBoardTest {
     
@@ -14,11 +14,11 @@ public class RandomBoardTest {
      */
     @BeforeEach
     public void before() {
-        board = new RandomBoard(10, 10);
+        board = new RandomBoard(10, 10,4);
         board.generatePath();
     }
 
-    /**
+    /** 
      * Tests that the grid is correctly initialized.
      */
     @Test

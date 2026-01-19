@@ -1,5 +1,6 @@
-package towerdefense.cell;
-import towerdefense.*;
+package towerdefense.cell ;
+
+import towerdefense.util.Position;
 
 
 /** class for Cell */
@@ -34,6 +35,23 @@ public class Cell{
    */
   public void setPath(){
     this.isPath = true ; 
+  }
+  /**
+   * return true if the cell are identical
+   * @param o other cell
+   * @return true if the cell are identical
+   */
+
+  public boolean equals(Object o){
+    if (!(o instanceof Cell)){
+      return false;
+    }
+    else{
+      Cell otherCell = (Cell) o;
+      return this.getPosition().getX() == otherCell.getPosition().getX() &&
+      this.getPosition().getY() == otherCell.getPosition().getY();
+    }
+  
   }
   
   /**

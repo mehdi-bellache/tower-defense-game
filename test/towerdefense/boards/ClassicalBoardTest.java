@@ -3,6 +3,7 @@ package towerdefense.boards;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.*;
+import towerdefense.boards.*;
 
 
 import towerdefense.cell.Cell;
@@ -29,7 +30,7 @@ public class ClassicalBoardTest {
     @Test
     public void testPathIsGenerated() {
         assertNotNull(board.getPath());
-        assertTrue(board.getPath().length > 0);
+        assertTrue(board.getPath().size() > 0);
     }
 
     /**
@@ -58,13 +59,15 @@ public class ClassicalBoardTest {
         }
     }
 
+
+    
     /**
-     * Tests that the path starts and ends on a border.
+     *  Tests that the path starts and ends on a border.
      */
     @Test
     public void testPathStartsAndEndsOnBorder() {
-        assertTrue(isOnBorder(board.getSpawnCell()));
-        assertTrue(isOnBorder(board.getEndCell()));
+        assertTrue(board.isOnBorder(board.getSpawnCell()));
+        assertTrue(board.isOnBorder(board.getEndCell()));
     }
 
 }

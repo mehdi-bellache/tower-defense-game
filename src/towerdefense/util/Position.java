@@ -1,4 +1,4 @@
-package towerdefense;
+package towerdefense.util;
 
 public class Position{
   /* attribut for the x */
