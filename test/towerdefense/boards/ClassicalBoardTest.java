@@ -21,7 +21,6 @@ public class ClassicalBoardTest {
     @BeforeEach
     public void before() {
         board = new ClassicalBoard(10, 10);
-        board.generatePath();
     }
 
     /**
