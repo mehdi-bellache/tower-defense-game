@@ -15,7 +15,7 @@ public class RandomBoardTest {
     @BeforeEach
     public void before() {
         board = new RandomBoard(10, 10,4);
-        board.generatePath();
+        
     }
 
     /** 

@@ -5,8 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import towerdefense.boards.*;
 
-
-import towerdefense.cell.Cell;
+import towerdefense.cell.*;
 
 /**
  *tests for the ClassicalBoard 
