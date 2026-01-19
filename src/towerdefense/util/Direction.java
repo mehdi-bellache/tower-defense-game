@@ -1,4 +1,4 @@
-package towerdefense.utils;
+package towerdefense.util;
 
 public enum Direction {
     UP(0, -1),
