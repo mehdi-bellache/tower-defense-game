@@ -145,7 +145,7 @@ javac -classpath junit-console.jar:classes test/**/*.java
 ##### Execution des tests :
 
 ``` bash
-java -jar junit-console.jar -classpath test:classes -scan-classpath
+javac -classpath junit-console.jar:classes test/towerdefense/**/*.java
 ```
 
 ### Difficultés restant à résoudre
