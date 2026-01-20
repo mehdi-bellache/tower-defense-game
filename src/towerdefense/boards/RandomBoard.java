@@ -23,15 +23,14 @@ public class RandomBoard extends Board{
     public RandomBoard(int rows, int columns, int nbPath){
         super(rows, columns);
         this.nbPath = nbPath ; 
-        this.generatePath();
     }
 
 
     /**
-     * Need doc
-     * @return
+     * Generates path directions
+     * @return a map with the direction number as key and h,v for it's direction
      */        
-    public HashMap<Integer, Character> generatePathDirections(){
+    private HashMap<Integer, Character> generatePathDirections(){
         HashMap<Integer, Character> map = new HashMap<>() ;
         Random rand = new Random();
         for(int i=1;i<=this.nbPath; i++){

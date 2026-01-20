@@ -59,7 +59,7 @@ public class ClassicalBoard extends Board{
         Cell currCell = this.getGrid()[startRow][0];
         currCell.setPath();
         this.getPath().add(currCell);
-         int minLength = this.getRows();
+        int minLength = this.getRows();
         while(this.getPath().size() < minLength || !isOnBorder(currCell)){
             Cell nextCell = getNextCellPath(currCell);
             nextCell.setPath();
