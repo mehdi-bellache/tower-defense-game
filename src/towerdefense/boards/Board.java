@@ -60,7 +60,7 @@ public abstract class Board {
     public int getColumns(){
         return this.columns;
     }
-
+    
     /**
      * Get the full grid of this
      * @return the full grid of this
