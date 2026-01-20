@@ -23,6 +23,7 @@ public class RandomBoard extends Board{
     public RandomBoard(int rows, int columns, int nbPath){
         super(rows, columns);
         this.nbPath = nbPath ; 
+        this.generatePath();
     }
 
 
