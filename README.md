@@ -18,17 +18,139 @@ Les paragraphes concernant les livrables doivent être remplis avant la date de 
 Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML fait à la main est suffisant).
 
 ## Livrable 1
-![alt text](image.png)
 
 ### Liste des UML
 
-[Board](/UMLs/BoardUML.png)
-![Board](/UMLs/BoardUML.png)
+[Paquet Boards](/UMLs/Boards%20Package.png)
+
+![Board](/UMLs/Boards%20Package.png)
+
+[Paquet Util](/UMLs/Util%20Package.png)
+
+![Paquet Utils](/UMLs/Util%20Package.png)
+
+[Cell](/UMLs/Cell.png)
+
+![Cell](/UMLs/Cell.png)
 
 
 ### Atteinte des objectifs
 
+Les objectifs du **livrable 1** étaient les suivants :
+
+- Création des deux types de plateaux.
+
+- Calcul d'un chemin aléatoire sur le plateau en partant d'un bord.
+
+
+
+A date du rendu du livrable 1 (Le *21 Janvier 2026*), voici le travail réalisé par personne :
+
+**Mehdi**
+
+- Création des UMLs, classes et documentations de `Cell`et`Position`  
+
+- Création des main `Livrable1a` et `Livrable1b`
+
+**Boris**
+
+- Création des UMLs, classes et documentations de `Cell`, `Position` et `Direction`
+
+- Création des outils de la classe `Board` tel que `getAdjacentCells`, `getNextCellPath` ...
+
+- Création des tests pour `Cell`
+
+**Serigne**
+
+- Création des sous-classes de `Board`, leur documentation ainsi que les tests du paquetage
+
+- Génération du chemin aléatoire pour `ClassicalBoard`
+
+**Hélio**
+
+- Création de la classe abstraite `Board` et sa documentation
+
+- Ajout d'une intérface graphique pour les plateaux et les cellules
+
+- Ajout d'un main debugeur
+
+- Modification des UMLs et des différentes classes pour correspondre à nos décisions évoluantes au fil des scéances
+
+
+
+Nous avons décider de séparer nos classes dans 3 paquets, *(Les paquets balloons et towers ne sont pas mentionnés pour le moment)*
+
+- Boards, contenant la classe abstraite `Board` et ses sous-classes, qui sont les différents modes de jeu.
+
+- Cell, contenant la classe, de même nom, `Cell` rempli la grille de Board, elle permet d'implémenter le chemin. 
+
+- Util, contenant les différentes classes "outils", comme
+  
+  -  `Position`, clarifiant les indices dans le tableau
+  
+  -  `Direction`, un enumerate simplifiant la génération du chemin
+
+
+
+Plus précisément, nous avons fait le choix de représenter le plateau de jeu dans une grille, un tableau à deux dimensions (`Cell[][]`)
+
+De plus, la génération du chemin se déroule pour le moment dans les modes de jeux (sous-classes de `Board`), nous pensons à l'avenir faire une interface définissant les règles générales de la génération de chemin. C'est encore en discussion sur l'interet ou non de cette idée.
+
+### Instructions :
+
+ `git pull`  *placez-vous ensuite dans le dossier `l2s4-projet-2026`*
+
+##### Générer la documentation :
+
+```bash
+javadoc -sourcepath src -subpackages towerdefense -d docs
+```
+> [!NOTE]
+> Certains warning peuvent persister, ils ne sont pas majeur pour l'affichage des méthodes principales
+
+##### Compiler les sources :
+
+```bash
+javac -sourcepath src src/**/*.java -d classes
+```
+
+##### Executer les classes :
+
+**Livrable 1a**
+```bash
+java -classpath classes/ towerdefense.Livrable1a <args0> <args1>
+```
+> [!WARNING]
+> Au moins un argument est nécessaire (il générera une grille ayant le même nombre de lignes que de colonnes)
+
+**Livrable 1b**
+```bash
+java -classpath classes/ towerdefense.Livrable1b <args0> <args1> <args2>
+```
+- Si **un** argument est donné
+  - Une grille d'autant de lignes, de colonnes et de chemin sera générée
+- Si **deux** arguments sont donnés
+  - Une grille de `<args0>` lignes et colonnes sera générée   
+  - `<args1>` chemin(s) seront généré
+- Si **trois** arguments sont donnés
+  - Une grille de `<args0>` lignes et `<args1>` colonnes sera générée   
+  - `<args2>` chemin(s) seront généré
+
+##### Compilation des tests :
+
+``` bash
+javac -classpath junit-console.jar:classes test/**/*.java
+```
+
+##### Execution des tests :
+
+``` bash
+java -jar junit-console.jar -classpath test:classes -scan-classpath
+```
+
 ### Difficultés restant à résoudre
+Certains tests ne fonctionne pas au dernier moment, nous avons une erreur avec le BeforeEach il semblerait. 
+Un membre de notre équipe est en train de résoudre le problème.
 
 ## Livrable 2
 
@@ -60,11 +182,14 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ### Difficultés restant à résoudre
 
+---
+
 # Journal de bord
 
 Le journal de bord doit être rempli à la fin de chaque séance encadrée, et **avant** de quitter la salle. 
 
 Pour chaque semaine on y trouvera :
+
 - ce qui a été réalisé, les difficultés rencontrées et comment elles ont été surmontées (on attend du contenu, pas uniquement une phrase du type "tous les objectifs ont été atteints")
 - la liste des objectifs à réaliser d'ici à la prochaine séance encadrée
 
@@ -75,6 +200,7 @@ Pour chaque semaine on y trouvera :
 Réfléxion sur la mise en place du plateau et ses relations avec les différents objets (Tours, ballons)
 
 ### Difficultés rencontrées
+
 Réussir à correctement définir les attributs pour les classes, autrement dit, est-ce que nous avons besoin de tel ou tel méthode pour cette classe
 
 ### Objectifs pour la semaine et répartition du travail par membre
@@ -82,6 +208,7 @@ Réussir à correctement définir les attributs pour les classes, autrement dit,
 **Objectif :** N'avoir plus qu'à réfléchir à l'algorithme de génération de chemin
 
 **Répartition :**
+
 - Hélio : Faire l'UML des plateaux et partiellement le code
 - Boris : Code sur les cellules et UML
 - Mehdi : Code sur les cellules et UML
@@ -96,19 +223,22 @@ Réussir à correctement définir les attributs pour les classes, autrement dit,
 ### Objectifs pour la semaine et répartition du travail par membre
 
 **Objectif :**
+
 - Finir les UMLs
 - Créer l'algorithme de chemin
 - Afficher le plateau 
 
 **Répartition :**
+
 - Hélio & Serigne :
-    - Compléter l'algorithme de chemin avec les méthodes faites par l'autre partie de l'équipe + documentation
-    - Afficher le plateau
-        
-- Boris & Mehdi : 
-    - Calcul des voisins (Dans la classe Position)
-    - Finir les UMLs
   
+  - Compléter l'algorithme de chemin avec les méthodes faites par l'autre partie de l'équipe + documentation
+  - Afficher le plateau
+
+- Boris & Mehdi : 
+  
+  - Calcul des voisins (Dans la classe Position)
+  - Finir les UMLs
 
 ## Semaine 3
 
