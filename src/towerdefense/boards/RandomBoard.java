@@ -28,8 +28,8 @@ public class RandomBoard extends Board{
 
 
     /**
-     * Need doc
-     * @return
+     * Generate random paths direction (Path n°i,Direction h/v)
+     * @return random paths direction
      */        
     public HashMap<Integer, Character> generatePathDirections(){
         HashMap<Integer, Character> map = new HashMap<>() ;
