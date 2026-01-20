@@ -1,5 +1,6 @@
-package towerdefense.cell;
-import towerdefense.*;
+package towerdefense.cell ;
+
+import towerdefense.util.Position;
 
 
 /** class for Cell */

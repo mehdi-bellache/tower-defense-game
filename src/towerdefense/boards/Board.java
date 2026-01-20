@@ -1,9 +1,12 @@
 package towerdefense.boards;
 
 
-import towerdefense.cell.*;
-// import towerdefense.balloons.*;
-// import towerdefense.towers.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import towerdefense.cell.Cell;
+import towerdefense.util.Direction;
+import towerdefense.util.Position;
 
 /**
  * Representate a board for the Bloons Tower Defense Game
@@ -24,6 +27,8 @@ public abstract class Board {
     // private List<Balloon> activeBalloonsList;
     // /* List of all active towers on the board */
     // private List<Tower> activeTowersList;
+    /* The path on the grid */
+    private List<Cell> path;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -41,6 +46,10 @@ public abstract class Board {
         this.generateGrid();
         this.generatePath();
     }
+
+
+    // ### GETTERS ###
+
 
     /**
      * Get the number of rows in this
@@ -99,14 +108,81 @@ public abstract class Board {
     // }
 
     /**
-     * Initialize the board according to the "variant" of the game
+     * Get the path of this
+     * @return the path of this
      */
-    protected abstract void generateGrid();
+    public List<Cell> getPath(){
+        return this.path;
+    }
+
+
+    // ### TOOLS ###
+
+
+    /**
+     * tells us if we are withing the board limits
+     * @param x 
+     * @param y 
+     * @return true if (x,y) is within the board
+     */
+    public boolean inBounds(int x, int y){
+        return x >= 0 && x < this.getRows() && y >= 0 && y < this.getColumns();
+    }    
+    
+   
+    /**
+     * Make sure we're not on the board's edge
+     * @param cell the cell to check
+     * @return true if the cell is on the border , false otherwise.
+     */
+    public boolean  isOnBorder(Cell cell){
+        int x = cell.getPosition().getX();
+        int y = cell.getPosition().getY();
+        return x == 0 || x ==this.getRows() - 1 ||
+                y==0 || y== this.getColumns()-1;
+    }
+
+     /**
+     * return the possible neighbours of a cell
+     * @param currentCell the cell we are at
+     * @return the neighbours of the cell
+     */
+    public List<Cell> getAdjacentCells(Cell currentCell){
+        List<Cell> neighbours = new ArrayList<>();
+        int x = currentCell.getPosition().getX();
+        int y = currentCell.getPosition().getY();
+        for (Direction d : Direction.values()){
+            int newX = x + d.getDx();
+            int newY = y + d.getDy();
+            if (inBounds(newX, newY)){
+                neighbours.add(this.getGrid()[newX][newY]);
+            }
+        }
+        return neighbours;
+    }
+
+
+    // ### INITIALIZATION ###
+
+    /**
+     * Initialize the board
+     */
+    public void generateGrid(){
+        for (int i = 0; i < this.getRows(); i++) {
+            for(int j= 0; j< this.getColumns(); j++){
+                this.getGrid() [i][j] = new Cell(new Position(i,j));
+            }
+        }
+    }
 
     /**
      * Initialize the path according to the "variant" of the game
      */
     protected abstract void generatePath();
+
+
+
+    // ### OTHER ###
 
     /**
      * Display a graphical representation of the board
@@ -127,6 +203,21 @@ public abstract class Board {
             dataOfALine = "";  
         }
         System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));        
+    }
+
+    /**
+     *  return A Textual representation of the board
+     * 
+     * @return A Textual representation of the board 
+     * 
+     */
+    public String getTextualRepresentation(){
+        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getPath().size()+" cell path, the coordinate of the cells path are : \n" ;
+
+        for(Cell c : this.getPath()){
+            description = description + "(x="+c.getPosition().getX()+", y="+c.getPosition().getY()+")\t";
+        }
+        return description ;
     }
 
 }

@@ -1,6 +1,5 @@
 package  towerdefense.boards;
 import towerdefense.cell.*;
-import towerdefense.*;
 import java.util.*;
 
 
@@ -29,46 +28,9 @@ public class ClassicalBoard extends Board{
         return this.path;
     }
 
-    @Override
-    /**
-     * @see Board#generateGrid()
-     */
-    public void generateGrid(){
-        for (int i = 0; i < this.getRows(); i++) {
-            for(int j= 0; j< this.getColumns(); j++){
-                this.getGrid() [i][j] = new Cell(new Position(i,j));
-            }
-        }
-    }
 
-    /**
-     * return the possible neighbours of a cell
-     * @param currentCell the cell we are at
-     * @return the neighbours of the cell
-     */
-    private List<Cell> getAdjacentCells(Cell currentCell){
-        List<Cell> neighbours = new ArrayList<>();
-        int x = currentCell.getPosition().getX();
-        int y = currentCell.getPosition().getY();
-        for (Direction d : Direction.values()){
-            int newX = x + d.getDx();
-            int newY = y + d.getDy();
-            if (inBounds(newX, newY)){
-                neighbours.add(this.getGrid()[newX][newY]);
-            }
-        }
-        return neighbours;
-    }
 
-    /**
-     * tells us if we are withing the board limits
-     * @param x 
-     * @param y 
-     * @return true if (x,y) is within the board
-     */
-    private boolean inBounds(int x, int y){
-        return x >= 0 && x < this.getRows() && y >= 0 && y < this.getColumns();
-    }
+    // ### PATH GENERATION ###
 
     /**
      * return a random next cell from the neighbours of current cell 
@@ -86,30 +48,19 @@ public class ClassicalBoard extends Board{
         return potentialNeighbours.get((int)(Math.random() * potentialNeighbours.size()));
     }
 
-    /**
-     * Make sure we're not on the borad's edge
-     * @param cell the cell to check
-     * @return true if the cell is on the border , false otherwise.
-     */
-    public boolean  isOnBorder(Cell cell){
-        int x = cell.getPosition().getX();
-        int y = cell.getPosition().getY();
-        return x == 0 || x ==this.getRows() - 1 ||
-                y==0 || y== this.getColumns()-1;
-    }
+ 
     
     /**
      * @see Board#generatePath()
      */
     public void generatePath(){
-        /* Implementation of first cell */
         this.path = new ArrayList<>();
         int startRow = (int) (Math.random() * this.getRows());
         Cell currCell = this.getGrid()[startRow][0];
         currCell.setPath();
         this.getPath().add(currCell);
-        /* Create the whole path */
-        while(!isOnBorder(currCell)){
+         int minLength = this.getRows();
+        while(this.getPath().size() < minLength || !isOnBorder(currCell)){
             Cell nextCell = getNextCellPath(currCell);
             nextCell.setPath();
             this.getPath().add(nextCell);
