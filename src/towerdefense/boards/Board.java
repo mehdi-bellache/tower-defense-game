@@ -24,7 +24,7 @@ public abstract class Board {
     // /* List of all active towers on the board */
     // private List<Tower> activeTowersList;
     /* The path on the grid */
-    private List<Cell> path;
+    protected List<Cell> path;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -37,6 +37,7 @@ public abstract class Board {
         // this.activeBalloonsList = new ArrayList<>();
         // this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
+        this.path = new ArrayList<>() ;
         this.generateGrid();
         this.generatePath();
     }

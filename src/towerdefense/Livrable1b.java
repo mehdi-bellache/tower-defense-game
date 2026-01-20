@@ -11,7 +11,7 @@ public class Livrable1b{
 
 
 
-        if( args.length == 0 || args.length == 1 || args.length > 3){
+        if( args.length == 0 || args.length > 3){
             System.out.println("error, you must provide atleast one parameter, maximum three ");
             return ;
         }

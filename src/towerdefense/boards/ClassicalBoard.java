@@ -7,10 +7,6 @@ import java.util.*;
  * Represent a classical borad where all ballons follow the same predefined path
  */
 public class ClassicalBoard extends Board{
-
-    /** Path followed by all ballons */
-    private List<Cell> path;
-
     /**
      * Create a classical board and generates its path
      * @param rows number of rows
@@ -19,15 +15,6 @@ public class ClassicalBoard extends Board{
     public ClassicalBoard(int rows, int columns){
         super(rows, columns);
     }
-
-    /**
-     * Get the path of this
-     * @return the path of this
-     */
-    public List<Cell> getPath(){
-        return this.path;
-    }
-
 
 
     // ### PATH GENERATION ###
@@ -62,8 +49,6 @@ public class ClassicalBoard extends Board{
 
         while (!validPath) {
             try {
-                this.path = new ArrayList<>();
-
                 int startRow = (int) (Math.random() * this.getRows());
                 Cell currCell = this.getGrid()[startRow][0];
 
