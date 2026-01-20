@@ -25,9 +25,9 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ![Board](/UMLs/Boards%20Package.png)
 
-[Paquet Utils](/UMLs/Utils%20Package.png)
+[Paquet Util](/UMLs/Util%20Package.png)
 
-![Paquet Utils](/UMLs/Utils%20Package.png)
+![Paquet Utils](/UMLs/Util%20Package.png)
 
 [Cell](/UMLs/Cell.png)
 
@@ -108,13 +108,13 @@ javadoc -sourcepath src -subpackages towerdefense -d docs
 > [!NOTE]
 > Certains warning peuvent persister, ils ne sont pas majeur pour l'affichage des méthodes principales
 
-##### Compile source :
+##### Compiler les sources :
 
 ```bash
 javac -sourcepath src src/**/*.java -d classes
 ```
 
-##### Execute classes :
+##### Executer les classes :
 
 **Livrable 1a**
 ```bash
@@ -145,7 +145,7 @@ javac -classpath junit-console.jar:classes test/**/*.java
 ##### Execution des tests :
 
 ``` bash
-javac -classpath junit-console.jar:classes test/towerdefense/**/*.java
+java -jar junit-console.jar -classpath test:classes -scan-classpath
 ```
 
 ### Difficultés restant à résoudre
