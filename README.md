@@ -139,7 +139,7 @@ java -classpath classes/ towerdefense.Livrable1b <args0> <args1> <args2>
 ##### Compilation des tests :
 
 ``` bash
-javac -classpath junit-console.jar:classes test/**/*.java
+javac -classpath junit-console.jar:classes test/towerdefense/**/*.java
 ```
 
 ##### Execution des tests :
