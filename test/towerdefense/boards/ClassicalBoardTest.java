@@ -37,7 +37,7 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testSpawnCellOnPath() {
-        assertTrue(board.getSpawnCell().isOnPath());
+        assertTrue(board.getPath().get(0).isOnPath());
     }
 
     /**
@@ -45,7 +45,7 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testEndCellOnPath() {
-        assertTrue(board.getEndCell().isOnPath());
+        assertTrue(board.getPath().get(board.getPath().size()-1).isOnPath());
     }
 
     /**
@@ -65,8 +65,8 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testPathStartsAndEndsOnBorder() {
-        assertTrue(board.isOnBorder(board.getSpawnCell()));
-        assertTrue(board.isOnBorder(board.getEndCell()));
+        assertTrue(board.isOnBorder(board.getPath().get(board.getPath().size()-1)));
+        assertTrue(board.isOnBorder(board.getPath().get(0)));
     }
 
 }

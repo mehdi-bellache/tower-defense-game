@@ -3,10 +3,7 @@
         "src",
         "test"
     ],
-}
-    {
-  "java.project.referencedLibraries": [
-    "lib/**/*.jar",
-    "*.jar"
-  ]
+    "java.project.referencedLibraries": [
+        "junit-console.jar"
+    ]
 }

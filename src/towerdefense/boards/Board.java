@@ -66,22 +66,6 @@ public abstract class Board {
     public int getColumns(){
         return this.columns;
     }
-
-    /**
-     * Get the spawn cell, where balloons will appear 
-     * @return the spawn cell
-     */
-    public Cell getSpawnCell(){
-        return this.spawnCell;
-    }
-
-    /**
-     * Get the end cell, where balloons will disappear
-     * @return the end cell
-     */
-    public Cell getEndCell(){
-        return this.endCell;
-    }
     
     /**
      * Get the full grid of this
