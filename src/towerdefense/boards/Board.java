@@ -19,10 +19,6 @@ public abstract class Board {
     private int rows;
     /* Number of columns in this */
     private int columns;
-    /* Cell on the grid where balloons will appear */
-    private Cell spawnCell;
-    /* Cell on the grid where balloons will disappear  */
-    private Cell endCell;
     // /* List of all active balloons on the board */
     // private List<Balloon> activeBalloonsList;
     // /* List of all active towers on the board */
@@ -38,8 +34,6 @@ public abstract class Board {
     public Board(int rows, int columns){
         this.rows = rows;
         this.columns = columns;
-        this.spawnCell = null;
-        this.endCell = null;
         // this.activeBalloonsList = new ArrayList<>();
         // this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
@@ -67,22 +61,6 @@ public abstract class Board {
         return this.columns;
     }
 
-    /**
-     * Get the spawn cell, where balloons will appear 
-     * @return the spawn cell
-     */
-    public Cell getSpawnCell(){
-        return this.spawnCell;
-    }
-
-    /**
-     * Get the end cell, where balloons will disappear
-     * @return the end cell
-     */
-    public Cell getEndCell(){
-        return this.endCell;
-    }
-    
     /**
      * Get the full grid of this
      * @return the full grid of this
@@ -161,6 +139,18 @@ public abstract class Board {
         return neighbours;
     }
 
+    /**
+     * Traverse the path list to set path to <code>false</code> in Cell
+     * @param list the list to clear
+     */
+    protected void clearPath(List<Cell> list) {
+        if (!list.isEmpty()){
+            for (Cell cell: list){
+                cell.unsetPath();
+            }
+        }
+        
+    }
 
     // ### INITIALIZATION ###
 

@@ -37,6 +37,12 @@ public class Cell{
     this.isPath = true ; 
   }
   /**
+   * unset the cell in path
+   */
+  public void unsetPath(){
+    this.isPath = false ; 
+  }
+  /**
    * return true if the cell are identical
    * @param o other cell
    * @return true if the cell are identical
