@@ -149,8 +149,8 @@ java -jar junit-console.jar -classpath test:classes -scan-classpath
 ```
 
 ### Difficultés restant à résoudre
-Certains tests ne fonctionne pas au dernier moment, nous avons une erreur avec le BeforeEach il semblerait. 
-Un membre de notre équipe est en train de résoudre le problème.
+Plus aucune difficultés à résoudre. 
+**Bravo à toute l'équipe ! :)**
 
 ## Livrable 2
 
