@@ -7,6 +7,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.cell.*;
 
+
 /**
  *tests for the ClassicalBoard 
  */
