@@ -145,11 +145,7 @@ public abstract class Board {
      * @param list the list to clear
      */
     protected void clearPath(List<Cell> list) {
-        if (!list.isEmpty()){
-            for (Cell cell: list){
-                cell.unsetPath();
-            }
-        }
+        list.clear();
         
     }
 
