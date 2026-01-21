@@ -23,11 +23,12 @@ public class RandomBoard extends Board{
     public RandomBoard(int rows, int columns, int nbPath){
         super(rows, columns);
         this.nbPath = nbPath ; 
+        this.generatePath();
     }
 
 
     /**
-     * Generates path directions
+     * Generate random paths direction (Path n°i,Direction h/v)
      * @return a map with the direction number as key and h,v for it's direction
      */        
     private HashMap<Integer, Character> generatePathDirections(){
