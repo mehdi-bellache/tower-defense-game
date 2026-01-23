@@ -1,8 +1,8 @@
 package towerdefense.balloons ;
 
 import java.util.List;
-
 import towerdefense.cell.Cell;
+import towerdefense.util.Effet;
 
 /**
  * Abstract class representing a balloon in the Tower Defense game.
@@ -24,7 +24,10 @@ public abstract class Balloon{
 
     /** Accumulated waiting time used to manage movement */
     protected double currentWaitingTime;
-
+    /** effect on the ballon au debut at first None because it's not hit */
+    protected Effet effect = Effet.NONE;
+    /** effect duration  */
+    protected double effectDuration;
     /**
      * Creates a balloon following a given trajectory.
      *
@@ -83,6 +86,57 @@ public abstract class Balloon{
     public double getSpeed() {
         return speed;
     }
+    /**
+     * gets the effect being applied on the ballon
+     * @return effect 
+     */
+    public Effet getEffet(){
+        return this.effect;
+    }
+
+    /**
+     * applies the effect on the ballons
+     * @param effect the effect we want to apply
+     * @param time the time the effect will last for
+     */
+
+    protected void applyEffect(Effet effect, double time){
+        this.effect = effect;
+        this.effectDuration = time;
+    }
+
+    /**
+     * method that updates the cell for ballons, so it move the ballons from one cell to another
+     */
+
+    protected void update(){
+        if (this.isDead() || this.isFinishedPath()) return;
+        if (this.effectDuration > 0) {
+            this.effectDuration = this.effectDuration - 1;
+            if (effectDuration == 0) {
+                this.effect = Effet.NONE;
+            }
+        }
+        // fraction de la case ou le ballons arrive donc 0.5 pour la motie de la case
+        double distanceAparcourir = 0;
+
+        if (this.effect == Effet.FREEZE) {
+            distanceAparcourir = 0; 
+        } else if (this.effect == Effet.SLOWED) {
+            distanceAparcourir = this.getSpeed() * this.effectDuration; 
+        } else {
+            distanceAparcourir = this.getSpeed(); 
+        }
+
+        this.currentWaitingTime += distanceAparcourir;
+
+        if (this.currentWaitingTime >= 1.0) {
+            this.currentIndex++;
+            this.currentWaitingTime = 0; 
+        }
+    }
+        
+    
 
     /**
      * Returns the initial life of the balloon.
