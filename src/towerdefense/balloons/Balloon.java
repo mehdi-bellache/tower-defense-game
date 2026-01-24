@@ -2,7 +2,7 @@ package towerdefense.balloons ;
 
 import java.util.List;
 import towerdefense.cell.Cell;
-import towerdefense.util.Effet;
+import towerdefense.util.Effect;
 
 /**
  * Abstract class representing a balloon in the Tower Defense game.
@@ -21,13 +21,14 @@ public abstract class Balloon{
 
     /** Current life points of the balloon */
     protected int life;
-
     /** Accumulated waiting time used to manage movement */
     protected double currentWaitingTime;
     /** effect on the ballon au debut at first None because it's not hit */
-    protected Effet effect = Effet.NONE;
-    /** effect duration  */
-    protected double effectDuration;
+    protected Effect effect = Effect.NONE;
+    /** Wating time for a ballon */
+    protected final int WAITINGTIME = 1;
+    /** Remaning duration of the currenteffect */
+    protected int effectDuration = 0;
     /**
      * Creates a balloon following a given trajectory.
      *
@@ -41,24 +42,7 @@ public abstract class Balloon{
         this.life= this.getInitialLife();
         
     }
-
-    /**
-     * Checks whether the balloon is dead.
-     *
-     * @return true if life is less than or equal to zero
-     */
-    public boolean isDead() {
-        return life <= 0;
-    }
-
-    /**
-     * Checks whether the balloon has reached the end of its trajectory.
-     *
-     * @return true if the balloon is at the last cell of the path
-     */
-    public boolean isFinishedPath() {
-        return currentIndex >= trajectory.size() - 1;
-    }
+    /** << GETTERS>> */
 
     /**
      * Returns the current cell of the balloon.
@@ -90,47 +74,70 @@ public abstract class Balloon{
      * gets the effect being applied on the ballon
      * @return effect 
      */
-    public Effet getEffet(){
+    public Effect getEffect(){
         return this.effect;
     }
 
     /**
-     * applies the effect on the ballons
-     * @param effect the effect we want to apply
-     * @param time the time the effect will last for
+     * Checks whether the balloon is dead.
+     *
+     * @return true if life is less than or equal to zero
      */
-
-    protected void applyEffect(Effet effect, double time){
-        this.effect = effect;
-        this.effectDuration = time;
+    public boolean isDead() {
+        return life <= 0;
     }
 
+    /**
+     * Checks whether the balloon has reached the end of its trajectory.
+     *
+     * @return true if the balloon is at the last cell of the path
+     */
+    public boolean isFinishedPath() {
+        return currentIndex >= trajectory.size() - 1;
+    }
+
+
+    /** << OUTILS  */
+
+
+    /**
+     * applies the effect on the ballons
+     * @param effect the effect we want to apply
+     */
+
+    protected void applyEffect(Effect effect){
+        this.effect = effect;
+        this.effectDuration = effect.getDuration();
+    }
+
+    /** << METHODS */
+    
     /**
      * method that updates the cell for ballons, so it move the ballons from one cell to another
      */
 
     protected void update(){
         if (this.isDead() || this.isFinishedPath()) return;
-        if (this.effectDuration > 0) {
+        if (this.effectDuration > 0){
             this.effectDuration = this.effectDuration - 1;
-            if (effectDuration == 0) {
-                this.effect = Effet.NONE;
-            }
+        } else if (this.effectDuration == 0){
+            this.effect = Effect.NONE;
         }
+        
         // fraction de la case ou le ballons arrive donc 0.5 pour la motie de la case
-        double distanceAparcourir = 0;
+        double distanceToCover = 0;
 
-        if (this.effect == Effet.FREEZE) {
-            distanceAparcourir = 0; 
-        } else if (this.effect == Effet.SLOWED) {
-            distanceAparcourir = this.getSpeed() * this.effectDuration; 
+        if (this.effect == Effect.FREEZE) {
+            distanceToCover = 0; 
+        } else if (this.effect == Effect.SLOWED) {
+            distanceToCover = this.getSpeed() * this.effect.getSpeedEffect() ; 
         } else {
-            distanceAparcourir = this.getSpeed(); 
+            distanceToCover = this.getSpeed(); 
         }
 
-        this.currentWaitingTime += distanceAparcourir;
+        this.currentWaitingTime += distanceToCover;
 
-        if (this.currentWaitingTime >= 1.0) {
+        if (this.currentWaitingTime >= WAITINGTIME) {
             this.currentIndex++;
             this.currentWaitingTime = 0; 
         }
