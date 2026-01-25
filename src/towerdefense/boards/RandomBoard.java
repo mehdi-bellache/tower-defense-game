@@ -6,7 +6,6 @@ import java.util.Random;
 /**
  * Represent a random board where all ballons will move hirontally or vertically 
  * depending on their spawn position 
- *  
  */
 public class RandomBoard extends Board{
 
@@ -19,6 +18,7 @@ public class RandomBoard extends Board{
      * Create a random board and initialize its grid
      * @param rows the number of rows
      * @param columns the number of columns
+     * @param nbPath the number of path which will be generated
      */
     public RandomBoard(int rows, int columns, int nbPath){
         super(rows, columns);

@@ -23,7 +23,8 @@ public abstract class Board {
     // private List<Balloon> activeBalloonsList;
     // /* List of all active towers on the board */
     // private List<Tower> activeTowersList;
-    /* The path on the grid */
+
+    /** The path on the grid */
     protected List<Cell> path;
 
     /**
@@ -100,8 +101,8 @@ public abstract class Board {
 
     /**
      * tells us if we are withing the board limits
-     * @param x 
-     * @param y 
+     * @param x the x value
+     * @param y the y value
      * @return true if (x,y) is within the board
      */
     public boolean inBounds(int x, int y){

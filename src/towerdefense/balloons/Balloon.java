@@ -21,14 +21,19 @@ public abstract class Balloon{
 
     /** Current life points of the balloon */
     protected int life;
+
     /** Accumulated waiting time used to manage movement */
     protected double currentWaitingTime;
+
     /** effect on the ballon au debut at first None because it's not hit */
     protected Effect effect = Effect.NONE;
+
     /** Wating time for a ballon */
     protected final int WAITINGTIME = 1;
+
     /** Remaning duration of the currenteffect */
     protected int effectDuration = 0;
+
     /**
      * Creates a balloon following a given trajectory.
      *
@@ -42,7 +47,8 @@ public abstract class Balloon{
         this.life= this.getInitialLife();
         
     }
-    /** << GETTERS>> */
+
+    /* << GETTERS>> */
 
     /**
      * Returns the current cell of the balloon.
@@ -70,6 +76,7 @@ public abstract class Balloon{
     public double getSpeed() {
         return speed;
     }
+
     /**
      * gets the effect being applied on the ballon
      * @return effect 
@@ -97,25 +104,23 @@ public abstract class Balloon{
     }
 
 
-    /** << OUTILS  */
+    /* << TOOLS >>  */
 
 
     /**
      * applies the effect on the ballons
      * @param effect the effect we want to apply
      */
-
     protected void applyEffect(Effect effect){
         this.effect = effect;
         this.effectDuration = effect.getDuration();
     }
 
-    /** << METHODS */
+    /* << METHODS>> */
     
     /**
      * method that updates the cell for ballons, so it move the ballons from one cell to another
      */
-
     protected void update(){
         if (this.isDead() || this.isFinishedPath()) return;
         if (this.effectDuration > 0){
@@ -124,7 +129,7 @@ public abstract class Balloon{
             this.effect = Effect.NONE;
         }
         
-        // fraction de la case ou le ballons arrive donc 0.5 pour la motie de la case
+        // fraction of the cell where the ball lands, therefore 0.5 for half of the square
         double distanceToCover = 0;
 
         if (this.effect == Effect.FREEZE) {

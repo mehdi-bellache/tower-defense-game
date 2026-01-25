@@ -1,10 +1,16 @@
 package towerdefense.util;
 
+/**
+ * Represent a position in a 2D grid
+ */
 public class Position{
-  /* attribut for the x */
+
+  /** attribute for the x */
   private int x ;
-  /* attribut for the y */
+
+  /** attribute for the y */
   private int y ;
+
   /**
   * constructor for the position
   * @param  x the x position
@@ -14,16 +20,18 @@ public class Position{
     this.x = x ;
     this.y = y ;
   }
+
   /**
    * getter for the x position
-   * @return
+   * @return the x position
    */
   public int getX(){
     return this.x ;
   }
+
   /**
    * getter for the y position
-   * @return
+   * @return the y position
    */
   public int getY(){
     return this.y ; 
