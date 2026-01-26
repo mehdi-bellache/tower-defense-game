@@ -406,6 +406,30 @@ Le conflits entre les fichiers, nous a pris beaucoup de temps. Nous avons donc m
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+**Objectif :** Réussir la génération de ballons en gérant la difficulté et faire avancer les ballons sur le plateau
+
+- Serigne
+    - Test de Ballon et ses sous-classes
+
+- Boris
+    - Mise en place du package `Path` et de la modularité de la génération de chemin (Voir UML architecture Path)
+    - Création de la classe `Path`
+    - Mise à jour des ArrayList<> par l'objet Path
+
+- Mehdi
+    - Création, documentation et tests de la classe Game
+    - Corréction Livrable1a / 1b
+
+
+- Hélio
+    - Documentation de Balloon et ses sous-classes
+    - Faire les UML une fois prêt
+
+
+- Tâches communes
+  - Se mettre d'accord sur le pseudo-code de `generateBalloon`
+
+
 ### Ce qui a été réalisé
 
 ### Difficultés rencontrées
