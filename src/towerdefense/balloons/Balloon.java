@@ -1,6 +1,7 @@
 package towerdefense.balloons ;
 
 import java.util.List;
+
 import towerdefense.cell.Cell;
 import towerdefense.util.Effect;
 
@@ -124,7 +125,6 @@ public abstract class Balloon{
             this.effect = Effect.NONE;
         }
         
-        // fraction de la case ou le ballons arrive donc 0.5 pour la motie de la case
         double distanceToCover = 0;
 
         if (this.effect == Effect.FREEZE) {
