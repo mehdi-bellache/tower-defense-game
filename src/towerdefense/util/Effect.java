@@ -1,12 +1,22 @@
 package towerdefense.util;
 
+/**
+ * Representate an effect applied on a balloon in Bloon Tower Defense Game
+ */
 public enum Effect {
+
+    /** Slow down a balloon */
     SLOWED(1,0.5),
+    /** Completely blocks (freezes) the ballon */
     FREEZE(1,1.0),
+    /** No effect is applied (return to normal) */
     NONE(0,1.0);
 
+    /** Duration of the effect */
     private final int duration;
+    /** Effect on the speed of the balloon */
     private final double speedEffect;
+
     /**
      * constructor of Effect
      * @param duration the time the effect will last for
@@ -16,6 +26,7 @@ public enum Effect {
         this.duration = duration;
         this.speedEffect = speedEffect; 
     }
+
     /**
      * getter for the duration of the effect
      * @return the duration of this effect
@@ -26,7 +37,6 @@ public enum Effect {
      * getter for the speedEffect
      * @return speedEffect
      */
-
     public double getSpeedEffect(){ return this.speedEffect;}
 }
 

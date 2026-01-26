@@ -18,18 +18,23 @@ public abstract class Balloon{
     protected int currentIndex;
 
     /** Balloon movement speed (cells per game tick) */
-    protected double speed;
+    protected final double speed;
 
     /** Current life points of the balloon */
-    protected int life;
+    protected final double life;
+
     /** Accumulated waiting time used to manage movement */
     protected double currentWaitingTime;
+
     /** effect on the ballon au debut at first None because it's not hit */
     protected Effect effect = Effect.NONE;
+
     /** Wating time for a ballon */
     protected final int WAITINGTIME = 1;
+
     /** Remaning duration of the currenteffect */
     protected int effectDuration = 0;
+
     /**
      * Creates a balloon following a given trajectory.
      *
@@ -40,10 +45,11 @@ public abstract class Balloon{
         this.currentIndex= 0;
         this.currentWaitingTime=0;
         this.speed= this.getSpeed();
-        this.life= this.getInitialLife();
+        this.life = this.getLife();
         
     }
-    /** << GETTERS>> */
+
+    /* << GETTERS & SETTERS >> */
 
     /**
      * Returns the current cell of the balloon.
@@ -59,18 +65,15 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    public int getLife() {
-        return life;
-    }
+    protected abstract double getLife();
 
     /**
      * Returns the speed of the balloon.
      *
      * @return the speed in cells per tick
      */
-    public double getSpeed() {
-        return speed;
-    }
+    protected abstract double getSpeed();
+
     /**
      * gets the effect being applied on the ballon
      * @return effect 
@@ -97,26 +100,23 @@ public abstract class Balloon{
         return currentIndex >= trajectory.size() - 1;
     }
 
-
-    /** << OUTILS  */
+    /* << TOOLS >>  */
 
 
     /**
      * applies the effect on the ballons
      * @param effect the effect we want to apply
      */
-
     protected void applyEffect(Effect effect){
         this.effect = effect;
         this.effectDuration = effect.getDuration();
     }
 
-    /** << METHODS */
+    /* << METHODS>> */
     
     /**
      * method that updates the cell for ballons, so it move the ballons from one cell to another
      */
-
     protected void update(){
         if (this.isDead() || this.isFinishedPath()) return;
         if (this.effectDuration > 0){
@@ -142,17 +142,5 @@ public abstract class Balloon{
             this.currentWaitingTime = 0; 
         }
     }
-        
-    
 
-    /**
-     * Returns the initial life of the balloon.
-     * Implemented by subclasses.
-     *
-     * @return the initial life value
-     */
-    protected abstract int getInitialLife();
-
-
-  
 }
