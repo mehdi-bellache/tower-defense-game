@@ -17,10 +17,10 @@ public abstract class Balloon{
     protected int currentIndex;
 
     /** Balloon movement speed (cells per game tick) */
-    protected double speed;
+    protected final double speed;
 
     /** Current life points of the balloon */
-    protected int life;
+    protected final double life;
 
     /** Accumulated waiting time used to manage movement */
     protected double currentWaitingTime;
@@ -44,11 +44,11 @@ public abstract class Balloon{
         this.currentIndex= 0;
         this.currentWaitingTime=0;
         this.speed= this.getSpeed();
-        this.life= this.getInitialLife();
+        this.life = this.getLife();
         
     }
 
-    /* << GETTERS>> */
+    /* << GETTERS & SETTERS >> */
 
     /**
      * Returns the current cell of the balloon.
@@ -64,18 +64,14 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    public int getLife() {
-        return life;
-    }
+    protected abstract double getLife();
 
     /**
      * Returns the speed of the balloon.
      *
      * @return the speed in cells per tick
      */
-    public double getSpeed() {
-        return speed;
-    }
+    protected abstract double getSpeed();
 
     /**
      * gets the effect being applied on the ballon
@@ -102,7 +98,6 @@ public abstract class Balloon{
     public boolean isFinishedPath() {
         return currentIndex >= trajectory.size() - 1;
     }
-
 
     /* << TOOLS >>  */
 
@@ -147,17 +142,5 @@ public abstract class Balloon{
             this.currentWaitingTime = 0; 
         }
     }
-        
-    
 
-    /**
-     * Returns the initial life of the balloon.
-     * Implemented by subclasses.
-     *
-     * @return the initial life value
-     */
-    protected abstract int getInitialLife();
-
-
-  
 }
