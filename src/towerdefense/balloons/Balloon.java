@@ -50,7 +50,7 @@ public abstract class Balloon{
      * @return the cell where the balloon is currently located
      */
     public Cell getCurrentCell() {
-        return trajectory.get(currentIndex);
+        return this.trajectory.get(currentIndex);
     }
 
     /**
@@ -59,7 +59,7 @@ public abstract class Balloon{
      * @return the life points
      */
     public int getLife() {
-        return life;
+        return this.life;
     }
 
     /**
@@ -68,7 +68,7 @@ public abstract class Balloon{
      * @return the speed in cells per tick
      */
     public double getSpeed() {
-        return speed;
+        return this.speed;
     }
     /**
      * gets the effect being applied on the ballon

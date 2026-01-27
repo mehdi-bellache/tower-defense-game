@@ -11,7 +11,6 @@ public class Livrable1a{
     public static void main(String[] args){
 
 
-
         if( args.length == 0 || args.length > 2){
             System.out.println("error, you must one or two parameter");
             return ;
@@ -19,11 +18,11 @@ public class Livrable1a{
 
         else if (args.length == 1){
 
-            int rowCol ; 
+            int colRow ; 
 
             try{
-                rowCol = Integer.parseInt(args[0]) ;
-                if(rowCol <= 0 ){
+                colRow = Integer.parseInt(args[0]) ;
+                if(colRow <= 0 ){
                 System.out.println("error, you must enter a positive number ");
                 return ;
                 }
@@ -34,7 +33,7 @@ public class Livrable1a{
             }
 
 
-            ClassicalBoard board = new ClassicalBoard(rowCol, rowCol); 
+            ClassicalBoard board = new ClassicalBoard(colRow, colRow); 
             System.out.println("A Textual Representation of the Board :");
             System.out.println(board.getTextualRepresentation());
             System.out.println("A Graphical Representation of the Board : ");
@@ -42,11 +41,11 @@ public class Livrable1a{
         }
 
         else if (args.length == 2){
-            int row ; 
-            int col ;
+            int col ; 
+            int row ;
             try{
-                row = Integer.parseInt(args[0]) ;
-                col = Integer.parseInt(args[1]) ;
+                col = Integer.parseInt(args[0]) ;
+                row = Integer.parseInt(args[1]) ;
                 if( row <=0 || col<= 0 ){
                     System.out.println("error, two positve integer number needed");
                     return;
@@ -55,8 +54,7 @@ public class Livrable1a{
             catch(NumberFormatException e){
                 System.out.println("error, you must provide integer numbers");
                 return;
-            }    
-
+            }
             ClassicalBoard board = new ClassicalBoard(row, col);
             System.out.println("A Textual Representation of the Board :");
             System.out.println(board.getTextualRepresentation());
