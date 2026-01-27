@@ -107,7 +107,7 @@ public abstract class Balloon{
      * applies the effect on the ballons
      * @param effect the effect we want to apply
      */
-    protected void applyEffect(Effect effect){
+    public  void applyEffect(Effect effect){
         this.effect = effect;
         this.effectDuration = effect.getDuration();
     }
@@ -117,7 +117,7 @@ public abstract class Balloon{
     /**
      * method that updates the cell for ballons, so it move the ballons from one cell to another
      */
-    protected void update(){
+    public  void update(){
         if (this.isDead() || this.isFinishedPath()) return;
         if (this.effectDuration > 0){
             this.effectDuration = this.effectDuration - 1;

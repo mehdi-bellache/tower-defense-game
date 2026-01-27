@@ -13,7 +13,7 @@ public class StratusBalloon extends Balloon{
 
     @Override
     public double getLife(){
-        return 2;
+        return 2.0;
     }
 
     @Override

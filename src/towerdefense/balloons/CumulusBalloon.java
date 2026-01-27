@@ -13,11 +13,11 @@ public class CumulusBalloon extends Balloon{
 
     @Override
     public double getLife(){
-        return 1;
+        return 1.0;
     }
 
     @Override
     public double getSpeed(){
-        return 1;
+        return 1.0;
     }
 }
