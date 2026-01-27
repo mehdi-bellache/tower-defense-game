@@ -1,4 +1,4 @@
-package towerdefense.ballons;
+package towerdefense.balloons;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,15 +6,14 @@ import java.util.List;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import towerdefense.balloons.*;
 import towerdefense.cell.*;
 import towerdefense.util.*;
 
 /**
  * Tests specific to the CumulusBalloon type.
  */
-public class ZephyrBalloonTest {
-    private ZephyrBalloon balloon;
+public class CumulusBalloonTest {
+    private Balloon balloon;
     private  List<Cell> trajectory ;
 
     /**
@@ -27,18 +26,16 @@ public class ZephyrBalloonTest {
         trajectory.add(new Cell(new Position(0, 1)));
         trajectory.add(new Cell(new Position(0, 2)));
 
-        balloon = new ZephyrBalloon(trajectory);
+        balloon = new CumulusBalloon(trajectory);
     }
 
     @Test
     public void testInitialLife() {
-        assertEquals(0.8,  balloon.getLife());
+        assertEquals(1.0,  balloon.getLife());
     }
     @Test
     public  void testSpeed(){
-        assertEquals(1.5, balloon.getSpeed());
+        assertEquals(1.0, balloon.getSpeed());
     }
     
 }
-
-

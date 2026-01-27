@@ -3,7 +3,7 @@ package towerdefense.balloons ;
 import java.util.List;
 
 import towerdefense.cell.Cell;
-import towerdefense.util.Effect;
+import towerdefense.util.*;
 
 /**
  * Abstract class representing a balloon in the Tower Defense game.
