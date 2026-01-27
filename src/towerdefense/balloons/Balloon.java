@@ -14,23 +14,23 @@ public abstract class Balloon{
     /** The trajectory followed by the balloon */
     protected List<Cell> trajectory;
 
-    /** Index of the current cell in the trajectory */
-    protected int currentIndex;
-
     /** Balloon movement speed (cells per game tick) */
     protected final double speed;
 
     /** Current life points of the balloon */
     protected final double life;
 
+    /** Wating time for a ballon */
+    protected final int WAITINGTIME = 1;
+
+    /** Index of the current cell in the trajectory */
+    protected int currentIndex;
+
     /** Accumulated waiting time used to manage movement */
     protected double currentWaitingTime;
 
     /** effect on the ballon au debut at first None because it's not hit */
     protected Effect effect = Effect.NONE;
-
-    /** Wating time for a ballon */
-    protected final int WAITINGTIME = 1;
 
     /** Remaning duration of the currenteffect */
     protected int effectDuration = 0;
@@ -61,20 +61,6 @@ public abstract class Balloon{
     }
 
     /**
-     * Returns the current life of the balloon.
-     *
-     * @return the life points
-     */
-    protected abstract double getLife();
-
-    /**
-     * Returns the speed of the balloon.
-     *
-     * @return the speed in cells per tick
-     */
-    protected abstract double getSpeed();
-
-    /**
      * gets the effect being applied on the ballon
      * @return effect 
      */
@@ -100,8 +86,22 @@ public abstract class Balloon{
         return currentIndex >= trajectory.size() - 1;
     }
 
-    /* << TOOLS >>  */
+    /**
+     * Returns the current life of the balloon.
+     *
+     * @return the life points
+     */
+    protected abstract double getLife();
 
+    /**
+     * Returns the speed of the balloon.
+     *
+     * @return the speed in cells per tick
+     */
+    protected abstract double getSpeed();
+
+
+    /* << TOOLS >>  */
 
     /**
      * applies the effect on the ballons
@@ -112,7 +112,9 @@ public abstract class Balloon{
         this.effectDuration = effect.getDuration();
     }
 
-    /* << METHODS>> */
+
+
+    /* << EXPLOITATION >> */
     
     /**
      * method that updates the cell for ballons, so it move the ballons from one cell to another
