@@ -3,11 +3,16 @@ package towerdefense ;
 import towerdefense.boards.* ;
 
 
-
-
-
+/**
+ * Deliverable 1a is intended to demonstrate the functionalities of the
+ * {@code ClassicalBoard} and the random generation of a single path.
+ */
 public class Livrable1a{
 
+    /**
+     * Main method used to demonstrate the functionalities of the ClassicalBoard
+     * @param args It takes a maximum of two arguments to create a board (if only one is provided, a square board will be created).
+     */
     public static void main(String[] args){
 
 

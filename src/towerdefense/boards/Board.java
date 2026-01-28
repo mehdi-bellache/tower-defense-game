@@ -1,9 +1,11 @@
 package towerdefense.boards;
 
 
+import java.util.HashMap ;
 import java.util.ArrayList;
 import java.util.List;
 
+import towerdefense.balloons.*;
 import towerdefense.cell.Cell;
 import towerdefense.util.Direction;
 import towerdefense.util.Position;
@@ -19,32 +21,43 @@ public abstract class Board {
     private int rows;
     /* Number of columns in this */
     private int columns;
-    // /* List of all active balloons on the board */
-    // private List<Balloon> activeBalloonsList;
+    /* List of all active balloons on the board */
+    private List<Balloon> activeBalloonsList;
+
+    /** Represent the number of paths */
+    private int nbPath ; 
+
+    /** */
+    protected HashMap<Integer, ArrayList<Cell>> map ;
+
     // /* List of all active towers on the board */
     // private List<Tower> activeTowersList;
-    /* The path on the grid */
-    protected List<Cell> path;
 
     /**
      * Construct a board with the desired number of rows and columns
      * @param rows desired number of rows
      * @param columns desired number of columns
      */
-    public Board(int rows, int columns){
+    public Board(int rows, int columns, int nbPath){
         this.rows = rows;
         this.columns = columns;
-        // this.activeBalloonsList = new ArrayList<>();
+        this.activeBalloonsList = new ArrayList<>();
+        this.nbPath = nbPath ;
+        this.map = new HashMap<>() ;
+        for(int i = 0; i <this.nbPath; i++){
+            this.map.put(i, new ArrayList<>());
+        } 
         // this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
-        this.path = new ArrayList<>() ;
         this.generateGrid();
-        this.generatePath();
     }
 
 
     // ### GETTERS ###
 
+    public List<Cell> getMap(int nbPath){
+        return this.map.get(nbPath);
+    }
 
     /**
      * Get the number of rows in this
@@ -70,13 +83,33 @@ public abstract class Board {
         return this.grid;
     }
 
-    // /**
-    //  * Get the list of all active balloons
-    //  * @return the list of all active balloons
-    //  */
-    // public List<Balloon> getActiveBalloons(){
-    //     return this.activeBalloonsList;
-    // }
+    /**
+    *  
+    * Get the list of all active balloons
+    * @return the list of all active balloons
+     */
+    public List<Balloon> getActiveBalloons(){
+        return this.activeBalloonsList;
+    }
+
+
+    /**
+     * 
+     * 
+     */
+    public int getNbPath(){
+        return this.nbPath ;
+    }
+
+    public int getSize(){
+        int size = 0 ;
+        for(int i = 0; i< this.nbPath; i++){
+            size += this.map.get(i).size() ;
+        }
+        return size ; 
+
+    }
+
 
     // /**
     //  * Get the list of all active towers
@@ -86,22 +119,31 @@ public abstract class Board {
     //     return this.activeTowersList;
     // }
 
+
+    // ### SETTERS ###
+
     /**
-     * Get the path of this
-     * @return the path of this
+     * 
      */
-    public List<Cell> getPath(){
-        return this.path;
+    public void addBalloon(Balloon balloon){
+        this.activeBalloonsList.add(balloon) ;
     }
 
-
     // ### TOOLS ###
+
+    /**
+     * 
+     * 
+     */
+    public void removeBalloon(Balloon balloon){
+        this.activeBalloonsList.remove(balloon) ;
+    }
 
 
     /**
      * tells us if we are withing the board limits
-     * @param x 
-     * @param y 
+     * @param x the x value
+     * @param y the y value
      * @return true if (x,y) is within the board
      */
     public boolean inBounds(int x, int y){
@@ -192,6 +234,8 @@ public abstract class Board {
         System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));        
     }
 
+
+
     /**
      *  return A Textual representation of the board
      * 
@@ -199,11 +243,16 @@ public abstract class Board {
      * 
      */
     public String getTextualRepresentation(){
-        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getPath().size()+" cell path, the coordinate of the cells path are : \n" ;
 
-        for(Cell c : this.getPath()){
-            description = description + "(x="+c.getPosition().getX()+", y="+c.getPosition().getY()+")\t";
+        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getSize()+" cell path, the coordinate of the cells path are : \n" ;
+
+        for(int i = 0; i < this.nbPath; i++){
+            for(Cell c : this.map.get(i)){
+                description = description + "(x="+c.getPosition().getX()+", y="+c.getPosition().getY()+")\t";
+
+            }
         }
+    
         return description ;
     }
 

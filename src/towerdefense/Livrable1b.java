@@ -4,9 +4,17 @@ import towerdefense.boards.* ;
 
 
 
-
+/**
+ * Deliverable 1b is intended to demonstrate the functionalities of the
+ * {@code RandomBoard} and the random generation of one or more paths.
+ */
 public class Livrable1b{
 
+    /**
+     * Main method used to demonstrate the functionalities of the RandomBoard
+     * @param args It takes a maximum of three arguments to create a board
+     *             For more information, see the ReadMe file.
+     */
     public static void main(String[] args){
 
 
