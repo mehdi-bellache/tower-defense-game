@@ -50,39 +50,39 @@ public class RandomBoard extends Board{
      * @see Board#generatePath()
      */
     protected void generatePath(){
-        HashMap<Integer, Character> map1 = this.generatePathDirections();
+        HashMap<Integer, Character> pathDirections = this.generatePathDirections();
         Random rand = new Random();
 
-        for (Integer key : map1.keySet()) {
-            int randomNumber1 = rand.nextInt(2);
-            if(map1.get(key) == 'h'){
-                int randomNumber = rand.nextInt(this.getRows());
-                if(randomNumber1 == 0){ 
+        for (Integer key : pathDirections.keySet()) {
+            int directionSign = rand.nextInt(2);
+            if(pathDirections.get(key) == 'h'){
+                int fixedRowOrColumn = rand.nextInt(this.getRows());
+                if(directionSign == 0){ 
                     for(int j = 0; j<this.getColumns(); j++){
-                        this.getGrid()[randomNumber][j].setPath(); 
-                        this.getMap(key).add(this.getGrid()[randomNumber][j]);
+                        this.getGrid()[fixedRowOrColumn][j].setPath(); 
+                        this.getMap(key).add(this.getGrid()[fixedRowOrColumn][j]);
                     }
 
                 }
                 else{
                     for(int j = this.getColumns()-1; j>=0; j--){
-                        this.getGrid()[randomNumber][j].setPath(); 
-                        this.getMap(key).add(this.getGrid()[randomNumber][j]);
+                        this.getGrid()[fixedRowOrColumn][j].setPath(); 
+                        this.getMap(key).add(this.getGrid()[fixedRowOrColumn][j]);
                     }
                 }
             }
-            else if(map1.get(key) == 'v'){
-                int randomNumber = rand.nextInt(this.getColumns());
-                if(randomNumber1 == 0){
+            else if(pathDirections.get(key) == 'v'){
+                int fixedRowOrColumn = rand.nextInt(this.getColumns());
+                if(directionSign == 0){
                     for(int j = 0; j<this.getRows(); j++){
-                        this.getGrid()[j][randomNumber].setPath(); 
-                        this.getMap(key).add(this.getGrid()[j][randomNumber]);
+                        this.getGrid()[j][fixedRowOrColumn].setPath(); 
+                        this.getMap(key).add(this.getGrid()[j][fixedRowOrColumn]);
                     }
                 }
                 else{
                     for(int j = this.getRows()-1; j>=0; j--){
-                        this.getGrid()[j][randomNumber].setPath(); 
-                        this.getMap(key).add(this.getGrid()[j][randomNumber]);
+                        this.getGrid()[j][fixedRowOrColumn].setPath(); 
+                        this.getMap(key).add(this.getGrid()[j][fixedRowOrColumn]);
                     }
                 }
             }
