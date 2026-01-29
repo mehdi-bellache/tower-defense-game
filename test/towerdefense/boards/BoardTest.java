@@ -1,6 +1,10 @@
 package towerdefense.boards;
+
+
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
+
+
 import towerdefense.cell.*;
 
 
@@ -12,18 +16,20 @@ public class BoardTest {
 
 
     private  Board board;
+    private Balloon balloon1 ; 
+    private Balloon balloon2 ; 
     
-    /**
-     * Test if thr number of rows is correctly initialized
-     */
 
+    /**
+     * Test if the number of rows is correctly initialized
+     */
     @BeforeEach
     public  void before(){
-        board = new ClassicalBoard(10, 20);
-
-
-
+        this.board = new ClassicalBoard(10, 20);
+        //this.balloon1 = new CumulusBalloon(this.board.get);
     }
+
+
     /**
      * test the getter of nb  rows
      */
@@ -38,6 +44,7 @@ public class BoardTest {
     public  void testGetComlumns(){
         assertEquals(20,board.getColumns());
     }
+
     /**
      * Tests that the grid is created and not null
      */
@@ -47,6 +54,18 @@ public class BoardTest {
         assertNotNull(grid);
         assertEquals(10, grid.length);
         assertEquals(20, grid[0].length);
+    }
+
+
+    // @Test 
+    // public void testGetActiveBalloonsList(){
+    //     this.board.
+
+    // }
+
+    @Test 
+    public void testGetNbPath(){
+        assertEquals(1, this.board.getNbPath());
     }
 
     /**
