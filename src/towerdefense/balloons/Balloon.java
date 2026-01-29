@@ -20,7 +20,7 @@ public abstract class Balloon{
     protected final double speed;
 
     /** Current life points of the balloon */
-    protected final double life;
+    protected double life;
 
     /** Wating time for a ballon */
     protected final int WAITINGTIME = 1;
@@ -46,8 +46,8 @@ public abstract class Balloon{
         this.trajectory = trajectory;
         this.currentIndex= 0;
         this.currentWaitingTime=0;
-        this.speed= this.getSpeed();
-        this.life = this.getLife();   
+        this.speed= this.getDefaultSpeed();
+        this.life = this.getDefaultLife();   
     }
 
     /* << GETTERS & SETTERS >> */
@@ -92,14 +92,32 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    protected abstract double getLife();
+    protected double getLife(){
+        return this.life;
+    }
 
     /**
      * Returns the speed of the balloon.
      *
      * @return the speed in cells per tick
      */
-    protected abstract double getSpeed();
+    protected double getSpeed(){
+        return this.speed;
+    }
+
+    /**
+     * Returns the default life of the balloon.
+     *
+     * @return the life points
+     */
+    protected abstract double getDefaultLife();
+
+    /**
+     * Returns the default speed of the balloon.
+     *
+     * @return the speed in cells per tick
+     */
+    protected abstract double getDefaultSpeed();
 
 
     /* << TOOLS >>  */
@@ -147,6 +165,14 @@ public abstract class Balloon{
             this.currentIndex++;
             this.currentWaitingTime = 0; 
         }
+    }
+
+    /**
+     * Remove hit points from the balloon
+     * @param points the number of life points to be removed
+     */
+    public void shoot(double points){
+        this.life -= points;
     }
 
     /* <<< OTHERS >>> */
