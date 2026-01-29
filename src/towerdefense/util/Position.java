@@ -36,5 +36,13 @@ public class Position{
   public int getY(){
     return this.y ; 
   }
+
+  /**
+   * Reresentate a position in a 2D grid
+   * @return a representation of a position in a 2D grid
+   */
+  public String toString(){
+    return "(x:"+ this.getX() + ",y:" + this.getY() +")";
+  }
   
 }  
