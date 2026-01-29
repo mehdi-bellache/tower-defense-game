@@ -5,6 +5,8 @@ import java.util.List;
 import towerdefense.cell.Cell;
 import towerdefense.util.*;
 
+
+
 /**
  * Abstract class representing a balloon in the Tower Defense game.
  * A balloon follows a predefined trajectory and moves according to its speed
@@ -45,8 +47,7 @@ public abstract class Balloon{
         this.currentIndex= 0;
         this.currentWaitingTime=0;
         this.speed= this.getSpeed();
-        this.life = this.getLife();
-        
+        this.life = this.getLife();   
     }
 
     /* << GETTERS & SETTERS >> */
@@ -57,7 +58,7 @@ public abstract class Balloon{
      * @return the cell where the balloon is currently located
      */
     public Cell getCurrentCell() {
-        return trajectory.get(currentIndex);
+        return this.trajectory.get(currentIndex);
     }
 
     /**

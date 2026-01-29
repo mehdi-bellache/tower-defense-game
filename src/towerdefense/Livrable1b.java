@@ -26,11 +26,11 @@ public class Livrable1b{
 
         else if (args.length == 1){
 
-            int rowColPath ;  
+            int colRowPath ;  
 
             try{
-                rowColPath = Integer.parseInt(args[0]) ;
-                if(rowColPath <= 0 || rowColPath > rowColPath*4){
+                colRowPath = Integer.parseInt(args[0]) ;
+                if(colRowPath <= 0 || colRowPath > colRowPath*4){
                 System.out.println("error, you must enter a positive number or a valid number of paths ");
                 return ;
                 }
@@ -41,7 +41,7 @@ public class Livrable1b{
             }
 
 
-            RandomBoard board = new RandomBoard(rowColPath, rowColPath, rowColPath); 
+            RandomBoard board = new RandomBoard(colRowPath, colRowPath, colRowPath); 
             System.out.println("A Textual Representation of the Board :");
             System.out.println(board.getTextualRepresentation());
             System.out.println("A Graphical Representation of the Board : ");
@@ -51,13 +51,13 @@ public class Livrable1b{
 
         else if (args.length == 2){
 
-            int rowCol ;
+            int colRow ;
             int path ;  
 
             try{
-                rowCol = Integer.parseInt(args[0]) ;
+                colRow = Integer.parseInt(args[0]) ;
                 path = Integer.parseInt(args[1]) ;
-                if(rowCol <= 0 || path <= 0 || path > rowCol*4){
+                if(colRow <= 0 || path <= 0 || path > colRow*4){
                 System.out.println("error, you must enter a positive number or a valid number of paths ");
                 return ;
                 }
@@ -68,7 +68,7 @@ public class Livrable1b{
             }
 
 
-            RandomBoard board = new RandomBoard(rowCol, rowCol, path); 
+            RandomBoard board = new RandomBoard(colRow, colRow, path); 
             System.out.println("A Textual Representation of the Board :");
             System.out.println(board.getTextualRepresentation());
             System.out.println("A Graphical Representation of the Board : ");
@@ -76,14 +76,14 @@ public class Livrable1b{
         }
 
         else if (args.length == 3){
-            int row ; 
-            int col ;
+            int col ; 
+            int row ;
             int path ; 
             try{
-                row = Integer.parseInt(args[0]) ;
-                col = Integer.parseInt(args[1]) ;
+                col = Integer.parseInt(args[0]) ;
+                row = Integer.parseInt(args[1]) ;
                 path = Integer.parseInt(args[2]) ;
-                if( row <=0 || col<= 0 || path <= 0 || path > (row*col+4) ){
+                if( col <=0 || row<= 0 || path <= 0 || path > (col*row+4) ){
                     System.out.println("error, positive integer number needed or a valid path number");
                     return;
                 }

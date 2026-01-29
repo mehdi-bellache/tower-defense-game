@@ -11,20 +11,13 @@ import towerdefense.path.*;
 public class RandomBoard extends Board{
 
     /**
-     * Represent the number of paths
-     */
-    private int nbPath ; 
-
-    /**
      * Create a random board and initialize its grid
      * @param rows the number of rows
      * @param columns the number of columns
      * @param nbPath the number of path which will be generated
      */
     public RandomBoard(int rows, int columns, int nbPath){
-        super(rows, columns);
-        this.nbPath = nbPath ;
-        this.path = new GenerateMultiplePath(this);
+        super(rows, columns,nbPath); 
         this.generatePath();
     }
 
@@ -45,7 +38,7 @@ public class RandomBoard extends Board{
     private HashMap<Integer, Character> generatePathDirections(){
         HashMap<Integer, Character> map = new HashMap<>() ;
         Random rand = new Random();
-        for(int i=1;i<=this.nbPath; i++){
+        for(int i=0; i< this.getNbPath(); i++){
             int choice = rand.nextInt(2);
             if( choice == 0){
                 map.put(i,'h');
@@ -58,34 +51,51 @@ public class RandomBoard extends Board{
     }
 
 
+    // je doit modifier cette methode pour que elle peut avoir un chemin en haut tout en bas pas et aussi de l'adroite vers l'agauche pas juste en haut vers le bas et de l'agauche vers l'adroite 
+
+
     @Override
     /**
      * @see Board#generatePath()
      */
     protected void generatePath(){
-        HashMap<Integer, Character> map = this.generatePathDirections();
+        HashMap<Integer, Character> pathDirections = this.generatePathDirections();
         Random rand = new Random();
 
-        for (Integer key : map.keySet()) {
-            if(map.get(key) == 'h'){
-                int randomNumber = rand.nextInt(this.getRows());
-                for(int j = 0; j<this.getColumns(); j++){
-                    this.getGrid()[randomNumber][j].setPath(); 
-                    this.getPath().add(this.getGrid()[randomNumber][j]);
+        for (Integer key : pathDirections.keySet()) {
+            int directionSign = rand.nextInt(2);
+            if(pathDirections.get(key) == 'h'){
+                int fixedRowOrColumn = rand.nextInt(this.getRows());
+                if(directionSign == 0){ 
+                    for(int j = 0; j<this.getColumns(); j++){
+                        this.getGrid()[fixedRowOrColumn][j].setPath(); 
+                        this.getMap(key).add(this.getGrid()[fixedRowOrColumn][j]);
+                    }
+
+                }
+                else{
+                    for(int j = this.getColumns()-1; j>=0; j--){
+                        this.getGrid()[fixedRowOrColumn][j].setPath(); 
+                        this.getMap(key).add(this.getGrid()[fixedRowOrColumn][j]);
+                    }
                 }
             }
-            else if(map.get(key) == 'v'){
-                int randomNumber = rand.nextInt(this.getColumns());
-                for(int j = 0; j<this.getRows(); j++){
-                    this.getGrid()[j][randomNumber].setPath(); 
-                    this.getPath().add(this.getGrid()[j][randomNumber]);
+            else if(pathDirections.get(key) == 'v'){
+                int fixedRowOrColumn = rand.nextInt(this.getColumns());
+                if(directionSign == 0){
+                    for(int j = 0; j<this.getRows(); j++){
+                        this.getGrid()[j][fixedRowOrColumn].setPath(); 
+                        this.getMap(key).add(this.getGrid()[j][fixedRowOrColumn]);
+                    }
+                }
+                else{
+                    for(int j = this.getRows()-1; j>=0; j--){
+                        this.getGrid()[j][fixedRowOrColumn].setPath(); 
+                        this.getMap(key).add(this.getGrid()[j][fixedRowOrColumn]);
+                    }
                 }
             }
 
         }
-    }
-
-
-    
-    
+    }   
 }
