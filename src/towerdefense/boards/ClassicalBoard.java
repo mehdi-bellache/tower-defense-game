@@ -27,7 +27,7 @@ public class ClassicalBoard extends Board{
      * @see Board#generatePath()
      */
     @Override
-    public void generatePath() {
+    public void generatePath(){
         this.path.generate();
     }
 }

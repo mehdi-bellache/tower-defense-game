@@ -21,7 +21,7 @@ public class GenerateMultiplePath extends GeneratePath{
         HashMap<Integer, Character> map = new HashMap<>() ;
         Random rand = new Random();
         RandomBoard randomBoard = (RandomBoard) this.board;
-        for(int i=1;i<=randomBoard.getNbPaths(); i++){
+        for(int i=1;i<=randomBoard.getNbPath(); i++){
             int choice = rand.nextInt(2);
             if( choice == 0){
                 map.put(i,'h');

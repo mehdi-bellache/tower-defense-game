@@ -1,5 +1,5 @@
 package towerdefense.util ; 
-
+import towerdefense.boards.*;
 
 public class Game{
     private Board board ;

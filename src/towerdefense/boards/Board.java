@@ -111,7 +111,7 @@ public abstract class Board {
      * 
      */
     public int getNbPath(){
-        return this.nbPath ;
+        return this.nbPath;
     }
 
     public int getSize(){

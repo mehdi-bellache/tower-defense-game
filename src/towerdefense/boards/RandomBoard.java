@@ -21,14 +21,6 @@ public class RandomBoard extends Board{
         this.generatePath();
     }
 
-    /**
-     * getter for the nb of Path
-     * @return nb of PATHS
-     */
-
-    public int getNbPaths(){
-        return this.nbPath;
-    }
 
 
     /**
