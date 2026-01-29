@@ -2,6 +2,7 @@ package towerdefense.boards;
 
 import java.util.HashMap;
 import java.util.Random;
+import towerdefense.path.*;
 
 /**
  * Represent a random board where all ballons will move hirontally or vertically 
@@ -22,8 +23,18 @@ public class RandomBoard extends Board{
      */
     public RandomBoard(int rows, int columns, int nbPath){
         super(rows, columns);
-        this.nbPath = nbPath ; 
+        this.nbPath = nbPath ;
+        this.path = new GenerateMultiplePath(this);
         this.generatePath();
+    }
+
+    /**
+     * getter for the nb of Path
+     * @return nb of PATHS
+     */
+
+    public int getNbPaths(){
+        return this.nbPath;
     }
 
 

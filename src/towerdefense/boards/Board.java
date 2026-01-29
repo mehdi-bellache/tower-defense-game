@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import towerdefense.cell.Cell;
+import towerdefense.path.GeneratePath;
 import towerdefense.util.Direction;
 import towerdefense.util.Position;
-
 /**
  * Representate a board for the Bloons Tower Defense Game
  */
@@ -25,7 +25,7 @@ public abstract class Board {
     // private List<Tower> activeTowersList;
 
     /** The path on the grid */
-    protected List<Cell> path;
+    protected GeneratePath path;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -38,9 +38,8 @@ public abstract class Board {
         // this.activeBalloonsList = new ArrayList<>();
         // this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
-        this.path = new ArrayList<>() ;
+        this.path = null;
         this.generateGrid();
-        this.generatePath();
     }
 
 
@@ -71,6 +70,14 @@ public abstract class Board {
         return this.grid;
     }
 
+    /**
+     * Get the path of the board
+     * @return the path of the board
+     */
+    public List<Cell> getPath(){
+        return this.path.getPath();
+    }
+
     // /**
     //  * Get the list of all active balloons
     //  * @return the list of all active balloons
@@ -86,14 +93,6 @@ public abstract class Board {
     // public List<Tower> getActiveTowers(){
     //     return this.activeTowersList;
     // }
-
-    /**
-     * Get the path of this
-     * @return the path of this
-     */
-    public List<Cell> getPath(){
-        return this.path;
-    }
 
 
     // ### TOOLS ###
@@ -141,14 +140,6 @@ public abstract class Board {
         return neighbours;
     }
 
-    /**
-     * Traverse the path list to set path to <code>false</code> in Cell
-     * @param list the list to clear
-     */
-    protected void clearPath(List<Cell> list) {
-        list.clear();
-        
-    }
 
     // ### INITIALIZATION ###
 
@@ -198,7 +189,7 @@ public abstract class Board {
      * 
      * @return A Textual representation of the board 
      * 
-     */
+    */
     public String getTextualRepresentation(){
         String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getPath().size()+" cell path, the coordinate of the cells path are : \n" ;
 
@@ -207,5 +198,5 @@ public abstract class Board {
         }
         return description ;
     }
-
+    
 }
