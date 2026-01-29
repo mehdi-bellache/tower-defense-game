@@ -146,4 +146,25 @@ public abstract class Balloon{
         }
     }
 
+    /* <<< OTHERS >>> */
+
+    /**
+     * A String representation of this balloon
+     * @return a representation of this balloon
+     */
+    public String toString() {
+      return "Current Position : " + this.getCurrentCell().getPosition() +  "Current Speed : " + this.getSpeed() + " Current Life : " + this.getLife(); 
+    }
+
+
+    /**
+     * Get the status of this balloon (has exploded, crossed the finish line, or is still on its way)
+     * @return the status of this balloon
+     */
+    public String getStatus() {
+      if (this.isDead()){return " 💥 ";}            /* Dead / Popped balloon */
+      if (this.isFinishedPath()){return " 🏁 ";}    /* Finished ! The balloon has completed its journey */
+      return " 🎈 ";                                /* B = Balloon ;  The balloon has not yet completed its journey and it is not dead*/
+    }
+
 }
