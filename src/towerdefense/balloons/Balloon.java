@@ -122,6 +122,8 @@ public abstract class Balloon{
      */
     public  void update(){
         if (this.isDead() || this.isFinishedPath()) return;
+
+        /* Managing effects */
         if (this.effectDuration > 0){
             this.effectDuration = this.effectDuration - 1;
         } else if (this.effectDuration == 0){
@@ -138,6 +140,7 @@ public abstract class Balloon{
             distanceToCover = this.getSpeed(); 
         }
 
+        /* Waiting time */
         this.currentWaitingTime += distanceToCover;
 
         if (this.currentWaitingTime >= WAITINGTIME) {
@@ -153,7 +156,7 @@ public abstract class Balloon{
      * @return a representation of this balloon
      */
     public String toString() {
-      return "Current Position : " + this.getCurrentCell().getPosition() +  "Current Speed : " + this.getSpeed() + " Current Life : " + this.getLife(); 
+      return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
     }
 
 
