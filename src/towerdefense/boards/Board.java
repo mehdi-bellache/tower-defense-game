@@ -242,6 +242,7 @@ public abstract class Board {
 
 
     /**
+     *  [DEBUG PURPOSE]
      *  return A Textual representation of the board
      * 
      * @return A Textual representation of the board 
@@ -259,6 +260,25 @@ public abstract class Board {
         }
     
         return description ;
+    }
+
+    /**
+     * [DEBUG PURPOSE]
+     * Get text information about balloons still alive and their position
+     * @return text information about balloons still alive and their position
+     */
+    public String getBalloonsStillAlive(){
+        if (!(this.activeBalloonsList.isEmpty())){
+            String tab_rep = "[";
+            String data = "";
+            for(Balloon balloon: this.activeBalloonsList){
+                tab_rep += balloon.getStatus() + "|";
+                data += balloon.toString() + "\n";
+            }
+            return "Status : \n" + tab_rep + "]\n Data : \n" + data;
+        } 
+        return "No Balloons active !";
+        
     }
     
 }
