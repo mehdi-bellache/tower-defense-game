@@ -10,6 +10,10 @@ import towerdefense.cell.Cell;
  */
 public class CumulusBalloon extends Balloon{
     
+    private static final double DEFAULT_LIFE = 1.0;
+    private static final double DEFAULT_SPEED = 1.0;
+
+
 
     /**
      * Construct a CumulusBallon following a path / trajectory
@@ -21,19 +25,19 @@ public class CumulusBalloon extends Balloon{
 
     /**
      * The CumulusBalloon has <strong>1 hit point.</strong>
-     * @see Balloon#getLife()
+     * @see Balloon#getDefaultLife()
      */
     @Override
-    public double getLife(){
-        return 1.0;
+    public double getDefaultLife(){
+        return DEFAULT_LIFE;
     }
 
     /**
      * The CumulusBalloon has a <strong> speed of 1.</strong>
-     * @see Balloon#getSpeed()
+     * @see Balloon#getDefaultSpeed()
      */
     @Override
-    public double getSpeed(){
-        return 1.0;
+    public double getDefaultSpeed(){
+        return DEFAULT_SPEED;
     }
 }

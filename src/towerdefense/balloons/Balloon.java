@@ -20,7 +20,7 @@ public abstract class Balloon{
     protected final double speed;
 
     /** Current life points of the balloon */
-    protected final double life;
+    protected double life;
 
     /** Wating time for a ballon */
     protected final int WAITINGTIME = 1;
@@ -46,8 +46,8 @@ public abstract class Balloon{
         this.trajectory = trajectory;
         this.currentIndex= 0;
         this.currentWaitingTime=0;
-        this.speed= this.getSpeed();
-        this.life = this.getLife();   
+        this.speed= this.getDefaultSpeed();
+        this.life = this.getDefaultLife();   
     }
 
     /* << GETTERS & SETTERS >> */
@@ -92,14 +92,32 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    protected abstract double getLife();
+    protected double getLife(){
+        return this.life;
+    }
 
     /**
      * Returns the speed of the balloon.
      *
      * @return the speed in cells per tick
      */
-    protected abstract double getSpeed();
+    protected double getSpeed(){
+        return this.speed;
+    }
+
+    /**
+     * Returns the default life of the balloon.
+     *
+     * @return the life points
+     */
+    protected abstract double getDefaultLife();
+
+    /**
+     * Returns the default speed of the balloon.
+     *
+     * @return the speed in cells per tick
+     */
+    protected abstract double getDefaultSpeed();
 
 
     /* << TOOLS >>  */
@@ -122,6 +140,8 @@ public abstract class Balloon{
      */
     public  void update(){
         if (this.isDead() || this.isFinishedPath()) return;
+
+        /* Managing effects */
         if (this.effectDuration > 0){
             this.effectDuration = this.effectDuration - 1;
         } else if (this.effectDuration == 0){
@@ -138,12 +158,42 @@ public abstract class Balloon{
             distanceToCover = this.getSpeed(); 
         }
 
+        /* Waiting time */
         this.currentWaitingTime += distanceToCover;
 
         if (this.currentWaitingTime >= WAITINGTIME) {
             this.currentIndex++;
             this.currentWaitingTime = 0; 
         }
+    }
+
+    /**
+     * Remove hit points from the balloon
+     * @param points the number of life points to be removed
+     */
+    public void shoot(double points){
+        this.life -= points;
+    }
+
+    /* <<< OTHERS >>> */
+
+    /**
+     * A String representation of this balloon
+     * @return a representation of this balloon
+     */
+    public String toString() {
+      return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
+    }
+
+
+    /**
+     * Get the status of this balloon (has exploded, crossed the finish line, or is still on its way)
+     * @return the status of this balloon
+     */
+    public String getStatus() {
+      if (this.isDead()){return " 💥 ";}            /* Dead / Popped balloon */
+      if (this.isFinishedPath()){return " 🏁 ";}    /* Finished ! The balloon has completed its journey */
+      return " 🎈 ";                                /* B = Balloon ;  The balloon has not yet completed its journey and it is not dead*/
     }
 
 }

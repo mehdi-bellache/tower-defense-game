@@ -22,7 +22,7 @@ public class GenerateCumulus implements BalloonGenerator{
     @Override
     public void generateBalloons(int nbBalloon, Board board) {
 
-        int nbPath = board.getNbPath();
+        int nbPath = board.getNbPath(); 
 
         for (int b = 0; b < nbBalloon; b++) {
             int pathIndex = b % nbPath;

@@ -1,5 +1,6 @@
 package towerdefense.livrable ;
 
+import towerdefense.* ;
 import towerdefense.boards.* ;
 import towerdefense.balloons.* ;
 import towerdefense.balloons.generator.* ;
@@ -44,8 +45,8 @@ public class Livrable2a{
             try{
                 colRowBalloon = Integer.parseInt(args[0]) ;
                 if(colRowBalloon <= 0 ){
-                System.out.println("error, you must enter a positive number ");
-                return ;
+                    System.out.println("error, you must enter a positive number ");
+                    return ;
                 }
             }
             catch(NumberFormatException  e){
@@ -53,27 +54,24 @@ public class Livrable2a{
                 return ;
             }
 
-            // apres on avance les balloons je pense avec le Game 
-
             ClassicalBoard board = new ClassicalBoard(colRowBalloon, colRowBalloon); 
+            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true) ;
             System.out.println("A Textual Representation of the Board :");
             System.out.println(board.getTextualRepresentation());
             System.out.println("A Graphical Representation of the Board : ");
             board.display() ; 
 
-            nbCumulus = rand.nextInt(colRowBalloon+1) ;
+            nbCumulus = rand.nextInt(colRowBalloon + 1);
+            generateCumulus.generateBalloons(nbCumulus, board);
 
-            generateCumulus.generateBalloons(nbCumulus, board) ;
+            nbStratus = rand.nextInt(colRowBalloon - nbCumulus + 1);
+            generateStratus.generateBalloons(nbStratus, board);
 
-            if( nbCumulus < colRowBalloon){ 
-                nbStratus = rand.nextInt(colRowBalloon-nbCumulus+1) ;
-                generateStratus.generateBalloons(nbStratus, board) ;
-            }
+            nbZephyr = colRowBalloon - nbCumulus - nbStratus;
+            generateZephyr.generateBalloons(nbZephyr, board);
 
-            if((nbCumulus + nbStratus) != colRowBalloon){
-                nbZephyr =  colRowBalloon - (nbCumulus + nbStratus) ; 
-                generateZephyr.generateBalloons(nbZephyr, board) ;
-            }
+            game.play();
+
         }
 
         else if (args.length == 2){
@@ -84,7 +82,7 @@ public class Livrable2a{
                 rowBalloon = Integer.parseInt(args[1]) ;
                 if( rowBalloon <=0 || col<= 0 ){
                     System.out.println("error, two positve integer number needed");
-                    return;
+                    return ;
                 }
             } 
             catch(NumberFormatException e){
@@ -92,24 +90,22 @@ public class Livrable2a{
                 return;
             }
             ClassicalBoard board = new ClassicalBoard(rowBalloon, col);
+            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true) ;
             System.out.println("A Textual Representation of the Board :");
             System.out.println(board.getTextualRepresentation());
             System.out.println("A Graphical Representation of the Board : ");
             board.display() ; 
 
-            nbCumulus = rand.nextInt(rowBalloon+1) ;
+            nbCumulus = rand.nextInt(rowBalloon + 1);
+            generateCumulus.generateBalloons(nbCumulus, board);
 
-            generateCumulus.generateBalloons(nbCumulus, board) ;
+            nbStratus = rand.nextInt(rowBalloon - nbCumulus + 1);
+            generateStratus.generateBalloons(nbStratus, board);
 
-            if( nbCumulus < rowBalloon){ 
-                nbStratus = rand.nextInt( rowBalloon-nbCumulus+1) ;
-                generateStratus.generateBalloons(nbStratus, board) ;
-            }
+            nbZephyr = rowBalloon - nbCumulus - nbStratus;
+            generateZephyr.generateBalloons(nbZephyr, board);
 
-            if((nbCumulus + nbStratus) != rowBalloon){
-                nbZephyr =  rowBalloon - (nbCumulus + nbStratus) ; 
-                generateZephyr.generateBalloons(nbZephyr, board) ;
-            }
+            game.play();
 
         }
 
@@ -133,25 +129,22 @@ public class Livrable2a{
             }    
 
             ClassicalBoard board = new ClassicalBoard(row, col);
+            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true) ;
             System.out.println("A Textual Representation of the Board :");
             System.out.println(board.getTextualRepresentation());
             System.out.println("A Graphical Representation of the Board : ");
             board.display() ; 
 
+            nbCumulus = rand.nextInt(nbBalloons + 1);
+            generateCumulus.generateBalloons(nbCumulus, board);
 
-            nbCumulus = rand.nextInt(nbBalloons+1) ;
+            nbStratus = rand.nextInt(nbBalloons - nbCumulus + 1);
+            generateStratus.generateBalloons(nbStratus, board);
 
-            generateCumulus.generateBalloons(nbCumulus, board) ;
+            nbZephyr = nbBalloons - nbCumulus - nbStratus;
+            generateZephyr.generateBalloons(nbZephyr, board);
 
-            if( nbCumulus < nbBalloons){ 
-                nbStratus = rand.nextInt( nbBalloons-nbCumulus+1) ;
-                generateStratus.generateBalloons(nbStratus, board) ;
-            }
-
-            if((nbCumulus + nbStratus) != nbBalloons){
-                nbZephyr =  nbBalloons - (nbCumulus + nbStratus) ; 
-                generateZephyr.generateBalloons(nbZephyr, board) ;
-            }
+            game.play();
 
         }
 

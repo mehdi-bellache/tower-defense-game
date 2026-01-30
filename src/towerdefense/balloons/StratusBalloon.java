@@ -11,6 +11,9 @@ import towerdefense.cell.Cell;
  */
 public class StratusBalloon extends Balloon{
     
+    private static final double DEFAULT_LIFE = 2.0;
+    private static final double DEFAULT_SPEED = 0.5;
+
 
     /**
      * Construct a StratusBalloon following a path / trajectory
@@ -22,19 +25,19 @@ public class StratusBalloon extends Balloon{
 
     /**
      * The StratusBalloon has <strong>2 hit point.</strong>
-     * @see Balloon#getLife()
+     * @see Balloon#getDefaultLife()
      */
     @Override
-    public double getLife(){
-        return 2.0;
+    public double getDefaultLife(){
+        return DEFAULT_LIFE;
     }
 
     /**
      * The StratusBalloon has a <strong> speed of 0.5.</strong>
-     * @see Balloon#getSpeed()
+     * @see Balloon#getDefaultSpeed()
      */
     @Override
-    public double getSpeed(){
-        return 0.5;
+    public double getDefaultSpeed(){
+        return DEFAULT_SPEED;
     }
 }
