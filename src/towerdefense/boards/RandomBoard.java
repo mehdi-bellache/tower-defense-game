@@ -2,7 +2,7 @@ package towerdefense.boards;
 
 import java.util.HashMap;
 import java.util.Random;
-import towerdefense.path.*;
+//import towerdefense.path.*; will be implemented after Deliverable 2
 
 /**
  * Represent a random board where all ballons will move hirontally or vertically 
@@ -43,7 +43,6 @@ public class RandomBoard extends Board{
     }
 
 
-    // je doit modifier cette methode pour que elle peut avoir un chemin en haut tout en bas pas et aussi de l'adroite vers l'agauche pas juste en haut vers le bas et de l'agauche vers l'adroite 
 
 
     @Override
