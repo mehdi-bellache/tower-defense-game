@@ -2,7 +2,6 @@ package towerdefense.boards;
 
 import java.util.HashMap;
 import java.util.Random;
-import towerdefense.path.*;
 
 /**
  * Represent a random board where all ballons will move hirontally or vertically 

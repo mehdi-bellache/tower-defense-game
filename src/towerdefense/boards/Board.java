@@ -27,7 +27,7 @@ public abstract class Board {
     /** Represent the number of paths */
     private int nbPath ; 
 
-    /** */
+    /** map  An Hashmap that contains every index => keys, the list of cells => values */
     protected HashMap<Integer, ArrayList<Cell>> map ;
 
     // /* List of all active towers on the board */
