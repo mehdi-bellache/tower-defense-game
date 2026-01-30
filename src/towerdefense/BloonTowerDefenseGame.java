@@ -21,18 +21,21 @@ public class BloonTowerDefenseGame {
     private int currentTick;
     /** Player's life */
     private int playerLife;
+    /** TEMPORARY: Number of balloons required (Deliverable2) */
+    private int balloonNumber;
 
     /**
      * Initialize the Bloon Tower Defense game
      * @param board the board on which we play
      * @param debug if debug = <code>True</code> then debug information will be displayed
      */
-    public BloonTowerDefenseGame (Board board,boolean debug) {
+    public BloonTowerDefenseGame (Board board,boolean debug,int balloonNumber) {
         this.board = board;
         this.debug = debug;
         this.currentRound = 0;
         this.currentTick = 0;
         this.playerLife = 100;  /* Temporary default value */
+        this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 */
     }
 
     /**
@@ -43,10 +46,6 @@ public class BloonTowerDefenseGame {
     
         /* Tools generation */
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
-        int DEFAULT_BALLOON_NUMBER = board.getNbPath();     /* Temporary default balloon number */
-                           
-
-
 
 
         while(playerLife > 0){
@@ -59,7 +58,7 @@ public class BloonTowerDefenseGame {
             /* Start the round */
             this.currentRound += 1;
             /* Generate balloons */
-            balloonRandomGenerator.generateBalloons(DEFAULT_BALLOON_NUMBER, board);  // <- In board.activeBalloonsList
+            balloonRandomGenerator.generateBalloons(this.balloonNumber, board);  // <- In board.activeBalloonsList
             System.out.println(board);
             System.out.println(board.getTextualRepresentation());
             
