@@ -11,6 +11,11 @@
 
 ![Cell](/UMLs/Cell.png)
 
+[Balloons](/UMLs/Balloons%20Package.png)
 
+![Balloons](/UMLs/Balloons%20Package.png)
 
-*Dernière mise à jour : 30/01/26  ..:..*
+> [!NOTE]
+> Le package des generateurs de chemins n'est pas encore representer car il est en cours d'implementation.)
+
+*Dernière mise à jour : 30/01/26  21:15*
