@@ -6,7 +6,7 @@ import towerdefense.boards.* ;
 
 
 /** An interface for BalloonGenerator */
-interface BalloonGenerator { 
+public interface BalloonGenerator { 
 
 
   /**
