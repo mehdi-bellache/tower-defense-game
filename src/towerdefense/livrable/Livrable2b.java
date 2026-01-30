@@ -50,28 +50,7 @@ public class Livrable2b{
 
             RandomBoard board = new RandomBoard(colRowPath, colRowPath, colRowPath); 
             BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true) ;
-            //System.out.println("A Textual Representation of the Board :");
-            //System.out.println(board.getTextualRepresentation());
-            //System.out.println("A Graphical Representation of the Board : ");
-            //board.display() ;
-
-
-            for (int i = 0; i< board.getNbPath(); i++){
-                int n = rand.nextInt(3);
-                if(n == 0 ){
-                    board.addBalloon(new CumulusBalloon(board.getMap(i)));
-                }
-                else if(n==1 ){
-                    board.addBalloon(new StratusBalloon(board.getMap(i)));
-                }
-                else if(n== 2){
-                    board.addBalloon(new ZephyrBalloon(board.getMap(i)));
-                }
-            }
-
             game.play();
-
-
         }
 
 
@@ -96,25 +75,6 @@ public class Livrable2b{
 
             RandomBoard board = new RandomBoard(colRow, colRow, path); 
             BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true) ;
-            //System.out.println("A Textual Representation of the Board :");
-            //System.out.println(board.getTextualRepresentation());
-            //System.out.println("A Graphical Representation of the Board : ");
-            //board.display() ; 
-
-
-            for (int i = 0; i< board.getNbPath(); i++){
-                int n = rand.nextInt(3);
-                if(n == 0 ){
-                    board.addBalloon(new CumulusBalloon(board.getMap(i)));
-                }
-                else if(n==1 ){
-                    board.addBalloon(new StratusBalloon(board.getMap(i)));
-                }
-                else if(n== 2){
-                    board.addBalloon(new ZephyrBalloon(board.getMap(i)));
-                }
-            }
-
             game.play();
         }
 
@@ -140,24 +100,6 @@ public class Livrable2b{
 
             RandomBoard board = new RandomBoard(row, col, path);
             BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true) ;
-           // System.out.println("A Textual Representation of the Board :");
-            //System.out.println(board.getTextualRepresentation());
-            //System.out.println("A Graphical Representation of the Board : ");
-            //board.display() ; 
-
-            for (int i = 0; i< board.getNbPath(); i++){
-                int n = rand.nextInt(3);
-                if(n == 0 ){
-                    board.addBalloon(new CumulusBalloon(board.getMap(i)));
-                }
-                else if(n==1 ){
-                    board.addBalloon(new StratusBalloon(board.getMap(i)));
-                }
-                else if(n== 2){
-                    board.addBalloon(new ZephyrBalloon(board.getMap(i)));
-                }
-            }
-
             game.play();
 
 
