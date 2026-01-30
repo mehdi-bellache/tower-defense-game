@@ -17,21 +17,48 @@ Les paragraphes concernant les livrables doivent être remplis avant la date de 
 
 Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML fait à la main est suffisant).
 
-## Livrable 1
 
 ### Liste des UML
 
-[Paquet Boards](/UMLs/Boards%20Package.png)
+**Voir le fichier [Details UMLs](/UMLs/Details_UMLs.md)**
 
-![Board](/UMLs/Boards%20Package.png)
+### Instructions :
 
-[Paquet Util](/UMLs/Util%20Package.png)
+ `git pull`  *placez-vous ensuite dans le dossier `l2s4-projet-2026`*
 
-![Paquet Utils](/UMLs/Util%20Package.png)
+##### Générer la documentation :
 
-[Cell](/UMLs/Cell.png)
+```bash
+javadoc -sourcepath src -subpackages towerdefense -d docs
+```
+> [!NOTE]
+> Certains warning peuvent persister, ils ne sont pas majeur pour l'affichage des méthodes principales
 
-![Cell](/UMLs/Cell.png)
+##### Compiler les sources :
+
+```bash
+javac -sourcepath src src/**/*.java -d classes
+```
+##### Executer les classes :
+
+- Pour le [Livrable 1](#executer-les-classes--1)
+- Pour le [Livrable 2](#executer-les-fichier-executable-jar-)
+
+##### Compilation des tests :
+
+``` bash
+javac -classpath junit-console.jar:classes test/towerdefense/**/*.java
+```
+
+##### Execution des tests :
+
+``` bash
+java -jar junit-console.jar -classpath test:classes -scan-classpath
+```
+
+---
+
+## Livrable 1
 
 
 ### Atteinte des objectifs
@@ -154,9 +181,106 @@ Plus aucune difficultés à résoudre.
 
 ## Livrable 2
 
+### Choix de modélisation
+
+**Pour la modélisation de `Balloon`**
+Nous avons beaucoup hésité entre une classe abstraite, un héritage "simple" ou même une interface.
+Notre choix s'est arrêté sur la classe abstraite, nous permettant de définir indépendament dans chaque sous-classe la vie et la vitesse de chaque ballon, même si il y a un peu de répétition.
+Les noms sont un petit peu particuliers, ils évoquent les nuages et plus généralement le ciel, c'est une manière plus "poétique" que de simple ballon rouge, bleu... (*Si jamais vous pensez que les noms compléxifie le jeu, nous les changerons.*)
+
+**Pour la génération de ballons**
+Pour le moment, il existe un générateur par type de ballons avec une interface [BalloonGenerator](/src/towerdefense/balloons/generator/BalloonGenerator.java), à l'avenir nous aimerions bien changer ce sytéme pour le rendre plus simple d'utilisation.
+
+
+
+### Etat du développement
+
+Le développement répond aux attentes du Livrable2.
+
+### Instructions :
+
+ `git pull`  *placez-vous ensuite dans le dossier `l2s4-projet-2026`*
+
+##### Générer la documentation :
+
+```bash
+javadoc -sourcepath src -subpackages towerdefense -d docs
+```
+> [!NOTE]
+> Certains warning peuvent persister, ils ne sont pas majeur pour l'affichage des méthodes principales
+
+##### Compiler les sources :
+
+```bash
+javac -sourcepath src src/**/*.java -d classes
+```
+##### Création de l'executable JAR :
+
+> [!IMPORTANT]
+> Le code doit être compilé avant de créer le JAR exécutable.
+
+
+**Pour le Livrable 2a :**
+```bash
+jar cvfe Livrable2a.jar towerdefense.Livrable2a -C classes .
+```
+
+**Pour le Livrable 2b :**
+```bash
+jar cvfe Livrable2b.jar towerdefense.Livrable2b -C classes .
+```
+
+##### Executer les fichier executable JAR :
+
+> [!NOTE]
+> Pour ces livrables, nous avons considéré que tous les arguments étaient nécessaires. 
+
+**Pour le Livrable 2a :**
+```bash
+java -jar Livrable2a.jar <args0> <args1> <args2>
+```
+- `<args0>` = largeur
+- `<args1>` = hauteur
+- `<args2>` = nombres de ballons
+
+
+**Pour le Livrable 2b :**
+``` bash
+java -jar Livrable2b.jar <args0> <args1> <args2>
+```
+- `<args0>` = largeur
+- `<args1>` = hauteur
+- `<args2>` = nombre de chemins rectilignes
+
+
+##### Compilation des tests :
+
+``` bash
+javac -classpath junit-console.jar:classes test/towerdefense/**/*.java
+```
+
+##### Execution des tests :
+
+``` bash
+java -jar junit-console.jar -classpath test:classes -scan-classpath
+```
+
 ### Atteinte des objectifs
 
+Les objectifs ont étaient dures à atteindre cette semaine, nous avons était pris par le temps et avons manquer de clareté entre nous concernant l'avancement du projet.
+Les livrables correspondent aux attentes décrites dans le mail reçu le *26 Janvier 2026*, cependant de nombreuses modifications sont à faire notamment pour optimiser, documenter et separer certaines méthodes, d'autres implementations sont à faire pour continuer le projet dans de bonnes conditions.
+Cependant, nous avons su mieux communiquer entre nous, même si des efforts restent à faire pour tourner entre nous sans accocs.
+Les commits semblent plus précis et réguliers, la gestion des branches est meilleur *(cf branche dev)*.
+
 ### Difficultés restant à résoudre
+
+Nous avons à résoudre des difficultés liés à des décisions sur la structure du projet, comme l'optimisation de la génération de ballon, gérer la compléxité du jeu en fonction de la manche ...
+
+
+En résumé, nous devons apprendre à mieux gérer notre temps, être sûr dans nos décisions et ne pas changer certaines choses structurelles et essentiels sans l'accord de toute l'équipe (encore moins en cours de développement...)
+C'est pour cela que nous avons comme objectif de préparer le Livrable3 ce week-end **ou** mettre en place toutes les idées supplémentaires que nous avons décider de garder.
+
+Bonne journée :) !
 
 ## Livrable 3
 
