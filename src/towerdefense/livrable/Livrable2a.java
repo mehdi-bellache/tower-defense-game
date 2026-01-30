@@ -71,7 +71,7 @@ public class Livrable2a{
             }
 
             if((nbCumulus + nbStratus) != colRowBalloon){
-                nbZephyr =  colRowBalloon - nbCumulus + nbStratus ; 
+                nbZephyr =  colRowBalloon - (nbCumulus + nbStratus) ; 
                 generateZephyr.generateBalloons(nbZephyr, board) ;
             }
         }
@@ -107,7 +107,7 @@ public class Livrable2a{
             }
 
             if((nbCumulus + nbStratus) != rowBalloon){
-                nbZephyr =  rowBalloon - nbCumulus + nbStratus ; 
+                nbZephyr =  rowBalloon - (nbCumulus + nbStratus) ; 
                 generateZephyr.generateBalloons(nbZephyr, board) ;
             }
 
@@ -149,14 +149,11 @@ public class Livrable2a{
             }
 
             if((nbCumulus + nbStratus) != nbBalloons){
-                nbZephyr =  nbBalloons - nbCumulus + nbStratus ; 
+                nbZephyr =  nbBalloons - (nbCumulus + nbStratus) ; 
                 generateZephyr.generateBalloons(nbZephyr, board) ;
             }
 
         }
-
-
-
 
     }
     
