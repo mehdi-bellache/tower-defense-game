@@ -432,11 +432,41 @@ Le conflits entre les fichiers, nous a pris beaucoup de temps. Nous avons donc m
 
 ### Ce qui a été réalisé
 
+Nous avons réalisé la création des ballons et leur parcour sur le chemin
+
 ### Difficultés rencontrées
+
+Difficultés au niveau décisionnel, sur certains choix d'implémentation
 
 ## Semaine 5
 
 ### Objectifs pour la semaine et répartition du travail par membre
+
+**Objectif :**
+- Finir les UMLs et pseudo-code des classes nécessaires
+- Faire le code, les tests et la documentation des classes `Towers` et `Projectiles`
+- Avancer sur les ajouts supplémentaire, agrémentant le projet
+
+
+- Tâches communes
+  - Se mettre d'accord sur le pseudo-code et les UMLs des deux classes et leurs sous-classes (Réunion avant mercredi matin)
+
+*La répartition sera faite après la réunion*
+
+- Serigne
+    - 
+
+- Boris
+    - 
+
+- Mehdi
+    - 
+
+- Hélio
+    - 
+
+
+  
 
 ### Ce qui a été réalisé
 
