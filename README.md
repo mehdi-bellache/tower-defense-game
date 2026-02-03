@@ -222,12 +222,12 @@ javac -sourcepath src src/**/*.java -d classes
 
 **Pour le Livrable 2a :**
 ```bash
-jar cvfe Livrable2a.jar towerdefense.Livrable2a -C classes .
+jar cvfe Livrable2a.jar towerdefense.livrable.Livrable2a -C classes .
 ```
 
 **Pour le Livrable 2b :**
 ```bash
-jar cvfe Livrable2b.jar towerdefense.Livrable2b -C classes .
+jar cvfe Livrable2b.jar towerdefense.livrable.Livrable2b -C classes .
 ```
 
 ##### Executer les fichier executable JAR :
