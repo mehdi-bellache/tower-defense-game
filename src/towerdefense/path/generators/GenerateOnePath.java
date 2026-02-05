@@ -3,22 +3,33 @@ package towerdefense.path.generators;
 import java.util.ArrayList;
 import java.util.List;
 
-import towerdefense.boards.ClassicalBoard;
+import towerdefense.boards.Board;
 import towerdefense.cell.*;
 
-public class GenerateOnePath extends GeneratePath{
+/**
+ * Generates a single valid path on a board.
+ * The generated path starts on the left border of the board 
+ */
+public class GenerateOnePath extends GeneratePath {
+
     /**
-     * constructor with the board
-     * @param board ClassicBoard
+     * Creates a path generator for a board.
+     *
+     * @param board the board on which the path will be generated
      */
-    public GenerateOnePath(ClassicalBoard board){
+    public GenerateOnePath(Board board) {
         super(board);
     }
+
     /**
-     * generate one path for the board
+     * Generates one valid path for the board.
+     * The method randomly selects a starting cell on the left edge of the board, 
+     * then chooses one of the neighboring cells that is not yet part of the path. 
+     * If the path is invalid (e.g., the chosen cell is surrounded by cells that are already part of the path), 
+     * the generation process restarts.
      */
     @Override
-    public void generate(){
+    public void generate() {
         boolean validPath = false;
 
         while (!validPath) {
@@ -31,6 +42,8 @@ public class GenerateOnePath extends GeneratePath{
 
                 int minLength = board.getRows();
 
+                // Other conditions will need to be added here to obtain a more complex and controllable path 
+                // (go to the right edge, top, bottom / Minimum number of cells for the path...).
                 while (this.path.size() < minLength || !board.isOnBorder(currCell)) {
                     Cell nextCell = getNextCellPath(currCell);
                     nextCell.setPath();
@@ -40,29 +53,37 @@ public class GenerateOnePath extends GeneratePath{
 
                 validPath = true;
 
-            } catch (IllegalStateException e) { 
+            } catch (IllegalStateException e) {
                 this.path.clear();
             }
         }
     }
 
     /**
-     * return a random next cell from the neighbours of current cell 
-     * @param currentCell the cell we are at
-     * @return the next random cell
+     * Returns a randomly selected next cell among the valid neighbours of the current cell.
+     * A valid neighboring cell is a cell above, below, to the right, or to the left of the current cell that is not one of the neighbors.
+     * The neighboring cell is obviously on the board.
+     *
+     * @param currentCell the current cell in the path
+     * @return a valid neighbouring cell
+     * @throws IllegalStateException if no valid neighbouring cell exists
      */
-    private Cell getNextCellPath(Cell currentCell){
-        List<Cell> potentialNeighbours = new ArrayList<Cell>();
+    private Cell getNextCellPath(Cell currentCell) {
+        List<Cell> potentialNeighbours = new ArrayList<>();
         List<Cell> adjacentCells = board.getAdjacentCells(currentCell);
-        for (Cell cell : adjacentCells){
-            if (!(cell.isOnPath())){
+
+        for (Cell cell : adjacentCells) {
+            if (!cell.isOnPath()) {
                 potentialNeighbours.add(cell);
             }
         }
-        if(potentialNeighbours.isEmpty()){
-            throw new IllegalStateException("No neighbors available to continue the journey from " + currentCell);
+
+        if (potentialNeighbours.isEmpty()) {
+            throw new IllegalStateException("No neighbors available to continue the path from " + currentCell);
         }
-        return potentialNeighbours.get((int)(Math.random() * potentialNeighbours.size()));
+
+        return potentialNeighbours.get((int) (Math.random() * potentialNeighbours.size()));
     }
 }
+
 
