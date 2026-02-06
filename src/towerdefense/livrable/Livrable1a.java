@@ -1,4 +1,4 @@
-package towerdefense ;
+package towerdefense.livrable ;
 
 import towerdefense.boards.* ;
 
@@ -17,7 +17,7 @@ public class Livrable1a{
 
 
         if( args.length == 0 || args.length > 2){
-            System.out.println("error, you must one or two parameter");
+            System.out.println("error, you must enter one or two parameters");
             return ;
         }
 

@@ -1,5 +1,6 @@
 package towerdefense;
 
+
 import towerdefense.boards.Board;
 import towerdefense.boards.ClassicalBoard;
 
@@ -12,7 +13,12 @@ public class debugTowerDefenseMain {
      * @param args variable arguments depending on the debugging objective
      */
     public static void main(String[] args) {
-        Board bdisplay10X20 = new ClassicalBoard(10, 20);
-        bdisplay10X20.display();
+        int columns = Integer.parseInt(args[0]);
+        int rows = Integer.parseInt(args[1]);
+        int nbBalloons = Integer.parseInt(args[2]);
+
+        Board bdisplay10X20 = new ClassicalBoard(rows, columns);
+        BloonTowerDefenseGame game = new BloonTowerDefenseGame(bdisplay10X20, true,nbBalloons);
+        game.play();
     }
 }

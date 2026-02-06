@@ -7,9 +7,12 @@ import java.util.List;
 
 import towerdefense.balloons.*;
 import towerdefense.cell.Cell;
-import towerdefense.path.GeneratePath;
+// import towerdefense.path.GeneratePath;
 import towerdefense.util.Direction;
 import towerdefense.util.Position;
+
+
+
 /**
  * Representate a board for the Bloons Tower Defense Game
  */
@@ -24,17 +27,16 @@ public abstract class Board {
     /* List of all active balloons on the board */
     private List<Balloon> activeBalloonsList;
 
+
     /** Represent the number of paths */
-    private int nbPath ; 
+    private int nbPath ;
 
     /** map  An Hashmap that contains every index => keys, the list of cells => values */
-    protected HashMap<Integer, ArrayList<Cell>> map ;
+    private HashMap<Integer, ArrayList<Cell>> map ;
+
 
     // /* List of all active towers on the board */
     // private List<Tower> activeTowersList;
-
-    /** The path on the grid */
-    protected GeneratePath path;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -47,21 +49,20 @@ public abstract class Board {
         this.activeBalloonsList = new ArrayList<>();
         this.nbPath = nbPath ;
         this.map = new HashMap<>() ;
+
         for(int i = 0; i <this.nbPath; i++){
             this.map.put(i, new ArrayList<>());
         } 
+
         // this.activeTowersList = new ArrayList<>();
+
+
         this.grid = new Cell[rows][columns];
-        this.path = null;
         this.generateGrid();
     }
 
 
     // ### GETTERS ###
-
-    public List<Cell> getMap(int nbPath){
-        return this.map.get(nbPath);
-    }
 
     /**
      * Get the number of rows in this
@@ -88,15 +89,6 @@ public abstract class Board {
     }
 
     /**
-     * Get the path of the board
-     * @return the path of the board
-     */
-    public List<Cell> getPath(){
-        return this.path.getPath();
-    }
-
-
-    /**
     *  
     * Get the list of all active balloons
     * @return the list of all active balloons
@@ -104,25 +96,6 @@ public abstract class Board {
     public List<Balloon> getActiveBalloons(){
         return this.activeBalloonsList;
     }
-
-
-    /**
-     * 
-     * 
-     */
-    public int getNbPath(){
-        return this.nbPath;
-    }
-
-    public int getSize(){
-        int size = 0 ;
-        for(int i = 0; i< this.nbPath; i++){
-            size += this.map.get(i).size() ;
-        }
-        return size ; 
-
-    }
-
 
     // /**
     //  * Get the list of all active towers
@@ -133,10 +106,44 @@ public abstract class Board {
     // }
 
 
+    /**
+     * return nbPath the number of path of the board
+     * 
+     * @return nbPath the number of path of the board
+     */
+    public int getNbPath(){
+        return this.nbPath;
+    }
+
+    /**
+     * return A path by providing the index of the path 
+     * 
+     * @param nbPath the key of the path list
+     * @return the list of cells that represent a path 
+     */
+    public List<Cell> getMap(int nbPath){
+        return this.map.get(nbPath);
+    }
+
+    /**
+     * return the size of the Hashmap
+     * 
+     * @return the size of the Hashmap
+     */
+    public int getSizeMap(){
+        int size = 0 ;
+        for(int i = 0; i< this.nbPath; i++){
+            size += this.map.get(i).size() ;
+        }
+        return size ; 
+    }
+
     // ### SETTERS ###
 
     /**
+     * add A balloon to the liste of active balloons 
      * 
+     * @param balloon the balloon to be added  
      */
     public void addBalloon(Balloon balloon){
         this.activeBalloonsList.add(balloon) ;
@@ -144,9 +151,11 @@ public abstract class Board {
 
     // ### TOOLS ###
 
+
     /**
+     * remove a balloon from the liste of active balloons
      * 
-     * 
+     * @param balloon the balloon to be removed
      */
     public void removeBalloon(Balloon balloon){
         this.activeBalloonsList.remove(balloon) ;
@@ -196,6 +205,15 @@ public abstract class Board {
     }
 
 
+    /**
+     * Traverse the path list to set path to <code>false</code> in Cell
+     * @param list the list to clear
+     */
+    protected void clearPath(List<Cell> list) {
+        list.clear();
+        
+    }
+
     // ### INITIALIZATION ###
 
     /**
@@ -242,6 +260,7 @@ public abstract class Board {
 
 
     /**
+     *  [DEBUG PURPOSE]
      *  return A Textual representation of the board
      * 
      * @return A Textual representation of the board 
@@ -249,7 +268,7 @@ public abstract class Board {
     */
     public String getTextualRepresentation(){
 
-        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getSize()+" cell path, the coordinate of the cells path are : \n" ;
+        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getSizeMap()+" cell path, the coordinate of the cells path are : \n" ;
 
         for(int i = 0; i < this.nbPath; i++){
             for(Cell c : this.map.get(i)){
@@ -259,6 +278,25 @@ public abstract class Board {
         }
     
         return description ;
+    }
+
+    /**
+     * [DEBUG PURPOSE]
+     * Get text information about balloons still alive and their position
+     * @return text information about balloons still alive and their position
+     */
+    public String getBalloonsStillAlive(){
+        if (!(this.activeBalloonsList.isEmpty())){
+            String tab_rep = "[";
+            String data = "";
+            for(Balloon balloon: this.activeBalloonsList){
+                tab_rep += balloon.getStatus() + "|";
+                data += balloon.toString() + "\n";
+            }
+            return "Status : \n" + tab_rep + "]\n Data : \n" + data;
+        } 
+        return "No Balloons active !";
+        
     }
     
 }

@@ -11,7 +11,10 @@ import towerdefense.cell.Cell;
  */
 public class ZephyrBalloon extends Balloon{
     
+    private static final double DEFAULT_LIFE = 0.8;
+    private static final double DEFAULT_SPEED = 1.5;
 
+    
     /**
      * Construct a ZephyrBalloon following a path / trajectory
      * @param trajectory the path the balloon will follow
@@ -22,19 +25,20 @@ public class ZephyrBalloon extends Balloon{
 
     /**
      * The ZephyrBalloon has <strong>0.8 hit point.</strong>
-     * @see Balloon#getLife()
+     * @see Balloon#getDefaultLife()
      */
     @Override
-    public double getLife(){
-        return 0.8;
+    public double getDefaultLife(){
+        return DEFAULT_LIFE;
     }
 
     /**
      * The ZephyrBalloon has a <strong> speed of 1.5.</strong>
-     * @see Balloon#getSpeed()
+     * @see Balloon#getDefaultSpeed()
      */
     @Override
-    public double getSpeed(){
-        return 1.5;
+    public double getDefaultSpeed(){
+        return DEFAULT_SPEED;
     }
 }
+

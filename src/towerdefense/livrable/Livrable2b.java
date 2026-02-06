@@ -1,14 +1,20 @@
-package towerdefense ;
+package towerdefense.livrable ;
 
+
+import towerdefense.* ;
 import towerdefense.boards.* ;
+import towerdefense.balloons.* ;
+import towerdefense.balloons.generator.* ;
 
+
+import java.util.Random;
 
 
 /**
  * Deliverable 1b is intended to demonstrate the functionalities of the
  * {@code RandomBoard} and the random generation of one or more paths.
  */
-public class Livrable1b{
+public class Livrable2b{
 
     /**
      * Main method used to demonstrate the functionalities of the RandomBoard
@@ -18,6 +24,7 @@ public class Livrable1b{
     public static void main(String[] args){
 
 
+         Random rand = new Random();
 
         if( args.length == 0 || args.length > 3){
             System.out.println("error, you must provide atleast one parameter, maximum three ");
@@ -31,8 +38,8 @@ public class Livrable1b{
             try{
                 colRowPath = Integer.parseInt(args[0]) ;
                 if(colRowPath <= 0 || colRowPath > colRowPath*4){
-                System.out.println("error, you must enter a positive number or a valid number of paths ");
-                return ;
+                    System.out.println("error, you must enter a positive number or a valid number of paths ");
+                    return ;
                 }
             }
             catch(NumberFormatException  e){
@@ -42,10 +49,9 @@ public class Livrable1b{
 
 
             RandomBoard board = new RandomBoard(colRowPath, colRowPath, colRowPath); 
-            System.out.println("A Textual Representation of the Board :");
-            System.out.println(board.getTextualRepresentation());
-            System.out.println("A Graphical Representation of the Board : ");
-            board.display() ; 
+            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, colRowPath) ;
+
+            game.play();
         }
 
 
@@ -69,11 +75,11 @@ public class Livrable1b{
 
 
             RandomBoard board = new RandomBoard(colRow, colRow, path); 
-            System.out.println("A Textual Representation of the Board :");
-            System.out.println(board.getTextualRepresentation());
-            System.out.println("A Graphical Representation of the Board : ");
-            board.display() ; 
+            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, path) ;
+            game.play();
         }
+
+
 
         else if (args.length == 3){
             int col ; 
@@ -94,10 +100,9 @@ public class Livrable1b{
             }    
 
             RandomBoard board = new RandomBoard(row, col, path);
-            System.out.println("A Textual Representation of the Board :");
-            System.out.println(board.getTextualRepresentation());
-            System.out.println("A Graphical Representation of the Board : ");
-            board.display() ; 
+            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, path) ;
+            game.play();
+
 
         }
 

@@ -1,8 +1,12 @@
 package towerdefense.boards;
+
+
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-import towerdefense.cell.*;
 
+
+import towerdefense.cell.*;
+import towerdefense.balloons.* ;
 
 
 /**
@@ -12,18 +16,23 @@ public class BoardTest {
 
 
     private  Board board;
+    private Balloon balloon1 ; 
+    private Balloon balloon2 ; 
+    private Balloon balloon3 ;
     
+
     /**
-     * Test if thr number of rows is correctly initialized
+     * Test if the number of rows is correctly initialized
      */
-
     @BeforeEach
-    public  void before(){
-        board = new ClassicalBoard(10, 20);
-
-
-
+    public void before(){
+        this.board = new ClassicalBoard(10, 20);
+        this.balloon1 = new CumulusBalloon(this.board.getMap(0));
+        this.balloon2 = new StratusBalloon(this.board.getMap(0));
+        this.balloon3 = new ZephyrBalloon(this.board.getMap(0));
     }
+
+
     /**
      * test the getter of nb  rows
      */
@@ -38,6 +47,7 @@ public class BoardTest {
     public  void testGetComlumns(){
         assertEquals(20,board.getColumns());
     }
+
     /**
      * Tests that the grid is created and not null
      */
@@ -48,6 +58,28 @@ public class BoardTest {
         assertEquals(10, grid.length);
         assertEquals(20, grid[0].length);
     }
+
+
+    @Test 
+    public void testAddBalloonWhenThereIsNoBalloon(){
+        assertEquals(0, this.board.getActiveBalloons().size());
+    }
+
+    @Test 
+    public void testAddBalloonWhenThereIsBalloons(){
+        this.board.addBalloon(this.balloon1);
+        assertEquals(1, this.board.getActiveBalloons().size());
+
+        this.board.addBalloon(this.balloon2);
+        this.board.addBalloon(this.balloon3);
+        assertEquals(3, this.board.getActiveBalloons().size());
+    }
+
+    @Test 
+    public void testGetNbPath(){
+        assertEquals(1, this.board.getNbPath());
+    }
+
 
     /**
      * Tests that each cell in the grid is initialized.
