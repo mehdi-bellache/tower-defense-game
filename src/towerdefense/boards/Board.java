@@ -5,7 +5,7 @@ import java.util.*;
 
 import towerdefense.balloons.*;
 import towerdefense.cell.Cell;
-import towerdefense.path.generators.*;
+import towerdefense.path.Path;
 import towerdefense.util.*;
 
 
@@ -32,7 +32,7 @@ public abstract class Board {
     private HashMap<Integer, ArrayList<Cell>> map ;
 
     /** Attribut for the Path */
-    protected GeneratePath path;
+    protected Path path;
 
     // /* List of all active towers on the board */
     // private List<Tower> activeTowersList;
@@ -142,7 +142,7 @@ public abstract class Board {
      * @return an array with cell
      */
     public List<Cell> getPath(){
-        return this.path.getArrayPath();   
+        return this.path.getCells();   
     }
 
     // ### SETTERS ###
@@ -215,11 +215,9 @@ public abstract class Board {
     // ### PATH GENERATION ### //
 
     /**
-     * generate a path for the board see the full algorithm in Path Package
+     * Generate a path for the board see the full algorithm in Path Package
      */
-    protected void generatePath(){
-        this.path.generate();
-    }
+    abstract protected void generatePath();
 
     // ### INITIALIZATION ###
 
