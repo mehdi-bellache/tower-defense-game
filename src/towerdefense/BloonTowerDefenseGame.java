@@ -5,7 +5,6 @@ package towerdefense;
 import towerdefense.balloons.*;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.*;
-import towerdefense.cell.Cell;
 
 /**
  * Representate the Bloon Tower Defense Game
