@@ -1,5 +1,7 @@
 package towerdefense.path.generators;
+
 import towerdefense.cell.*;
+import towerdefense.path.Path;
 import towerdefense.boards.*;
 import java.util.*;
 
@@ -12,7 +14,7 @@ public abstract class GeneratePath {
     protected Board board;
 
     /** Ordered list of cells forming the path */
-    protected List<Cell> path;
+    protected Path path;
 
     /**
      * Constructs a path generator for a given board.
@@ -21,7 +23,7 @@ public abstract class GeneratePath {
      */
     public GeneratePath(Board board) {
         this.board = board;
-        this.path = new ArrayList<>();
+        this.path = new Path();
     }
 
     /**
@@ -39,7 +41,7 @@ public abstract class GeneratePath {
      * @return the path as a list of cells
      */
     public List<Cell> getPath() {
-        return this.path;
+        return path.getCells();
     }
 
     /**

@@ -38,7 +38,7 @@ public class GenerateOnePath extends GeneratePath {
                 Cell currCell = board.getGrid()[startRow][0];
 
                 currCell.setPath();
-                this.path.add(currCell);
+                this.path.addCell(currCell);
 
                 int minLength = board.getRows();
 
@@ -47,7 +47,7 @@ public class GenerateOnePath extends GeneratePath {
                 while (this.path.size() < minLength || !board.isOnBorder(currCell)) {
                     Cell nextCell = getNextCellPath(currCell);
                     nextCell.setPath();
-                    this.path.add(nextCell);
+                    this.path.addCell(nextCell);
                     currCell = nextCell;
                 }
 

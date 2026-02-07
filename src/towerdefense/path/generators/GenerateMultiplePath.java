@@ -29,12 +29,17 @@ public class GenerateMultiplePath extends GeneratePath {
     private HashMap<Integer, Character> generatePathDirections() {
         HashMap<Integer, Character> map = new HashMap<>();
         Random rand = new Random();
-        Board Board = (Board) this.board;
+        
 
         // Assign a random direction (horizontal or vertical) for each path
-        for (int i = 1; i <= Board.getNbPath(); i++) {
+        for (int i = 1; i <= board.getNbPath(); i++) {
             int choice = rand.nextInt(2);
-            map.put(i, choice == 0 ? 'h' : 'v');
+            if(choice == 0){
+                map.put(i, 'h');
+            } 
+            else{
+                map.put(i, 'v');
+            }
         }
 
         return map;
@@ -45,29 +50,56 @@ public class GenerateMultiplePath extends GeneratePath {
      */
     @Override
     public void generate() {
-        // Generate random directions for all paths
-        HashMap<Integer, Character> map = this.generatePathDirections();
+        // Generate random directions for all paths (h = horizontal, v = vertical)
+        HashMap<Integer, Character> pathDirections = this.generatePathDirections();
         Random rand = new Random();
 
-        
-        for (Integer key : map.keySet()) {
+        // For each path to generate
+        for (Integer key : pathDirections.keySet()) {
 
-            // Horizontal path
-            if (map.get(key) == 'h') {
-                int randomRow = rand.nextInt(board.getRows());
+            // Random direction order (normal or reversed)
+            int directionSign = rand.nextInt(2);
 
-                for (int j = 0; j < board.getColumns(); j++) {
-                    board.getGrid()[randomRow][j].setPath(); // mark cell
-                    board.getPath().add(board.getGrid()[randomRow][j]); // add to path list
+            // Horizontal Path
+            if(pathDirections.get(key) == 'h'){
+
+                // Choosing a random row
+                int fixedRowOrColumn = rand.nextInt(board.getRows());
+
+                // Left to Right
+                if(directionSign == 0){ 
+                    for(int j = 0; j < board.getColumns(); j++){
+                        board.getGrid()[fixedRowOrColumn][j].setPath();
+                        board.getMap(key).add(board.getGrid()[fixedRowOrColumn][j]);
+                    }
+                }
+                // Right to left
+                else{
+                    for(int j = board.getColumns()-1; j >= 0; j--){
+                        board.getGrid()[fixedRowOrColumn][j].setPath();
+                        board.getMap(key).add(board.getGrid()[fixedRowOrColumn][j]);
+                    }
+                }
                 }
 
-            // Vertical path
-            } else if (map.get(key) == 'v') {
-                int randomColumn = rand.nextInt(board.getColumns());
+            // Vertical Path
+            else if(pathDirections.get(key) == 'v'){
+                // Choosing a random column 
+                int fixedRowOrColumn = rand.nextInt(board.getColumns());
 
-                for (int j = 0; j < board.getRows(); j++) {
-                    board.getGrid()[j][randomColumn].setPath(); // mark cell
-                    board.getPath().add(board.getGrid()[j][randomColumn]); // add to path list
+                // top to bottom
+                if(directionSign == 0){
+                    for(int j = 0; j < board.getRows(); j++){
+                        board.getGrid()[j][fixedRowOrColumn].setPath();
+                        board.getMap(key).add(board.getGrid()[j][fixedRowOrColumn]);
+                    }
+                }
+                // bottom to top
+                else{
+                    for(int j = board.getRows()-1; j >= 0; j--){
+                        board.getGrid()[j][fixedRowOrColumn].setPath();
+                        board.getMap(key).add(board.getGrid()[j][fixedRowOrColumn]);
+                    }
                 }
             }
         }
