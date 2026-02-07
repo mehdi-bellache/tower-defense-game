@@ -13,7 +13,7 @@ public abstract class Tower{
     /** Cost of the tower  */
     protected  int  cost;
     /**Attack range of the tower  */
-    protected  double range;
+    protected  int range;
     /** Number of ticks between two shots */
     protected  int cadence;
     /**  Last tick when the tower fired*/
@@ -28,7 +28,7 @@ public abstract class Tower{
      * @param cadence
      * @param position
      */
-    public Tower(int cost, double range, int cadence, Position position){
+    public Tower(int cost, int range, int cadence, Position position){
         this.cadence = cadence;
         this.cost = cost;
         this.lastShootTime= 0;
@@ -52,8 +52,8 @@ public abstract class Tower{
      * get the range of the tower
      * @return
      */
-    public double  getRange(){
-        return  this.range;
+    public int getRange(){
+        return this.range;
     }
     /**
      * get the last shoot of the tower
