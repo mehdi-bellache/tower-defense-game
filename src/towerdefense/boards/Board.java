@@ -1,15 +1,12 @@
 package towerdefense.boards;
 
 
-import java.util.HashMap ;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.balloons.*;
 import towerdefense.cell.Cell;
-// import towerdefense.path.GeneratePath;
-import towerdefense.util.Direction;
-import towerdefense.util.Position;
+import towerdefense.path.generators.*;
+import towerdefense.util.*;
 
 
 
@@ -34,6 +31,8 @@ public abstract class Board {
     /** map  An Hashmap that contains every index => keys, the list of cells => values */
     private HashMap<Integer, ArrayList<Cell>> map ;
 
+    /** Attribut for the Path */
+    protected GeneratePath path;
 
     // /* List of all active towers on the board */
     // private List<Tower> activeTowersList;
@@ -138,6 +137,14 @@ public abstract class Board {
         return size ; 
     }
 
+    /**
+     * return the array with the cell in the path
+     * @return an array with cell
+     */
+    public List<Cell> getPath(){
+        return this.path.getArrayPath();   
+    }
+
     // ### SETTERS ###
 
     /**
@@ -205,13 +212,13 @@ public abstract class Board {
     }
 
 
+    // ### PATH GENERATION ### //
+
     /**
-     * Traverse the path list to set path to <code>false</code> in Cell
-     * @param list the list to clear
+     * generate a path for the board see the full algorithm in Path Package
      */
-    protected void clearPath(List<Cell> list) {
-        list.clear();
-        
+    protected void generatePath(){
+        this.path.generate();
     }
 
     // ### INITIALIZATION ###
@@ -227,10 +234,7 @@ public abstract class Board {
         }
     }
 
-    /**
-     * Initialize the path according to the "variant" of the game
-     */
-    protected abstract void generatePath();
+
 
 
 
@@ -303,6 +307,6 @@ public abstract class Board {
         } 
         return "No Balloons active !";
         
-    }
+    } 
     
 }
