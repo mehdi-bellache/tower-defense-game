@@ -31,6 +31,7 @@ public abstract class Tower{
     public Tower(int cost, int range, int cadence, Position position){
         this.cadence = cadence;
         this.cost = cost;
+        this.range = range ;
         this.lastShootTime= 0;
         this.position = position;
     }
