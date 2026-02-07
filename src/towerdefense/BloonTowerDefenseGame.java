@@ -59,33 +59,28 @@ public class BloonTowerDefenseGame {
             this.currentRound += 1;
             /* Generate balloons */
             balloonRandomGenerator.generateBalloons(this.balloonNumber, board);  // <- In board.activeBalloonsList
+            
+            
+            /* ------- INITIAL BOARD ------- */
             System.out.println(board);
             System.out.println(board.getTextualRepresentation());
-            
-            if (board.getActiveBalloons().isEmpty()){
-                System.out.println("EMPTY");
+            if(this.debug){
+                    System.out.println(allInformationsDebug());
             }
-            
-            else{
-                System.out.println("NOT EMPTY");
-                    for(Balloon balloon: board.getActiveBalloons()){
-                        if (!(balloon.getCurrentCell() instanceof Cell)){
-                            System.out.println("No Cell");
-                        }
-
-                        System.out.println(balloon.getCurrentCell());
-                    }
-            }
+            board.display();
+        
             
             
             /* Balloons travels the path */
             while (!(board.getActiveBalloons().isEmpty())){
-                /* Debug ? */
-                // if(this.debug){
-                //     System.out.println(allInformationsDebug());
-                // }
-                board.display();
+                
                 tick();
+                /* Debug ? */
+                if(this.debug){
+                    System.out.println(allInformationsDebug());
+                }
+                board.display();
+                this.clearUnusedBalloons();
                 /* Towers shooting on balloons */
             }
             
@@ -110,6 +105,15 @@ public class BloonTowerDefenseGame {
         for (Balloon balloon : board.getActiveBalloons()) {
             balloon.update();
         }
+        
+        this.currentTick += 1;
+    }
+
+    /**
+     * - Removes dead balloons
+     * - Removes balloons that reached the end of their path
+     */
+    public void clearUnusedBalloons(){
         for (int i = 0; i < board.getActiveBalloons().size(); i++) {
             Balloon balloon = board.getActiveBalloons().get(i);
 
@@ -118,7 +122,6 @@ public class BloonTowerDefenseGame {
                 i--;
             }
         }
-        this.currentTick += 1;
     }
 
     /**
@@ -150,15 +153,12 @@ public class BloonTowerDefenseGame {
     /**
      * [DEBUG PURPOSE]
      * Use to return all debug infos about the game :
-     * - Cell type
      * - Balloon Status and Description
-     * - Board size
      * - Current round and time
      * @return all debug infos about the game
      */
     private String allInformationsDebug(){
         String debugResult = "---------- DEBUG ----------";
-        debugResult += "A Textual Representation of the Board : \n" + board.getTextualRepresentation();
         debugResult += "\n Round : " + this.currentRound + " Tick : " + this.currentTick;
         debugResult += "\n" + board.getBalloonsStillAlive();
         

@@ -1,60 +1,98 @@
-// package towerdefense.path;
-// import java.util.HashMap;
-// import java.util.Random;
+package towerdefense.path;
+import java.util.HashMap;
+import java.util.Random;
 
-// import towerdefense.boards.*;
-// public class GenerateMultiplePath extends GeneratePath{
-//     /**
-//      * constructor for GenerateMultiplePath
-//      * @param board the Random Board
-//      */
-//     public GenerateMultiplePath(RandomBoard board){
-//         super(board);
-//     }
+import towerdefense.boards.*;
+public class GenerateMultiplePath extends GeneratePath{
+    /**
+     * constructor for GenerateMultiplePath
+     * @param board the Random Board
+     */
+    public GenerateMultiplePath(RandomBoard board){
+        super(board);
+    }
 
 
     /**
-     * Generate random paths direction (Path n°i,Direction h/v)
-     * @return a map with the direction number as key and h,v for it's direction
-     */        
-    // private HashMap<Integer, Character> generatePathDirections(){
-    //     HashMap<Integer, Character> map = new HashMap<>() ;
-    //     Random rand = new Random();
-    //     RandomBoard randomBoard = (RandomBoard) this.board;
-    //     for(int i=1;i<=randomBoard.getNbPath(); i++){
-    //         int choice = rand.nextInt(2);
-    //         if( choice == 0){
-    //             map.put(i,'h');
-    //         }
-    //         else{
-    //             map.put(i,'v');
-    //         }
-    //     }
-    //     return map ;
-    // }
+    * Generates random directions for each path.
+    * h = horizontal, v = vertical.
+    *
+    * @return a map where the key is the path index and the value is its direction ('h' or 'v')
+    */
+    private HashMap<Integer, Character> generatePathDirections(){
+        HashMap<Integer, Character> map = new HashMap<>();
+        Random rand = new Random();
 
-    // @Override
-    // public void generate(){
-    //     HashMap<Integer, Character> map = this.generatePathDirections();
-    //     Random rand = new Random();
+        // For each path, assign randomly a direction( horizonta 'h' or vertical 'v')
+        for(int i = 0; i < board.getNbPath(); i++){
+            int choice = rand.nextInt(2);
 
-    //     for (Integer key : map.keySet()) {
-    //         if(map.get(key) == 'h'){
-    //             int randomNumber = rand.nextInt(board.getRows());
-    //             for(int j = 0; j<board.getColumns(); j++){
-    //                 board.getGrid()[randomNumber][j].setPath(); 
-    //                 board.getPath().add(board.getGrid()[randomNumber][j]);
-    //             }
-    //         }
-    //         else if(map.get(key) == 'v'){
-    //             int randomNumber = rand.nextInt(board.getColumns());
-    //             for(int j = 0; j<board.getRows(); j++){
-    //                 board.getGrid()[j][randomNumber].setPath(); 
-    //                 board.getPath().add(board.getGrid()[j][randomNumber]);
-    //             }
-    //         }
+            if(choice == 0){
+                map.put(i, 'h');
+            } 
+            else{
+                map.put(i, 'v');
+            }
+        }
+        return map;
+    }
 
-    //     }
-    // }
-//}
+    @Override
+    public void generate(){
+        // Get path directions (h = horizontal, v = vertical)
+        HashMap<Integer, Character> pathDirections = this.generatePathDirections();
+        Random rand = new Random();
+
+        // For each path to generate
+        for (Integer key : pathDirections.keySet()) {
+
+            // Random direction order (normal or reversed)
+            int directionSign = rand.nextInt(2);
+
+            // Horizontal Path
+            if(pathDirections.get(key) == 'h'){
+
+                // Choosing a random row
+                int fixedRowOrColumn = rand.nextInt(board.getRows());
+
+                // Left to Right
+                if(directionSign == 0){ 
+                    for(int j = 0; j < board.getColumns(); j++){
+                        board.getGrid()[fixedRowOrColumn][j].setPath();
+                        board.getMap(key).add(board.getGrid()[fixedRowOrColumn][j]);
+                    }
+                }
+                // Right to left
+                else{
+                    for(int j = board.getColumns()-1; j >= 0; j--){
+                        board.getGrid()[fixedRowOrColumn][j].setPath();
+                        board.getMap(key).add(board.getGrid()[fixedRowOrColumn][j]);
+                    }
+                }
+            }
+
+            // Vertical Path
+            else if(pathDirections.get(key) == 'v'){
+                // Choosing a random column 
+                int fixedRowOrColumn = rand.nextInt(board.getColumns());
+
+                // top to bottom
+                if(directionSign == 0){
+                    for(int j = 0; j < board.getRows(); j++){
+                        board.getGrid()[j][fixedRowOrColumn].setPath();
+                        board.getMap(key).add(board.getGrid()[j][fixedRowOrColumn]);
+                    }
+                }
+                // bottom to top
+                else{
+                    for(int j = board.getRows()-1; j >= 0; j--){
+                        board.getGrid()[j][fixedRowOrColumn].setPath();
+                        board.getMap(key).add(board.getGrid()[j][fixedRowOrColumn]);
+                    }
+                }
+            }
+    
+        }
+    }
+}
 
