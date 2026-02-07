@@ -36,6 +36,15 @@ public class Path {
         this.cells.add(cell);
     }
 
+    /**
+     * Remove the cell from the path in the list; if the given index does not correspond to any cell, then an exception is thrown.
+     * @param index the index of the cell to be deleted
+     * @throws IndexOutOfBoundsException if the given index does not correspond to any cell
+     */
+    public void removeCell(int index){
+        this.cells.remove(index);
+    }
+
 
 
     /**
@@ -107,9 +116,19 @@ public class Path {
     }
 
     /**
-     * Returns an unmodifiable view of the cells composing the path.
+     * Remove all cells from the path by changing their "path state" and removing them from the list.
+     */
+    public void clear(){
+        for (int i = 0;i < this.cells.size(); i ++){
+            this.getCell(i).unsetPath();
+            this.removeCell(i);
+        }
+    }
+
+    /**
+     * Returns the list of cells that make up the path.
      *
-     * @return an unmodifiable list of cells
+     * @return the list of cells that make up the path.
      */
     public List<Cell> getCells() {
         if (!this.isEmpty()){
