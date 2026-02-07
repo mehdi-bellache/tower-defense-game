@@ -296,8 +296,14 @@ public abstract class Board {
         if (!(this.activeBalloonsList.isEmpty())){
             String tab_rep = "[";
             String data = "";
+            Balloon lastBalloon = this.activeBalloonsList.get(this.activeBalloonsList.size() - 1);
             for(Balloon balloon: this.activeBalloonsList){
-                tab_rep += balloon.getStatus() + "|";
+                if (balloon.equals(lastBalloon)){
+                    tab_rep += balloon.getStatus();
+                }
+                else{
+                    tab_rep += balloon.getStatus() + "|";
+                }
                 data += balloon.toString() + "\n";
             }
             return "Status : \n" + tab_rep + "]\n Data : \n" + data;
