@@ -3,8 +3,7 @@ package towerdefense.livrable ;
 
 import towerdefense.* ;
 import towerdefense.boards.* ;
-import towerdefense.balloons.* ;
-import towerdefense.balloons.generator.* ;
+
 
 
 import java.util.Random;
