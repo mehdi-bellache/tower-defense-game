@@ -61,7 +61,6 @@ public class BloonTowerDefenseGame {
             
             
             /* ------- INITIAL BOARD ------- */
-            System.out.println(board);
             System.out.println(board.getTextualRepresentation());
             if(this.debug){
                     System.out.println(allInformationsDebug());
@@ -113,14 +112,7 @@ public class BloonTowerDefenseGame {
      * - Removes balloons that reached the end of their path
      */
     public void clearUnusedBalloons(){
-        for (int i = 0; i < board.getActiveBalloons().size(); i++) {
-            Balloon balloon = board.getActiveBalloons().get(i);
-
-            if (balloon.isDead() || balloon.isFinishedPath()) {
-                board.getActiveBalloons().remove(i);
-                i--;
-            }
-        }
+        board.getActiveBalloons().removeIf(balloon -> balloon.isDead() || balloon.isFinishedPath());
     }
 
     /**
