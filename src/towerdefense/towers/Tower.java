@@ -3,7 +3,7 @@ package towerdefense.towers ;
 import java.util.List;
 
 import towerdefense.balloons.Balloon;
-import towerdefense.strategy.TargetStrategy;
+import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
 
 /**
@@ -22,7 +22,7 @@ public abstract class Tower{
     /** Position of the tower on the board */
     protected  Position position;
     /**Strategy used to select a target */
-    protected TargetStrategy strategy;
+    protected Strategy strategy;
 
     /**
      *  Create a new tower
@@ -31,7 +31,7 @@ public abstract class Tower{
      * @param cadence
      * @param position
      */
-    public Tower(int cost, double range, int cadence, Position position, TargetStrategy strategy){
+    public Tower(int cost, double range, int cadence, Position position, Strategy strategy){
         this.cadence = cadence;
         this.cost = cost;
         this.range = range ;

@@ -2,13 +2,14 @@ package towerdefense.strategy;
 
 
 import java.util.List;
+
 import towerdefense.balloons.Balloon;
 import towerdefense.towers.Tower;
 
 /**
  * Strategy used by a tower to select a target balloon.
  */
-public interface TargetStrategy {
+public interface Strategy {
 
     /**
      * Selects a balloon among all active balloons.
