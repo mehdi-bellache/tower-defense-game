@@ -6,6 +6,10 @@ import towerdefense.balloons.Balloon;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
 
+
+// C'est moi Mehdi j'ai une question dans tour on a represente le range avec un entier ou un double du coup si le range est infini comment on va faire ? 
+
+
 /**
  * Represent a tower in the Bloons Tower Defense game
  */
@@ -14,14 +18,14 @@ public abstract class Tower{
     /** Cost of the tower  */
     protected  int  cost;
     /**Attack range of the tower  */
-    protected  double  range;
+    protected  int  range;
     /** Number of ticks between two shots */
     protected  int cadence;
     /**  Last tick when the tower fired*/
     protected  int lastShootTime;
     /** Position of the tower on the board */
     protected  Position position;
-    /**Strategy used to select a target */
+    /** Strategy used to select a target */
     protected Strategy strategy;
 
     /**
@@ -31,7 +35,7 @@ public abstract class Tower{
      * @param cadence
      * @param position
      */
-    public Tower(int cost, double range, int cadence, Position position, Strategy strategy){
+    public Tower(int cost, int range, int cadence, Position position, Strategy strategy){
         this.cadence = cadence;
         this.cost = cost;
         this.range = range ;
@@ -74,15 +78,39 @@ public abstract class Tower{
     public Position getPosition(){
         return this.position;
     }
+
     /**
-     * Chooses a balloon to attack among the balloons in range.
-     *
-     * @param balloons list of active balloons
-     * @return a balloon in range, or null if none found
+     * get the strategy of Tower
+     * 
+     * @return strategy the strategy of Tower object
      */
-    public Balloon chooseTarget(List<Balloon> balloons) {
-        return strategy.selectTarget(this, balloons);
+    public Strategy getStrategy(){
+        return this.strategy ;
     }
+
+    /**
+     * change the strategy of selecting target balloons
+     * 
+     * @param strategy the new strategy of selecting target balloons
+     */
+    public void setStrategy(Strategy strategy){
+        this.strategy = strategy ;
+    }
+
+
+    // je pense moi Mehdi que cette Methode est juste une repetition, car on  deja la methode selectTarget dans le package strategy ? vous pensez quoi ?
+
+    // /**
+    //  * Chooses a balloon to attack among the balloons in range.
+    //  *
+    //  * @param balloons list of active balloons
+    //  * @return a balloon in range, or null if none found
+    //  */
+    // public Balloon chooseTarget(List<Balloon> balloons) {
+    //     return this.strategy.selectTarget(this, balloons);
+    // }
+
+
     /**
      * Checks whether a balloon is inside the tower range.
      *
@@ -132,6 +160,6 @@ public abstract class Tower{
      *
      * @param target balloon to attack
      */
-    protected abstract void shoot(Balloon target);
+    protected abstract void shoot(Balloon target, int currentTick);
 
 }

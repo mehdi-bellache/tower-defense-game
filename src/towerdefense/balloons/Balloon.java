@@ -120,6 +120,18 @@ public abstract class Balloon{
     protected abstract double getDefaultSpeed();
 
 
+    /* << SETTERS >>  */
+
+    /**
+     * change the life of Balloon object
+     * 
+     * @param life the new life of balloon 
+     */
+    public void setLife(double life){
+        this.life = life ;
+    }
+
+
     /* << TOOLS >>  */
 
     /**

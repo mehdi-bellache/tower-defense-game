@@ -3,7 +3,7 @@ package towerdefense.towers.singletarget ;
 
 import towerdefense.balloons.* ;
 // import towerdefense.projectiles.*;
-// import towerdefense.strategy.*;
+import towerdefense.strategy.*;
 import towerdefense.towers.*;
 import towerdefense.util.*; 
 
@@ -18,14 +18,10 @@ public class MonkeyDartTower extends Tower{
     /** dart the projectile of MonkeyDartTower object that represent the weapon to shoot the balloons */
     // private Dart dart ; 
 
-    /** strategy of MonkeyDartTower of selecting balloons */
-    // private Strategy strategy ; 
-
     /*** building a MonkeyDartTower object with cost, range, cadence and position */
-    public MonkeyDartTower(Position position){
-        super(200, 100, 1000, position);
+    public MonkeyDartTower(Position position, Strategy strategy){
+        super(200, 100, 1000, position, strategy);
         // this.dart = new Dart(); 
-        // this.strategy = new Strategy() ;
     }
 
     /**
@@ -37,27 +33,21 @@ public class MonkeyDartTower extends Tower{
     //     return this.dart ;
     // }
 
-
-    /**
-     * return the strategy of MonkeyDartTower
-     * 
-     * @return strategy the strategy of MonkeyDartTower object
-     */
-    // public Strategy getStrategy(){
-    //     return this.strategy ;
-    // }
-
-    /**
-     * change the strategy of selecting balloons before shooting them
-     * 
-     * @param strategy the new strategy
-     */
-    // public void setStrategy(Strategy strategy){
-    //     return this.strategy = strategy ;
-    // }
-
     @Override 
-    public void shoot(Balloon target){};
+    public void shoot(Balloon target, int currentTick){};
+
+    // @Override 
+    // public void shoot(Balloon target, int currentTick){
+    //     if (this.isInRange(target) && this.canShoot(currentTick)) {
+    //         if( this.projectile.getDamage() >= target.getLife()){
+    //             target.setLife(0.0) ;
+    //         }
+    //         else{
+    //             double newLife = target.getLife() - this.projectile.getDamage() ; 
+    //             target.setLife(newLife) ;
+    //         }
+    //     }
+    // }
 
     
 }

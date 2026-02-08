@@ -20,4 +20,3 @@ public interface Strategy {
      */
     Balloon selectTarget(Tower tower, List<Balloon> balloons);
 }
-
