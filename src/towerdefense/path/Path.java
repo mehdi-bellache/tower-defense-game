@@ -119,10 +119,10 @@ public class Path {
      * Remove all cells from the path by changing their "path state" and removing them from the list.
      */
     public void clear(){
-        for (int i = 0;i < this.cells.size(); i ++){
-            this.getCell(i).unsetPath();
-            this.removeCell(i);
+        for (Cell cell: this.cells){
+            cell.unsetPath();
         }
+        this.cells.clear();
     }
 
     /**
