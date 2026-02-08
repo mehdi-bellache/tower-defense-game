@@ -3,6 +3,7 @@ package towerdefense.towers ;
 import java.util.List;
 
 import towerdefense.balloons.Balloon;
+import towerdefense.strategy.TargetStrategy;
 import towerdefense.util.Position;
 
 /**
@@ -13,13 +14,15 @@ public abstract class Tower{
     /** Cost of the tower  */
     protected  int  cost;
     /**Attack range of the tower  */
-    protected  int range;
+    protected  double  range;
     /** Number of ticks between two shots */
     protected  int cadence;
     /**  Last tick when the tower fired*/
     protected  int lastShootTime;
     /** Position of the tower on the board */
     protected  Position position;
+    /**Strategy used to select a target */
+    protected TargetStrategy strategy;
 
     /**
      *  Create a new tower
@@ -28,12 +31,13 @@ public abstract class Tower{
      * @param cadence
      * @param position
      */
-    public Tower(int cost, int range, int cadence, Position position){
+    public Tower(int cost, double range, int cadence, Position position, TargetStrategy strategy){
         this.cadence = cadence;
         this.cost = cost;
         this.range = range ;
         this.lastShootTime= 0;
         this.position = position;
+        this.strategy = strategy;
     }
     /**
      * get the cost of the tower
@@ -53,7 +57,7 @@ public abstract class Tower{
      * get the range of the tower
      * @return
      */
-    public int getRange(){
+    public double  getRange(){
         return this.range;
     }
     /**
@@ -77,12 +81,7 @@ public abstract class Tower{
      * @return a balloon in range, or null if none found
      */
     public Balloon chooseTarget(List<Balloon> balloons) {
-        for (Balloon b : balloons) {
-            if (isInRange(b)) {
-                return b;
-            }
-        }
-        return null;
+        return strategy.selectTarget(this, balloons);
     }
     /**
      * Checks whether a balloon is inside the tower range.
@@ -116,6 +115,15 @@ public abstract class Tower{
      */
     public int sell() {
         return this.cost;
+    }
+
+    /** 
+    * Checks whether the tower can shoot at the current tick.
+    * @param currentTick current game tick
+    * @return true if enough time passed since last shot
+     */
+    public boolean canShoot(int currentTick) {
+        return (currentTick - lastShootTime)>= cadence;
     }
 
     /**
