@@ -2,6 +2,7 @@ package towerdefense.towers.singletarget ;
 
 
 import towerdefense.balloons.* ;
+import towerdefense.strategy.Strategy;
 // import towerdefense.projectiles.*;
 // import towerdefense.strategy.*;
 import towerdefense.towers.*;
