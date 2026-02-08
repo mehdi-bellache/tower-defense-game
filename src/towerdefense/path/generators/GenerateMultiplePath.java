@@ -68,16 +68,16 @@ public class GenerateMultiplePath extends GeneratePath {
 
                 // Left to Right
                 if(directionSign == 0){ 
-                    for(int j = 0; j < board.getColumns(); j++){
+                    for(int j = 0; j < board.getColumns(); j++){ 
                         board.getGrid()[fixedRowOrColumn][j].setPath();
-                        board.getMap(key).add(board.getGrid()[fixedRowOrColumn][j]);
+                        board.getPathOfIndex(key).addCell(board.getGrid()[fixedRowOrColumn][j]);
                     }
                 }
                 // Right to left
                 else{
                     for(int j = board.getColumns()-1; j >= 0; j--){
                         board.getGrid()[fixedRowOrColumn][j].setPath();
-                        board.getMap(key).add(board.getGrid()[fixedRowOrColumn][j]);
+                        board.getPathOfIndex(key).addCell(board.getGrid()[fixedRowOrColumn][j]);
                     }
                 }
                 }
@@ -91,14 +91,14 @@ public class GenerateMultiplePath extends GeneratePath {
                 if(directionSign == 0){
                     for(int j = 0; j < board.getRows(); j++){
                         board.getGrid()[j][fixedRowOrColumn].setPath();
-                        board.getMap(key).add(board.getGrid()[j][fixedRowOrColumn]);
+                        board.getPathOfIndex(key).addCell(board.getGrid()[j][fixedRowOrColumn]);
                     }
                 }
                 // bottom to top
                 else{
                     for(int j = board.getRows()-1; j >= 0; j--){
                         board.getGrid()[j][fixedRowOrColumn].setPath();
-                        board.getMap(key).add(board.getGrid()[j][fixedRowOrColumn]);
+                        board.getPathOfIndex(key).addCell(board.getGrid()[j][fixedRowOrColumn]);
                     }
                 }
             }

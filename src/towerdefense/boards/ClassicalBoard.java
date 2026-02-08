@@ -26,7 +26,7 @@ public class ClassicalBoard extends Board{
     @Override
     public void generatePath(){
         GeneratePath generator = new GenerateOnePath(this); 
-        generator.generate(); // In-place modification
-        this.getMap(0).addAll(this.path.getCells()); // Index the path
+        generator.generate(); // In-place modification  
+
     }
 }

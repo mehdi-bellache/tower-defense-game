@@ -1,8 +1,6 @@
 package towerdefense.balloons;
 
-import java.util.List;
-
-import towerdefense.cell.Cell;
+import towerdefense.path.Path;
 
 
 /**
@@ -19,7 +17,7 @@ public class StratusBalloon extends Balloon{
      * Construct a StratusBalloon following a path / trajectory
      * @param trajectory the path the balloon will follow
      */
-    public StratusBalloon(List<Cell> trajectory){
+    public StratusBalloon(Path trajectory){
         super(trajectory);
     }
 

@@ -28,8 +28,8 @@ public abstract class Board {
     /** Represent the number of paths */
     private int nbPath ;
 
-    /** map  An Hashmap that contains every index => keys, the list of cells => values */
-    private HashMap<Integer, ArrayList<Cell>> map ;
+    /** The list of paths generated on the board */
+    private HashMap<Integer, Path> pathsList ;
 
     /** Attribut for the Path */
     protected Path path;
@@ -47,11 +47,11 @@ public abstract class Board {
         this.columns = columns;
         this.activeBalloonsList = new ArrayList<>();
         this.nbPath = nbPath ;
-        this.map = new HashMap<>() ;
+        this.pathsList = new HashMap<>() ;
 
-        for(int i = 0; i <this.nbPath; i++){
-            this.map.put(i, new ArrayList<>());
-        } 
+        // for(int i = 0; i <this.nbPath; i++){
+        //     this.pathsList.put(i, new Path());
+        // } 
 
         // this.activeTowersList = new ArrayList<>();
 
@@ -120,29 +120,21 @@ public abstract class Board {
      * @param nbPath the key of the path list
      * @return the list of cells that represent a path 
      */
-    public List<Cell> getMap(int nbPath){
-        return this.map.get(nbPath);
+    public Path getPathOfIndex(int index){
+        return this.pathsList.get(index);
     }
 
     /**
-     * return the size of the Hashmap
+     * Return the number of cells marked as a path in the board
      * 
-     * @return the size of the Hashmap
+     * @return the number of cells marked as a path in the board
      */
-    public int getSizeMap(){
+    public int getNumberOfPathsCells(){
         int size = 0 ;
-        for(int i = 0; i< this.nbPath; i++){
-            size += this.map.get(i).size() ;
+        for(Path path: this.pathsList.values()){
+            size += path.size();
         }
         return size ; 
-    }
-
-    /**
-     * return the array with the cell in the path
-     * @return an array with cell
-     */
-    public List<Cell> getPath(){
-        return this.path.getCells();   
     }
 
     // ### SETTERS ###
@@ -154,6 +146,10 @@ public abstract class Board {
      */
     public void addBalloon(Balloon balloon){
         this.activeBalloonsList.add(balloon) ;
+    }
+
+    public void setPath(int index, Path path){
+        this.pathsList.put(index, path);
     }
 
     // ### TOOLS ###
@@ -270,10 +266,10 @@ public abstract class Board {
     */
     public String getTextualRepresentation(){
 
-        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getSizeMap()+" cell path, the coordinate of the cells path are : \n" ;
+        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getNumberOfPathsCells()+" cell path, the coordinate of the cells path are : \n" ;
 
-        for(int i = 0; i < this.nbPath; i++){
-            for(Cell c : this.map.get(i)){
+        for(Path path: this.pathsList.values()){
+            for(Cell c : path.getCells()){
                 description = description + "(x="+c.getPosition().getX()+", y="+c.getPosition().getY()+")\t";
 
             }

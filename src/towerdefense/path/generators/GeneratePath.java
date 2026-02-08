@@ -1,9 +1,7 @@
 package towerdefense.path.generators;
 
-import towerdefense.cell.*;
 import towerdefense.path.Path;
 import towerdefense.boards.*;
-import java.util.*;
 
 /**
  * Abstract class responsible for generating a path on a board.
@@ -40,8 +38,8 @@ public abstract class GeneratePath {
      *
      * @return the path as a list of cells
      */
-    public List<Cell> getPath() {
-        return path.getCells();
+    public Path getPath() {
+        return this.path;
     }
 
     /**

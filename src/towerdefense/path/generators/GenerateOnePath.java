@@ -5,6 +5,7 @@ import java.util.List;
 
 import towerdefense.boards.Board;
 import towerdefense.cell.*;
+import towerdefense.path.Path;
 
 /**
  * Generates a single valid path on a board.
@@ -33,6 +34,9 @@ public class GenerateOnePath extends GeneratePath {
         boolean validPath = false;
 
         while (!validPath) {
+
+            this.path = new Path();
+            
             try {
                 int startRow = (int) (Math.random() * board.getRows());
                 Cell currCell = board.getGrid()[startRow][0];
@@ -53,10 +57,11 @@ public class GenerateOnePath extends GeneratePath {
 
                 validPath = true;
 
-            } catch (IllegalStateException e) {
-                this.path.clear();
-            }
+            } catch (IllegalStateException e) {} // There's no need to clear the path as it's recreated to avoid a side effect.
         }
+
+        // Add to the board
+        board.setPath(0, this.path);
     }
 
     /**

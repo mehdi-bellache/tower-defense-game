@@ -1,8 +1,6 @@
 package towerdefense.balloons;
 
-import java.util.List;
-
-import towerdefense.cell.Cell;
+import towerdefense.path.Path;
 
 
 /**
@@ -19,7 +17,7 @@ public class ZephyrBalloon extends Balloon{
      * Construct a ZephyrBalloon following a path / trajectory
      * @param trajectory the path the balloon will follow
      */
-    public ZephyrBalloon(List<Cell> trajectory){
+    public ZephyrBalloon(Path trajectory){
         super(trajectory);
     }
 

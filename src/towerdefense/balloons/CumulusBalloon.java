@@ -1,8 +1,7 @@
 package towerdefense.balloons;
 
-import java.util.List;
 
-import towerdefense.cell.Cell;
+import towerdefense.path.Path;
 
 /**
  * Representate a "CumulusBalloon" in Bloons Tower Defense
@@ -19,7 +18,7 @@ public class CumulusBalloon extends Balloon{
      * Construct a CumulusBallon following a path / trajectory
      * @param trajectory the path the balloon will follow
      */
-    public CumulusBalloon(List<Cell> trajectory){
+    public CumulusBalloon(Path trajectory){
         super(trajectory);
     }
 

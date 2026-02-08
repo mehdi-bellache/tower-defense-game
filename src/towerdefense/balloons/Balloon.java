@@ -1,8 +1,9 @@
 package towerdefense.balloons ;
 
-import java.util.List;
+
 
 import towerdefense.cell.Cell;
+import towerdefense.path.Path;
 import towerdefense.util.*;
 
 
@@ -14,7 +15,7 @@ import towerdefense.util.*;
  */
 public abstract class Balloon{
     /** The trajectory followed by the balloon */
-    protected List<Cell> trajectory;
+    protected Path trajectory;
 
     /** Balloon movement speed (cells per game tick) */
     protected final double speed;
@@ -42,7 +43,10 @@ public abstract class Balloon{
      *
      * @param trajectory the path the balloon must follow
      */
-    public  Balloon(List<Cell> trajectory){
+    public  Balloon(Path trajectory){
+        if (trajectory == null){
+            throw new IllegalArgumentException("A balloon needs a trajectory");
+        }
         this.trajectory = trajectory;
         this.currentIndex= 0;
         this.currentWaitingTime=0;
@@ -58,7 +62,10 @@ public abstract class Balloon{
      * @return the cell where the balloon is currently located
      */
     public Cell getCurrentCell() {
-        return this.trajectory.get(currentIndex);
+        if (currentIndex < 0 || currentIndex >= this.trajectory.size()){
+            return null;
+        }
+        return this.trajectory.getCell(currentIndex);
     }
 
     /**
@@ -182,7 +189,11 @@ public abstract class Balloon{
      * @return a representation of this balloon
      */
     public String toString() {
-      return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
+        Cell cell = this.getCurrentCell();
+        if (cell == null){
+            return "Balloon at index " + this.currentIndex + " (Waiting or Finished)";
+        }
+        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
     }
 
 
