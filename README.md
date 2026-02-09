@@ -451,32 +451,78 @@ Difficultés au niveau décisionnel, sur certains choix d'implémentation
 - Tâches communes
   - Se mettre d'accord sur le pseudo-code et les UMLs des deux classes et leurs sous-classes (Réunion avant mercredi matin)
 
-*La répartition sera faite après la réunion*
+La réunion a eu lieu le **07/02/26**, voici la To-do List à l'issue de cette réunion
 
 - Serigne
-    - 
+    - [ ] Classe + documentation de la classe `Tower`
+    - [ ] UML `Projectile`
+    - [ ] Modifier UML `Tower`
+    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Boris**
 
 - Boris
-    - 
+    - [ ] Implémenter `Projectile`
+    - [ ] Implémenter les sous-classes de `Projectile` en concordance avec l'UML *(A modifier si besoin)*
+    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Serigne**
 
 - Mehdi
-    - 
+    - [ ] Implémenter et tester les sous-classes de `Tower`
+    - [ ] Implémenter les algorithmes des tours en fonction des pseudo-codes
+
 
 - Hélio
-    - 
+    - [ ] Résoudre les Livrables 2
+    - [ ] Implémentation de `Path` et résolution des bugs
+    - [ ] Nettoyer et optimiser le programme
+      - [ ] Découper les méthodes trop longues
+      - [ ] Commenter les méthodes complexes
+    - [ ] Faire un MakeFile
+    - [ ] Faire un Board de debuguage
 
-
-  
 
 ### Ce qui a été réalisé
 
+Nous avons finis les UMLs et décider des pseudo-code des classes nécessaires et fait le code et la documentation de la classe `Tower`, chacun avance sur les différentes tâches de la semaine 6.
+
+
 ### Difficultés rencontrées
+
+Aucune difficultés majeurs ont été recensées.
+
 
 ## Semaine 6
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+Les objectifs et tâches sont les mêmes que la semaine dernière, la To Do List sera actualisé ici
+
+- Serigne
+    - [X] Classe + documentation de la classe `Tower`
+    - [ ] UML `Projectile`
+    - [ ] Modifier UML `Tower`
+    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Boris**
+
+- Boris
+    - [ ] Implémenter `Projectile`
+    - [ ] Implémenter les sous-classes de `Projectile` en concordance avec l'UML *(A modifier si besoin)*
+    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Serigne**
+
+- Mehdi
+    - [ ] Implémenter et tester les sous-classes de `Tower`
+    - [ ] Implémenter les algorithmes des tours en fonction des pseudo-codes
+
+
+- Hélio
+    - [X] Résoudre les Livrables 2
+    - [X] Implémentation de `Path` et résolution des bugs
+    - [ ] Nettoyer et optimiser le programme
+      - [ ] Découper les méthodes trop longues
+      - [ ] Commenter les méthodes complexes
+    - [ ] Faire un MakeFile
+    - [ ] Faire un Board de debuguage
+
 ### Ce qui a été réalisé
+
+Voir To-do List
 
 ### Difficultés rencontrées
 
