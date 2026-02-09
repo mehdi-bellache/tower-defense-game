@@ -56,11 +56,12 @@ public class Path {
      */
     public Cell getCell(int index) {
         try{
-            this.cells.get(index);
+            Cell cell = this.cells.get(index);
+            return cell;
         } catch (IndexOutOfBoundsException e){
             System.out.println(index + " is out of bound");
+            return null;
         }
-        return null;
     }
 
     /**

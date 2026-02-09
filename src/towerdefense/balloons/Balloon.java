@@ -62,9 +62,6 @@ public abstract class Balloon{
      * @return the cell where the balloon is currently located
      */
     public Cell getCurrentCell() {
-        if (currentIndex < 0 || currentIndex >= this.trajectory.size()){
-            return null;
-        }
         return this.trajectory.getCell(currentIndex);
     }
 
@@ -189,10 +186,6 @@ public abstract class Balloon{
      * @return a representation of this balloon
      */
     public String toString() {
-        Cell cell = this.getCurrentCell();
-        if (cell == null){
-            return "Balloon at index " + this.currentIndex + " (Waiting or Finished)";
-        }
         return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
     }
 
