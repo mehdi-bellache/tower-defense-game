@@ -18,6 +18,6 @@ public interface Strategy {
      * @param balloons list of active balloons
      * @return the selected balloon or null if none available
      */
-    Balloon selectTarget(Tower tower, List<Balloon> balloons);
+    List<Balloon> selectTarget(Tower tower);
 }
 

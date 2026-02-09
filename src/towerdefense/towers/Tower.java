@@ -1,6 +1,10 @@
 package towerdefense.towers ; 
 
+import java.lang.annotation.Repeatable;
+import java.util.ArrayList;
 import java.util.List;
+
+import org.junit.platform.console.shadow.picocli.CommandLine.Help.TextTable.Cell;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.strategy.Strategy;
@@ -74,15 +78,36 @@ public abstract class Tower{
     public Position getPosition(){
         return this.position;
     }
+
     /**
-     * Chooses a balloon to attack among the balloons in range.
-     *
-     * @param balloons list of active balloons
-     * @return a balloon in range, or null if none found
+     * return the balloons in the range of the tower
+     * @return the balloons in range
      */
-    public Balloon chooseTarget(List<Balloon> balloons) {
-        return strategy.selectTarget(this, balloons);
+
+    public List<Cell> getSurroundingCell(){
+        List <Cell> cells = new ArrayList<>();
+        Position position = this.position;
+        double range = this.getRange();
+        while(int i=0; i < range){
+            cells.add(position);
+            currx = position.getX();
+            currY = position.getY();
+            
+
+        }
+        
     }
+
+    /**
+     * return all the list of selected balloons
+     * @return the strategie
+     */
+
+    public List<Balloon> getTargets(){
+        return this.strategy.selectTarget(this);
+    }
+
+    
     /**
      * Checks whether a balloon is inside the tower range.
      *

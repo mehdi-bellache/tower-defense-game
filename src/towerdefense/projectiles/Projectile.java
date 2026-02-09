@@ -1,45 +1,37 @@
 package towerdefense.projectiles;
+import java.util.List;
+
 import towerdefense.balloons.Balloon;
-import towerdefense.util.*;
+import towerdefense.towers.*;
 public  abstract class Projectile {
     /** damage of the projectile */
     protected double damage;
-    /** position of the projectile */
-    protected Position position;
-    /** the target (balloon) of the projectile */
-    protected Balloon target;
+    /** Tower of the projectile */
+    protected Tower tower;
     /** boolean to inform us if the projectile is active */
     protected boolean active;
     /**
      * constructor of abstract Class Projectilee
      * @param damage damage of the projectile
      * @param target the balloon the projectile is targeting
-     * @param position the position of the projectile 
+     * @param tower the tower that host the projectile  
      */
-    public Projectile (double damage, Balloon target, Position position){
+    public Projectile (double damage, Tower tower){
         this.damage = damage;
-        this.target = target;
-        this.position = position;
+        this.tower = tower;
         this.active = false;
     }
 
     // ### GETTERS ###
 
-    /**
-     * returns the target
-     * @return target, the balloon
-     */
-    public Balloon getTarget(){
-        return this.target;
-    }
 
     /**
      * returns the positions of projectile
      * @return the position
      */
 
-    public Position gePosition(){
-        return this.position;
+    public Tower getTower(){
+        return this.tower;
     }
 
     /**
@@ -54,31 +46,15 @@ public  abstract class Projectile {
     // TOOLS
 
     /**
-     * (peut etre dans tours )
-     * return true if the target is hit
-     * @return true if balloon is hit
-     */
-
-    //public boolean hasHitTarget(){
-        //return ;
-    //}
-
-    /**
      * applies the damage on the target
      */
 
     public void applyDamage(){
-        if (this.active){
-            this.target.shoot(damage);
-        }
-        
-    }
-    /**
-     * (A quoi sert applyEffect ?))
-     * abstract method to apply the effect on the target
-     */
-    protected abstract void applyEffect();
-
+        List<Balloon> balloons = this.tower.getTargets();
+        for (Balloon balloon : balloons){
+            balloon.shoot(this.damage);
+        } 
+    }    
 
     
 }
