@@ -57,7 +57,9 @@ public class GenerateOnePath extends GeneratePath {
 
                 validPath = true;
 
-            } catch (IllegalStateException e) {} // There's no need to clear the path as it's recreated to avoid a side effect.
+            } catch (IllegalStateException e) {
+                this.path.clear(); // Remove the cells from the path and take away their status
+            } 
         }
 
         // Add to the board
