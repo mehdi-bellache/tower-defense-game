@@ -41,6 +41,7 @@ public abstract class Board {
      * Construct a board with the desired number of rows and columns
      * @param rows desired number of rows
      * @param columns desired number of columns
+     * @param nbPath desired number of paths
      */
     public Board(int rows, int columns, int nbPath){
         this.rows = rows;
@@ -117,7 +118,7 @@ public abstract class Board {
     /**
      * return A path by providing the index of the path 
      * 
-     * @param nbPath the key of the path list
+     * @param index the key of the path list
      * @return the list of cells that represent a path 
      */
     public Path getPathOfIndex(int index){
