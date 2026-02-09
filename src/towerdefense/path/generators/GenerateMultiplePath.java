@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Random;
 
 import towerdefense.boards.Board;
+import towerdefense.path.Path;
 
 /**
  * Generates multiple straight paths on a board.
@@ -32,7 +33,7 @@ public class GenerateMultiplePath extends GeneratePath {
         
 
         // Assign a random direction (horizontal or vertical) for each path
-        for (int i = 1; i <= board.getNbPath(); i++) {
+        for (int i = 0; i < board.getNbPath(); i++) {
             int choice = rand.nextInt(2);
             if(choice == 0){
                 map.put(i, 'h');
@@ -60,6 +61,10 @@ public class GenerateMultiplePath extends GeneratePath {
             // Random direction order (normal or reversed)
             int directionSign = rand.nextInt(2);
 
+            // Initialize a new Path
+            Path currentPath = new Path();
+
+
             // Horizontal Path
             if(pathDirections.get(key) == 'h'){
 
@@ -70,14 +75,14 @@ public class GenerateMultiplePath extends GeneratePath {
                 if(directionSign == 0){ 
                     for(int j = 0; j < board.getColumns(); j++){ 
                         board.getGrid()[fixedRowOrColumn][j].setPath();
-                        board.getPathOfIndex(key).addCell(board.getGrid()[fixedRowOrColumn][j]);
+                        currentPath.addCell(board.getGrid()[fixedRowOrColumn][j]);
                     }
                 }
                 // Right to left
                 else{
                     for(int j = board.getColumns()-1; j >= 0; j--){
                         board.getGrid()[fixedRowOrColumn][j].setPath();
-                        board.getPathOfIndex(key).addCell(board.getGrid()[fixedRowOrColumn][j]);
+                        currentPath.addCell(board.getGrid()[fixedRowOrColumn][j]);
                     }
                 }
                 }
@@ -91,17 +96,21 @@ public class GenerateMultiplePath extends GeneratePath {
                 if(directionSign == 0){
                     for(int j = 0; j < board.getRows(); j++){
                         board.getGrid()[j][fixedRowOrColumn].setPath();
-                        board.getPathOfIndex(key).addCell(board.getGrid()[j][fixedRowOrColumn]);
+                        currentPath.addCell(board.getGrid()[j][fixedRowOrColumn]);
                     }
                 }
                 // bottom to top
                 else{
                     for(int j = board.getRows()-1; j >= 0; j--){
                         board.getGrid()[j][fixedRowOrColumn].setPath();
-                        board.getPathOfIndex(key).addCell(board.getGrid()[j][fixedRowOrColumn]);
+                        currentPath.addCell(board.getGrid()[j][fixedRowOrColumn]);
                     }
                 }
             }
+
+            // Set path into the board
+            board.setPath(key, currentPath);
+
         }
     }
 }
