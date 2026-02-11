@@ -13,10 +13,9 @@ public  abstract class Projectile {
     /**
      * constructor of abstract Class Projectilee
      * @param damage damage of the projectile
-     * @param target the balloon the projectile is targeting
      * @param tower the tower that host the projectile  
      */
-    public Projectile (double damage, Tower tower){
+    public Projectile (double damage,Tower tower){
         this.damage = damage;
         this.tower = tower;
         this.active = false;
@@ -46,6 +45,14 @@ public  abstract class Projectile {
     // TOOLS
 
     /**
+     * activates the projectile
+     */
+
+    public void activate(){
+        this.active = true;
+    }
+
+    /**
      * applies the damage on the target
      */
 
@@ -54,7 +61,15 @@ public  abstract class Projectile {
         for (Balloon balloon : balloons){
             balloon.shoot(this.damage);
         } 
-    }    
+    }
+    
+    /**
+     * increase the damage of the projectile
+     */
 
+    public void increaseDamage(double increase){
+        this.damage += (this.damage * increase);
+    }
+    
     
 }

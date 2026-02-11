@@ -70,6 +70,14 @@ public abstract class Balloon{
     }
 
     /**
+     * return the current index in the trajectory
+     * @return the current index
+     */
+    public int getCurrentIndex() {
+        return this.currentIndex;
+    }
+
+    /**
      * Checks whether the balloon is dead.
      *
      * @return true if life is less than or equal to zero

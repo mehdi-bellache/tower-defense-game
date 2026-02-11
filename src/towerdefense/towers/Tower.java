@@ -1,10 +1,7 @@
 package towerdefense.towers ; 
 
-import java.lang.annotation.Repeatable;
-import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.platform.console.shadow.picocli.CommandLine.Help.TextTable.Cell;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.strategy.Strategy;
@@ -18,7 +15,7 @@ public abstract class Tower{
     /** Cost of the tower  */
     protected  int  cost;
     /**Attack range of the tower  */
-    protected  double  range;
+    protected  int  range;
     /** Number of ticks between two shots */
     protected  int cadence;
     /**  Last tick when the tower fired*/
@@ -35,7 +32,7 @@ public abstract class Tower{
      * @param cadence
      * @param position
      */
-    public Tower(int cost, double range, int cadence, Position position, Strategy strategy){
+    public Tower(int cost, int range, int cadence, Position position, Strategy strategy){
         this.cadence = cadence;
         this.cost = cost;
         this.range = range ;
@@ -61,7 +58,7 @@ public abstract class Tower{
      * get the range of the tower
      * @return
      */
-    public double  getRange(){
+    public int  getRange(){
         return this.range;
     }
     /**
@@ -79,24 +76,6 @@ public abstract class Tower{
         return this.position;
     }
 
-    /**
-     * return the balloons in the range of the tower
-     * @return the balloons in range
-     */
-
-    public List<Cell> getSurroundingCell(){
-        List <Cell> cells = new ArrayList<>();
-        Position position = this.position;
-        double range = this.getRange();
-        while(int i=0; i < range){
-            cells.add(position);
-            currx = position.getX();
-            currY = position.getY();
-            
-
-        }
-        
-    }
 
     /**
      * return all the list of selected balloons
@@ -104,7 +83,7 @@ public abstract class Tower{
      */
 
     public List<Balloon> getTargets(){
-        return this.strategy.selectTarget(this);
+        return this.strategy.selectTarget();
     }
 
     

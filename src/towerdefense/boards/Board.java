@@ -5,12 +5,14 @@ import java.util.HashMap ;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.lang.model.element.UnknownElementException;
+
 import towerdefense.balloons.*;
 import towerdefense.cell.Cell;
 import towerdefense.path.GeneratePath;
 import towerdefense.util.Direction;
 import towerdefense.util.Position;
-
+import towerdefense.Exceptions.*;
 
 
 /**
@@ -148,6 +150,15 @@ public abstract class Board {
         return this.path.getArrayPath();   
     }
 
+    /**
+     * return the cell on the board if present
+     * @param position of the cell 
+     * @return a cell on the board
+     */
+    public Cell getCell(Position position){
+        return this.grid[position.getX()][position.getY()];
+    }
+
     // ### SETTERS ###
 
     /**
@@ -196,19 +207,23 @@ public abstract class Board {
     }
 
     /**
-     * return the possible neighbours of a cell
-     * @param currentCell the cell we are at
-     * @return the neighbours of the cell
+     * return the possible neighbours of a cell within a certain range
+     * using the cardinal directions (UP, DOWN, LEFT, RIGHT).
+     * @param currentCell the cell we are starting from
+     * @param range the distance to look for cells
+     * @return the list of cells found in those directions within range
      */
-    public List<Cell> getAdjacentCells(Cell currentCell){
+    public List<Cell> getAdjacentCells(Cell currentCell, int range) {
         List<Cell> neighbours = new ArrayList<>();
         int x = currentCell.getPosition().getX();
         int y = currentCell.getPosition().getY();
-        for (Direction d : Direction.values()){
-            int newX = x + d.getDx();
-            int newY = y + d.getDy();
-            if (inBounds(newX, newY)){
-                neighbours.add(this.getGrid()[newX][newY]);
+        for (Direction d : Direction.values()) {
+            for (int r = 1; r <= range; r++) {
+                int newX = x + d.getDx() * r;
+                int newY = y + d.getDy() * r;
+                if (inBounds(newX, newY)) {
+                    neighbours.add(this.getGrid()[newX][newY]);
+                }
             }
         }
         return neighbours;

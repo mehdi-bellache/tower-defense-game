@@ -1,18 +1,18 @@
 package towerdefense.projectiles;
 
-import towerdefense.balloons.Balloon;
-import towerdefense.util.*;
+import towerdefense.towers.Tower;
 public class BombProjectile extends Projectile {
+    private static final int DEFAULT_DAMAGE = 2;
+
     /**
      * constructor for the arrowProjectile class
      * @param damage the damage of the projectile
-     * @param target the target of the projectile a balloon
-     * @param position the position of the projectile
+     * @param tower the position of the projectile
      */
-    public BombProjectile(double damage, Balloon target, Position position){
-        super(damage, target, position);
+    public BombProjectile(Tower tower){
+        super(DEFAULT_DAMAGE,tower);
     }
     
-    @Override
-    public void applyEffect(){};
+
 }
+
