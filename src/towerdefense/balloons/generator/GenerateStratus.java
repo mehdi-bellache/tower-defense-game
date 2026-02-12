@@ -26,7 +26,7 @@ public class GenerateStratus implements BalloonGenerator{
 
         for (int b = 0; b < nbBalloon; b++) {
             int pathIndex = b % nbPath;
-            board.addBalloon(new CumulusBalloon(board.getMap(pathIndex)));
+            board.addBalloon(new CumulusBalloon(board.getPathOfIndex(pathIndex)));
         }
     }
 
