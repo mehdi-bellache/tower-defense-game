@@ -1,51 +1,48 @@
-package towerdefense.towers ; 
+package towerdefense.tests;
 
-import org.junit.jupiter.api.*;
-import towerdefense.strategy.Strategy;
-import towerdefense.towers.singletarget.MonkeyNeedleTower;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**tests the tower class */
+import java.util.ArrayList;
+import java.util.List;
+
+import towerdefense.balloons.*;
+import towerdefense.towers.singletarget.MonkeyDartTower;
+import towerdefense.util.Position;
+import towerdefense.cell.Cell;
+
 public class TowerTest {
 
-    privatre Tower tower;
-    private Strategy strategy;
-    private Position position ;
+    @Test
+    void testTowerCreation() {
+        Position pos = new Position(2, 2);
+        MonkeyDartTower tower = new MonkeyDartTower(pos);
 
-    /**
-     * Test if the number of rows is correctly initialized
-     */
-    @BeforeEach
-    public void before(){
-        this.position = new Position(3, 3) ;
-        this.tower =  new MonkeyNeedleTower(this.position);
+        assertEquals(200, tower.getCost());
+        assertEquals(100, tower.getRange());
+        assertEquals(pos, tower.getPosition());
     }
 
     @Test
-    public void testGetCost(){
-        assertEquals(350, this.MonkeyNeedleTower.getCost());
+    void testCanShoot() {
+        Position pos = new Position(0, 0);
+        MonkeyDartTower tower = new MonkeyDartTower(pos);
+
+        assertFalse(tower.canShoot(0));
+        assertTrue(tower.canShoot(1000)); 
     }
 
     @Test
-    public void testGetRange(){
-        assertEquals(80, this.MonkeyNeedleTower.getRange());
+    void testIsInRange() {
+        Position towerPos = new Position(0, 0);
+        MonkeyDartTower tower = new MonkeyDartTower(towerPos);
+
+        
+        List<Cell> path = new ArrayList<>();
+        path.add(new Cell(new Position(10, 0)));
+
+        Balloon balloon = new CumulusBalloon(path);
+
+        assertTrue(tower.isInRange(balloon));
     }
-
-    @Test
-    public void testGetCadence(){
-        assertEquals(1200, this.MonkeyNeedleTower.getCadence());
-    }
-
-    @Test
-    public void testGetLastShootTime(){
-        assertEquals(0, this.MonkeyNeedleTower.getLastShootTime());
-    }
-
-    @Test
-    public void testGetPosition(){
-        assertEquals(this.position, this.MonkeyNeedleTower.getPosition());
-    }
-    
-
-
 }
