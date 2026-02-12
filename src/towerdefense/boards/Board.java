@@ -7,7 +7,6 @@ import towerdefense.balloons.*;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.util.*;
-import towerdefense.Exceptions.*;
 
 
 /**
@@ -49,11 +48,6 @@ public abstract class Board {
         this.activeBalloonsList = new ArrayList<>();
         this.nbPath = nbPath ;
         this.pathsList = new HashMap<>() ;
-
-        // for(int i = 0; i <this.nbPath; i++){
-        //     this.pathsList.put(i, new Path());
-        // } 
-
         // this.activeTowersList = new ArrayList<>();
 
 
@@ -136,14 +130,6 @@ public abstract class Board {
             size += path.size();
         }
         return size ; 
-    }
-
-    /**
-     * return the array with the cell in the path
-     * @return an array with cell
-     */
-    public List<Cell> getPath(){
-        return this.path.getArrayPath();   
     }
 
     /**
