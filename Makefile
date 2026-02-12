@@ -20,7 +20,9 @@ JUNIT = junit-console.jar
 DELIVRABLE_3A = towerdefense.livrables.Livrable3a
 DELIVRABLE_3B = towerdefense.livrables.Livrable3b
 
-EXEC = classes docs tests jar
+SOURCES = $(shell find $(SRC_DIR) -name "*.java")
+
+EXEC = classes docs jar tests
 
 # --------- TARGETS ---------
 
@@ -29,7 +31,7 @@ all:$(EXEC)
 .PHONY: clean
 
 classes:
-	$(JAVAC) -sourcepath $(SRC_DIR) $(SRC_DIR)/**/*.$(JAVA) -d $(CLASS_DIR)
+	$(JAVAC) -sourcepath $(SRC_DIR) $(SOURCES) -d $(CLASS_DIR)
 
 docs: 
 	javadoc -sourcepath $(SRC_DIR) -subpackages towerdefense -d $(DOCS_DIR)
@@ -39,10 +41,10 @@ jar:
 	$(JAR) cvfe $(JAR_DIR)/Livrable3b.jar $(DELIVRABLE_3B) -C $(CLASS_DIR) .
 
 tests:
-	$(JAVAC) -classpath $(JUNIT):$(CLASS_DIR) $(TEST_DIR)/towerdefense/**/*.$(JAVA)
+	$(JAVAC) -classpath $(JUNIT):$(CLASS_DIR) $(shell find $(TEST_DIR) -name "*.java") -d $(CLASS_DIR)
 
 runtests:
-	$(JAVA) -jar $(JUNIT) -classpath $(TEST_DIR):$(CLASS_DIR) -scan-classpath
+	$(JAVA) -jar $(JUNIT) -classpath $(CLASS_DIR) -scan-classpath
 
 
 clean:
