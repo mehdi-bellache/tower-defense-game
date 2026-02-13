@@ -6,6 +6,7 @@ import java.util.List;
 import towerdefense.boards.Board;
 import towerdefense.cell.*;
 import towerdefense.path.Path;
+import towerdefense.util.exceptions.MaxIterationReachedException;
 
 /**
  * Generates a single valid path on a board.
@@ -28,14 +29,18 @@ public class GenerateOnePath extends GeneratePath {
      * then chooses one of the neighboring cells that is not yet part of the path. 
      * If the path is invalid (e.g., the chosen cell is surrounded by cells that are already part of the path), 
      * the generation process restarts.
+     * @throws MaxIterationReachedException in the event that no path has been found after a certain number of attempts
      */
     @Override
     public void generate() {
         boolean validPath = false;
+        int attempts = 0;
+        int MAX_ATTEMPTS = 100;
 
-        while (!validPath) {
+        while (!validPath && attempts < MAX_ATTEMPTS) {
 
             this.path = new Path();
+            attempts ++;
             
             try {
                 int startRow = (int) (Math.random() * board.getRows());
@@ -60,6 +65,10 @@ public class GenerateOnePath extends GeneratePath {
             } catch (IllegalStateException e) {
                 this.path.clear(); // Remove the cells from the path and take away their status
             } 
+        }
+
+        if(!validPath){
+            throw new MaxIterationReachedException("Unable to generate a valid path after" + MAX_ATTEMPTS +  "iterations.\n Hint: Try changing the board or generation settings.");
         }
 
         // Add to the board
