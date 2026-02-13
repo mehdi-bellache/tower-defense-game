@@ -1,4 +1,4 @@
-package towerdefense.Exceptions;
+package towerdefense.util.exceptions;
 /* throws an exception if the cell is Unknown */
 public class UnknownCellException extends Exception{
     /**
