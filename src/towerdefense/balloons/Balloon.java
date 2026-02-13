@@ -154,17 +154,14 @@ public abstract class Balloon{
         if (this.isDead() || this.isFinishedPath()) return;
 
         /* Managing effects */
-        if (this.effectDuration > 0){
-            this.effectDuration = this.effectDuration - 1;
-        } else if (this.effectDuration == 0){
-            this.effect = Effect.NONE;
-        }
+        handleEffects();
+
         
         double distanceToCover = 0;
 
         if (this.effect == Effect.FREEZE) {
             distanceToCover = 0; 
-        } else if (this.effect == Effect.SLOWED) {
+        } else if (this.effect == Effect.SLOWED) { // Can we avoid if.. if .. here (TO DO)
             distanceToCover = this.getSpeed() * this.effect.getSpeedEffect() ; 
         } else {
             distanceToCover = this.getSpeed(); 
@@ -173,9 +170,21 @@ public abstract class Balloon{
         /* Waiting time */
         this.currentWaitingTime += distanceToCover;
 
-        if (this.currentWaitingTime >= WAITINGTIME) {
+        while (this.currentWaitingTime >= WAITINGTIME){
             this.currentIndex++;
-            this.currentWaitingTime = 0; 
+            this.currentWaitingTime -= 1.0;
+            
+            if(this.isFinishedPath()){
+                this.currentWaitingTime = 0;
+            }
+        }
+    }
+
+    private void handleEffects(){
+        if(this.effectDuration > 0){
+            this.effectDuration--;
+        } else {
+            this.effect = Effect.NONE;
         }
     }
 
