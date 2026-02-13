@@ -55,13 +55,7 @@ public class Path {
      * @throws IndexOutOfBoundsException if the index is invalid
      */
     public Cell getCell(int index) {
-        try{
-            Cell cell = this.cells.get(index);
-            return cell;
-        } catch (IndexOutOfBoundsException e){
-            System.out.println(index + " is out of bound");
-            return null;
-        }
+        return this.cells.get(index);
     }
 
     /**
@@ -133,7 +127,7 @@ public class Path {
      */
     public List<Cell> getCells() {
         if (!this.isEmpty()){
-            return this.cells;
+            return new ArrayList<>(this.cells);
         }
         return null;
     }
