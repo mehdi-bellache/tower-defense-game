@@ -1,12 +1,10 @@
 package towerdefense.balloons;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import towerdefense.cell.*;
+import towerdefense.path.Path;
 import towerdefense.util.*;
 
 /**
@@ -14,17 +12,17 @@ import towerdefense.util.*;
  */
 public class CumulusBalloonTest {
     private Balloon balloon;
-    private  List<Cell> trajectory ;
+    private Path trajectory ;
 
     /**
      * Initializes a simple trajectory and a Cumulus balloon before each test.
      */
     @BeforeEach
     public void before(){
-        trajectory = new ArrayList<>();
-        trajectory.add(new Cell(new Position(0, 0)));
-        trajectory.add(new Cell(new Position(0, 1)));
-        trajectory.add(new Cell(new Position(0, 2)));
+        trajectory = new Path();
+        trajectory.addCell(new Cell(new Position(0, 0)));
+        trajectory.addCell(new Cell(new Position(0, 1)));
+        trajectory.addCell(new Cell(new Position(0, 2)));
 
         balloon = new CumulusBalloon(trajectory);
     }

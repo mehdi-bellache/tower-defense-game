@@ -1,7 +1,69 @@
 package towerdefense.projectiles;
 
-public class Projectile {
+import java.util.List;
 
-    // C'est moi Mehdi pour projectile je pense pas que ca marche avec une interface parce que lors d'une evolution d'une tour et on va augmenter le projectile du coup on doit changer le damage du projectile
+import towerdefense.balloons.Balloon;
+import towerdefense.towers.*;
+
+public  abstract class Projectile {
+
+
+    /** damage of the projectile */
+    protected double damage;
+
+    /** boolean to inform us if the projectile is active */
+    protected boolean active;
+
+
+    /**
+     * constructor of abstract Class Projectilee
+     * @param damage damage of the projectile
+     * @param tower the tower that host the projectile  
+     */
+    public Projectile (double damage){
+        this.damage = damage;
+        this.active = false;
+    }
+
+    // ### GETTERS ###
+
+    /**
+     * returns the damage of the projectile
+     * @return the damage the projectile gives
+     */
+
+    public double getDamage(){
+        return this.damage;
+    }
+
+    // TOOLS
+
+    /**
+     * activates the projectile
+     */
+    public void activate(){
+        this.active = true;
+    }
+
+    
+    /**
+     * increase the damage of the projectile
+     */
+
+    public void increaseDamage(double increase){
+        this.damage += (this.damage * increase);
+    }
+
+    /**
+     * hit a Balloon using projectile
+     * 
+     * @param target the balloon to hit 
+     */
+    public void hit(Balloon target){
+        
+        double newLife = target.getLife() - this.damage ; 
+        target.setLife(newLife) ;
+
+    }
 
 }

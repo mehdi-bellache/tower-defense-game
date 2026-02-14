@@ -2,7 +2,7 @@ package towerdefense.boards;
 
 
 
-import towerdefense.path.*;
+import towerdefense.path.generators.*;
 
 /**
  * Represent a classical borad where all ballons follow the same predefined path
@@ -17,7 +17,6 @@ public class ClassicalBoard extends Board{
      */
     public ClassicalBoard(int rows, int columns){
         super(rows, columns, 1);
-        this.path = new GenerateOnePath(this);
         this.generatePath();
     }
     
@@ -26,7 +25,8 @@ public class ClassicalBoard extends Board{
      */
     @Override
     public void generatePath(){
-        this.path.generate();
-        this.getMap(0).addAll(this.path.getArrayPath());
+        GeneratePath generator = new GenerateOnePath(this); 
+        generator.generate(); // In-place modification  
+
     }
 }

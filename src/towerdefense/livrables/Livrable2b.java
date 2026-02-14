@@ -1,13 +1,8 @@
-package towerdefense.livrable ;
+package towerdefense.livrables ;
 
 
 import towerdefense.* ;
 import towerdefense.boards.* ;
-import towerdefense.balloons.* ;
-import towerdefense.balloons.generator.* ;
-
-
-import java.util.Random;
 
 
 /**
@@ -23,8 +18,6 @@ public class Livrable2b{
      */
     public static void main(String[] args){
 
-
-         Random rand = new Random();
 
         if( args.length == 0 || args.length > 3){
             System.out.println("error, you must provide atleast one parameter, maximum three ");

@@ -2,11 +2,10 @@ package towerdefense.towers.singletarget ;
 
 
 import towerdefense.balloons.* ;
-// import towerdefense.projectiles.*;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
 import towerdefense.towers.*;
 import towerdefense.util.*; 
-
 
 
 /**
@@ -16,30 +15,31 @@ import towerdefense.util.*;
  */
 public class BombeTower extends Tower{
 
-    /** dart the projectile of BombeTower object that represent the weapon to shoot the balloons */
-    // private Dart dart ; 
+    private Projectile projectile ; 
 
-    /*** building a BombeTower object with cost, range, cadence, position and strategy
+
+    /**
+     * building a BombeTower object with cost, range, cadence, position and strategy
      * 
      * @param position the position of BombeTower object
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public BombeTower(Position position, Strategy strategy){
         super(600, 150, 1800, position, strategy);
-        // this.dart = new Dart(); 
+        this.projectile = new BombProjectile() ;
     }
 
     /**
      * return the projectile of BombeTower 
      * 
-     * @return dart the projectile of BombeTower
+     * @return projectile the projectile of BombeTower
      */
-    // public Dart getDart(){
-    //     return this.dart ;
-    // }
+    public Projectile getProjectile(){
+        return this.projectile ;
+    }
 
-    @Override 
-    public void shoot(Balloon target, int currentTick){};
+    // @Override 
+    // public void shoot(Balloon target, int currentTick){};
 
 
     // @Override 

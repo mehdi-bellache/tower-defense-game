@@ -5,7 +5,6 @@ package towerdefense;
 import towerdefense.balloons.*;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.*;
-import towerdefense.cell.Cell;
 
 /**
  * Representate the Bloon Tower Defense Game
@@ -28,6 +27,7 @@ public class BloonTowerDefenseGame {
      * Initialize the Bloon Tower Defense game
      * @param board the board on which we play
      * @param debug if debug = <code>True</code> then debug information will be displayed
+     * @param balloonNumber the desired number of balloons
      */
     public BloonTowerDefenseGame (Board board,boolean debug,int balloonNumber) {
         this.board = board;
@@ -62,7 +62,6 @@ public class BloonTowerDefenseGame {
             
             
             /* ------- INITIAL BOARD ------- */
-            System.out.println(board);
             System.out.println(board.getTextualRepresentation());
             if(this.debug){
                     System.out.println(allInformationsDebug());
@@ -114,14 +113,7 @@ public class BloonTowerDefenseGame {
      * - Removes balloons that reached the end of their path
      */
     public void clearUnusedBalloons(){
-        for (int i = 0; i < board.getActiveBalloons().size(); i++) {
-            Balloon balloon = board.getActiveBalloons().get(i);
-
-            if (balloon.isDead() || balloon.isFinishedPath()) {
-                board.getActiveBalloons().remove(i);
-                i--;
-            }
-        }
+        board.getActiveBalloons().removeIf(balloon -> balloon.isDead() || balloon.isFinishedPath());
     }
 
     /**

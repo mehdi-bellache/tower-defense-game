@@ -2,53 +2,29 @@ package towerdefense.towers.singletarget ;
 
 
 import towerdefense.balloons.* ;
-// import towerdefense.projectiles.*;
+import towerdefense.strategy.Strategy;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
 import towerdefense.towers.*;
 import towerdefense.util.*; 
 
 
 /**
- * class for SniperMonkeyTower that extends from Tower
+ * class for SniperMonkeyTower that extends from SingleTargetTower
  * 
- * @see Tower
+ * @see SingleTargetTower
  */
-public class SniperMonkeyTower extends Tower{
+public class SniperMonkeyTower extends SingleTargetTower{
 
-    /** dart the projectile of SniperMonkeyTower object that represent the weapon to shoot the balloons */
-    // private Dart dart ; 
-
-    /*** building a SniperMonkeyTower object with cost, range, cadence and position */
+    /** 
+     * building a SniperMonkeyTower object with cost, range, cadence and position
+     * 
+     * @param position the position of NeedleTower object
+     * @param strategy the strategy that is used to select the balloons to shoot
+     */
     public SniperMonkeyTower(Position position, Strategy strategy){
-        super(500, null, 2000, position, strategy);
-        // this.dart = new Dart(); 
+        super(500, INFINITE_RANGE, 2000, position, strategy, new VerySharpDartProjectile());
     }
 
-    /**
-     * return the projectile of SniperMonkeyTower 
-     * 
-     * @return dart the projectile of SniperMonkeyTower
-     */
-    // public Dart getDart(){
-    //     return this.dart ;
-    // }
-
-    @Override 
-    public void shoot(Balloon target, int currentTick){};
-
-
-
-    // @Override 
-    // public void shoot(Balloon target, int currentTick){
-    //     if (this.isInRange(target) && this.canShoot(currentTick)) {
-    //         if( this.projectile.getDamage() >= target.getLife()){
-    //             target.setLife(0.0) ;
-    //         }
-    //         else{
-    //             double newLife = target.getLife() - this.projectile.getDamage() ; 
-    //             target.setLife(newLife) ;
-    //         }
-    //     }
-    // }
 
 }
