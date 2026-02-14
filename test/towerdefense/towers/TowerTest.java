@@ -1,4 +1,4 @@
-package towerdefense.tests;
+package towerdefense.towers;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import towerdefense.balloons.*;
-import towerdefense.towers.singletarget.MonkeyDartTower;
+import towerdefense.balloons.Balloon;
+import towerdefense.towers.singletarget.MonkeyDartTower; 
 import towerdefense.util.Position;
 import towerdefense.cell.Cell;
 
