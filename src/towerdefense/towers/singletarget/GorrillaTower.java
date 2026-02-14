@@ -2,66 +2,27 @@ package towerdefense.towers.singletarget ;
 
 
 import towerdefense.balloons.* ;
-// import towerdefense.projectiles.*;
-// import towerdefense.strategy.*;
+import towerdefense.projectiles.*;
+import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
 import towerdefense.util.*; 
 
 
 /**
- * class for GorrillaTower that extends from Tower
+ * class for GorrillaTower that extends from SingleTargetTower
  * 
- * @see Tower
+ * @see SingleTargetTower
  */
-public class GorrillaTower extends Tower{
-
-    /** dart the projectile of GorrillaTower object that represent the weapon to shoot the balloons */
-    // private Dart dart ; 
-
-    /** strategy of GorrillaTower of selecting balloons */
-    // private Strategy strategy ; 
+public class GorrillaTower extends SingleTargetTower{
 
 
-    /*** building a GorrillaTower object with cost, range, cadence and position
+    /*** building a GorrillaTower object with cost, range, cadence, position and strategy. 
      * 
      * @param position the position of GorrillaTower object
+     * @param strategy the strategy that is used to select the balloons to shoot
      */
-    public GorrillaTower(Position position){
-        super(200, 100, 1000, position);
-        // this.dart = new Dart(); 
-        // this.strategy = new Strategy() ;
+    public GorrillaTower(Position position, Strategy strategy){
+        super(1200, 200, 300, position, strategy, new SharpDartProjectile());
     }
-
-    /**
-     * return the projectile of GorrillaTower 
-     * 
-     * @return dart the projectile of GorrillaTower
-     */
-    // public Dart getDart(){
-    //     return this.dart ;
-    // }
-
-
-    /**
-     * return the strategy of GorrillaTower
-     * 
-     * @return strategy the strategy of GorrillaTower object
-     */
-    // public Strategy getStrategy(){
-    //     return this.strategy ;
-    // }
-
-    /**
-     * change the strategy of selecting balloons before shooting them
-     * 
-     * @param strategy the new strategy
-     */
-    // public void setStrategy(Strategy strategy){
-    //     return this.strategy = strategy ;
-    // }
-
-    @Override 
-    public void shoot(Balloon target){};
-
     
 }

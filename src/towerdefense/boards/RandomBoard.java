@@ -1,8 +1,6 @@
 package towerdefense.boards;
 
-import towerdefense.path.GenerateMultiplePath;
-
-//import towerdefense.path.*; will be implemented after Deliverable 2
+import towerdefense.path.generators.*;
 
 /**
  * Represent a random board where all ballons will move hirontally or vertically 
@@ -17,8 +15,7 @@ public class RandomBoard extends Board{
      * @param nbPath the number of path which will be generated
      */
     public RandomBoard(int rows, int columns, int nbPath){
-        super(rows, columns,nbPath);
-        this.path = new GenerateMultiplePath(this); 
+        super(rows, columns,nbPath); 
         this.generatePath();
     }
 
@@ -28,7 +25,8 @@ public class RandomBoard extends Board{
      */
     @Override
     protected void generatePath(){
-        this.path.generate();
+        GeneratePath generator = new GenerateMultiplePath(this); 
+        generator.generate(); // In-place modification
 
     }
 }

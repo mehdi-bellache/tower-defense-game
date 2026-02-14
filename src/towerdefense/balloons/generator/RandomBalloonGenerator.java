@@ -24,15 +24,15 @@ public class RandomBalloonGenerator implements BalloonGenerator {
             int type = random.nextInt(3);
             Balloon balloon;
             if (type == 0) {
-                balloon = new CumulusBalloon(board.getMap(pathIndex));
+                balloon = new CumulusBalloon(board.getPathOfIndex(pathIndex));
             } else if (type == 1) {
-                balloon = new ZephyrBalloon(board.getMap(pathIndex));
+                balloon = new ZephyrBalloon(board.getPathOfIndex(pathIndex));
             } else {
-                balloon = new StratusBalloon(board.getMap(pathIndex));
+                balloon = new StratusBalloon(board.getPathOfIndex(pathIndex));
             }
             board.getActiveBalloons().add(balloon);
         }
-}
+    }
 }
 
 

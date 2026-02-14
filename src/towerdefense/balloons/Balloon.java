@@ -1,8 +1,9 @@
 package towerdefense.balloons ;
 
-import java.util.List;
+
 
 import towerdefense.cell.Cell;
+import towerdefense.path.Path;
 import towerdefense.util.*;
 
 
@@ -14,7 +15,7 @@ import towerdefense.util.*;
  */
 public abstract class Balloon{
     /** The trajectory followed by the balloon */
-    protected List<Cell> trajectory;
+    protected Path trajectory;
 
     /** Balloon movement speed (cells per game tick) */
     protected final double speed;
@@ -42,7 +43,10 @@ public abstract class Balloon{
      *
      * @param trajectory the path the balloon must follow
      */
-    public  Balloon(List<Cell> trajectory){
+    public  Balloon(Path trajectory){
+        if (trajectory == null){
+            throw new IllegalArgumentException("A balloon needs a trajectory");
+        }
         this.trajectory = trajectory;
         this.currentIndex= 0;
         this.currentWaitingTime=0;
@@ -58,7 +62,7 @@ public abstract class Balloon{
      * @return the cell where the balloon is currently located
      */
     public Cell getCurrentCell() {
-        return this.trajectory.get(currentIndex);
+        return this.trajectory.getCell(currentIndex);
     }
 
     /**
@@ -100,7 +104,7 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    protected double getLife(){
+    public double getLife(){
         return this.life;
     }
 
@@ -128,13 +132,25 @@ public abstract class Balloon{
     protected abstract double getDefaultSpeed();
 
 
+    /* << SETTERS >>  */
+
+    /**
+     * change the life of Balloon object
+     * 
+     * @param life the new life of balloon 
+     */
+    public void setLife(double life){
+        this.life = life ;
+    }
+
+
     /* << TOOLS >>  */
 
     /**
      * applies the effect on the ballons
      * @param effect the effect we want to apply
      */
-    public  void applyEffect(Effect effect){
+    public void applyEffect(Effect effect){
         this.effect = effect;
         this.effectDuration = effect.getDuration();
     }
@@ -150,17 +166,14 @@ public abstract class Balloon{
         if (this.isDead() || this.isFinishedPath()) return;
 
         /* Managing effects */
-        if (this.effectDuration > 0){
-            this.effectDuration = this.effectDuration - 1;
-        } else if (this.effectDuration == 0){
-            this.effect = Effect.NONE;
-        }
+        handleEffects();
+
         
         double distanceToCover = 0;
 
         if (this.effect == Effect.FREEZE) {
             distanceToCover = 0; 
-        } else if (this.effect == Effect.SLOWED) {
+        } else if (this.effect == Effect.SLOWED) { // Can we avoid if.. if .. here (TO DO)
             distanceToCover = this.getSpeed() * this.effect.getSpeedEffect() ; 
         } else {
             distanceToCover = this.getSpeed(); 
@@ -169,9 +182,21 @@ public abstract class Balloon{
         /* Waiting time */
         this.currentWaitingTime += distanceToCover;
 
-        if (this.currentWaitingTime >= WAITINGTIME) {
+        while (this.currentWaitingTime >= WAITINGTIME){
             this.currentIndex++;
-            this.currentWaitingTime = 0; 
+            this.currentWaitingTime -= 1.0;
+            
+            if(this.isFinishedPath()){
+                this.currentWaitingTime = 0;
+            }
+        }
+    }
+
+    private void handleEffects(){
+        if(this.effectDuration > 0){
+            this.effectDuration--;
+        } else {
+            this.effect = Effect.NONE;
         }
     }
 
@@ -190,7 +215,7 @@ public abstract class Balloon{
      * @return a representation of this balloon
      */
     public String toString() {
-      return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
+        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
     }
 
 

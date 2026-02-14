@@ -1,4 +1,5 @@
 package towerdefense.strategy;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -6,7 +7,10 @@ import towerdefense.balloons.Balloon;
 import towerdefense.towers.*;
 import towerdefense.boards.*;
 import towerdefense.cell.*;
+
+
 public class FirstOutStrategy implements Strategy {
+    
     /** the tower that use this fire Strategy */
     private Tower tower;
     /** attribut for the board  */

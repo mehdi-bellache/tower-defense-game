@@ -1,11 +1,7 @@
-package towerdefense.livrable ;
+package towerdefense.livrables ;
 
 import towerdefense.* ;
 import towerdefense.boards.* ;
-import towerdefense.balloons.* ;
-import towerdefense.balloons.generator.* ;
-
-import java.util.Random;
 
 
 
@@ -88,7 +84,7 @@ public class Livrable2a{
                 System.out.println("error, you must provide integer numbers");
                 return;
             }    
-
+            
             ClassicalBoard board = new ClassicalBoard(row, col);
             BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons) ;
             game.play();

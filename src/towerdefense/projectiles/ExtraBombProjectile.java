@@ -7,10 +7,9 @@ public class ExtraBombProjectile extends Projectile {
     /**
      * constructor for the arrowProjectile class
      * @param damage the damage of the projectile
-     * @param tower the position of the projectile
      */
-    public ExtraBombProjectile(Tower tower){
-        super(DEFAULT_DAMAGE,tower);
+    public ExtraBombProjectile(){
+        super(DEFAULT_DAMAGE);
     }
     
 

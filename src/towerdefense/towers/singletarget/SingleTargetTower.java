@@ -1,0 +1,61 @@
+package towerdefense.towers.singletarget ;
+
+
+import towerdefense.balloons.* ;
+import towerdefense.projectiles.*;
+import towerdefense.strategy.*;
+import towerdefense.towers.Tower;
+import towerdefense.util.*; 
+
+import java.util.List ; 
+import java.util.ArrayList ; 
+
+
+/**
+ * class for SingleTargetTower that extends from Tower
+ * 
+ * @see Tower
+ */
+public abstract class SingleTargetTower extends Tower{
+
+    /** projectile A projectile that represent the weapon to shoot the balloons */
+    private Projectile projectile ; 
+
+    /*** building a SingleTargetTower object with cost, range, cadence, position and strategy
+     * 
+     * @param cost the cost of SingleTargetTower object 
+     * @param range the range of SingleTargetTower object 
+     * @param cadence the cande of SingleTargetTower object 
+     * @param position the position of SingleTargetTower object
+     * @param strategy the strategy that is used to select the balloons to shoot
+     */
+    public SingleTargetTower(int cost, int range, int cadence, Position position, Strategy strategy, Projectile projectile){
+        super(cost, range, range, position, strategy);
+        this.projectile = projectile ; 
+    }
+
+
+    /**
+     * return the projectile of SingleTargetTower 
+     * 
+     * @return projectile the projectile of SingleTargetTower
+     */
+    public Projectile getProjectile(){
+        return this.projectile ;
+    }
+
+     /**
+     * applies the damage on the target
+     */
+    public void applyDamage(){
+        List<Balloon> balloons = this.getTargets();
+        for (Balloon balloon : balloons){
+            balloon.shoot(this.projectile.getDamage());
+        } 
+    }
+
+    public void shoot(Balloon target){
+        this.projectile.hit(target) ;
+    }
+   
+}

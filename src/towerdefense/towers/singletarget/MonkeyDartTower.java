@@ -1,63 +1,27 @@
 package towerdefense.towers.singletarget ;
 
-
 import towerdefense.balloons.* ;
-// import towerdefense.projectiles.*;
-// import towerdefense.strategy.*;
+import towerdefense.projectiles.*;
+import towerdefense.strategy.*;
 import towerdefense.towers.*;
 import towerdefense.util.*; 
 
 
 /**
- * class for MonkeyDartTower that extends from Tower
+ * class for MonkeyDartTower that extends from SingleTargetTower
  * 
- * @see Tower
+ * @see SingleTargetTower
  */
-public class MonkeyDartTower extends Tower{
+public class MonkeyDartTower extends SingleTargetTower{
 
-    /** dart the projectile of MonkeyDartTower object that represent the weapon to shoot the balloons */
-    // private Dart dart ; 
 
-    /** strategy of MonkeyDartTower of selecting balloons */
-    // private Strategy strategy ; 
-
-    /*** building a MonkeyDartTower object with cost, range, cadence and position */
-    public MonkeyDartTower(Position position){
-        super(200, 100, 1000, position);
-        // this.dart = new Dart(); 
-        // this.strategy = new Strategy() ;
+    /*** building a MonkeyDartTower object with cost, range, cadence, position and strategy
+     * 
+     * @param position the position of MonkeyDartTower object
+     * @param strategy the strategy that is used to select the balloons to shoot
+     */
+    public MonkeyDartTower(Position position, Strategy strategy){
+        super(200, 100, 1000, position, strategy, new DartProjectile());
     }
-
-    /**
-     * return the projectile of MonkeyDartTower 
-     * 
-     * @return dart the projectile of MonkeyDartTower
-     */
-    // public Dart getDart(){
-    //     return this.dart ;
-    // }
-
-
-    /**
-     * return the strategy of MonkeyDartTower
-     * 
-     * @return strategy the strategy of MonkeyDartTower object
-     */
-    // public Strategy getStrategy(){
-    //     return this.strategy ;
-    // }
-
-    /**
-     * change the strategy of selecting balloons before shooting them
-     * 
-     * @param strategy the new strategy
-     */
-    // public void setStrategy(Strategy strategy){
-    //     return this.strategy = strategy ;
-    // }
-
-    @Override 
-    public void shoot(Balloon target){};
-
     
 }

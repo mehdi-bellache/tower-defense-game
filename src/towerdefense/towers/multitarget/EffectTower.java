@@ -1,0 +1,52 @@
+package towerdefense.towers.multitarget ;
+
+import towerdefense.balloons.* ;
+import towerdefense.projectiles.*;
+import towerdefense.strategy.*;
+import towerdefense.towers.*;
+import towerdefense.util.*; 
+
+
+import java.util.List ; 
+import java.util.ArrayList ; 
+
+
+/**
+ * class for EffectTower that extends from Tower
+ * 
+ * @see Tower
+ */
+public abstract class EffectTower extends Tower{
+
+    // peut etre effect on le fait comme final pourquoi pas 
+
+    /** EFFECT the effect of tower on balloons */
+    private final Effect EFFECT ; 
+
+    /*** building a EffectTower object with cost, range, cadence, position, strategy and effect
+     * 
+     * @param cost the cost of EffectTower object 
+     * @param range the range of EffectTower object 
+     * @param cadence the cande of EffectTower object 
+     * @param position the position of EffectTower object
+     * @param strategy the strategy that is used to select the balloons to shoot
+     */
+    public EffectTower(int cost, int range, int cadence, Position position, Strategy strategy,    Effect effect){ 
+        super(cost, range, range, position, strategy); 
+        this.EFFECT = effect ; 
+    } 
+
+
+    /**
+     * return effect the effect of EffectTower on Balloons
+     * 
+     * @return effect the effect of EffectTower on Balloons 
+     */
+    public Effect getEffect(){
+        return this.EFFECT ; 
+    }
+
+
+    public abstract void applyEffect(List<Balloon> balloons);
+    
+}
