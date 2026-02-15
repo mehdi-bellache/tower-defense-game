@@ -475,7 +475,7 @@ La réunion a eu lieu le **07/02/26**, voici la To-do List à l'issue de cette r
     - [ ] Nettoyer et optimiser le programme
       - [ ] Découper les méthodes trop longues
       - [ ] Commenter les méthodes complexes
-    - [ ] Faire un MakeFile
+    - [ ] Faire un **MakeFile**
     - [ ] Faire un Board de debuguage
 
 
@@ -499,30 +499,38 @@ Les objectifs et tâches sont les mêmes que la semaine dernière, la To Do List
     - [X] Classe + documentation de la classe `Tower`
     - [ ] UML `Projectile`
     - [ ] Modifier UML `Tower`
-    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Boris**
+    - [X] Implémenter (au moins) une première stratégie de recherche de ballon avec **Boris**
+      - [ ] UML de `Strategy`
 
 - Boris
-    - [ ] Implémenter `Projectile`
-    - [ ] Implémenter les sous-classes de `Projectile` en concordance avec l'UML *(A modifier si besoin)*
-    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Serigne**
+    - [X] Implémenter `Projectile`
+    - [X] Implémenter les sous-classes de `Projectile` en concordance avec l'UML *(A modifier si besoin)*
+    - [X] Implémenter (au moins) une première stratégie de recherche de ballon avec **Serigne**
+      - [ ] UML de `Strategy` 
 
 - Mehdi
-    - [ ] Implémenter et tester les sous-classes de `Tower`
-    - [ ] Implémenter les algorithmes des tours en fonction des pseudo-codes
+    - [X] Implémenter les sous-classes de `Tower`
+      - [ ] Tester les sous-classes de `Tower`
+    - [X] Implémenter les algorithmes des tours en fonction des pseudo-codes
 
 
 - Hélio
     - [X] Résoudre les Livrables 2
     - [X] Implémentation de `Path` et résolution des bugs
-    - [ ] Nettoyer et optimiser le programme
-      - [ ] Découper les méthodes trop longues
-      - [ ] Commenter les méthodes complexes
-    - [ ] Faire un MakeFile
+    - [X] Nettoyer et optimiser le programme
+      - [X] Découper les méthodes trop longues
+      - [X] Commenter les méthodes complexes
+    - [X] Faire un MakeFile
     - [ ] Faire un Board de debuguage
 
 ### Ce qui a été réalisé
 
-Voir To-do List
+<u>En date du 15/02/26</u>
+
+La majorité des tâches ont été réalisées, après une analyse des différentes branches faite par Mehdi, il reste à faire les tests pour `Strategy`, `Projectiles` et les sous-classes de `Tower` 
+Il faudra également modifier [BloonTowerDefenseGame](/src/towerdefense/BloonTowerDefenseGame.java) et ajouter les livrables 3a et 3b.
+
+Le rendu devrait se faire sans trop d'encombres si tout le monde fait son travail suffisamment en avance pour éviter de répéter les mêmes erreurs qu'au Livrable 2, c'est-à-dire être le jour du rendu et avoir de nombreux problèmes un peu partout, ce qui est très chronophage.
 
 ### Difficultés rencontrées
 
