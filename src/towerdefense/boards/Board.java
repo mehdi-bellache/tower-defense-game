@@ -6,6 +6,9 @@ import java.util.*;
 import towerdefense.balloons.*;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
+import towerdefense.projectiles.*;
+import towerdefense.strategy.*;
+import towerdefense.towers.*;
 import towerdefense.util.*;
 
 
@@ -33,8 +36,8 @@ public abstract class Board {
     /** Attribut for the Path */
     protected Path path;
 
-    // /* List of all active towers on the board */
-    // private List<Tower> activeTowersList;
+    /* List of all active towers on the board */
+    private List<Tower> activeTowersList;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -48,9 +51,7 @@ public abstract class Board {
         this.activeBalloonsList = new ArrayList<>();
         this.nbPath = nbPath ;
         this.pathsList = new HashMap<>() ;
-        // this.activeTowersList = new ArrayList<>();
-
-
+        this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
         this.generateGrid();
     }
@@ -91,13 +92,14 @@ public abstract class Board {
         return this.activeBalloonsList;
     }
 
-    // /**
-    //  * Get the list of all active towers
-    //  * @return the list of all active towers
-    //  */
-    // public List<Tower> getActiveTowers(){
-    //     return this.activeTowersList;
-    // }
+    /**
+     * Get the list of all active towers
+     * 
+     * @return the list of all active towers
+     */
+    public List<Tower> getActiveTowers(){
+        return this.activeTowersList;
+    }
 
 
     /**

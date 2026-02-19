@@ -1,8 +1,8 @@
 package towerdefense.boards;
 
 
-
 import towerdefense.path.generators.*;
+
 
 /**
  * Represent a classical borad where all ballons follow the same predefined path

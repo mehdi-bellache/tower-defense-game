@@ -32,7 +32,7 @@ public abstract class EffectTower extends Tower{
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public EffectTower(int cost, int range, int cadence, Position position, Strategy strategy,    Effect effect){ 
-        super(cost, range, range, position, strategy); 
+        super(cost, range, cadence, position, strategy); 
         this.EFFECT = effect ; 
     } 
 
