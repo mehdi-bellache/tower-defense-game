@@ -13,8 +13,6 @@ import towerdefense.util.Position;
  */
 public abstract class Tower{
 
-    public static final int INFINITE_RANGE = -1;
-
     /** Cost of the tower  */
     protected  int  cost;
     /**Attack range of the tower  */
@@ -56,7 +54,7 @@ public abstract class Tower{
      * get the cadence of the tower
      * @return
      */
-    public int getcadence(){
+    public int getCadence(){
         return this.cadence;
     }
     /**
@@ -82,6 +80,24 @@ public abstract class Tower{
         return this.position;
     }
 
+    /**
+     * return the strategy of the tower object
+     * 
+     * @return the strategy of the tower object
+     */
+    public Strategy getStrategy(){
+        return this.strategy ;
+    }
+
+    /**
+     * set a new Strategy to Tower object 
+     * 
+     * @param strategy the new strategy to set
+     */
+    public void setStrategy(Strategy strategy){
+        this.strategy = strategy ;
+    }
+
 
     /**
      * return all the list of selected balloons
@@ -92,14 +108,13 @@ public abstract class Tower{
     }
 
 
-
     /**
      * return a bolean to see if a Tower object has an infinite range or not
      * 
      * @return <code>true </code> if the tower has an infinite range, <code>false</code> otherwise.
      */
     public boolean hasInfiniteRange(){
-        return this.range == this.INFINITE_RANGE ;
+        return this.range == -1 ;
     }
 
     /**
@@ -151,7 +166,6 @@ public abstract class Tower{
     public void setStrategy(Strategy strategy){
         this.strategy = strategy;
     }
-
 
 
 }
