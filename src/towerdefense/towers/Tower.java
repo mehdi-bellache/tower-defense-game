@@ -1,10 +1,8 @@
 package towerdefense.towers ; 
 
 import java.util.List;
-import java.util.ArrayList ;
 
-
-import towerdefense.balloons.Balloon;
+import towerdefense.balloons.Balloon ;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
 
@@ -135,7 +133,7 @@ public abstract class Tower{
      * @return half of the original cost
      */
     public int sell() {
-        return this.cost;
+        return this.cost/2;
     }
 
     /** 
@@ -145,6 +143,13 @@ public abstract class Tower{
      */
     public boolean canShoot(int currentTick) {
         return (currentTick - lastShootTime)>= cadence;
+    }
+    /**
+     * Sets the targeting strategy of the tower
+     * @param strategy the strategy to assign to this tower
+     */
+    public void setStrategy(Strategy strategy){
+        this.strategy = strategy;
     }
 
 
