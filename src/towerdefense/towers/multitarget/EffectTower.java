@@ -30,6 +30,7 @@ public abstract class EffectTower extends Tower{
      * @param cadence the cande of EffectTower object 
      * @param position the position of EffectTower object
      * @param strategy the strategy that is used to select the balloons to shoot
+     * @param effect the effect that is used on balloons like freezing them of slowing them
      */
     public EffectTower(int cost, int range, int cadence, Position position, Strategy strategy,    Effect effect){ 
         super(cost, range, cadence, position, strategy); 
