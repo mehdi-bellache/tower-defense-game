@@ -44,5 +44,13 @@ public class Position{
   public String toString(){
     return "(x:"+ this.getX() + ",y:" + this.getY() +")";
   }
+
+  public boolean equals(Object o){
+    if(o instanceof Position){
+      Position other = (Position) o;
+      return (this.getX() == other.getX()) && (this.getY() == other.getY());
+    }
+    return false;
+  }
   
 }  

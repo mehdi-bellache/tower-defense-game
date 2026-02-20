@@ -1,16 +1,13 @@
 package towerdefense.boards;
 
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.towers.Tower;
-import towerdefense.util.Direction;
-import towerdefense.util.Position;
+import towerdefense.util.*;
 
 
 /**
@@ -268,8 +265,11 @@ public abstract class Board {
         }
         System.out.println(displayLettersAbove);
         for(int i = 0; i < this.grid.length; i++){
+            // Separator
             System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
-            for(int j = 0; j < this.grid[0].length; j++){
+
+            // Display Towers
+            for(int j = 0; j < this.grid[i].length; j++){
                 Position pos = new Position(i, j);
             Tower towerAtPos = null;
             for(Tower t : this.activeTowersList) {
@@ -277,7 +277,7 @@ public abstract class Board {
             }
 
             if (towerAtPos != null) {
-                dataOfALine += ("| " + towerAtPos.getSymbol() + " |");
+                dataOfALine += ("| " + towerAtPos.toString() + " |");
             } else {
                 dataOfALine += ("| " + this.grid[i][j] + " |");
             }
@@ -346,7 +346,7 @@ public abstract class Board {
         
         String data = "--- Towers Info ---\n";
         for (Tower tower : this.activeTowersList) {
-            data += tower.toString() + "\n";
+            data += tower.getTextualRepresentation() + "\n";
         }
         return data;
     }
