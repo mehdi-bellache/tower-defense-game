@@ -24,6 +24,7 @@ public class GenerateMultiplePath extends GeneratePath {
 
     /**
      * Generates multiple straight paths on the board.
+     * @see GeneratePath#generate()
      */
     @Override
     public void generate() {
