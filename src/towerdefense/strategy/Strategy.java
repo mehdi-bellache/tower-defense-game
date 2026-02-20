@@ -2,7 +2,7 @@ package towerdefense.strategy;
 
 
 import java.util.List;
-
+import towerdefense.boards.*;
 import towerdefense.balloons.Balloon;
 
 
@@ -16,5 +16,7 @@ public interface Strategy {
      * @return the selected balloon or null if none available
      */
     List<Balloon> selectTarget();
+
+    Balloon getFurtherBalloon();
 }
 

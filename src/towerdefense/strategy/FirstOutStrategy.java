@@ -23,6 +23,14 @@ public class FirstOutStrategy implements Strategy {
         this.tower = tower;
         this.board = board;
     }
+
+    /**
+     * getter for the board
+     * @return the board
+     */
+    public Board getBoard(){
+        return this.board;
+    }
    
     /**
      * Sélectionne le ballon le plus avancé sur son chemin parmi ceux à portée.
@@ -31,6 +39,19 @@ public class FirstOutStrategy implements Strategy {
     @Override
     public List<Balloon> selectTarget() {
         List<Balloon> targets = new ArrayList<Balloon>();
+        Balloon balloon = this.getFurtherBalloon();
+        if (balloon != null){
+            targets.add(balloon);
+        }
+        return targets;
+    }
+
+    /** 
+     * give us the furthest balloons in the path
+     * @return the furthest balloon in the path
+     */
+
+    public Balloon getFurtherBalloon(){
         Cell towerCell = board.getCell(this.tower.getPosition());
         List<Cell> inRangeCells = this.board.getAdjacentCells(towerCell, this.tower.getRange());
         Balloon furthestBalloon = null;
@@ -43,9 +64,7 @@ public class FirstOutStrategy implements Strategy {
                 }
             }
         }
-        if (furthestBalloon != null) {
-            targets.add(furthestBalloon);
-        }
-        return targets;
+        
+        return furthestBalloon;
     }
 }
