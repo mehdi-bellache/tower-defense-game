@@ -1,9 +1,7 @@
 package towerdefense.projectiles;
 
-import java.util.List;
-
 import towerdefense.balloons.Balloon;
-import towerdefense.towers.*;
+
 
 public  abstract class Projectile {
 

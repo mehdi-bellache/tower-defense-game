@@ -1,4 +1,4 @@
-package towerdefense.towers.singletarget ;
+package towerdefense.towers.multitarget;
 
 
 import towerdefense.balloons.* ;
