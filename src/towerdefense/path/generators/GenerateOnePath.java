@@ -30,6 +30,8 @@ public class GenerateOnePath extends GeneratePath {
      * If the path is invalid (e.g., the chosen cell is surrounded by cells that are already part of the path), 
      * the generation process restarts.
      * @throws MaxIterationReachedException in the event that no path has been found after a certain number of attempts
+     * 
+     * @see GeneratePath#generate()
      */
     @Override
     public void generate() {
