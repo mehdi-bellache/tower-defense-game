@@ -89,7 +89,6 @@ public class GenerateMultiplePath extends GeneratePath {
      */
     private void addToPath(Path path, int r, int c) {
         Cell cell = board.getGrid()[r][c];
-        cell.setPath();
         path.addCell(cell);
     }
 
