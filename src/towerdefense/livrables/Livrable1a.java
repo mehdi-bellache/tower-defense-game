@@ -1,4 +1,4 @@
-package towerdefense.livrable ;
+package towerdefense.livrables ;
 
 import towerdefense.boards.* ;
 

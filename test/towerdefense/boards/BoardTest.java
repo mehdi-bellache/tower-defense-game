@@ -27,9 +27,9 @@ public class BoardTest {
     @BeforeEach
     public void before(){
         this.board = new ClassicalBoard(10, 20);
-        this.balloon1 = new CumulusBalloon(this.board.getMap(0));
-        this.balloon2 = new StratusBalloon(this.board.getMap(0));
-        this.balloon3 = new ZephyrBalloon(this.board.getMap(0));
+        this.balloon1 = new CumulusBalloon(this.board.getPathOfIndex(0));
+        this.balloon2 = new StratusBalloon(this.board.getPathOfIndex(0));
+        this.balloon3 = new ZephyrBalloon(this.board.getPathOfIndex(0));
     }
 
 

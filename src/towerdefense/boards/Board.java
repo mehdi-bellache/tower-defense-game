@@ -1,16 +1,16 @@
 package towerdefense.boards;
 
 
-import java.util.HashMap ;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
-import towerdefense.balloons.*;
+import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
-// import towerdefense.path.GeneratePath;
+import towerdefense.path.Path;
+import towerdefense.towers.Tower;
 import towerdefense.util.Direction;
 import towerdefense.util.Position;
-
 
 
 /**
@@ -31,32 +31,28 @@ public abstract class Board {
     /** Represent the number of paths */
     private int nbPath ;
 
-    /** map  An Hashmap that contains every index => keys, the list of cells => values */
-    private HashMap<Integer, ArrayList<Cell>> map ;
+    /** The list of paths generated on the board */
+    private HashMap<Integer, Path> pathsList ;
 
+    /** Attribut for the Path */
+    protected Path path;
 
-    // /* List of all active towers on the board */
-    // private List<Tower> activeTowersList;
+    /* List of all active towers on the board */
+    private List<Tower> activeTowersList;
 
     /**
      * Construct a board with the desired number of rows and columns
      * @param rows desired number of rows
      * @param columns desired number of columns
+     * @param nbPath desired number of paths
      */
     public Board(int rows, int columns, int nbPath){
         this.rows = rows;
         this.columns = columns;
         this.activeBalloonsList = new ArrayList<>();
         this.nbPath = nbPath ;
-        this.map = new HashMap<>() ;
-
-        for(int i = 0; i <this.nbPath; i++){
-            this.map.put(i, new ArrayList<>());
-        } 
-
-        // this.activeTowersList = new ArrayList<>();
-
-
+        this.pathsList = new HashMap<>() ;
+        this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
         this.generateGrid();
     }
@@ -97,13 +93,14 @@ public abstract class Board {
         return this.activeBalloonsList;
     }
 
-    // /**
-    //  * Get the list of all active towers
-    //  * @return the list of all active towers
-    //  */
-    // public List<Tower> getActiveTowers(){
-    //     return this.activeTowersList;
-    // }
+    /**
+     * Get the list of all active towers
+     * 
+     * @return the list of all active towers
+     */
+    public List<Tower> getActiveTowers(){
+        return this.activeTowersList;
+    }
 
 
     /**
@@ -118,25 +115,35 @@ public abstract class Board {
     /**
      * return A path by providing the index of the path 
      * 
-     * @param nbPath the key of the path list
+     * @param index the key of the path list
      * @return the list of cells that represent a path 
      */
-    public List<Cell> getMap(int nbPath){
-        return this.map.get(nbPath);
+    public Path getPathOfIndex(int index){
+        return this.pathsList.get(index);
     }
 
     /**
-     * return the size of the Hashmap
+     * Return the number of cells marked as a path in the board
      * 
-     * @return the size of the Hashmap
+     * @return the number of cells marked as a path in the board
      */
-    public int getSizeMap(){
+    public int getNumberOfPathsCells(){
         int size = 0 ;
-        for(int i = 0; i< this.nbPath; i++){
-            size += this.map.get(i).size() ;
+        for(Path path: this.pathsList.values()){
+            size += path.size();
         }
         return size ; 
     }
+
+    /**
+     * return the cell on the board if present
+     * @param position of the cell 
+     * @return a cell on the board
+     */
+    public Cell getCell(Position position){
+        return this.grid[position.getX()][position.getY()];
+    }
+
 
     // ### SETTERS ###
 
@@ -147,6 +154,21 @@ public abstract class Board {
      */
     public void addBalloon(Balloon balloon){
         this.activeBalloonsList.add(balloon) ;
+    }
+    /**
+     * add A tower to the liste of active towers
+     * @param tower
+     */
+     public  void addTower(Tower tower){
+        this.activeTowersList.add(tower);
+     }
+    /**
+     * 
+     * @param index
+     * @param path
+     */
+    public void setPath(int index, Path path){
+        this.pathsList.put(index, path);
     }
 
     // ### TOOLS ###
@@ -185,34 +207,36 @@ public abstract class Board {
                 y==0 || y== this.getColumns()-1;
     }
 
-     /**
-     * return the possible neighbours of a cell
-     * @param currentCell the cell we are at
-     * @return the neighbours of the cell
+    /**
+     * return the possible neighbours of a cell within a certain range
+     * using the cardinal directions (UP, DOWN, LEFT, RIGHT).
+     * @param currentCell the cell we are starting from
+     * @param range the distance to look for cells
+     * @return the list of cells found in those directions within range
      */
-    public List<Cell> getAdjacentCells(Cell currentCell){
+    public List<Cell> getAdjacentCells(Cell currentCell, int range) {
         List<Cell> neighbours = new ArrayList<>();
         int x = currentCell.getPosition().getX();
         int y = currentCell.getPosition().getY();
-        for (Direction d : Direction.values()){
-            int newX = x + d.getDx();
-            int newY = y + d.getDy();
-            if (inBounds(newX, newY)){
-                neighbours.add(this.getGrid()[newX][newY]);
+        for (Direction d : Direction.values()) {
+            for (int r = 1; r <= range; r++) {
+                int newX = x + d.getDx() * r;
+                int newY = y + d.getDy() * r;
+                if (inBounds(newX, newY)) {
+                    neighbours.add(this.getGrid()[newX][newY]);
+                }
             }
         }
         return neighbours;
     }
 
 
+    // ### PATH GENERATION ### //
+
     /**
-     * Traverse the path list to set path to <code>false</code> in Cell
-     * @param list the list to clear
+     * Generate a path for the board see the full algorithm in Path Package
      */
-    protected void clearPath(List<Cell> list) {
-        list.clear();
-        
-    }
+    abstract protected void generatePath();
 
     // ### INITIALIZATION ###
 
@@ -227,10 +251,7 @@ public abstract class Board {
         }
     }
 
-    /**
-     * Initialize the path according to the "variant" of the game
-     */
-    protected abstract void generatePath();
+
 
 
 
@@ -249,7 +270,17 @@ public abstract class Board {
         for(int i = 0; i < this.grid.length; i++){
             System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
             for(int j = 0; j < this.grid[0].length; j++){
-                dataOfALine += ("| " + this.getGrid()[i][j] + " |");
+                Position pos = new Position(i, j);
+            Tower towerAtPos = null;
+            for(Tower t : this.activeTowersList) {
+                if(t.getPosition().equals(pos)) towerAtPos = t;
+            }
+
+            if (towerAtPos != null) {
+                dataOfALine += ("| " + towerAtPos.getSymbol() + " |");
+            } else {
+                dataOfALine += ("| " + this.grid[i][j] + " |");
+            }
             }
             System.out.println((i + 1) + " " + dataOfALine);
             dataOfALine = "";  
@@ -268,10 +299,10 @@ public abstract class Board {
     */
     public String getTextualRepresentation(){
 
-        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getSizeMap()+" cell path, the coordinate of the cells path are : \n" ;
+        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getNumberOfPathsCells()+" cell path, the coordinate of the cells path are : \n" ;
 
-        for(int i = 0; i < this.nbPath; i++){
-            for(Cell c : this.map.get(i)){
+        for(Path path: this.pathsList.values()){
+            for(Cell c : path.getCells()){
                 description = description + "(x="+c.getPosition().getX()+", y="+c.getPosition().getY()+")\t";
 
             }
@@ -303,6 +334,21 @@ public abstract class Board {
         } 
         return "No Balloons active !";
         
+    } 
+    /**
+     * Get text information about towers on the board
+     * @return text information about towers
+     */
+    public String getTowersInformation() {
+        if (this.activeTowersList.isEmpty()) {
+            return "No Towers active!";
+        }
+        
+        String data = "--- Towers Info ---\n";
+        for (Tower tower : this.activeTowersList) {
+            data += tower.toString() + "\n";
+        }
+        return data;
     }
     
 }

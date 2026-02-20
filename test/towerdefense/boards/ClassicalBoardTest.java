@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 
 
 import towerdefense.cell.*;
+import towerdefense.path.Path;
 
 
 /**
@@ -28,8 +29,8 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testPathIsGenerated() {
-        assertNotNull(board.getPath());
-        assertTrue(board.getPath().size() > 0);
+        assertNotNull(board.getPathOfIndex(0));
+        assertTrue(board.getPathOfIndex(0).size() > 0);
     }
 
     /**
@@ -37,7 +38,8 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testSpawnCellOnPath() {
-        assertTrue(board.getPath().get(0).isOnPath());
+        Path path = board.getPathOfIndex(0);
+        assertTrue(path.getStart().isOnPath());
     }
 
     /**
@@ -45,7 +47,8 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testEndCellOnPath() {
-        assertTrue(board.getPath().get(board.getPath().size()-1).isOnPath());
+        Path path = board.getPathOfIndex(0);
+        assertTrue(path.getEnd().isOnPath());
     }
 
     /**
@@ -53,7 +56,7 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testAllPathCellsMarked() {
-        for (Cell cell : board.getPath()) {
+        for (Cell cell : board.getPathOfIndex(0).getCells()) {
             assertTrue(cell.isOnPath());
         }
     }
@@ -65,8 +68,10 @@ public class ClassicalBoardTest {
      */
     @Test
     public void testPathStartsAndEndsOnBorder() {
-        assertTrue(board.isOnBorder(board.getPath().get(board.getPath().size()-1)));
-        assertTrue(board.isOnBorder(board.getPath().get(0)));
+        Cell startOfPath = board.getPathOfIndex(0).getStart();
+        Cell endOfPath = board.getPathOfIndex(0).getEnd();
+        assertTrue(board.isOnBorder(startOfPath));
+        assertTrue(board.isOnBorder(endOfPath));
     }
 
 }

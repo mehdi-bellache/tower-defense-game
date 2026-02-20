@@ -25,8 +25,8 @@ public class GenerateCumulus implements BalloonGenerator{
         int nbPath = board.getNbPath(); 
 
         for (int b = 0; b < nbBalloon; b++) {
-            int pathIndex = b % nbPath;
-            board.addBalloon(new CumulusBalloon(board.getMap(pathIndex)));
+            int pathIndex = b % nbPath ;
+            board.addBalloon(new CumulusBalloon(board.getPathOfIndex(pathIndex)));
         }
     }
 
