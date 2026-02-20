@@ -46,7 +46,7 @@ public class RandomTowerGenerator {
 
                     if (!path.contains(cell)) { 
                         Tower tower = new BombTower(new Position(rows, columns), null);
-                        Strategy strategy = new FirstOutStrategy(tower, board);
+                        Strategy strategy = new BombStrategy(tower, board);
 
                         board.addTower(tower);
                         tower.setStrategy(strategy);
@@ -194,7 +194,7 @@ public class RandomTowerGenerator {
 
                 Tower tower = new BombTower(new Position(rows, columns), null);
 
-                Strategy strategy = new FirstOutStrategy(tower, board) ;
+                Strategy strategy = new BombStrategy(tower, board) ;
 
                 board.addTower(tower) ;
 
