@@ -2,6 +2,7 @@ package towerdefense.path.generators;
 
 import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
+import towerdefense.path.Path;
 import towerdefense.util.Position;
 
 /**
@@ -25,11 +26,13 @@ public class GenerateDebugPath extends GeneratePath{
      */
     public void generate() {
         int midRow = Math.round(board.getRows() / 2);
+        Path path = new Path();
         for (int column = 0; column < board.getColumns(); column ++){
             // Set current cell as a path
             Cell currentCell = board.getCell(new Position(midRow, column));
-            currentCell.setPath();
+            path.addCell(currentCell);
         }
+        board.setPath(0, path);
     }
 
 

@@ -34,6 +34,7 @@ public class Path {
      */
     public void addCell(Cell cell) {
         this.cells.add(cell);
+        cell.setPath();
     }
 
     /**
