@@ -1,6 +1,5 @@
 package towerdefense.projectiles;
 
-import towerdefense.towers.Tower;
 
 public class VerySharpDartProjectile extends Projectile {
 
