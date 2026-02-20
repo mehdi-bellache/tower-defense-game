@@ -1,12 +1,16 @@
 package towerdefense.boards;
 
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
-import towerdefense.balloons.*;
+import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
-import towerdefense.util.*;
+import towerdefense.towers.Tower;
+import towerdefense.util.Direction;
+import towerdefense.util.Position;
 
 
 /**
@@ -33,8 +37,8 @@ public abstract class Board {
     /** Attribut for the Path */
     protected Path path;
 
-    // /* List of all active towers on the board */
-    // private List<Tower> activeTowersList;
+    /* List of all active towers on the board */
+    private List<Tower> activeTowersList;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -48,9 +52,7 @@ public abstract class Board {
         this.activeBalloonsList = new ArrayList<>();
         this.nbPath = nbPath ;
         this.pathsList = new HashMap<>() ;
-        // this.activeTowersList = new ArrayList<>();
-
-
+        this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
         this.generateGrid();
     }
@@ -91,13 +93,14 @@ public abstract class Board {
         return this.activeBalloonsList;
     }
 
-    // /**
-    //  * Get the list of all active towers
-    //  * @return the list of all active towers
-    //  */
-    // public List<Tower> getActiveTowers(){
-    //     return this.activeTowersList;
-    // }
+    /**
+     * Get the list of all active towers
+     * 
+     * @return the list of all active towers
+     */
+    public List<Tower> getActiveTowers(){
+        return this.activeTowersList;
+    }
 
 
     /**
@@ -152,7 +155,18 @@ public abstract class Board {
     public void addBalloon(Balloon balloon){
         this.activeBalloonsList.add(balloon) ;
     }
-
+    /**
+     * add A tower to the liste of active towers
+     * @param tower
+     */
+     public  void addTower(Tower tower){
+        this.activeTowersList.add(tower);
+     }
+    /**
+     * 
+     * @param index
+     * @param path
+     */
     public void setPath(int index, Path path){
         this.pathsList.put(index, path);
     }
@@ -256,7 +270,17 @@ public abstract class Board {
         for(int i = 0; i < this.grid.length; i++){
             System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
             for(int j = 0; j < this.grid[0].length; j++){
-                dataOfALine += ("| " + this.getGrid()[i][j] + " |");
+                Position pos = new Position(i, j);
+            Tower towerAtPos = null;
+            for(Tower t : this.activeTowersList) {
+                if(t.getPosition().equals(pos)) towerAtPos = t;
+            }
+
+            if (towerAtPos != null) {
+                dataOfALine += ("| " + towerAtPos.getSymbol() + " |");
+            } else {
+                dataOfALine += ("| " + this.grid[i][j] + " |");
+            }
             }
             System.out.println((i + 1) + " " + dataOfALine);
             dataOfALine = "";  
@@ -311,5 +335,20 @@ public abstract class Board {
         return "No Balloons active !";
         
     } 
+    /**
+     * Get text information about towers on the board
+     * @return text information about towers
+     */
+    public String getTowersInformation() {
+        if (this.activeTowersList.isEmpty()) {
+            return "No Towers active!";
+        }
+        
+        String data = "--- Towers Info ---\n";
+        for (Tower tower : this.activeTowersList) {
+            data += tower.toString() + "\n";
+        }
+        return data;
+    }
     
 }

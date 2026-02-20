@@ -4,7 +4,7 @@ package towerdefense.balloons ;
 
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
-import towerdefense.util.*;
+import towerdefense.util.Effect;
 
 
 
@@ -113,7 +113,7 @@ public abstract class Balloon{
      *
      * @return the speed in cells per tick
      */
-    protected double getSpeed(){
+    public  double getSpeed(){
         return this.speed;
     }
 
@@ -122,14 +122,14 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    protected abstract double getDefaultLife();
+    public abstract double getDefaultLife();
 
     /**
      * Returns the default speed of the balloon.
      *
      * @return the speed in cells per tick
      */
-    protected abstract double getDefaultSpeed();
+    public abstract double getDefaultSpeed();
 
 
     /* << SETTERS >>  */

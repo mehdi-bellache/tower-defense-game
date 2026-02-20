@@ -24,7 +24,7 @@ public class SlowTower extends EffectTower{
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public SlowTower(Position position, Strategy strategy){
-        super(600, 150, 1800, position, strategy, Effect.SLOWED);
+        super(500, 100, 1500, position, strategy, Effect.SLOWED);
     }
 
     @Override

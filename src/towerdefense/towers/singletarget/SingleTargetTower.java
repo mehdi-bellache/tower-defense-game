@@ -28,9 +28,10 @@ public abstract class SingleTargetTower extends Tower{
      * @param cadence the cande of SingleTargetTower object 
      * @param position the position of SingleTargetTower object
      * @param strategy the strategy that is used to select the balloons to shoot
+     * @param projectile the projectile that is used to shoot balloons with
      */
     public SingleTargetTower(int cost, int range, int cadence, Position position, Strategy strategy, Projectile projectile){
-        super(cost, range, range, position, strategy);
+        super(cost, range, cadence, position, strategy);
         this.projectile = projectile ; 
     }
 
@@ -54,6 +55,12 @@ public abstract class SingleTargetTower extends Tower{
         } 
     }
 
+
+    /**
+     * shoot on target
+     * 
+     * @param target the balloon to shoot on 
+     */
     public void shoot(Balloon target){
         this.projectile.hit(target) ;
     }
