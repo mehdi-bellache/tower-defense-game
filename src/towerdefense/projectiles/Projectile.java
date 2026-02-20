@@ -16,7 +16,6 @@ public  abstract class Projectile {
     /**
      * constructor of abstract Class Projectilee
      * @param damage damage of the projectile
-     * @param tower the tower that host the projectile  
      */
     public Projectile (double damage){
         this.damage = damage;
