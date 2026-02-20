@@ -2,9 +2,15 @@ package towerdefense;
 
 
 
-import towerdefense.balloons.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
-import towerdefense.boards.*;
+import towerdefense.boards.Board;
+import towerdefense.towers.Tower;
+import towerdefense.towers.multitarget.EffectTower;
+import towerdefense.towers.singletarget.SingleTargetTower;
 
 /**
  * Representate the Bloon Tower Defense Game
@@ -22,6 +28,8 @@ public class BloonTowerDefenseGame {
     private int playerLife;
     /** TEMPORARY: Number of balloons required (Deliverable2) */
     private int balloonNumber;
+    /** */
+    private List<Tower> towers = new ArrayList<>();
 
     /**
      * Initialize the Bloon Tower Defense game
@@ -94,6 +102,10 @@ public class BloonTowerDefenseGame {
         
     }
 
+    public void addTower(Tower tower) {
+    this.towers.add(tower);
+    }
+
     /**
      * Advances the game by one tick.
      * - Moves all balloons
@@ -101,6 +113,15 @@ public class BloonTowerDefenseGame {
      * - Removes balloons that reached the end of their path
      */
     public void tick() {
+        for (Tower t : towers) {
+        if (t.canShoot(this.currentTick)) {
+            if (t instanceof SingleTargetTower) {
+                ((SingleTargetTower) t).applyDamage();
+            } else if (t instanceof EffectTower) {
+                ((EffectTower) t).applyEffect(t.getTargets());
+            }
+            }
+        }
         for (Balloon balloon : board.getActiveBalloons()) {
             balloon.update();
         }

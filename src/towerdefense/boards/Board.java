@@ -1,15 +1,16 @@
 package towerdefense.boards;
 
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
-import towerdefense.balloons.*;
+import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
-import towerdefense.projectiles.*;
-import towerdefense.strategy.*;
-import towerdefense.towers.*;
-import towerdefense.util.*;
+import towerdefense.towers.Tower;
+import towerdefense.util.Direction;
+import towerdefense.util.Position;
 
 
 /**
@@ -154,7 +155,18 @@ public abstract class Board {
     public void addBalloon(Balloon balloon){
         this.activeBalloonsList.add(balloon) ;
     }
-
+    /**
+     * add A tower to the liste of active towers
+     * @param tower
+     */
+     public  void addTower(Tower tower){
+        this.activeTowersList.add(tower);
+     }
+    /**
+     * 
+     * @param index
+     * @param path
+     */
     public void setPath(int index, Path path){
         this.pathsList.put(index, path);
     }
@@ -258,7 +270,17 @@ public abstract class Board {
         for(int i = 0; i < this.grid.length; i++){
             System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
             for(int j = 0; j < this.grid[0].length; j++){
-                dataOfALine += ("| " + this.getGrid()[i][j] + " |");
+                Position pos = new Position(i, j);
+            Tower towerAtPos = null;
+            for(Tower t : this.activeTowersList) {
+                if(t.getPosition().equals(pos)) towerAtPos = t;
+            }
+
+            if (towerAtPos != null) {
+                dataOfALine += ("| " + towerAtPos.getSymbol() + " |");
+            } else {
+                dataOfALine += ("| " + this.grid[i][j] + " |");
+            }
             }
             System.out.println((i + 1) + " " + dataOfALine);
             dataOfALine = "";  
@@ -313,5 +335,20 @@ public abstract class Board {
         return "No Balloons active !";
         
     } 
+    /**
+     * Get text information about towers on the board
+     * @return text information about towers
+     */
+    public String getTowersInformation() {
+        if (this.activeTowersList.isEmpty()) {
+            return "No Towers active!";
+        }
+        
+        String data = "--- Towers Info ---\n";
+        for (Tower tower : this.activeTowersList) {
+            data += tower.toString() + "\n";
+        }
+        return data;
+    }
     
 }

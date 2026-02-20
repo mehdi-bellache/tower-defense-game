@@ -89,14 +89,6 @@ public abstract class Tower{
         return this.strategy ;
     }
 
-    /**
-     * set a new Strategy to Tower object 
-     * 
-     * @param strategy the new strategy to set
-     */
-    public void setStrategy(Strategy strategy){
-        this.strategy = strategy ;
-    }
 
 
     /**
@@ -165,6 +157,32 @@ public abstract class Tower{
      */
     public void setStrategy(Strategy strategy){
         this.strategy = strategy;
+    }
+
+    /**
+     * A String representation of this tower
+     * @return a representation of this tower
+     */
+    @Override
+    public String toString() {
+        return "Type: " + this.getClass().getSimpleName() + 
+            " / Position: " + this.getPosition() + 
+            " / Strategy: " + this.getStrategy().getClass().getSimpleName();
+    }
+
+    /**
+     * Get the visual symbol of this tower for the grid
+     * @return the symbol representing the tower
+     */
+    public String getSymbol() {
+        // On peut varier le symbole selon le type de tour
+        if (this instanceof towerdefense.towers.multitarget.SlowTower) {
+            return " ❄️ "; 
+        }
+        if (this instanceof towerdefense.towers.singletarget.MonkeyDartTower) {
+            return " 🐒 "; 
+        }
+        return " 🗼 "; 
     }
 
 
