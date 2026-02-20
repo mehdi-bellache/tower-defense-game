@@ -45,28 +45,28 @@ public abstract class Tower{
 
     /**
      * get the cost of the tower
-     * @return return the cost of tower
+     * @return
      */
     public int getCost(){
         return this.cost;
     }
     /**
      * get the cadence of the tower
-     * @return return the cadence of tower
+     * @return
      */
     public int getCadence(){
         return this.cadence;
     }
     /**
      * get the range of the tower
-     * @return the range of tower
+     * @return
      */
     public int  getRange(){
         return this.range;
     }
     /**
      * get the last shoot of the tower
-     * @return returnn the last shoot time of tower
+     * @return
      */
     public int getLastShootTime(){
         return this.lastShootTime;
@@ -74,7 +74,7 @@ public abstract class Tower{
 
     /**
      * get the position of the tower
-     * @return return the position  of tower
+     * @return
      */
     public Position getPosition(){
         return this.position;
