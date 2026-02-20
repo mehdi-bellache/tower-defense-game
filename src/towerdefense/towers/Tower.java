@@ -45,28 +45,28 @@ public abstract class Tower{
 
     /**
      * get the cost of the tower
-     * @return
+     * @return the cost of the tower
      */
     public int getCost(){
         return this.cost;
     }
     /**
      * get the cadence of the tower
-     * @return
+     * @return the cadence of the tower
      */
     public int getCadence(){
         return this.cadence;
     }
     /**
      * get the range of the tower
-     * @return
+     * @return the range of the tower
      */
     public int  getRange(){
         return this.range;
     }
     /**
      * get the last shoot of the tower
-     * @return
+     * @return the last shoot time of the tower
      */
     public int getLastShootTime(){
         return this.lastShootTime;
@@ -74,7 +74,7 @@ public abstract class Tower{
 
     /**
      * get the position of the tower
-     * @return
+     * @return the position of the tower
      */
     public Position getPosition(){
         return this.position;
@@ -175,7 +175,6 @@ public abstract class Tower{
      * @return the symbol representing the tower
      */
     public String getSymbol() {
-        // On peut varier le symbole selon le type de tour
         if (this instanceof towerdefense.towers.multitarget.SlowTower) {
             return " ❄️ "; 
         }
