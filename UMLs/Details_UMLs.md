@@ -1,21 +1,33 @@
+# Détails des UML
 
-[Paquet Boards](/UMLs/Boards%20Package.png)
 
-![Board](/UMLs/Boards%20Package.png)
 
-[Paquet Util](/UMLs/Util%20Package.png)
+## <u>Plateau et ses éléments associés</u>
 
-![Paquet Utils](/UMLs/Util%20Package.png)
+![BoardAndAssociates.svg](/UMLs/BoardAndAssociates.svg)
 
-[Cell](/UMLs/Cell.png)
 
-![Cell](/UMLs/Cell.png)
 
-[Balloons](/UMLs/Balloons%20Package.png)
+<div style="page-break-after: always;"></div>
 
-![Balloons](/UMLs/Balloons%20Package.png)
 
-> [!NOTE]
-> Le package des generateurs de chemins n'est pas encore representer car il est en cours d'implementation.)
 
-*Dernière mise à jour : 30/01/26  21:15*
+## <u>Tours et ses éléments associés</u>
+
+<img src="/UMLs/TowersAndAssociates.svg" title="" alt="TowersAndAssociates.svg" width="794">
+
+
+
+<div style="page-break-after: always;"></div>
+
+## <u>Balloons</u>
+
+<img src="/UMLs/Balloons.svg" title="" alt="Balloons.svg" width="701">
+
+
+
+<div style="page-break-after: always;"></div>
+
+## <u>Util</u>
+
+<img src="/UMLs/Util.svg" title="" alt="Util.svg" width="693">
