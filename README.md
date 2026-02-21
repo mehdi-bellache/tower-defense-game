@@ -20,10 +20,9 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ### Liste des UML
 
-*Non à jour : pour voir en direct c'est ici -> [Notre UML](https://lucid.app/lucidchart/691fc627-9ab1-4d8a-9394-962e2c26e809/edit?invitationId=inv_adfeb370-4c46-4202-afb4-04b4ac389879)*
 
-**Voir le fichier [Details UMLs](/UMLs/Details_UMLs.md)**
-
+**Voir le fichier** [Details UMLs](/UMLs/Details_UMLs.pdf)
+*Le fichier est à jour pour le Livrable 3, mais pour voir en direct c'est ici -> [Notre UML](https://lucid.app/lucidchart/691fc627-9ab1-4d8a-9394-962e2c26e809/edit?view_items=CJtyf3MmPtho%2CVkSnGXb~hx95%2CeItytzTrvchP%2CYItyOP8ffj_j%2CfSgqWVdMO868%2CBnjnSNqZ-Sc_%2CNmSnQK81ku1e&page=0_0&invitationId=inv_adfeb370-4c46-4202-afb4-04b4ac389879)*
 
 ### Instructions :
 
@@ -44,8 +43,9 @@ javac -sourcepath src src/**/*.java -d classes
 ```
 ##### Executer les classes :
 
-- Pour le [Livrable 1](#executer-les-classes--1)
-- Pour le [Livrable 2](#executer-les-fichier-executable-jar-)
+- Pour le [Livrable 1](#compiler-les-sources--1)
+- Pour le [Livrable 2](#compiler-les-sources--2)
+- Pour le [Livrable 3](#compiler-les-sources--3)
 
 ##### Compilation des tests :
 
@@ -225,12 +225,12 @@ javac -sourcepath src src/**/*.java -d classes
 
 **Pour le Livrable 2a :**
 ```bash
-jar cvfe Livrable2a.jar towerdefense.livrable.Livrable2a -C classes .
+jar cvfe Livrable2a.jar towerdefense.livrables.Livrable2a -C classes .
 ```
 
 **Pour le Livrable 2b :**
 ```bash
-jar cvfe Livrable2b.jar towerdefense.livrable.Livrable2b -C classes .
+jar cvfe Livrable2b.jar towerdefense.livrables.Livrable2b -C classes .
 ```
 
 ##### Executer les fichier executable JAR :
