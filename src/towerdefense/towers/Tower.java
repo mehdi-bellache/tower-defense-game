@@ -166,16 +166,26 @@ public abstract class Tower {
         this.strategy = strategy;
     }
 
+
+    // <<< DEBUG >>> //
+
     /**
      * A String representation of this tower
      * 
      * @return a representation of this tower
      */
-    @Override
-    public String toString() {
+    public String getTextualRepresentation() {
         return "Type: " + this.getClass().getSimpleName() +
                 " / Position: " + this.getPosition() +
                 " / Strategy: " + this.getStrategy().getClass().getSimpleName();
+    }
+
+    /**
+     * Get a String representation of this tower
+     * @return a String reprensentation of this tower
+     */
+    public String toString(){
+        return "T";
     }
 
     /**

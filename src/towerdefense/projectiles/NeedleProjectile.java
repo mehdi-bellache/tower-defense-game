@@ -9,8 +9,6 @@ public class NeedleProjectile extends Projectile {
 
     /**
      * constructor for the arrowProjectile class
-     * @param damage the damage of the projectile
-     * @param tower the position of the projectile
      */
     public NeedleProjectile(){
         super(DEFAULT_DAMAGE);

@@ -10,7 +10,6 @@ public class DartProjectile extends Projectile {
 
     /**
      * constructor for the arrowProjectile class
-     * @param damage the damage of the projectile
      */
     public DartProjectile(){
         super(DEFAULT_DAMAGE);

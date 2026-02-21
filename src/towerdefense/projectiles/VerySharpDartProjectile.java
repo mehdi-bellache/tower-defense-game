@@ -7,7 +7,6 @@ public class VerySharpDartProjectile extends Projectile {
 
     /**
      * constructor for the arrowProjectile class
-     * @param damage the damage of the projectile
      */
     public VerySharpDartProjectile(){
         super(DEFAULT_DAMAGE);

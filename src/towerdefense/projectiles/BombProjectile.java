@@ -9,7 +9,6 @@ public class BombProjectile extends Projectile {
     private int damageZone;
     /**
      * constructor for the arrowProjectile class
-     * @param damage the damage of the projectile
      */
     public BombProjectile(){
         super(DEFAULT_DAMAGE);

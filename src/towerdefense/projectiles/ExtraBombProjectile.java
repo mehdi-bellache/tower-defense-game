@@ -6,7 +6,6 @@ public class ExtraBombProjectile extends Projectile {
 
     /**
      * constructor for the arrowProjectile class
-     * @param damage the damage of the projectile
      */
     public ExtraBombProjectile(){
         super(DEFAULT_DAMAGE);
