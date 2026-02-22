@@ -45,11 +45,28 @@ public abstract class EffectTower extends Tower {
     public Effect getEffect() {
         return this.EFFECT;
     }
-    
+
     /**
-     * Apply an effect to the list of given balloons
-     * @param balloons The list of balloons to which the effect should be applied
+     * Apply effect to a list of balloons
+     * @param balloons list of balloons to which the effect will be applied
      */
-    public abstract void applyEffect(List<Balloon> balloons);
+    public void applyEffect() {
+        List<Balloon> balloons = this.getTargets();
+        for (Balloon balloon : balloons) {
+            balloon.applyEffect(this.getEffect());
+        }
+    }
+
+    /**
+     * Apply damage to balloons if the tower can shoot
+     * 
+     * @see Tower#act
+     */
+    @Override
+    public void act(int currentTick) {
+        if (this.canShoot(currentTick)) {
+            this.applyEffect();
+        }
+    }
 
 }

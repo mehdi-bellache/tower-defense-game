@@ -1,11 +1,7 @@
 package towerdefense.towers.multitarget;
 
-import java.util.List;
-
-import towerdefense.balloons.Balloon;
 import towerdefense.strategy.Strategy;
-import towerdefense.util.Effect;
-import towerdefense.util.Position;
+import towerdefense.util.*;
 
 /**
  * class for FreezeTower that extends from EffectTower
@@ -24,13 +20,4 @@ public class FreezeTower extends EffectTower {
     public FreezeTower(Position position, Strategy strategy) {
         super(400, 100, 1500, position, strategy, Effect.FREEZE);
     }
-
-    @Override
-    public void applyEffect(List<Balloon> balloons) {
-        for (Balloon balloon : balloons) {
-            balloon.applyEffect(this.getEffect());
-        }
-
-    }
-
 }

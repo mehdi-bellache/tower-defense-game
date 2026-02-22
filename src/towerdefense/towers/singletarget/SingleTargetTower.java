@@ -55,6 +55,18 @@ public abstract class SingleTargetTower extends Tower {
     }
 
     /**
+     * Apply damage to balloons if the tower can shoot
+     * 
+     * @see Tower#act
+     */
+    @Override
+    public void act(int currentTick) {
+        if (this.canShoot(currentTick)) {
+            this.applyDamage();
+        }
+    }
+
+    /**
      * shoot on target
      * 
      * @param target the balloon to shoot on
