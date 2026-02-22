@@ -1,10 +1,9 @@
 package towerdefense.towers.generator;
 
-import java.util.Random;
+import java.util.*;
 
-import towerdefense.boards.*;
+import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
-import towerdefense.path.Path;
 import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
 import towerdefense.towers.multitarget.*;
@@ -16,8 +15,6 @@ import towerdefense.util.Position;
  */
 public class RandomTowerGenerator {
 
-    
-
     /**
      * Generates towers randomly for every type on the board
      */
@@ -25,258 +22,91 @@ public class RandomTowerGenerator {
     }
 
     /**
-     * A method which serves to generate 2 tower for every type on the board
+     * Create and place a certain number of towers of a certain type on the board.
      * 
-     * @param board the board to generate towers on
+     * @param board       the board on which the tower will be placed
+     * @param factory     the type of tower we will place on the board
+     * @param nbToCreate  the number of towers that will be built
+     * @param allowOnPath allow the placement of towers on the path(s)
      */
-    public void generateTowers(Board board) {
+    private void placeTowersRandomly(Board board, TowerFactory factory, int nbToCreate, boolean allowOnPath) {
+        Random rand = new Random();
+        int placed = 0;
 
-        Random random = new Random();
-        int i, columns, rows;
+        while (placed < nbToCreate) {
+            Position position = new Position(rand.nextInt(board.getRows()), rand.nextInt(board.getColumns()));
+            Cell cell = board.getCell(position);
 
-        Path path = board.getPathOfIndex(0);
+            // "Lazy operator", if we allow it, there's no need to check if the cell is a
+            // path
+            boolean canPlace = allowOnPath || !(cell.isOnPath());
 
-        if (board instanceof ClassicalBoard) {
-
-            for (i = 0; i < 2; i++) {
-                boolean placed = false;
-
-                while (!placed) {
-                    columns = random.nextInt(board.getColumns());
-                    rows = random.nextInt(board.getRows());
-
-                    Cell cell = board.getGrid()[rows][columns];
-
-                    if (!path.contains(cell)) {
-                        Tower tower = new BombTower(new Position(rows, columns), null);
-                        Strategy strategy = new BombStrategy(tower, board);
-
-                        board.addTower(tower);
-                        tower.setStrategy(strategy);
-
-                        placed = true;
-                    }
-                }
+            if (canPlace) {
+                Tower tower = factory.create(position);
+                board.addTower(tower);
+                placed++;
             }
-
-            for (i = 0; i < 2; i++) {
-                boolean placed = false;
-
-                while (!placed) {
-                    columns = random.nextInt(board.getColumns());
-                    rows = random.nextInt(board.getRows());
-
-                    Cell cell = board.getGrid()[rows][columns];
-
-                    if (!path.contains(cell)) {
-                        Tower tower = new GorrillaTower(new Position(rows, columns), null);
-                        Strategy strategy = new FirstOutStrategy(tower, board);
-
-                        board.addTower(tower);
-                        tower.setStrategy(strategy);
-
-                        placed = true;
-                    }
-                }
-            }
-            for (i = 0; i < 2; i++) {
-                boolean placed = false;
-
-                while (!placed) {
-                    columns = random.nextInt(board.getColumns());
-                    rows = random.nextInt(board.getRows());
-
-                    Cell cell = board.getGrid()[rows][columns];
-
-                    if (!path.contains(cell)) {
-                        Tower tower = new MonkeyDartTower(new Position(rows, columns), null);
-                        Strategy strategy = new FirstOutStrategy(tower, board);
-
-                        board.addTower(tower);
-                        tower.setStrategy(strategy);
-
-                        placed = true;
-                    }
-                }
-            }
-            for (i = 0; i < 2; i++) {
-                boolean placed = false;
-
-                while (!placed) {
-                    columns = random.nextInt(board.getColumns());
-                    rows = random.nextInt(board.getRows());
-
-                    Cell cell = board.getGrid()[rows][columns];
-
-                    if (!path.contains(cell)) {
-                        Tower tower = new NeedleTower(new Position(rows, columns), null);
-                        Strategy strategy = new FirstOutStrategy(tower, board);
-
-                        board.addTower(tower);
-                        tower.setStrategy(strategy);
-
-                        placed = true;
-                    }
-                }
-            }
-            for (i = 0; i < 2; i++) {
-                boolean placed = false;
-
-                while (!placed) {
-                    columns = random.nextInt(board.getColumns());
-                    rows = random.nextInt(board.getRows());
-
-                    Cell cell = board.getGrid()[rows][columns];
-
-                    if (!path.contains(cell)) {
-                        Tower tower = new SniperMonkeyTower(new Position(rows, columns), null);
-                        Strategy strategy = new FirstOutStrategy(tower, board);
-
-                        board.addTower(tower);
-                        tower.setStrategy(strategy);
-
-                        placed = true;
-                    }
-                }
-            }
-            for (i = 0; i < 2; i++) {
-                boolean placed = false;
-
-                while (!placed) {
-                    columns = random.nextInt(board.getColumns());
-                    rows = random.nextInt(board.getRows());
-
-                    Cell cell = board.getGrid()[rows][columns];
-
-                    if (!path.contains(cell)) {
-                        Tower tower = new FreezeTower(new Position(rows, columns), null);
-                        Strategy strategy = new FirstOutStrategy(tower, board);
-
-                        board.addTower(tower);
-                        tower.setStrategy(strategy);
-
-                        placed = true;
-                    }
-                }
-            }
-            for (i = 0; i < 2; i++) {
-                boolean placed = false;
-
-                while (!placed) {
-                    columns = random.nextInt(board.getColumns());
-                    rows = random.nextInt(board.getRows());
-
-                    Cell cell = board.getGrid()[rows][columns];
-
-                    if (!path.contains(cell)) {
-                        Tower tower = new SlowTower(new Position(rows, columns), null);
-                        Strategy strategy = new FirstOutStrategy(tower, board);
-
-                        board.addTower(tower);
-                        tower.setStrategy(strategy);
-
-                        placed = true;
-                    }
-                }
-            }
-
         }
+    }
 
-        else if (board instanceof RandomBoard) {
+    /**
+     * Deliverable3 objective: Generate all types of towers, twice, at random positions on the board.
+     * @param board the board on which the tower will be placed
+     * @param allowOnPath allow the placement of towers on the path(s)
+     */
+    public void towerGeneration(Board board, boolean allowOnPath) {
+        // Associate a position to a tower (p -> Tower)
+        List<TowerFactory> types = List.of(
+                // Single Target Towers
+                p -> {
+                    Tower t = new BombTower(p, null);
+                    t.setStrategy(new BombStrategy(t, board));
+                    return t;
+                },
 
-            for (i = 0; i < 2; i++) {
-                columns = random.nextInt(board.getColumns());
-                rows = random.nextInt(board.getRows());
+                p -> {
+                    Tower t = new GorrillaTower(p, null);
+                    t.setStrategy(new FirstOutStrategy(t, board));
+                    return t;
+                },
 
-                Tower tower = new BombTower(new Position(rows, columns), null);
+                p -> {
+                    Tower t = new MonkeyDartTower(p, null);
+                    t.setStrategy(new FirstOutStrategy(t, board));
+                    return t;
+                },
 
-                Strategy strategy = new BombStrategy(tower, board);
+                p -> {
+                    Tower t = new NeedleTower(p, null);
+                    t.setStrategy(new FirstOutStrategy(t, board));
+                    return t;
+                },
 
-                board.addTower(tower);
+                p -> {
+                    Tower t = new SniperMonkeyTower(p, null);
+                    t.setStrategy(new FirstOutStrategy(t, board));
+                    return t;
+                },
 
-                tower.setStrategy(strategy);
-            }
+                // Multi-Target Tower
 
-            for (i = 0; i < 2; i++) {
-                columns = random.nextInt(board.getColumns());
-                rows = random.nextInt(board.getRows());
+                p -> {
+                    Tower t = new FreezeTower(p, null);
+                    t.setStrategy(new FirstOutStrategy(t, board));
+                    return t;
+                },
 
-                Tower tower = new GorrillaTower(new Position(rows, columns), null);
+                p -> {
+                    Tower t = new SlowTower(p, null);
+                    t.setStrategy(new FirstOutStrategy(t, board));
+                    return t;
+                }
 
-                Strategy strategy = new FirstOutStrategy(tower, board);
+        );
 
-                board.addTower(tower);
-
-                tower.setStrategy(strategy);
-            }
-
-            for (i = 0; i < 2; i++) {
-                columns = random.nextInt(board.getColumns());
-                rows = random.nextInt(board.getRows());
-
-                Tower tower = new MonkeyDartTower(new Position(rows, columns), null);
-
-                Strategy strategy = new FirstOutStrategy(tower, board);
-
-                board.addTower(tower);
-
-                tower.setStrategy(strategy);
-            }
-            for (i = 0; i < 2; i++) {
-
-                columns = random.nextInt(board.getColumns());
-                rows = random.nextInt(board.getRows());
-
-                Tower tower = new NeedleTower(new Position(rows, columns), null);
-
-                Strategy strategy = new FirstOutStrategy(tower, board);
-
-                board.addTower(tower);
-
-                tower.setStrategy(strategy);
-            }
-
-            for (i = 0; i < 2; i++) {
-                columns = random.nextInt(board.getColumns());
-                rows = random.nextInt(board.getRows());
-
-                Tower tower = new SniperMonkeyTower(new Position(rows, columns), null);
-
-                Strategy strategy = new FirstOutStrategy(tower, board);
-
-                board.addTower(tower);
-
-                tower.setStrategy(strategy);
-            }
-
-            for (i = 0; i < 2; i++) {
-                columns = random.nextInt(board.getColumns());
-                rows = random.nextInt(board.getRows());
-
-                Tower tower = new FreezeTower(new Position(rows, columns), null);
-
-                Strategy strategy = new FirstOutStrategy(tower, board);
-
-                board.addTower(tower);
-
-                tower.setStrategy(strategy);
-            }
-
-            for (i = 0; i < 2; i++) {
-                columns = random.nextInt(board.getColumns());
-                rows = random.nextInt(board.getRows());
-
-                Tower tower = new SlowTower(new Position(rows, columns), null);
-
-                Strategy strategy = new FirstOutStrategy(tower, board);
-
-                board.addTower(tower);
-
-                tower.setStrategy(strategy);
-            }
-
+        for (TowerFactory type : types) {
+            placeTowersRandomly(board, type, 2, allowOnPath);
         }
-
     }
 
 }
