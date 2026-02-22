@@ -6,8 +6,6 @@ import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.towers.Tower;
-import towerdefense.towers.multitarget.EffectTower;
-import towerdefense.towers.singletarget.SingleTargetTower;
 
 /**
  * Representate the Bloon Tower Defense Game
@@ -85,7 +83,7 @@ public class BloonTowerDefenseGame {
                 /* Towers shooting on balloons */
             }
 
-            playerTakeDamages(100); /* To be consistent with deliverable 2 (will be modified later) */
+            playerTakeDamages(100); /* To be consistent with deliverable 2 and 3 (will be modified later) */
 
             /*
              * If a the end there is still balloon alive remove life and reset
@@ -114,13 +112,7 @@ public class BloonTowerDefenseGame {
      */
     public void tick() {
         for (Tower t : towers) {
-            if (t.canShoot(this.currentTick)) {
-                if (t instanceof SingleTargetTower) {
-                    ((SingleTargetTower) t).applyDamage();
-                } else if (t instanceof EffectTower) {
-                    ((EffectTower) t).applyEffect(t.getTargets());
-                }
-            }
+            t.act(this.currentTick);
         }
         for (Balloon balloon : board.getActiveBalloons()) {
             balloon.update();
