@@ -27,10 +27,11 @@ public abstract class Tower {
     /**
      * Create a new tower
      * 
-     * @param cost
-     * @param range
-     * @param cadence
-     * @param position
+     * @param cost the cost the player will have to spend to place this tower
+     * @param range the tower's attack range
+     * @param cadence the tower's rate of fire
+     * @param position the current position of the tower
+     * @param strategy the strategy used by the tower
      */
     public Tower(int cost, int range, int cadence, Position position, Strategy strategy) {
         this.cadence = cadence;

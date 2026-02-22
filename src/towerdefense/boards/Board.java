@@ -1,6 +1,5 @@
 package towerdefense.boards;
 
-
 import java.util.*;
 
 import towerdefense.balloons.Balloon;
@@ -8,7 +7,6 @@ import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.towers.Tower;
 import towerdefense.util.*;
-
 
 /**
  * Representate a board for the Bloons Tower Defense Game
@@ -24,12 +22,11 @@ public abstract class Board {
     /* List of all active balloons on the board */
     private List<Balloon> activeBalloonsList;
 
-
     /** Represent the number of paths */
-    private int nbPath ;
+    private int nbPath;
 
     /** The list of paths generated on the board */
-    private HashMap<Integer, Path> pathsList ;
+    private HashMap<Integer, Path> pathsList;
 
     /** Attribut for the Path */
     protected Path path;
@@ -39,54 +36,57 @@ public abstract class Board {
 
     /**
      * Construct a board with the desired number of rows and columns
-     * @param rows desired number of rows
+     * 
+     * @param rows    desired number of rows
      * @param columns desired number of columns
-     * @param nbPath desired number of paths
+     * @param nbPath  desired number of paths
      */
-    public Board(int rows, int columns, int nbPath){
+    public Board(int rows, int columns, int nbPath) {
         this.rows = rows;
         this.columns = columns;
         this.activeBalloonsList = new ArrayList<>();
-        this.nbPath = nbPath ;
-        this.pathsList = new HashMap<>() ;
+        this.nbPath = nbPath;
+        this.pathsList = new HashMap<>();
         this.activeTowersList = new ArrayList<>();
         this.grid = new Cell[rows][columns];
         this.generateGrid();
     }
 
-
     // ### GETTERS ###
 
     /**
      * Get the number of rows in this
+     * 
      * @return the number of rows in this
      */
-    public int getRows(){
+    public int getRows() {
         return this.rows;
     }
 
     /**
      * Get the number of columns in this
+     * 
      * @return the number of columns in this
      */
-    public int getColumns(){
+    public int getColumns() {
         return this.columns;
     }
-    
+
     /**
      * Get the full grid of this
+     * 
      * @return the full grid of this
      */
-    public Cell[][] getGrid(){
+    public Cell[][] getGrid() {
         return this.grid;
     }
 
     /**
-    *  
-    * Get the list of all active balloons
-    * @return the list of all active balloons
+     * Get the list of all active balloons
+     * 
+     * @return the list of all active balloons
      */
-    public List<Balloon> getActiveBalloons(){
+    public List<Balloon> getActiveBalloons() {
         return this.activeBalloonsList;
     }
 
@@ -95,27 +95,26 @@ public abstract class Board {
      * 
      * @return the list of all active towers
      */
-    public List<Tower> getActiveTowers(){
+    public List<Tower> getActiveTowers() {
         return this.activeTowersList;
     }
-
 
     /**
      * return nbPath the number of path of the board
      * 
      * @return nbPath the number of path of the board
      */
-    public int getNbPath(){
+    public int getNbPath() {
         return this.nbPath;
     }
 
     /**
-     * return A path by providing the index of the path 
+     * return A path by providing the index of the path
      * 
      * @param index the key of the path list
-     * @return the list of cells that represent a path 
+     * @return the list of cells that represent a path
      */
-    public Path getPathOfIndex(int index){
+    public Path getPathOfIndex(int index) {
         return this.pathsList.get(index);
     }
 
@@ -124,91 +123,95 @@ public abstract class Board {
      * 
      * @return the number of cells marked as a path in the board
      */
-    public int getNumberOfPathsCells(){
-        int size = 0 ;
-        for(Path path: this.pathsList.values()){
+    public int getNumberOfPathsCells() {
+        int size = 0;
+        for (Path path : this.pathsList.values()) {
             size += path.size();
         }
-        return size ; 
+        return size;
     }
 
     /**
      * return the cell on the board if present
-     * @param position of the cell 
+     * 
+     * @param position of the cell
      * @return a cell on the board
      */
-    public Cell getCell(Position position){
+    public Cell getCell(Position position) {
         return this.grid[position.getX()][position.getY()];
     }
-
 
     // ### SETTERS ###
 
     /**
-     * add A balloon to the liste of active balloons 
+     * add a balloon to the list of active balloons
      * 
-     * @param balloon the balloon to be added  
+     * @param balloon the balloon to be added
      */
-    public void addBalloon(Balloon balloon){
-        this.activeBalloonsList.add(balloon) ;
+    public void addBalloon(Balloon balloon) {
+        this.activeBalloonsList.add(balloon);
     }
+
     /**
-     * add A tower to the liste of active towers
-     * @param tower
-     */
-     public  void addTower(Tower tower){
-        this.activeTowersList.add(tower);
-     }
-    /**
+     * Add the selected tower to the list of active towers
      * 
-     * @param index
-     * @param path
+     * @param tower the tower to be added
      */
-    public void setPath(int index, Path path){
+    public void addTower(Tower tower) {
+        this.activeTowersList.add(tower);
+    }
+
+    /**
+     * Set the desired path to a certain index
+     * 
+     * @param index the index where the path will be placed
+     * @param path  the desired path
+     */
+    public void setPath(int index, Path path) {
         this.pathsList.put(index, path);
     }
 
     // ### TOOLS ###
-
 
     /**
      * remove a balloon from the liste of active balloons
      * 
      * @param balloon the balloon to be removed
      */
-    public void removeBalloon(Balloon balloon){
-        this.activeBalloonsList.remove(balloon) ;
+    public void removeBalloon(Balloon balloon) {
+        this.activeBalloonsList.remove(balloon);
     }
 
-
     /**
-     * tells us if we are withing the board limits
+     * Indicates whether the given position is within the limits of the board
+     * 
      * @param x the x value
      * @param y the y value
      * @return true if (x,y) is within the board
      */
-    public boolean inBounds(int x, int y){
+    public boolean inBounds(int x, int y) {
         return x >= 0 && x < this.getRows() && y >= 0 && y < this.getColumns();
-    }    
-    
-   
+    }
+
     /**
-     * Make sure we're not on the board's edge
+     * Indicates whether the given cell is on the edges of the board
+     * 
      * @param cell the cell to check
      * @return true if the cell is on the border , false otherwise.
      */
-    public boolean  isOnBorder(Cell cell){
+    public boolean isOnBorder(Cell cell) {
         int x = cell.getPosition().getX();
         int y = cell.getPosition().getY();
-        return x == 0 || x ==this.getRows() - 1 ||
-                y==0 || y== this.getColumns()-1;
+        return x == 0 || x == this.getRows() - 1 ||
+                y == 0 || y == this.getColumns() - 1;
     }
 
     /**
      * return the possible neighbours of a cell within a certain range
      * using the cardinal directions (UP, DOWN, LEFT, RIGHT).
+     * 
      * @param currentCell the cell we are starting from
-     * @param range the distance to look for cells
+     * @param range       the distance to look for cells
      * @return the list of cells found in those directions within range
      */
     public List<Cell> getAdjacentCells(Cell currentCell, int range) {
@@ -227,7 +230,6 @@ public abstract class Board {
         return neighbours;
     }
 
-
     // ### PATH GENERATION ### //
 
     /**
@@ -240,115 +242,113 @@ public abstract class Board {
     /**
      * Initialize the board
      */
-    public void generateGrid(){
+    public void generateGrid() {
         for (int i = 0; i < this.getRows(); i++) {
-            for(int j= 0; j< this.getColumns(); j++){
-                this.getGrid() [i][j] = new Cell(new Position(i,j));
+            for (int j = 0; j < this.getColumns(); j++) {
+                this.getGrid()[i][j] = new Cell(new Position(i, j));
             }
         }
     }
-
-
-
-
 
     // ### OTHER ###
 
     /**
      * Display a graphical representation of the board
      */
-    public void display(){
+    public void display() {
         String dataOfALine = "";
         String displayLettersAbove = "";
-        for(int k = 0; k < this.grid[0].length; k ++){
+        for (int k = 0; k < this.grid[0].length; k++) {
             displayLettersAbove += "    " + (char) (65 + k);
         }
         System.out.println(displayLettersAbove);
-        for(int i = 0; i < this.grid.length; i++){
+        for (int i = 0; i < this.grid.length; i++) {
             // Separator
             System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
 
             // Display Towers
-            for(int j = 0; j < this.grid[i].length; j++){
+            for (int j = 0; j < this.grid[i].length; j++) {
                 Position pos = new Position(i, j);
-            Tower towerAtPos = null;
-            for(Tower t : this.activeTowersList) {
-                if(t.getPosition().equals(pos)) towerAtPos = t;
-            }
+                Tower towerAtPos = null;
+                for (Tower t : this.activeTowersList) {
+                    if (t.getPosition().equals(pos))
+                        towerAtPos = t;
+                }
 
-            if (towerAtPos != null) {
-                dataOfALine += ("| " + towerAtPos.toString() + " |");
-            } else {
-                dataOfALine += ("| " + this.grid[i][j] + " |");
-            }
+                if (towerAtPos != null) {
+                    dataOfALine += ("| " + towerAtPos.toString() + " |");
+                } else {
+                    dataOfALine += ("| " + this.grid[i][j] + " |");
+                }
             }
             System.out.println((i + 1) + " " + dataOfALine);
-            dataOfALine = "";  
+            dataOfALine = "";
         }
-        System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));        
+        System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
     }
 
-
-
     /**
-     *  [DEBUG PURPOSE]
-     *  return A Textual representation of the board
+     * [DEBUG PURPOSE]
+     * return A Textual representation of the board
      * 
-     * @return A Textual representation of the board 
+     * @return A Textual representation of the board
      * 
-    */
-    public String getTextualRepresentation(){
+     */
+    public String getTextualRepresentation() {
 
-        String description =  "A Board of "+this.rows+" rows and "+this.columns+" columns, contains "+this.getNumberOfPathsCells()+" cell path, the coordinate of the cells path are : \n" ;
+        String description = "A Board of " + this.rows + " rows and " + this.columns + " columns, contains "
+                + this.getNumberOfPathsCells() + " cell path, the coordinate of the cells path are : \n";
 
-        for(Path path: this.pathsList.values()){
-            for(Cell c : path.getCells()){
-                description = description + "(x="+c.getPosition().getX()+", y="+c.getPosition().getY()+")\t";
+        for (Path path : this.pathsList.values()) {
+            for (Cell c : path.getCells()) {
+                description = description + "(x=" + c.getPosition().getX() + ", y=" + c.getPosition().getY() + ")\t";
 
             }
         }
-    
-        return description ;
+
+        return description;
     }
 
     /**
      * [DEBUG PURPOSE]
      * Get text information about balloons still alive and their position
+     * 
      * @return text information about balloons still alive and their position
      */
-    public String getBalloonsStillAlive(){
-        if (!(this.activeBalloonsList.isEmpty())){
+    public String getBalloonsStillAlive() {
+        if (!(this.activeBalloonsList.isEmpty())) {
             String tab_rep = "[";
             String data = "";
             Balloon lastBalloon = this.activeBalloonsList.get(this.activeBalloonsList.size() - 1);
-            for(Balloon balloon: this.activeBalloonsList){
-                if (balloon.equals(lastBalloon)){
+            for (Balloon balloon : this.activeBalloonsList) {
+                if (balloon.equals(lastBalloon)) {
                     tab_rep += balloon.getStatus();
-                }
-                else{
+                } else {
                     tab_rep += balloon.getStatus() + "|";
                 }
                 data += balloon.toString() + "\n";
             }
             return "Status : \n" + tab_rep + "]\n Data : \n" + data;
-        } 
+        }
         return "No Balloons active !";
-        
-    } 
+
+    }
+
     /**
      * Get text information about towers on the board
+     * 
      * @return text information about towers
      */
     public String getTowersInformation() {
         if (this.activeTowersList.isEmpty()) {
             return "No Towers active!";
         }
-        
+
         String data = "--- Towers Info ---\n";
         for (Tower tower : this.activeTowersList) {
             data += tower.getTextualRepresentation() + "\n";
         }
         return data;
     }
-    
+
 }

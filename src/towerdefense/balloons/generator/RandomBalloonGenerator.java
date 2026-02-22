@@ -2,10 +2,7 @@ package towerdefense.balloons.generator;
 
 import java.util.Random;
 
-import towerdefense.balloons.Balloon;
-import towerdefense.balloons.CumulusBalloon;
-import towerdefense.balloons.StratusBalloon;
-import towerdefense.balloons.ZephyrBalloon;
+import towerdefense.balloons.*;
 import towerdefense.boards.Board;
 
 /**
@@ -13,11 +10,25 @@ import towerdefense.boards.Board;
  */
 public class RandomBalloonGenerator implements BalloonGenerator {
 
-    private Random random ;
+    /**
+     * Generates balloons randomly of the following types:
+     * - ZephyrBalloon
+     * - StratusBalloon
+     * - CumulusBalloon
+     */
+    public RandomBalloonGenerator() {
+    }
 
+    /**
+     * Randomly generate a number of balloons and place them on the path(s) of the
+     * selected board.
+     * 
+     * @param nbBalloon number of balloons that will be generated
+     * @param board     the selected board where the balloons will be placed
+     */
     @Override
     public void generateBalloons(int nbBalloon, Board board) {
-        random = new Random();
+        Random random = new Random();
         int nbPath = board.getNbPath();
         for (int i = 0; i < nbBalloon; i++) {
             int pathIndex = random.nextInt(nbPath);
@@ -34,5 +45,3 @@ public class RandomBalloonGenerator implements BalloonGenerator {
         }
     }
 }
-
-

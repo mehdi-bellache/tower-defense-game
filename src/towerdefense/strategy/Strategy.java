@@ -16,5 +16,9 @@ public interface Strategy {
      */
     List<Balloon> selectTarget();
 
+    /**
+     * Get the balloon that's closest to the exit of its path
+     * @return the balloon that's closest to the exit of its path
+     */
     Balloon getFurtherBalloon();
 }

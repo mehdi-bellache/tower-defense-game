@@ -13,7 +13,7 @@ import towerdefense.util.Effect;
  * A balloon follows a predefined trajectory and moves according to its speed
  * at each game tick.
  */
-public abstract class Balloon{
+public abstract class Balloon {
     /** The trajectory followed by the balloon */
     protected Path trajectory;
 
@@ -43,15 +43,15 @@ public abstract class Balloon{
      *
      * @param trajectory the path the balloon must follow
      */
-    public  Balloon(Path trajectory){
-        if (trajectory == null){
+    public Balloon(Path trajectory) {
+        if (trajectory == null) {
             throw new IllegalArgumentException("A balloon needs a trajectory");
         }
         this.trajectory = trajectory;
-        this.currentIndex= 0;
-        this.currentWaitingTime=0;
-        this.speed= this.getDefaultSpeed();
-        this.life = this.getDefaultLife();   
+        this.currentIndex = 0;
+        this.currentWaitingTime = 0;
+        this.speed = this.getDefaultSpeed();
+        this.life = this.getDefaultLife();
     }
 
     /* << GETTERS & SETTERS >> */
@@ -67,14 +67,16 @@ public abstract class Balloon{
 
     /**
      * gets the effect being applied on the ballon
-     * @return effect 
+     * 
+     * @return effect
      */
-    public Effect getEffect(){
+    public Effect getEffect() {
         return this.effect;
     }
 
     /**
      * return the current index in the trajectory
+     * 
      * @return the current index
      */
     public int getCurrentIndex() {
@@ -104,7 +106,7 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    public double getLife(){
+    public double getLife() {
         return this.life;
     }
 
@@ -113,7 +115,7 @@ public abstract class Balloon{
      *
      * @return the speed in cells per tick
      */
-    public  double getSpeed(){
+    public double getSpeed() {
         return this.speed;
     }
 
@@ -131,69 +133,67 @@ public abstract class Balloon{
      */
     public abstract double getDefaultSpeed();
 
-
-    /* << SETTERS >>  */
+    /* << SETTERS >> */
 
     /**
      * change the life of Balloon object
      * 
-     * @param life the new life of balloon 
+     * @param life the new life of balloon
      */
-    public void setLife(double life){
-        this.life = life ;
+    public void setLife(double life) {
+        this.life = life;
     }
 
-
-    /* << TOOLS >>  */
+    /* << TOOLS >> */
 
     /**
      * applies the effect on the ballons
+     * 
      * @param effect the effect we want to apply
      */
-    public void applyEffect(Effect effect){
+    public void applyEffect(Effect effect) {
         this.effect = effect;
         this.effectDuration = effect.getDuration();
     }
 
-
-
     /* << EXPLOITATION >> */
-    
+
     /**
-     * method that updates the cell for ballons, so it move the ballons from one cell to another
+     * method that updates the cell for ballons, so it move the ballons from one
+     * cell to another
      */
-    public  void update(){
-        if (this.isDead() || this.isFinishedPath()) return;
+    public void update() {
+        if (this.isDead() || this.isFinishedPath())
+            return;
 
         /* Managing effects */
         handleEffects();
 
-        
         double distanceToCover = 0;
 
         if (this.effect == Effect.FREEZE) {
-            distanceToCover = 0; 
+            distanceToCover = 0;
         } else if (this.effect == Effect.SLOWED) { // Can we avoid if.. if .. here (TO DO)
-            distanceToCover = this.getSpeed() * this.effect.getSpeedEffect() ; 
+            distanceToCover = this.getSpeed() * this.effect.getSpeedEffect();
         } else {
-            distanceToCover = this.getSpeed(); 
+            distanceToCover = this.getSpeed();
         }
 
         /* Waiting time */
         this.currentWaitingTime += distanceToCover;
 
-        while (this.currentWaitingTime >= WAITINGTIME){
+        while (this.currentWaitingTime >= WAITINGTIME) {
             this.currentIndex++;
             this.currentWaitingTime -= 1.0;
-            
-            if(this.isFinishedPath()){
+
+            if (this.isFinishedPath()) {
                 this.currentWaitingTime = 0;
             }
         }
     }
 
-    private void handleEffects(){
-        if(this.effectDuration > 0){
+    private void handleEffects() {
+        if (this.effectDuration > 0) {
             this.effectDuration--;
         } else {
             this.effect = Effect.NONE;
@@ -202,9 +202,10 @@ public abstract class Balloon{
 
     /**
      * Remove hit points from the balloon
+     * 
      * @param points the number of life points to be removed
      */
-    public void shoot(double points){
+    public void shoot(double points) {
         this.life -= points;
     }
 

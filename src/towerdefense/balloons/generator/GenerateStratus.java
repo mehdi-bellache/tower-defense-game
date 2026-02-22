@@ -1,24 +1,27 @@
-package towerdefense.balloons.generator ; 
+package towerdefense.balloons.generator;
 
-import towerdefense.boards.* ; 
-import towerdefense.balloons.* ; 
-
-
+import towerdefense.boards.*;
+import towerdefense.balloons.*;
 
 /**
- *  A class for GenerateStratus that implements BalloonGenerator
- *  
+ * A class for GenerateStratus that implements BalloonGenerator
+ * 
  * @see BalloonGenerator
  */
-public class GenerateStratus implements BalloonGenerator{
-
+public class GenerateStratus implements BalloonGenerator {
 
     /**
-   *  A methode that serve to generate balloons on a given board
-   * 
-   * @param nbBalloon the number of balloons to generate on the board
-   * @param board the board where to generate the balloons on 
-   */
+     * Generate Stratus-style balloons
+     */
+    public GenerateStratus() {
+    }
+
+    /**
+     * A method that serve to generate balloons on a given board
+     * 
+     * @param nbBalloon the number of balloons to generate on the board
+     * @param board     the board where to generate the balloons on
+     */
     @Override
     public void generateBalloons(int nbBalloon, Board board) {
 
@@ -29,6 +32,5 @@ public class GenerateStratus implements BalloonGenerator{
             board.addBalloon(new CumulusBalloon(board.getPathOfIndex(pathIndex)));
         }
     }
-
 
 }

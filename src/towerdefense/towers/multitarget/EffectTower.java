@@ -45,7 +45,11 @@ public abstract class EffectTower extends Tower {
     public Effect getEffect() {
         return this.EFFECT;
     }
-
+    
+    /**
+     * Apply an effect to the list of given balloons
+     * @param balloons The list of balloons to which the effect should be applied
+     */
     public abstract void applyEffect(List<Balloon> balloons);
 
 }

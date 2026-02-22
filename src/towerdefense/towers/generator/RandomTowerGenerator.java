@@ -11,8 +11,18 @@ import towerdefense.towers.multitarget.*;
 import towerdefense.towers.singletarget.*;
 import towerdefense.util.Position;
 
-/** A class for RandomTowerGenerator */
+/**
+ * Generates Towers of random types
+ */
 public class RandomTowerGenerator {
+
+    
+
+    /**
+     * Generates towers randomly for every type on the board
+     */
+    public RandomTowerGenerator() {
+    }
 
     /**
      * A method which serves to generate 2 tower for every type on the board
