@@ -1,14 +1,23 @@
 package towerdefense.balloons.generator;
 
-import java.util.Random;
+import java.util.*;
+import java.util.function.Function;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.Board;
+import towerdefense.path.Path;
 
 /**
  * Generates balloons of random types and places them on random paths.
  */
 public class RandomBalloonGenerator implements BalloonGenerator {
+
+    private final List<Function<Path,Balloon>> factories = List.of(
+        CumulusBalloon::new,
+        ZephyrBalloon::new,
+        StratusBalloon::new
+        // Add here new types of Balloons ("recipes")
+    );
 
     /**
      * Generates balloons randomly of the following types:
@@ -29,19 +38,16 @@ public class RandomBalloonGenerator implements BalloonGenerator {
     @Override
     public void generateBalloons(int nbBalloon, Board board) {
         Random random = new Random();
-        int nbPath = board.getNbPath();
-        for (int i = 0; i < nbBalloon; i++) {
-            int pathIndex = random.nextInt(nbPath);
-            int type = random.nextInt(3);
-            Balloon balloon;
-            if (type == 0) {
-                balloon = new CumulusBalloon(board.getPathOfIndex(pathIndex));
-            } else if (type == 1) {
-                balloon = new ZephyrBalloon(board.getPathOfIndex(pathIndex));
-            } else {
-                balloon = new StratusBalloon(board.getPathOfIndex(pathIndex));
-            }
-            board.getActiveBalloons().add(balloon);
+        for (int i = 0; i < nbBalloon; i++){
+            // Select a random path from those on the board.
+            Path randomPath = board.getPathOfIndex(random.nextInt(board.getNbPath()));
+            // Select a random "receipe" from those in the list
+            Function<Path,Balloon> randomFactory = factories.get(random.nextInt(factories.size()));
+            // Create the balloon <=> Balloon b =  new ....Balloon(randomPath)
+            Balloon b = randomFactory.apply(randomPath);
+            board.getActiveBalloons().add(b);
         }
     }
 }
+
+
