@@ -47,7 +47,7 @@ public abstract class SingleTargetTower extends Tower {
     /**
      * applies the damage on the target
      */
-    public void applyDamage() {
+    protected void applyDamage() {
         List<Balloon> balloons = this.getTargets();
         for (Balloon balloon : balloons) {
             balloon.shoot(this.projectile.getDamage());

@@ -49,7 +49,7 @@ public abstract class EffectTower extends Tower {
     /**
      * Apply effect to a list of balloons
      */
-    public void applyEffect() {
+    protected void applyEffect() {
         List<Balloon> balloons = this.getTargets();
         for (Balloon balloon : balloons) {
             balloon.applyEffect(this.getEffect());
