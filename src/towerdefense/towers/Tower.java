@@ -168,9 +168,10 @@ public abstract class Tower {
     }
 
     /**
-     * Makes the tower act, fires an arrow, a bomb, triggers an effect, etc
+     * Makes the tower act, fires an arrow, a bomb, triggers an effect, depending on whether it can shoot or not
+     * @param currentTick current tick of the game to calculate if the shoot is possible or not
      */
-    public abstract void act(int tick);
+    public abstract void act(int currentTick);
 
 
     // <<< DEBUG >>> //

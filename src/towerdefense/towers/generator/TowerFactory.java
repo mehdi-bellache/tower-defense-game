@@ -4,7 +4,7 @@ import towerdefense.towers.Tower;
 import towerdefense.util.Position;
 
 /**
- * Encapsulates the tower factory in a type (instead of using Function<Position,Tower>)
+ * Encapsulates the tower factory in a type (instead of using Function directly)
  */
 public interface TowerFactory {
     
