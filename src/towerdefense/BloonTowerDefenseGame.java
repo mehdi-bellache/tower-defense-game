@@ -95,14 +95,7 @@ public class BloonTowerDefenseGame {
 
     }
 
-    /**
-     * Adding the selected tower to the list of towers
-     * 
-     * @param tower the selected tower
-     */
-    public void addTower(Tower tower) {
-        this.towers.add(tower);
-    }
+   
 
     /**
      * Advances the game by one tick.
@@ -169,6 +162,7 @@ public class BloonTowerDefenseGame {
     private String allInformationsDebug() {
         String debugResult = "---------- DEBUG ----------";
         debugResult += "\n Round : " + this.currentRound + " Tick : " + this.currentTick;
+        debugResult += "\n" + board.getTowersInformation();
         debugResult += "\n" + board.getBalloonsStillAlive();
 
         debugResult += "---------- END DEBUG ----------";

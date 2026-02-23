@@ -328,7 +328,7 @@ public abstract class Board {
                 }
                 data += balloon.toString() + "\n";
             }
-            return "Status : \n" + tab_rep + "]\n Data : \n" + data;
+            return "\n\n--- Balloons Info ---\n Status : \n" + tab_rep + "]\n Data : \n" + data;
         }
         return "No Balloons active !";
 
@@ -344,7 +344,7 @@ public abstract class Board {
             return "No Towers active!";
         }
 
-        String data = "--- Towers Info ---\n";
+        String data = "\n\n--- Towers Info ---\n";
         for (Tower tower : this.activeTowersList) {
             data += tower.getTextualRepresentation() + "\n";
         }

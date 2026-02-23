@@ -216,7 +216,7 @@ public abstract class Balloon {
      * @return a representation of this balloon
      */
     public String toString() {
-        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
+        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife() + " / Current Effect : " + this.getEffect() ; 
     }
 
 
