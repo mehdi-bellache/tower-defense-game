@@ -2,6 +2,7 @@ package towerdefense.towers.singletarget;
 
 import towerdefense.projectiles.SharpDartProjectile;
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.Tower;
 import towerdefense.util.Position;
 
 /**
@@ -20,6 +21,14 @@ public class GorrillaTower extends SingleTargetTower {
      */
     public GorrillaTower(Position position, Strategy strategy) {
         super(1200, 200, 300, position, strategy, new SharpDartProjectile());
+    }
+
+     /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "🦍";
     }
 
 }

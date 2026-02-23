@@ -201,13 +201,7 @@ public abstract class Tower {
      * @return the symbol representing the tower
      */
     public String getSymbol() {
-        if (this instanceof towerdefense.towers.multitarget.SlowTower) {
-            return " ❄️ ";
-        }
-        if (this instanceof towerdefense.towers.singletarget.MonkeyDartTower) {
-            return " 🐒 ";
-        }
-        return " 🗼 ";
+        return "🗼 ";
     }
 
 }

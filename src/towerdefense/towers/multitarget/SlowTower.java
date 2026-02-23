@@ -1,6 +1,7 @@
 package towerdefense.towers.multitarget;
 
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.Tower;
 import towerdefense.util.*;
 
 /**
@@ -18,5 +19,13 @@ public class SlowTower extends EffectTower {
      */
     public SlowTower(Position position, Strategy strategy) {
         super(500, 100, 1500, position, strategy, Effect.SLOWED);
+    }
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "🐌";
     }
 }

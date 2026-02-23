@@ -2,6 +2,7 @@ package towerdefense.towers.singletarget;
 
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.Tower;
 import towerdefense.util.Position;
 
 /**
@@ -19,6 +20,14 @@ public class BombTower extends SingleTargetTower {
      */
     public BombTower(Position position, Strategy strategy) {
         super(600, 150, 1800, position, strategy, new BombProjectile());
+    }
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "💣";
     }
 
 }

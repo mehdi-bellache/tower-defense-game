@@ -21,4 +21,12 @@ public class SniperMonkeyTower extends SingleTargetTower {
         super(500, -1, 2000, position, strategy, new VerySharpDartProjectile());
     }
 
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "🎯";
+    }
+
 }

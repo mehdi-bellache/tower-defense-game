@@ -1,7 +1,5 @@
 package towerdefense;
 
-import java.util.*;
-
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
@@ -23,8 +21,7 @@ public class BloonTowerDefenseGame {
     private int playerLife;
     /** TEMPORARY: Number of balloons required (Deliverable2) */
     private int balloonNumber;
-    /** */
-    private List<Tower> towers = new ArrayList<>();
+    
 
     /**
      * Initialize the Bloon Tower Defense game
@@ -40,7 +37,7 @@ public class BloonTowerDefenseGame {
         this.currentRound = 0;
         this.currentTick = 0;
         this.playerLife = 100; /* Temporary default value */
-        this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 */
+        this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
     }
 
     /**
@@ -73,6 +70,7 @@ public class BloonTowerDefenseGame {
             /* Balloons travels the path */
             while (!(board.getActiveBalloons().isEmpty())) {
 
+                /* Balloons moving and towers shooting on balloons */
                 tick();
                 /* Debug ? */
                 if (this.debug) {
@@ -80,7 +78,7 @@ public class BloonTowerDefenseGame {
                 }
                 board.display();
                 this.clearUnusedBalloons();
-                /* Towers shooting on balloons */
+                
             }
 
             playerTakeDamages(100); /* To be consistent with deliverable 2 and 3 (will be modified later) */
@@ -100,15 +98,14 @@ public class BloonTowerDefenseGame {
     /**
      * Advances the game by one tick.
      * - Moves all balloons
-     * - Removes dead balloons
-     * - Removes balloons that reached the end of their path
+     * - Triggers the action of the towers
      */
     public void tick() {
-        for (Tower t : towers) {
-            t.act(this.currentTick);
-        }
         for (Balloon balloon : board.getActiveBalloons()) {
             balloon.update();
+        }
+        for (Tower t : board.getActiveTowers()) {
+            t.act(this.currentTick);
         }
 
         this.currentTick += 1;

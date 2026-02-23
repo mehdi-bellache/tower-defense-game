@@ -288,6 +288,42 @@ public abstract class Board {
     }
 
     /**
+    * Display a graphical representation of the board using emoji
+    */
+    public void visualDisplay() {
+    String dataOfALine = "";
+    String displayLettersAbove = "";
+    for (int k = 0; k < this.grid[0].length; k++) {
+    displayLettersAbove += " " + (char) (65 + k);
+    }
+    System.out.println(displayLettersAbove);
+    for (int i = 0; i < this.grid.length; i++) {
+    // Separator
+    System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
+
+    // Display Towers
+    for (int j = 0; j < this.grid[i].length; j++) {
+    Position pos = new Position(i, j);
+    Tower towerAtPos = null;
+    for (Tower t : this.activeTowersList) {
+    if (t.getPosition().equals(pos))
+    towerAtPos = t;
+    }
+
+    if (towerAtPos != null) {
+    dataOfALine += ("| " + towerAtPos.getSymbol() + " |");
+    } else {
+    dataOfALine += ("| " + this.grid[i][j] + " |");
+    }
+    }
+    System.out.println((i + 1) + " " + dataOfALine);
+    dataOfALine = "";
+    }
+    System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
+    }
+
+
+    /**
      * [DEBUG PURPOSE]
      * return A Textual representation of the board
      * 

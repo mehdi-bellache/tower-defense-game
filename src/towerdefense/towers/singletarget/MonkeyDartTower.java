@@ -2,6 +2,7 @@ package towerdefense.towers.singletarget;
 
 import towerdefense.projectiles.DartProjectile;
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.Tower;
 import towerdefense.util.Position;
 
 /**
@@ -20,6 +21,14 @@ public class MonkeyDartTower extends SingleTargetTower {
      */
     public MonkeyDartTower(Position position, Strategy strategy) {
         super(200, 100, 1000, position, strategy, new DartProjectile());
+    }
+
+     /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "🐒";
     }
 
 }

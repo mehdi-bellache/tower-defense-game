@@ -1,6 +1,7 @@
 package towerdefense.towers.multitarget;
 
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.Tower;
 import towerdefense.util.*;
 
 /**
@@ -20,4 +21,13 @@ public class FreezeTower extends EffectTower {
     public FreezeTower(Position position, Strategy strategy) {
         super(400, 100, 1500, position, strategy, Effect.FREEZE);
     }
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "🧊";
+    }
+
 }
