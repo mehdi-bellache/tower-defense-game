@@ -211,12 +211,22 @@ public abstract class Balloon {
 
     /* <<< OTHERS >>> */
 
+
+    /**
+     * A textual representation of this balloon
+     * @return a textual representation of this balloon
+     */
+    public String getTextualRepresentation(){
+        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife() + " / Current Effect : " + this.getEffect() ; 
+    }
+
+
     /**
      * A String representation of this balloon
      * @return a representation of this balloon
      */
     public String toString() {
-        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife() + " / Current Effect : " + this.getEffect() ; 
+        return "B";
     }
 
 

@@ -266,21 +266,39 @@ public abstract class Board {
             // Separator
             System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
 
-            // Display Towers
+            // Display Ballons and Towers
             for (int j = 0; j < this.grid[i].length; j++) {
                 Position pos = new Position(i, j);
-                Tower towerAtPos = null;
-                for (Tower t : this.activeTowersList) {
-                    if (t.getPosition().equals(pos))
-                        towerAtPos = t;
+                Object content = null;
+
+
+
+                for (Balloon b : this.activeBalloonsList) {
+                    if (b.getCurrentCell().getPosition().equals(pos)){
+                        content = b;
+                    }
+                }
+                if (content == null){
+                    for (Tower t : this.activeTowersList) {
+                        if (t.getPosition().equals(pos)){
+                            content = t;
+                        }
+                    }    
                 }
 
-                if (towerAtPos != null) {
-                    dataOfALine += ("| " + towerAtPos.toString() + " |");
+
+                // Adding the content of the cell to the line
+                if (content != null) {
+                    dataOfALine += ("| " + content.toString() + " |");
                 } else {
                     dataOfALine += ("| " + this.grid[i][j] + " |");
                 }
+
+                // This code can be improve to get a better asymptotic complexity using HashMap (Not the priority)
             }
+
+            
+
             System.out.println((i + 1) + " " + dataOfALine);
             dataOfALine = "";
         }
@@ -288,38 +306,51 @@ public abstract class Board {
     }
 
     /**
-    * Display a graphical representation of the board using emoji
-    */
+     * Display a graphical representation of the board using emoji (Not working proprely)
+     */
     public void visualDisplay() {
-    String dataOfALine = "";
-    String displayLettersAbove = "";
-    for (int k = 0; k < this.grid[0].length; k++) {
-    displayLettersAbove += " " + (char) (65 + k);
-    }
-    System.out.println(displayLettersAbove);
-    for (int i = 0; i < this.grid.length; i++) {
-    // Separator
-    System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
+        String dataOfALine = "";
+        String displayLettersAbove = "";
+        for (int k = 0; k < this.grid[0].length; k++) {
+            displayLettersAbove += " " + (char) (65 + k);
+        }
+        System.out.println(displayLettersAbove);
+        for (int i = 0; i < this.grid.length; i++) {
+            // Separator
+            System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
 
-    // Display Towers
-    for (int j = 0; j < this.grid[i].length; j++) {
-    Position pos = new Position(i, j);
-    Tower towerAtPos = null;
-    for (Tower t : this.activeTowersList) {
-    if (t.getPosition().equals(pos))
-    towerAtPos = t;
-    }
+            // Display Towers
+            for (int j = 0; j < this.grid[i].length; j++) {
+                Position pos = new Position(i, j);
+                Object content = null;
 
-    if (towerAtPos != null) {
-    dataOfALine += ("| " + towerAtPos.getSymbol() + " |");
-    } else {
-    dataOfALine += ("| " + this.grid[i][j] + " |");
-    }
-    }
-    System.out.println((i + 1) + " " + dataOfALine);
-    dataOfALine = "";
-    }
-    System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
+
+
+                for (Balloon b : this.activeBalloonsList) {
+                    if (b.getCurrentCell().getPosition().equals(pos)){
+                        content = b.getStatus();
+                    }
+                }
+                if (content == null){
+                    for (Tower t : this.activeTowersList) {
+                        if (t.getPosition().equals(pos)){
+                            content = t.getSymbol();
+                        }
+                    }    
+                }
+
+
+
+                if (content != null) {
+                    dataOfALine += ("| " + content + " |");
+                } else {
+                    dataOfALine += ("| " + this.grid[i][j] + " |");
+                }
+            }
+            System.out.println((i + 1) + " " + dataOfALine);
+            dataOfALine = "";
+        }
+        System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
     }
 
 
@@ -362,7 +393,7 @@ public abstract class Board {
                 } else {
                     tab_rep += balloon.getStatus() + "|";
                 }
-                data += balloon.toString() + "\n";
+                data += balloon.getTextualRepresentation() + "\n";
             }
             return "\n\n--- Balloons Info ---\n Status : \n" + tab_rep + "]\n Data : \n" + data;
         }
