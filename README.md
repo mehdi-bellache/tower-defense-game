@@ -686,6 +686,19 @@ Aucune difficultés n'a était remontées, excepté le temps restreint dû aux p
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+<u>En date du 20/02/26</u>
+
+La répartition n'a pas encore était faite, cependant nous avons profité des 2h de TP pour débrifé de ce qui a était et a était plus compliqué pour le Livrable 3, nous avons pu observer et comprendre les avancées de chacun durant la semaine de pause pédagogique et refaire un point sur l'importance de connaitre ce que les autres ont fait pour éviter les doublons, ainsi que la nécessité de demander des réexplications sur certains points qui ne sont peut-être point clair durant le temps de TP pour éviter des fausses manipulations au moment de la production.
+
+Voici une To-Do List temporaire en attendant la réunion interne :
+- Vérifier le bon fonctionnement des tours
+- Modifier les packages pour les SingleTarget et MultiTarget Tower
+- Vérifier le MakeFile et l'optimiser si possible
+
+**Pour le Livrable 4**
+- Comment associer de manière optimisée chaque type de tour avec son ou ses évolutions ?
+- Faut-il "tracer" les évolutions des tours pour pouvoir facilement **upgrade** et **downgrade** ?
+- Comment faire un affichage cohérent pour le joueur, autrement dit associé correctement l'affichage joueur avec l'exécution des méthodes derrière ?
 
 
 ### Ce qui a été réalisé
