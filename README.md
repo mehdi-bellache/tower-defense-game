@@ -700,6 +700,19 @@ Voici une To-Do List temporaire en attendant la réunion interne :
 - Faut-il "tracer" les évolutions des tours pour pouvoir facilement **upgrade** et **downgrade** ?
 - Comment faire un affichage cohérent pour le joueur, autrement dit associé correctement l'affichage joueur avec l'exécution des méthodes derrière ?
 
+---
+
+<u>Réunion du 03/03/26 - *(Compte-rendu abrégé)* </u>
+
+To Do List **partielle**
+
+- [ ]  Vérifier le bon fonctionnement des tours - **Boris** 
+- [ ] Modifier les packages pour les SingleTarget et MultiTarget Tower - **Mehdi**
+- [ ] Vérifier le MakeFile et l'optimiser si possible - **Hélio**
+- [ ] Faire la charte du leader - **Hélio** 
+
+Objectif d'accomplissement : **05/03/26** (*Avant la réunion prévue à cette date*)
+
 
 ### Ce qui a été réalisé
 
