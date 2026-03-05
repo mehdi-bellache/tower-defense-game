@@ -706,17 +706,40 @@ Voici une To-Do List temporaire en attendant la réunion interne :
 
 To Do List **partielle**
 
-- [ ]  Vérifier le bon fonctionnement des tours - **Boris** 
+- [ ] Vérifier le bon fonctionnement des tours - **Boris** 
 - [ ] Modifier les packages pour les SingleTarget et MultiTarget Tower - **Mehdi**
-- [ ] Vérifier le MakeFile et l'optimiser si possible - **Hélio**
+- [X] Vérifier le MakeFile et l'optimiser si possible - **Hélio**
 - [ ] Faire la charte du leader - **Hélio** 
 
 Objectif d'accomplissement : **05/03/26** (*Avant la réunion prévue à cette date*)
 
 
+<u>Réunion du 03/03/26 </u>
+
+> [!NOTE]
+> Décision prise pour le leader de la semaine, le leader de la semaine est : Hélio
+
+To Do List **générale**
+
+**Finir les tâches non finis à l'heure**
+
+
+- [ ]  Mettre au clair via l'UML et notre discussion la décision prise pour l'implémentation des améliorations
+- [ ]  Implémentation de `StatModifier` - **Mehdi**
+- [ ]  Implémentation de `UpdateRegistery` - **Mehdi et Boris**
+- [ ]  Modification de `Tower` afin d'implémenter les améliorations - **Boris et Serigne**
+- [ ]  Implémentation de `UpgradeManager` - **Serigne et Hélio**
+
+Objectif d'accomplissement pour le **08/03**: 
+Avoir finis les tâches du 05/03 et avoir commencé les tâches ci-dessus, chacun doit arriver Lundi à la réunion en **connaissant** le code des autres fait pendant le week-end
+
+
+
 ### Ce qui a été réalisé
 
 ### Difficultés rencontrées
+
+En date du 05/03/26, nous avons eu des difficultés à lié proprement la modularité et dans un même temps, éviter la répétition dans le code, nous pensons avoir trouver une manière de faire qui saurait répondre à ces deux problématiques.
 
 ## Semaine 8
 
