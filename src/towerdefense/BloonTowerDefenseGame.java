@@ -9,8 +9,8 @@ import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.towers.Tower;
-import towerdefense.towers.multitarget.EffectTower;
-import towerdefense.towers.singletarget.SingleTargetTower;
+import towerdefense.towers.effect.EffectTower;
+import towerdefense.towers.projectile.ProjectileTower;
 
 /**
  * Representate the Bloon Tower Defense Game
@@ -115,8 +115,8 @@ public class BloonTowerDefenseGame {
     public void tick() {
         for (Tower t : towers) {
         if (t.canShoot(this.currentTick)) {
-            if (t instanceof SingleTargetTower) {
-                ((SingleTargetTower) t).applyDamage();
+            if (t instanceof ProjectileTower) {
+                ((ProjectileTower) t).applyDamage();
             } else if (t instanceof EffectTower) {
                 ((EffectTower) t).applyEffect(t.getTargets());
             }

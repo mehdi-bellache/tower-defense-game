@@ -184,10 +184,10 @@ public abstract class Tower {
      * @return the symbol representing the tower
      */
     public String getSymbol() {
-        if (this instanceof towerdefense.towers.multitarget.SlowTower) {
+        if (this instanceof towerdefense.towers.effect.SlowTower) {
             return " ❄️ ";
         }
-        if (this instanceof towerdefense.towers.singletarget.MonkeyDartTower) {
+        if (this instanceof towerdefense.towers.projectile.MonkeyDartTower) {
             return " 🐒 ";
         }
         return " 🗼 ";

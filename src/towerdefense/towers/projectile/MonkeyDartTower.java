@@ -1,19 +1,18 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.projectile;
 
 import towerdefense.projectiles.DartProjectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
 
 /**
- * class for MonkeyDartTower that extends from SingleTargetTower
+ * class for MonkeyDartTower that extends from ProjectileTower
  * 
- * @see SingleTargetTower
+ * @see ProjectileTower
  */
-public class MonkeyDartTower extends SingleTargetTower {
+public class MonkeyDartTower extends ProjectileTower {
 
     /***
-     * building a MonkeyDartTower object with cost, range, cadence, position and
-     * strategy
+     * building a MonkeyDartTower object with cost, range, cadence, position and strategy
      * 
      * @param position the position of MonkeyDartTower object
      * @param strategy the strategy that is used to select the balloons to shoot

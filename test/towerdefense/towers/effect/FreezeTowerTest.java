@@ -1,4 +1,4 @@
-package towerdefense.towers.multitarget;
+package towerdefense.towers.effect;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -11,9 +11,9 @@ import towerdefense.boards.*;
 import towerdefense.strategy.*;
 import towerdefense.util.*;
 
-public class SlowTowerTest {
+public class FreezeTowerTest {
 
-    private SlowTower slowTower;
+    private FreezeTower freezeTower;
     private Position position;
     private Board board;
     private Strategy strategy;
@@ -22,65 +22,65 @@ public class SlowTowerTest {
     public void before() {
         this.board = new ClassicalBoard(14, 7);
         this.position = new Position(3, 3);
-        this.slowTower = new SlowTower(this.position, null);
-        this.strategy = new FirstOutStrategy(this.slowTower, this.board);
-        this.slowTower.setStrategy(this.strategy);
+        this.freezeTower = new FreezeTower(this.position, null);
+        this.strategy = new FirstOutStrategy(this.freezeTower, this.board);
+        this.freezeTower.setStrategy(this.strategy);
     }
 
     @Test
     public void testGetCost() {
-        assertEquals(500, this.slowTower.getCost());
+        assertEquals(400, this.freezeTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(100, this.slowTower.getRange());
+        assertEquals(100, this.freezeTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(1500, this.slowTower.getCadence());
+        assertEquals(1500, this.freezeTower.getCadence());
     }
 
     @Test
     public void testGetLastShootTime() {
-        assertEquals(0, this.slowTower.getLastShootTime());
+        assertEquals(0, this.freezeTower.getLastShootTime());
     }
 
     @Test
     public void testGetPosition() {
-        assertEquals(this.position, this.slowTower.getPosition());
+        assertEquals(this.position, this.freezeTower.getPosition());
     }
 
     @Test
     public void testGetStrategyReturnsStrategy() {
-        assertEquals(this.strategy, this.slowTower.getStrategy());
+        assertEquals(this.strategy, this.freezeTower.getStrategy());
     }
 
     @Test
     public void testGetStrategyReturnsNullWhenThereIsNoStrategy() {
-        this.slowTower.setStrategy(null);
-        assertNull(this.slowTower.getStrategy());
+        this.freezeTower.setStrategy(null);
+        assertNull(this.freezeTower.getStrategy());
     }
 
     @Test
     public void testGetEffect() {
-        assertEquals(Effect.SLOWED, this.slowTower.getEffect());
+        assertEquals(Effect.FREEZE, this.freezeTower.getEffect());
     }
 
     @Test
     public void testHasInfiniteRangeReturnsFalse() {
-        assertFalse(this.slowTower.hasInfiniteRange());
+        assertFalse(this.freezeTower.hasInfiniteRange());
     }
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.slowTower.canShoot(1600));
+        assertTrue(this.freezeTower.canShoot(1600));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.slowTower.canShoot(200));
+        assertFalse(this.freezeTower.canShoot(200));
     }
 
     @Test
@@ -91,9 +91,9 @@ public class SlowTowerTest {
         List<Balloon> balloons = new ArrayList<>();
         balloons.add(balloon);
 
-        this.slowTower.applyEffect(balloons);
+        this.freezeTower.applyEffect(balloons);
 
-        assertEquals(Effect.SLOWED, balloon.getEffect());
+        assertEquals(Effect.FREEZE, balloon.getEffect());
     }
 
     @Test
@@ -104,9 +104,9 @@ public class SlowTowerTest {
         List<Balloon> balloons = new ArrayList<>();
         balloons.add(balloon);
 
-        this.slowTower.applyEffect(balloons);
+        this.freezeTower.applyEffect(balloons);
 
-        assertEquals(Effect.SLOWED, balloon.getEffect());
+        assertEquals(Effect.FREEZE, balloon.getEffect());
     }
 
     @Test
@@ -117,9 +117,9 @@ public class SlowTowerTest {
         List<Balloon> balloons = new ArrayList<>();
         balloons.add(balloon);
 
-        this.slowTower.applyEffect(balloons);
+        this.freezeTower.applyEffect(balloons);
 
-        assertEquals(Effect.SLOWED, balloon.getEffect());
+        assertEquals(Effect.FREEZE, balloon.getEffect());
     }
 
 }

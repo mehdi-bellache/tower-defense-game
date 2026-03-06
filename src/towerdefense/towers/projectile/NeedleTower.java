@@ -1,18 +1,18 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.projectile;
 
 import towerdefense.projectiles.NeedleProjectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
 
 /**
- * class for NeedleTower that extends from SingleTargetTower
+ * class for NeedleTower that extends from ProjectileTower
  * 
- * @see SingleTargetTower
+ * @see ProjectileTower
  */
-public class NeedleTower extends SingleTargetTower {
+public class NeedleTower extends ProjectileTower {
 
     /**
-     * building a NeedleTower object with cost, range, cadence and position
+     * building a NeedleTower object with cost, range, cadence, position and strategy
      * 
      * @param position the position of NeedleTower object
      * @param strategy the strategy that is used to select the balloons to shoot

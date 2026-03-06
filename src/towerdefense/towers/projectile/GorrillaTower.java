@@ -1,19 +1,18 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.projectile;
 
 import towerdefense.projectiles.SharpDartProjectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
 
 /**
- * class for GorrillaTower that extends from SingleTargetTower
+ * class for GorrillaTower that extends from ProjectileTower
  * 
- * @see SingleTargetTower
+ * @see ProjectileTower
  */
-public class GorrillaTower extends SingleTargetTower {
+public class GorrillaTower extends ProjectileTower {
 
     /***
-     * building a GorrillaTower object with cost, range, cadence, position and
-     * strategy.
+     * building a GorrillaTower object with cost, range, cadence, position and strategy.
      * 
      * @param position the position of GorrillaTower object
      * @param strategy the strategy that is used to select the balloons to shoot

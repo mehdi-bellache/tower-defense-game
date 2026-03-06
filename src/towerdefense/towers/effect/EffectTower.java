@@ -1,4 +1,4 @@
-package towerdefense.towers.multitarget;
+package towerdefense.towers.effect;
 
 import java.util.List;
 

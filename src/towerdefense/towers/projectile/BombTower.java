@@ -1,15 +1,15 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.projectile;
 
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
 
 /**
- * class for BombeTower that extends from SingleTargetTower
+ * class for BombeTower that extends from ProjectileTower
  * 
- * @see SingleTargetTower
+ * @see ProjectileTower
  */
-public class BombTower extends SingleTargetTower {
+public class BombTower extends ProjectileTower {
 
     /**
      * building a BombeTower object with cost, range, cadence, position and strategy

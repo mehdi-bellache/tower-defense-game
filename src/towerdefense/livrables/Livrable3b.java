@@ -10,8 +10,8 @@ import towerdefense.balloons.ZephyrBalloon;
 import towerdefense.boards.RandomBoard;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.multitarget.SlowTower;
-import towerdefense.towers.singletarget.MonkeyDartTower;
+import towerdefense.towers.effect.SlowTower;
+import towerdefense.towers.projectile.MonkeyDartTower;
 import towerdefense.util.Position;
 
 public class Livrable3b {
