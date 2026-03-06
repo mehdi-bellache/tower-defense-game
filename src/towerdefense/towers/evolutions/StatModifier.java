@@ -4,20 +4,21 @@ package towerdefense.towers.evolutions;
 /** Represents a modification for a tower's stat. */
 public class StatModifier {
 
-    /** Name of the stat to modify (e.g., "range", "cadence") */
+    /** Name of the stat to modify for example "range", "cadence" */
     private String statName;
 
     /** Value of the modification */
     private double value;
 
-    /** True if the modification is a multiplier, f alse if addition */
+    /** True if the modification is a multiplier, false if addition */
     private boolean isMultiplier;
 
     /** Cost to apply this modification */
     private int cost;
+    
 
     /**
-     * Constructor for StatModifier.
+     * Constructor that creats a StatModifier Object.
      *
      * @param statName Name of the stat
      * @param value Value of the modification
@@ -31,23 +32,36 @@ public class StatModifier {
         this.cost = cost;
     }
 
-    /** Returns the name of the stat */
+    /**
+     *  Returns the name of the statModifier Object
+     * 
+     * @return statName the staName of StatModifier Object
+     */
     public String getStatName() {
-        return statName;
+        return this.statName;
     }
 
-    /** Returns the value of the modification */
+    /** Returns the value of the modification
+     * 
+     * @return value the value of StatModifier Object
+     */
     public double getValue() {
-        return value;
+        return this.value;
     }
 
-    /** Returns true if this modification is a multiplier */
+    /** Returns true if this modification is a multiplier
+     * 
+     * @return <code>true</code> if the modification is multiple, <code>false</code> otherwise
+     */
     public boolean isMultiplier() {
-        return isMultiplier;
+        return this.isMultiplier;
     }
 
-    /** Returns the cost of the modification */
+    /** Returns the cost of the modification
+     * 
+     * @return cost the cost of StatModifier Object 
+     */
     public int getCost() {
-        return cost;
+        return this.cost;
     }
 }
