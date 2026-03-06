@@ -46,10 +46,22 @@ public abstract class ProjectileTower extends Tower {
     /**
      * applies the damage on the target
      */
-    public void applyDamage() {
+    protected void applyDamage() {
         List<Balloon> balloons = this.getTargets();
         for (Balloon balloon : balloons) {
             balloon.shoot(this.projectile.getDamage());
+        }
+    }
+
+    /**
+     * Apply damage to balloons if the tower can shoot
+     * 
+     * @see Tower#act
+     */
+    @Override
+    public void act(int currentTick) {
+        if (this.canShoot(currentTick)) {
+            this.applyDamage();
         }
     }
 

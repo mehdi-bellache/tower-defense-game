@@ -27,10 +27,11 @@ public abstract class Tower {
     /**
      * Create a new tower
      * 
-     * @param cost
-     * @param range
-     * @param cadence
-     * @param position
+     * @param cost the cost the player will have to spend to place this tower
+     * @param range the tower's attack range
+     * @param cadence the tower's rate of fire
+     * @param position the current position of the tower
+     * @param strategy the strategy used by the tower
      */
     public Tower(int cost, int range, int cadence, Position position, Strategy strategy) {
         this.cadence = cadence;
@@ -167,15 +168,31 @@ public abstract class Tower {
     }
 
     /**
+     * Makes the tower act, fires an arrow, a bomb, triggers an effect, depending on whether it can shoot or not
+     * @param currentTick current tick of the game to calculate if the shoot is possible or not
+     */
+    public abstract void act(int currentTick);
+
+
+    // <<< DEBUG >>> //
+
+    /**
      * A String representation of this tower
      * 
      * @return a representation of this tower
      */
-    @Override
-    public String toString() {
+    public String getTextualRepresentation() {
         return "Type: " + this.getClass().getSimpleName() +
                 " / Position: " + this.getPosition() +
                 " / Strategy: " + this.getStrategy().getClass().getSimpleName();
+    }
+
+    /**
+     * Get a String representation of this tower
+     * @return a String reprensentation of this tower
+     */
+    public String toString(){
+        return "T";
     }
 
     /**
@@ -184,13 +201,7 @@ public abstract class Tower {
      * @return the symbol representing the tower
      */
     public String getSymbol() {
-        if (this instanceof towerdefense.towers.effect.SlowTower) {
-            return " ❄️ ";
-        }
-        if (this instanceof towerdefense.towers.projectile.MonkeyDartTower) {
-            return " 🐒 ";
-        }
-        return " 🗼 ";
+        return "🗼 ";
     }
 
 }

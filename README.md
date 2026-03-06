@@ -20,7 +20,9 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 ### Liste des UML
 
-**Voir le fichier [Details UMLs](/UMLs/Details_UMLs.md)**
+
+**Voir le fichier** [Details UMLs](/UMLs/Details_UMLs.pdf)
+*Le fichier est à jour pour le Livrable 3, mais pour voir en direct c'est ici -> [Notre UML](https://lucid.app/lucidchart/691fc627-9ab1-4d8a-9394-962e2c26e809/edit?view_items=CJtyf3MmPtho%2CVkSnGXb~hx95%2CeItytzTrvchP%2CYItyOP8ffj_j%2CfSgqWVdMO868%2CBnjnSNqZ-Sc_%2CNmSnQK81ku1e&page=0_0&invitationId=inv_adfeb370-4c46-4202-afb4-04b4ac389879)*
 
 ### Instructions :
 
@@ -41,8 +43,9 @@ javac -sourcepath src src/**/*.java -d classes
 ```
 ##### Executer les classes :
 
-- Pour le [Livrable 1](#executer-les-classes--1)
-- Pour le [Livrable 2](#executer-les-fichier-executable-jar-)
+- Pour le [Livrable 1](#compiler-les-sources--1)
+- Pour le [Livrable 2](#compiler-les-sources--2)
+- Pour le [Livrable 3](#compiler-les-sources--3)
 
 ##### Compilation des tests :
 
@@ -222,12 +225,12 @@ javac -sourcepath src src/**/*.java -d classes
 
 **Pour le Livrable 2a :**
 ```bash
-jar cvfe Livrable2a.jar towerdefense.livrable.Livrable2a -C classes .
+jar cvfe Livrable2a.jar towerdefense.livrables.Livrable2a -C classes .
 ```
 
 **Pour le Livrable 2b :**
 ```bash
-jar cvfe Livrable2b.jar towerdefense.livrable.Livrable2b -C classes .
+jar cvfe Livrable2b.jar towerdefense.livrables.Livrable2b -C classes .
 ```
 
 ##### Executer les fichier executable JAR :
@@ -284,9 +287,118 @@ Bonne journée :) !
 
 ## Livrable 3
 
+### Choix de modélisation
+
+
+Nous avons décidé d'articuler l'implémentation des tours sous trois piliers, dans le but d'avoir une maximum de modularité :
+
+1. **Le Package towers**
+
+Elle n'est pas responsable du "choix" de la cible, mais elle possède la portée, cadence et position. Elle sert de lien entre une Stratégie et un Projectile.
+
+La tour est cependant responsable du calcul de sa portée avec la méthode `isInRange(Balloon balloon)`, elle détermine si un ballon est une cible potentielle. Cette implémentation permet à n'importe quelle tour de vérifier sa portée de manière autonome, indépendamment de sa stratégie de tir.
+
+2. **Le Package strategy**
+
+En isolant la sélection de la cible dans ce package bien distinct, nous pouvons donner une "personnalité" différente à chaque tour. Par exemple, une tour peut viser le ballon le plus proche, le plus fort, ou le plus avancé.
+
+
+3. **Le Package projectiles** 
+4. 
+Les projectiles représentent "l'impact réel" de l'attaque. Ils portent les valeurs de dégâts et les spécificités de l'impact (comme la zone de dégâts pour une bombe). Cette distinction permet d'avoir des projectiles qui évoluent indépendamment de la tour qui les a lancés (par exemple, pour des améliorations de dégâts globaux).
+
+
+### Etat du développement
+
+Le développement répond aux attentes du Livrable3.
+
+### Instructions :
+
+ `git pull`  *placez-vous ensuite dans le dossier `l2s4-projet-2026`*
+
+
+**NOUVEAU :** il est désormais possible d'executer les commandes bien plus simplement avec 
+- make 
+- make classes
+- make jar *Nécessite que `make classes` ait était fait*
+- make tests
+- make runtests
+- make docs
+- make clean *Supprime les fichiers compilés* 
+
+##### Générer la documentation :
+
+```bash
+javadoc -sourcepath src -subpackages towerdefense -d docs
+```
+> [!NOTE]
+> Certains warning peuvent persister, ils ne sont pas majeur pour l'affichage des méthodes principales
+
+##### Compiler les sources :
+
+```bash
+javac -sourcepath src src/**/*.java -d classes
+```
+##### Création de l'executable JAR :
+
+> [!IMPORTANT]
+> Le code doit être compilé avant de créer le JAR exécutable.
+
+
+**Pour le Livrable 3a :**
+```bash
+jar cvfe Livrable3a.jar towerdefense.livrables.Livrable3a -C classes .
+```
+
+**Pour le Livrable 3b :**
+```bash
+jar cvfe Livrable3b.jar towerdefense.livrables.Livrable3b -C classes .
+```
+
+##### Executer les fichier executable JAR :
+
+> [!NOTE]
+> Pour ces livrables, nous avons considéré que tous les arguments étaient nécessaires. 
+
+**Pour le Livrable 3a :**
+```bash
+java -jar Livrable3a.jar <args0> <args1> <args2>
+```
+- `<args0>` = largeur
+- `<args1>` = hauteur
+- `<args2>` = nombres de ballons
+
+
+**Pour le Livrable 3b :**
+``` bash
+java -jar Livrable3b.jar <args0> <args1> <args2>
+```
+- `<args0>` = largeur
+- `<args1>` = hauteur
+- `<args2>` = nombre de chemins rectilignes
+
+
+##### Compilation des tests :
+
+``` bash
+javac -classpath junit-console.jar:classes test/towerdefense/**/*.java
+```
+
+##### Execution des tests :
+
+``` bash
+java -jar junit-console.jar -classpath test:classes -scan-classpath
+```
+
 ### Atteinte des objectifs
 
+Les objectifs sont atteints ! 
+
 ### Difficultés restant à résoudre
+
+Plus aucune difficultés à résoudre !
+
+Bonne journée :) !
 
 ## Livrable 4
 
@@ -451,38 +563,130 @@ Difficultés au niveau décisionnel, sur certains choix d'implémentation
 - Tâches communes
   - Se mettre d'accord sur le pseudo-code et les UMLs des deux classes et leurs sous-classes (Réunion avant mercredi matin)
 
-*La répartition sera faite après la réunion*
+La réunion a eu lieu le **07/02/26**, voici la To-do List à l'issue de cette réunion
 
 - Serigne
-    - 
+    - [ ] Classe + documentation de la classe `Tower`
+    - [ ] UML `Projectile`
+    - [ ] Modifier UML `Tower`
+    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Boris**
 
 - Boris
-    - 
+    - [ ] Implémenter `Projectile`
+    - [ ] Implémenter les sous-classes de `Projectile` en concordance avec l'UML *(A modifier si besoin)*
+    - [ ] UML + Implémenter (au moins) une première stratégie de recherche de ballon avec **Serigne**
 
 - Mehdi
-    - 
+    - [ ] Implémenter et tester les sous-classes de `Tower`
+    - [ ] Implémenter les algorithmes des tours en fonction des pseudo-codes
+
 
 - Hélio
-    - 
+    - [ ] Résoudre les Livrables 2
+    - [ ] Implémentation de `Path` et résolution des bugs
+    - [ ] Nettoyer et optimiser le programme
+      - [ ] Découper les méthodes trop longues
+      - [ ] Commenter les méthodes complexes
+    - [ ] Faire un **MakeFile**
+    - [ ] Faire un Board de debuguage
 
-
-  
 
 ### Ce qui a été réalisé
 
+Nous avons finis les UMLs et décider des pseudo-code des classes nécessaires et fait le code et la documentation de la classe `Tower`, chacun avance sur les différentes tâches de la semaine 6.
+
+
 ### Difficultés rencontrées
+
+Aucune difficultés majeurs ont été recensées.
+
 
 ## Semaine 6
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+Les objectifs et tâches sont les mêmes que la semaine dernière, la To Do List sera actualisé ici
+
+- Serigne
+    - [X] Classe + documentation de la classe `Tower`
+    - [X] UML `Projectile`
+    - [X] Modifier UML `Tower`
+    - [X] Implémenter (au moins) une première stratégie de recherche de ballon avec **Boris**
+      - [X] UML de `Strategy`
+
+- Boris
+    - [X] Implémenter `Projectile`
+    - [X] Implémenter les sous-classes de `Projectile` en concordance avec l'UML *(A modifier si besoin)*
+    - [X] Implémenter (au moins) une première stratégie de recherche de ballon avec **Serigne**
+      - [X] UML de `Strategy` 
+
+- Mehdi
+    - [X] Implémenter les sous-classes de `Tower`
+      - [X] Tester les sous-classes de `Tower`
+    - [X] Implémenter les algorithmes des tours en fonction des pseudo-codes
+
+
+- Hélio
+    - [X] Résoudre les Livrables 2
+    - [X] Implémentation de `Path` et résolution des bugs
+    - [X] Nettoyer et optimiser le programme
+      - [X] Découper les méthodes trop longues
+      - [X] Commenter les méthodes complexes
+    - [X] Faire un MakeFile
+    - [X] Faire un Board de debuguage
+
 ### Ce qui a été réalisé
 
+<u>En date du 15/02/26</u>
+
+La majorité des tâches ont été réalisées, après une analyse des différentes branches faite par Mehdi, il reste à faire les tests pour `Strategy`, `Projectiles` et les sous-classes de `Tower` 
+Il faudra également modifier [BloonTowerDefenseGame](/src/towerdefense/BloonTowerDefenseGame.java) et ajouter les livrables 3a et 3b.
+
+Le rendu devrait se faire sans trop d'encombres si tout le monde fait son travail suffisamment en avance pour éviter de répéter les mêmes erreurs qu'au Livrable 2, c'est-à-dire être le jour du rendu et avoir de nombreux problèmes un peu partout, ce qui est très chronophage.
+
 ### Difficultés rencontrées
+
+Aucune difficultés n'a était remontées
+
+## Semaine de partiels (16/02 - 20/02)
+
+**Objectif :** Finir les tâches restantes et rendre à l'heure les livrables *fonctionnels*
+
+**Boris :**
+- [X] Test de `Strategy`
+- [X] Test de `Projectiles` 
+- [X] Stratégie des bombes 
+
+**Serigne**
+- [X] Réalisation des livrables
+- [X] Petites modifications de la docs
+
+**Mehdi**
+- [X] Génération alétoires de Tours -> `towers.generators.RandomTowerGenerator`
+- [X] Création d'une méthode `placeRandomTowers(onPath: bool)`
+
+**Hélio**
+- [X] DebugBoard
+- [X] Test de `Path`
+- [X] MAJ du ReadMe 
+- [ ] MAJ UML 
+
+
+### Ce qui a été réalisé
+
+<u>En date du 20/02/26</u>
+
+Toutes les tâches ont était réalisées avec succès, les livrables sont fonctionnels !
+
+### Difficultés rencontrées
+
+Aucune difficultés n'a était remontées, excepté le temps restreint dû aux partiels, mais prévu par notre organisation en amont pour éviter les erreurs faîtes au livrable 2
 
 ## Semaine 7
 
 ### Objectifs pour la semaine et répartition du travail par membre
+
+
 
 ### Ce qui a été réalisé
 

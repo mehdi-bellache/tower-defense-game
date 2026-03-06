@@ -8,50 +8,60 @@ import towerdefense.towers.*;
 import towerdefense.boards.*;
 import towerdefense.cell.*;
 
-
+/**
+ * A class strategy that chooses the ball closest to the exit; the strategy is
+ * applied to a tower.
+ */
 public class FirstOutStrategy implements Strategy {
-    
+
     /** the tower that use this fire Strategy */
     private Tower tower;
-    /** attribut for the board  */
+    /** attribut for the board */
     private Board board;
+
     /**
      * constructor of the Tower
+     * 
      * @param tower the strategie the tower uses
+     * @param board the board where the strategy will be applied
      */
-    public FirstOutStrategy(Tower tower,Board board){
+    public FirstOutStrategy(Tower tower, Board board) {
         this.tower = tower;
         this.board = board;
     }
 
     /**
      * getter for the board
+     * 
      * @return the board
      */
-    public Board getBoard(){
+    public Board getBoard() {
         return this.board;
     }
-   
+
     /**
-     * Sélectionne le ballon le plus avancé sur son chemin parmi ceux à portée.
-     * * @return une liste contenant le ballon cible (ou vide si aucun ballon n'est à portée)
+     * Selects the balloon furthest along its path from those within range.
+     * 
+     * @return a list containing the target balloon (or an empty list if no balloons
+     *         are within range)
      */
     @Override
     public List<Balloon> selectTarget() {
         List<Balloon> targets = new ArrayList<Balloon>();
         Balloon balloon = this.getFurtherBalloon();
-        if (balloon != null){
+        if (balloon != null) {
             targets.add(balloon);
         }
         return targets;
     }
 
-    /** 
+    /**
      * give us the furthest balloons in the path
+     * 
+     * @see Strategy#getFurtherBalloon()
      * @return the furthest balloon in the path
      */
-
-    public Balloon getFurtherBalloon(){
+    public Balloon getFurtherBalloon() {
         Cell towerCell = board.getCell(this.tower.getPosition());
         List<Cell> inRangeCells = this.board.getAdjacentCells(towerCell, this.tower.getRange());
         Balloon furthestBalloon = null;
@@ -64,7 +74,7 @@ public class FirstOutStrategy implements Strategy {
                 }
             }
         }
-        
+
         return furthestBalloon;
     }
 }

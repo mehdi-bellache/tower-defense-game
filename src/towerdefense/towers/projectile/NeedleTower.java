@@ -2,6 +2,7 @@ package towerdefense.towers.projectile;
 
 import towerdefense.projectiles.NeedleProjectile;
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.Tower;
 import towerdefense.util.Position;
 
 /**
@@ -20,6 +21,14 @@ public class NeedleTower extends ProjectileTower {
      */
     public NeedleTower(Position position, Strategy strategy) {
         super(350, 80, 1200, position, strategy, new NeedleProjectile());
+    }
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "🪡";
     }
 
 }

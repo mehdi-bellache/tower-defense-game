@@ -1,16 +1,20 @@
 package towerdefense.projectiles;
 
-
+/**
+ * This class generates extra bombs; by definition, the projectile will hit
+ * multiple targets in an area. The extra bomb is a more powerful version of the
+ * bomb.
+ */
 public class ExtraBombProjectile extends Projectile {
+
+    /** Default damage constant for balloons in this area */
     private static final int DEFAULT_DAMAGE = 2;
 
     /**
-     * constructor for the arrowProjectile class
-     * @param damage the damage of the projectile
+     * constructor for the ExtraBombProjectile class
      */
-    public ExtraBombProjectile(){
+    public ExtraBombProjectile() {
         super(DEFAULT_DAMAGE);
     }
-    
 
 }

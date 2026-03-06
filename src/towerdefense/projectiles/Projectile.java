@@ -2,9 +2,11 @@ package towerdefense.projectiles;
 
 import towerdefense.balloons.Balloon;
 
-
-public  abstract class Projectile {
-
+/**
+ * Define what a projectile is and the damage it inflicts. A projectile can be
+ * activated/deactivated and upgraded.
+ */
+public abstract class Projectile {
 
     /** damage of the projectile */
     protected double damage;
@@ -12,13 +14,12 @@ public  abstract class Projectile {
     /** boolean to inform us if the projectile is active */
     protected boolean active;
 
-
     /**
      * constructor of abstract Class Projectilee
+     * 
      * @param damage damage of the projectile
-     * @param tower the tower that host the projectile  
      */
-    public Projectile (double damage){
+    public Projectile(double damage) {
         this.damage = damage;
         this.active = false;
     }
@@ -27,10 +28,11 @@ public  abstract class Projectile {
 
     /**
      * returns the damage of the projectile
+     * 
      * @return the damage the projectile gives
      */
 
-    public double getDamage(){
+    public double getDamage() {
         return this.damage;
     }
 
@@ -39,28 +41,28 @@ public  abstract class Projectile {
     /**
      * activates the projectile
      */
-    public void activate(){
+    public void activate() {
         this.active = true;
     }
 
-    
     /**
      * increase the damage of the projectile
+     * 
+     * @param increase the multiplier rate (e.g., x1.5, x2...)
      */
-
-    public void increaseDamage(double increase){
+    public void increaseDamage(double increase) {
         this.damage += (this.damage * increase);
     }
 
     /**
      * hit a Balloon using projectile
      * 
-     * @param target the balloon to hit 
+     * @param target the balloon to hit
      */
-    public void hit(Balloon target){
-        
-        double newLife = target.getLife() - this.damage ; 
-        target.setLife(newLife) ;
+    public void hit(Balloon target) {
+
+        double newLife = target.getLife() - this.damage;
+        target.setLife(newLife);
 
     }
 
