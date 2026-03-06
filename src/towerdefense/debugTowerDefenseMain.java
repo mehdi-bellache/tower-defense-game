@@ -1,24 +1,36 @@
 package towerdefense;
 
-
 import towerdefense.boards.Board;
-import towerdefense.boards.ClassicalBoard;
+import towerdefense.boards.DebugBoard; // Utilisation du board de debug
+import towerdefense.towers.singletarget.MonkeyDartTower;
+import towerdefense.strategy.FirstOutStrategy;
+import towerdefense.util.Position;
+import towerdefense.strategy.Strategy;
 
-/**
- * Class to debug the Tower Defense Game
- */
 public class debugTowerDefenseMain {
-    /**
-     * Main file can be modified as the project progresses for debugging purposes.
-     * @param args variable arguments depending on the debugging objective
-     */
     public static void main(String[] args) {
-        int columns = Integer.parseInt(args[0]);
-        int rows = Integer.parseInt(args[1]);
-        int nbBalloons = Integer.parseInt(args[2]);
+        // Paramètres de test
+        int nbBalloons = 3; // On commence avec peu de ballons pour la lisibilité
 
-        Board bdisplay10X20 = new ClassicalBoard(rows, columns);
-        BloonTowerDefenseGame game = new BloonTowerDefenseGame(bdisplay10X20, true,nbBalloons);
+        // 1. Instancier le DebugBoard (10x10 par défaut)
+        Board board = new DebugBoard();
+        
+        // 2. Initialiser le jeu avec le mode debug activé (true)
+        BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons);
+
+        // 3. Créer une tour et sa stratégie
+        Position towerPos = new Position(4, 4); // Position centrale
+        
+        // Note : On crée la tour avec une stratégie nulle d'abord pour résoudre la dépendance circulaire
+        MonkeyDartTower tower = new MonkeyDartTower(towerPos, null); 
+        Strategy strategy = new FirstOutStrategy(tower, board);
+        tower.setStrategy(strategy);
+
+        // 4. Ajouter la tour au plateau (pour l'affichage) et au jeu (pour la logique)
+        board.addTower(tower);
+        game.addTower(tower);
+
+        // 5. Lancer la boucle de jeu
         game.play();
     }
 }

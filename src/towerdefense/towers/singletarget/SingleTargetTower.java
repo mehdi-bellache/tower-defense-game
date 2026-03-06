@@ -63,4 +63,9 @@ public abstract class SingleTargetTower extends Tower {
         this.projectile.hit(target);
     }
 
+
+    @Override
+    public void attack(){
+        this.applyDamage();
+    }
 }

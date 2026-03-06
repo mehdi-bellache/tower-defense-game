@@ -48,4 +48,8 @@ public abstract class EffectTower extends Tower {
 
     public abstract void applyEffect(List<Balloon> balloons);
 
+    @Override
+    public void attack(){
+        this.applyEffect(this.getTargets());
+    }
 }

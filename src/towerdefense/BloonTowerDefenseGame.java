@@ -9,8 +9,7 @@ import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.towers.Tower;
-import towerdefense.towers.multitarget.EffectTower;
-import towerdefense.towers.singletarget.SingleTargetTower;
+
 
 /**
  * Representate the Bloon Tower Defense Game
@@ -113,20 +112,19 @@ public class BloonTowerDefenseGame {
      * - Removes balloons that reached the end of their path
      */
     public void tick() {
-        for (Tower t : towers) {
-        if (t.canShoot(this.currentTick)) {
-            if (t instanceof SingleTargetTower) {
-                ((SingleTargetTower) t).applyDamage();
-            } else if (t instanceof EffectTower) {
-                ((EffectTower) t).applyEffect(t.getTargets());
-            }
+        for (Tower t : this.towers){
+            if (t.canShoot(this.currentTick)){
+                t.attack();
+                t.setLastShootTime(this.currentTick);
+
             }
         }
-        for (Balloon balloon : board.getActiveBalloons()) {
+
+        for (Balloon balloon : this.board.getActiveBalloons()){
             balloon.update();
         }
-        
-        this.currentTick += 1;
+
+        this.currentTick +=1;
     }
 
     /**

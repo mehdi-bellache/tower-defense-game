@@ -104,6 +104,8 @@ public abstract class Tower {
         return this.strategy.selectTarget();
     }
 
+    
+
     /**
      * return a bolean to see if a Tower object has an infinite range or not
      * 
@@ -166,6 +168,14 @@ public abstract class Tower {
         this.strategy = strategy;
     }
 
+    /**
+     * sets the last time the tower shot
+     * @param lastShootTime
+     */
+
+    public void setLastShootTime(int lastShootTime) {
+        this.lastShootTime = lastShootTime;
+    }
 
     // <<< DEBUG >>> //
 
@@ -202,5 +212,11 @@ public abstract class Tower {
         }
         return " 🗼 ";
     }
+
+    /**
+     * Méthode abstraite que chaque tour doit implémenter 
+     * pour définir comment elle attaque au tick actuel.
+     */
+    public abstract void attack();
 
 }
