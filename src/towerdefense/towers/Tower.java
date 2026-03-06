@@ -1,6 +1,8 @@
 package towerdefense.towers;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.strategy.Strategy;
@@ -14,7 +16,7 @@ public abstract class Tower {
     /** Cost of the tower */
     protected int cost;
     /** Attack range of the tower */
-    protected int range;
+    protected int baseRange;
     /** Number of ticks between two shots */
     protected int cadence;
     /** Last tick when the tower fired */
@@ -23,6 +25,10 @@ public abstract class Tower {
     protected Position position;
     /** Strategy used to select a target */
     protected Strategy strategy;
+    /** The upgrades the tower currently has */
+    private  Set<String> activeUpgrades;
+    /** A list of upgrades this tower is allowed to buy*/
+    private  Set<String> allowedUpgradeIds;
 
     /**
      * Create a new tower
@@ -32,13 +38,15 @@ public abstract class Tower {
      * @param cadence
      * @param position
      */
-    public Tower(int cost, int range, int cadence, Position position, Strategy strategy) {
+    public Tower(int cost, int baseRange, int cadence, Position position, Strategy strategy) {
         this.cadence = cadence;
         this.cost = cost;
-        this.range = range;
+        this.baseRange = baseRange;
         this.lastShootTime = 0;
         this.position = position;
         this.strategy = strategy;
+        this.activeUpgrades = new HashSet<>();
+        this.allowedUpgradeIds = new  HashSet<>();
     }
 
     /**
@@ -65,7 +73,7 @@ public abstract class Tower {
      * @return the range of the tower
      */
     public int getRange() {
-        return this.range;
+        return this.baseRange;
     }
 
     /**
@@ -111,7 +119,7 @@ public abstract class Tower {
      *         <code>false</code> otherwise.
      */
     public boolean hasInfiniteRange() {
-        return this.range == -1;
+        return this.baseRange == -1;
     }
 
     /**
@@ -130,7 +138,7 @@ public abstract class Tower {
 
         double distance = Math.sqrt(dx * dx + dy * dy);
 
-        return distance <= this.range;
+        return distance <= this.baseRange;
     }
 
     // /**
@@ -166,6 +174,42 @@ public abstract class Tower {
         this.strategy = strategy;
     }
 
+    /**
+     * Adds the upgrade from the active list.
+     * @param id id The unique identifier of the upgrade
+     */
+    public void addUpgrade(String id){
+        this.activeUpgrades.add(id);
+    }
+    /**
+     * Remove the upgrade from the active list.
+     * @param id id The unique identifier of the upgrade
+     */
+    public void removeUpgrade(String id){
+        if ( ! this.activeUpgrades.contains(id)){
+            System.out.println("this id doesn't exits");
+        }
+        this.activeUpgrades.remove(id);
+    }
+
+    /**
+     * Checks if the tower already has a specific upgrade.
+     * @param id id The unique identifier of the upgrade
+     * @return
+     */
+    public boolean hasUpgrade(String id){
+        return this.activeUpgrades.contains(id);
+    }
+
+    /**
+     * Checks if the tower is allowed to have this upgrade and doesn't already own it
+     * @param id id The unique identifier of the upgrade
+     * @return true if the upgrade can be applied, false otherwise
+     */
+    public boolean canAcceptUpgrade(String id){
+        return  this.allowedUpgradeIds.contains(id) && ! (this.hasUpgrade(id)) ;
+         
+    }
 
     // <<< DEBUG >>> //
 
