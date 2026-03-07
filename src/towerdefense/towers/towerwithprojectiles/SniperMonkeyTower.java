@@ -1,4 +1,4 @@
-package towerdefense.towers.projectile;
+package towerdefense.towers.towerwithprojectiles;
 
 import towerdefense.projectiles.VerySharpDartProjectile;
 import towerdefense.strategy.Strategy;
@@ -18,7 +18,7 @@ public class SniperMonkeyTower extends ProjectileTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public SniperMonkeyTower(Position position, Strategy strategy) {
-        super(500, -1, 2000, position, strategy, new VerySharpDartProjectile());
+        super(500, -1, 10, position, strategy, new VerySharpDartProjectile());
     }
 
     /**

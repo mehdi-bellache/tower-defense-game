@@ -1,4 +1,4 @@
-package towerdefense.towers.projectile;
+package towerdefense.towers.towerwithprojectiles;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,7 +37,7 @@ public class GorrillaTowerTest {
 
     @Test
     public void testGetCadence() {
-        assertEquals(300, this.gorrillaTower.getCadence());
+        assertEquals(10, this.gorrillaTower.getCadence());
     }
 
     @Test
@@ -78,7 +78,7 @@ public class GorrillaTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.gorrillaTower.canShoot(200));
+        assertFalse(this.gorrillaTower.canShoot(3));
     }
 
     @Test

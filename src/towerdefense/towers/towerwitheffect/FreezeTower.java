@@ -1,4 +1,4 @@
-package towerdefense.towers.effect;
+package towerdefense.towers.towerwitheffect;
 
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;

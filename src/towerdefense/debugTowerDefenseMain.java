@@ -2,7 +2,7 @@ package towerdefense;
 
 import towerdefense.boards.Board;
 import towerdefense.boards.DebugBoard; 
-import towerdefense.towers.projectile.MonkeyDartTower;
+import towerdefense.towers.towerwithprojectiles.MonkeyDartTower;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.util.Position;
 import towerdefense.strategy.Strategy;
