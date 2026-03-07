@@ -171,9 +171,9 @@ public abstract class Tower {
 
     /**
      * sets the last time the tower shot
-     * @param lastShootTime
+     * 
+     * @param lastShootTime the lastShootTime of Tower Object
      */
-
     public void setLastShootTime(int lastShootTime) {
         this.lastShootTime = lastShootTime;
     }
