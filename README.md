@@ -686,11 +686,60 @@ Aucune difficultés n'a était remontées, excepté le temps restreint dû aux p
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+<u>En date du 20/02/26</u>
+
+La répartition n'a pas encore était faite, cependant nous avons profité des 2h de TP pour débrifé de ce qui a était et a était plus compliqué pour le Livrable 3, nous avons pu observer et comprendre les avancées de chacun durant la semaine de pause pédagogique et refaire un point sur l'importance de connaitre ce que les autres ont fait pour éviter les doublons, ainsi que la nécessité de demander des réexplications sur certains points qui ne sont peut-être point clair durant le temps de TP pour éviter des fausses manipulations au moment de la production.
+
+Voici une To-Do List temporaire en attendant la réunion interne :
+- Vérifier le bon fonctionnement des tours
+- Modifier les packages pour les SingleTarget et MultiTarget Tower
+- Vérifier le MakeFile et l'optimiser si possible
+
+**Pour le Livrable 4**
+- Comment associer de manière optimisée chaque type de tour avec son ou ses évolutions ?
+- Faut-il "tracer" les évolutions des tours pour pouvoir facilement **upgrade** et **downgrade** ?
+- Comment faire un affichage cohérent pour le joueur, autrement dit associé correctement l'affichage joueur avec l'exécution des méthodes derrière ?
+
+---
+
+<u>Réunion du 03/03/26 - *(Compte-rendu abrégé)* </u>
+
+To Do List **partielle**
+
+- [ ] Vérifier le bon fonctionnement des tours - **Boris** 
+- [ ] Modifier les packages pour les SingleTarget et MultiTarget Tower - **Mehdi**
+- [X] Vérifier le MakeFile et l'optimiser si possible - **Hélio**
+- [ ] Faire la charte du leader - **Hélio** 
+
+Objectif d'accomplissement : **05/03/26** (*Avant la réunion prévue à cette date*)
+
+
+<u>Réunion du 03/03/26 </u>
+
+> [!NOTE]
+> Décision prise pour le leader de la semaine, le leader de la semaine est : Hélio
+
+To Do List **générale**
+
+**Finir les tâches non finis à l'heure**
+
+
+- [ ]  Mettre au clair via l'UML et notre discussion la décision prise pour l'implémentation des améliorations
+- [ ]  Implémentation de `StatModifier` - **Mehdi**
+- [ ]  Implémentation de `UpdateRegistery` - **Mehdi et Boris**
+- [ ]  Modification de `Tower` afin d'implémenter les améliorations - **Boris et Serigne**
+- [ ]  Implémentation de `UpgradeManager` - **Serigne et Hélio**
+
+Objectif d'accomplissement pour le **08/03**: 
+Avoir finis les tâches du 05/03 et avoir commencé les tâches ci-dessus, chacun doit arriver Lundi à la réunion en **connaissant** le code des autres fait pendant le week-end
+
 
 
 ### Ce qui a été réalisé
 
 ### Difficultés rencontrées
+
+En date du 05/03/26, nous avons eu des difficultés à lié proprement la modularité et dans un même temps, éviter la répétition dans le code, nous pensons avoir trouver une manière de faire qui saurait répondre à ces deux problématiques.
 
 ## Semaine 8
 

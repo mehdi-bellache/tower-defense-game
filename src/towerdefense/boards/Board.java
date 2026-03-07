@@ -214,16 +214,18 @@ public abstract class Board {
      * @param range       the distance to look for cells
      * @return the list of cells found in those directions within range
      */
+
     public List<Cell> getAdjacentCells(Cell currentCell, int range) {
         List<Cell> neighbours = new ArrayList<>();
-        int x = currentCell.getPosition().getX();
-        int y = currentCell.getPosition().getY();
-        for (Direction d : Direction.values()) {
-            for (int r = 1; r <= range; r++) {
-                int newX = x + d.getDx() * r;
-                int newY = y + d.getDy() * r;
+        int startX = currentCell.getPosition().getX();
+        int startY = currentCell.getPosition().getY();
+
+        for (int i = -range; i <= range; i++) {
+            for (int j = -range; j <= range; j++) {
+                int newX = startX + i;
+                int newY = startY + j;
                 if (inBounds(newX, newY)) {
-                    neighbours.add(this.getGrid()[newX][newY]);
+                    neighbours.add(this.grid[newX][newY]);
                 }
             }
         }

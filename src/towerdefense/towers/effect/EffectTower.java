@@ -68,4 +68,8 @@ public abstract class EffectTower extends Tower {
         }
     }
 
+    @Override
+    public void attack(){
+        this.applyEffect(this.getTargets());
+    }
 }

@@ -74,4 +74,9 @@ public abstract class ProjectileTower extends Tower {
         this.projectile.hit(target);
     }
 
+
+    @Override
+    public void attack(){
+        this.applyDamage();
+    }
 }

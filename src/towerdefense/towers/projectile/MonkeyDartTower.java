@@ -19,7 +19,7 @@ public class MonkeyDartTower extends ProjectileTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public MonkeyDartTower(Position position, Strategy strategy) {
-        super(200, 100, 1000, position, strategy, new DartProjectile());
+        super(200, 100, 5, position, strategy, new DartProjectile());
     }
 
      /**

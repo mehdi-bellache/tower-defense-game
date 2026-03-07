@@ -5,6 +5,7 @@ import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.towers.Tower;
 
+
 /**
  * Representate the Bloon Tower Defense Game
  */
@@ -101,14 +102,19 @@ public class BloonTowerDefenseGame {
      * - Triggers the action of the towers
      */
     public void tick() {
-        for (Balloon balloon : board.getActiveBalloons()) {
-            balloon.update();
-        }
-        for (Tower t : board.getActiveTowers()) {
-            t.act(this.currentTick);
+        for (Tower t : this.towers){
+            if (t.canShoot(this.currentTick)){
+                t.attack();
+                t.setLastShootTime(this.currentTick);
+
+            }
         }
 
-        this.currentTick += 1;
+        for (Balloon balloon : this.board.getActiveBalloons()){
+            balloon.update();
+        }
+
+        this.currentTick +=1;
     }
 
     /**
