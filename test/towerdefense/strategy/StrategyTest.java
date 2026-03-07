@@ -6,7 +6,7 @@ import towerdefense.balloons.Balloon;
 import towerdefense.balloons.CumulusBalloon;
 import towerdefense.boards.DebugBoard;
 import towerdefense.path.Path;
-import towerdefense.towers.singletarget.MonkeyDartTower;
+import towerdefense.towers.projectile.MonkeyDartTower;
 import towerdefense.util.Position;
 
 import java.util.List;

@@ -3,24 +3,29 @@ package towerdefense.boards;
 import towerdefense.path.generators.GenerateDebugPath;
 import towerdefense.path.generators.GeneratePath;
 
-public class DebugBoard extends Board{
-    
+/**
+ * Generates a debug board to verify the proper functioning of the various game
+ * elements
+ */
+public class DebugBoard extends Board {
+
     /**
      * Create a classical board and generates its path
      */
-    public DebugBoard(){
+    public DebugBoard() {
         super(10, 10, 1);
         this.generatePath();
     }
-    
+
     /**
+     * Generates a single straight path through the middle of the board
+     * 
      * @see Board#generatePath()
      */
     @Override
-    public void generatePath(){
-        GeneratePath generator = new GenerateDebugPath(this); 
-        generator.generate(); // In-place modification  
-
+    public void generatePath() {
+        GeneratePath generator = new GenerateDebugPath(this);
+        generator.generate(); // In-place modification
     }
 
 }

@@ -35,10 +35,11 @@ public abstract class Tower {
     /**
      * Create a new tower
      * 
-     * @param cost
-     * @param range
-     * @param cadence
-     * @param position
+     * @param cost the cost the player will have to spend to place this tower
+     * @param range the tower's attack range
+     * @param cadence the tower's rate of fire
+     * @param position the current position of the tower
+     * @param strategy the strategy used by the tower
      */
     public Tower(int cost, int baseRange, int cadence, Position position, Strategy strategy) {
         this.cadence = cadence;
@@ -114,6 +115,8 @@ public abstract class Tower {
         return this.strategy.selectTarget();
     }
 
+    
+
     /**
      * return a bolean to see if a Tower object has an infinite range or not
      * 
@@ -177,6 +180,7 @@ public abstract class Tower {
     }
 
     /**
+<<<<<<< HEAD
      * Adds the upgrade from the active list.
      * @param id id The unique identifier of the upgrade
      */
@@ -212,6 +216,22 @@ public abstract class Tower {
         return  this.allowedUpgradeIds.contains(id) && ! (this.hasUpgrade(id)) ;
          
     }
+=======
+     * sets the last time the tower shot
+     * @param lastShootTime
+     */
+
+    public void setLastShootTime(int lastShootTime) {
+        this.lastShootTime = lastShootTime;
+    }
+
+    /**
+     * Makes the tower act, fires an arrow, a bomb, triggers an effect, depending on whether it can shoot or not
+     * @param currentTick current tick of the game to calculate if the shoot is possible or not
+     */
+    public abstract void act(int currentTick);
+
+>>>>>>> dev
 
     // <<< DEBUG >>> //
 
@@ -240,13 +260,9 @@ public abstract class Tower {
      * @return the symbol representing the tower
      */
     public String getSymbol() {
-        if (this instanceof towerdefense.towers.multitarget.SlowTower) {
-            return " ❄️ ";
-        }
-        if (this instanceof towerdefense.towers.singletarget.MonkeyDartTower) {
-            return " 🐒 ";
-        }
-        return " 🗼 ";
+        return "🗼 ";
     }
+
+    
 
 }

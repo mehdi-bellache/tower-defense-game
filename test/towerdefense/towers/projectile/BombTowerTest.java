@@ -1,4 +1,4 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.projectile;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,12 +6,12 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.NeedleProjectile;
+import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.*;
 import towerdefense.util.Position;
 
-public class NeedleTowerTest {
-    private NeedleTower needleTower;
+public class BombTowerTest {
+    private BombTower bombTower;
     private Position position;
     private Board board;
     private Strategy strategy;
@@ -20,89 +20,89 @@ public class NeedleTowerTest {
     public void before() {
         this.board = new ClassicalBoard(14, 7);
         this.position = new Position(3, 3);
-        this.needleTower = new NeedleTower(this.position, null);
-        this.strategy = new FirstOutStrategy(this.needleTower, this.board);
-        this.needleTower.setStrategy(this.strategy);
+        this.bombTower = new BombTower(this.position, null);
+        this.strategy = new FirstOutStrategy(this.bombTower, this.board);
+        this.bombTower.setStrategy(this.strategy);
     }
 
     @Test
     public void testGetCost() {
-        assertEquals(350, this.needleTower.getCost());
+        assertEquals(600, this.bombTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(80, this.needleTower.getRange());
+        assertEquals(150, this.bombTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(1200, this.needleTower.getCadence());
+        assertEquals(1800, this.bombTower.getCadence());
     }
 
     @Test
     public void testGetLastShootTime() {
-        assertEquals(0, this.needleTower.getLastShootTime());
+        assertEquals(0, this.bombTower.getLastShootTime());
     }
 
     @Test
     public void testGetPosition() {
-        assertEquals(this.position, this.needleTower.getPosition());
+        assertEquals(this.position, this.bombTower.getPosition());
     }
 
     @Test
     public void testGetStrategyReturnsStrategy() {
-        assertEquals(this.strategy, this.needleTower.getStrategy());
+        assertEquals(this.strategy, this.bombTower.getStrategy());
     }
 
     @Test
     public void testGetStrategyReturnsNullWhenThereIsNoStrategy() {
-        this.needleTower.setStrategy(null);
-        assertNull(this.needleTower.getStrategy());
+        this.bombTower.setStrategy(null);
+        assertNull(this.bombTower.getStrategy());
     }
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.needleTower.getProjectile() instanceof NeedleProjectile);
+        assertTrue(this.bombTower.getProjectile() instanceof BombProjectile);
     }
 
     @Test
     public void testHasInfiniteRangeReturnsFalse() {
-        assertFalse(this.needleTower.hasInfiniteRange());
+        assertFalse(this.bombTower.hasInfiniteRange());
     }
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.needleTower.canShoot(1300));
+        assertTrue(this.bombTower.canShoot(2000));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.needleTower.canShoot(200));
+        assertFalse(this.bombTower.canShoot(200));
     }
 
     @Test
     public void testShootOnCumulusBalloon() {
 
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-        this.needleTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.needleTower.getProjectile().getDamage(), balloon.getLife());
+        this.bombTower.shoot(balloon);
+        assertEquals(balloon.getDefaultLife() - this.bombTower.getProjectile().getDamage(), balloon.getLife());
     }
 
     @Test
     public void testShootOnStratusBalloon() {
 
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
-        this.needleTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.needleTower.getProjectile().getDamage(), balloon.getLife());
+        this.bombTower.shoot(balloon);
+        assertEquals(balloon.getDefaultLife() - this.bombTower.getProjectile().getDamage(), balloon.getLife());
     }
 
     @Test
     public void testShootOnZephyrBalloon() {
 
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
-        this.needleTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.needleTower.getProjectile().getDamage(), balloon.getLife());
+        this.bombTower.shoot(balloon);
+        assertEquals(balloon.getDefaultLife() - this.bombTower.getProjectile().getDamage(), balloon.getLife());
     }
 
 }

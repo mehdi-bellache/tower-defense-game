@@ -1,11 +1,8 @@
-package towerdefense.towers.multitarget;
+package towerdefense.towers.effect;
 
-import java.util.List;
-
-import towerdefense.balloons.Balloon;
 import towerdefense.strategy.Strategy;
-import towerdefense.util.Effect;
-import towerdefense.util.Position;
+import towerdefense.towers.Tower;
+import towerdefense.util.*;
 
 /**
  * class for SlowTower that extends from EffectTower
@@ -21,13 +18,14 @@ public class SlowTower extends EffectTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public SlowTower(Position position, Strategy strategy) {
-        super(500, 100, 1500, position, strategy, Effect.SLOWED);
+        super(500, 100, 15, position, strategy, Effect.SLOWED);
     }
 
+    /**
+     * @see Tower#getSymbol()
+     */
     @Override
-    public void applyEffect(List<Balloon> balloons) {
-        for (Balloon b : balloons) {
-            b.applyEffect(this.getEffect());
-        }
+    public String getSymbol() {
+        return "🐌";
     }
 }

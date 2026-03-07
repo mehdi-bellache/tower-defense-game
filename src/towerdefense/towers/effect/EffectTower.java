@@ -1,4 +1,4 @@
-package towerdefense.towers.multitarget;
+package towerdefense.towers.effect;
 
 import java.util.List;
 
@@ -46,6 +46,26 @@ public abstract class EffectTower extends Tower {
         return this.EFFECT;
     }
 
-    public abstract void applyEffect(List<Balloon> balloons);
+    /**
+     * Apply effect to a list of balloons
+     */
+    protected void applyEffect() {
+        List<Balloon> balloons = this.getTargets();
+        for (Balloon balloon : balloons) {
+            balloon.applyEffect(this.getEffect());
+        }
+    }
+
+    /**
+     * Apply damage to balloons if the tower can shoot
+     * 
+     * @see Tower#act
+     */
+    @Override
+    public void act(int currentTick) {
+        if (this.canShoot(currentTick)) {
+            this.applyEffect();
+        }
+    }
 
 }

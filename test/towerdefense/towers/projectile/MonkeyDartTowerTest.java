@@ -1,4 +1,4 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.projectile;
 
 import static org.junit.jupiter.api.Assertions.*;
 

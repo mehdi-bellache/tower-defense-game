@@ -1,36 +1,51 @@
 package towerdefense.balloons.generator;
 
-import java.util.Random;
+import java.util.*;
+import java.util.function.Function;
 
-import towerdefense.balloons.Balloon;
-import towerdefense.balloons.CumulusBalloon;
-import towerdefense.balloons.StratusBalloon;
-import towerdefense.balloons.ZephyrBalloon;
+import towerdefense.balloons.*;
 import towerdefense.boards.Board;
+import towerdefense.path.Path;
 
 /**
  * Generates balloons of random types and places them on random paths.
  */
 public class RandomBalloonGenerator implements BalloonGenerator {
 
-    private Random random ;
+    private final List<Function<Path,Balloon>> factories = List.of(
+        CumulusBalloon::new,
+        ZephyrBalloon::new,
+        StratusBalloon::new
+        // Add here new types of Balloons ("recipes")
+    );
 
+    /**
+     * Generates balloons randomly of the following types:
+     * - ZephyrBalloon
+     * - StratusBalloon
+     * - CumulusBalloon
+     */
+    public RandomBalloonGenerator() {
+    }
+
+    /**
+     * Randomly generate a number of balloons and place them on the path(s) of the
+     * selected board.
+     * 
+     * @param nbBalloon number of balloons that will be generated
+     * @param board     the selected board where the balloons will be placed
+     */
     @Override
     public void generateBalloons(int nbBalloon, Board board) {
-        random = new Random();
-        int nbPath = board.getNbPath();
-        for (int i = 0; i < nbBalloon; i++) {
-            int pathIndex = random.nextInt(nbPath);
-            int type = random.nextInt(3);
-            Balloon balloon;
-            if (type == 0) {
-                balloon = new CumulusBalloon(board.getPathOfIndex(pathIndex));
-            } else if (type == 1) {
-                balloon = new ZephyrBalloon(board.getPathOfIndex(pathIndex));
-            } else {
-                balloon = new StratusBalloon(board.getPathOfIndex(pathIndex));
-            }
-            board.getActiveBalloons().add(balloon);
+        Random random = new Random();
+        for (int i = 0; i < nbBalloon; i++){
+            // Select a random path from those on the board.
+            Path randomPath = board.getPathOfIndex(random.nextInt(board.getNbPath()));
+            // Select a random "receipe" from those in the list
+            Function<Path,Balloon> randomFactory = factories.get(random.nextInt(factories.size()));
+            // Create the balloon <=> Balloon b =  new ....Balloon(randomPath)
+            Balloon b = randomFactory.apply(randomPath);
+            board.getActiveBalloons().add(b);
         }
     }
 }

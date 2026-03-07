@@ -45,6 +45,11 @@ public class Position{
     return "(x:"+ this.getX() + ",y:" + this.getY() +")";
   }
 
+  /**
+   * Check if the other object is a position and if its coordinates (x,y) are equal to those of this Position (x,y).
+   * @param o the other object to compare
+   * @return <code>True</code> if the other object is a position and if its coordinates (x,y) are equal to those of this, <code>False</code> otherwise.
+   */
   public boolean equals(Object o){
     if(o instanceof Position){
       Position other = (Position) o;

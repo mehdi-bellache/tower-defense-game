@@ -1,15 +1,16 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.projectile;
 
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.Tower;
 import towerdefense.util.Position;
 
 /**
- * class for BombeTower that extends from SingleTargetTower
+ * class for BombeTower that extends from ProjectileTower
  * 
- * @see SingleTargetTower
+ * @see ProjectileTower
  */
-public class BombTower extends SingleTargetTower {
+public class BombTower extends ProjectileTower {
 
     /**
      * building a BombeTower object with cost, range, cadence, position and strategy
@@ -18,7 +19,15 @@ public class BombTower extends SingleTargetTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public BombTower(Position position, Strategy strategy) {
-        super(600, 150, 1800, position, strategy, new BombProjectile());
+        super(600, 150, 16, position, strategy, new BombProjectile());
+    }
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "💣";
     }
 
 }

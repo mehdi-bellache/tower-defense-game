@@ -1,0 +1,55 @@
+### Makefile ready for Livrable4 ###
+
+
+# --------- VARIABLES ---------
+
+SRC_DIR = src
+TEST_DIR = test
+CLASS_DIR = classes
+DOCS_DIR = docs
+JAR_DIR = jar
+
+
+JAVAC = javac
+JAVA = java
+JAR = jar
+JAVADOC = javadoc
+
+JUNIT = junit-console.jar
+
+DELIVRABLE_4A = towerdefense.livrables.Livrable4a
+DELIVRABLE_4B = towerdefense.livrables.Livrable4b
+
+SOURCES = $(shell find $(SRC_DIR) -name "*.java")
+TEST_SOURCES = $(shell find $(TEST_DIR) -name "*.java")
+
+
+# --------- TARGETS ---------
+
+all: classes docs jar
+
+directories:
+	@mkdir -p $(CLASS_DIR) $(DOCS_DIR) $(JAR_DIR)
+
+
+classes: directories $(SOURCES)
+	$(JAVAC) -sourcepath $(SRC_DIR) $(SOURCES) -d $(CLASS_DIR)
+
+docs: directories classes
+	javadoc -sourcepath $(SRC_DIR) -subpackages towerdefense -d $(DOCS_DIR)
+
+jar: classes
+	$(JAR) cvfe $(JAR_DIR)/Livrable4a.jar $(DELIVRABLE_4A) -C $(CLASS_DIR) .
+	$(JAR) cvfe $(JAR_DIR)/Livrable4b.jar $(DELIVRABLE_4B) -C $(CLASS_DIR) .
+
+tests: classes $(TEST_SOURCES)
+	$(JAVAC) -classpath $(JUNIT):$(CLASS_DIR) $(shell find $(TEST_DIR) -name "*.java") -d $(CLASS_DIR)
+
+runtests: tests
+	$(JAVA) -jar $(JUNIT) -classpath $(CLASS_DIR) -scan-classpath
+
+
+clean:
+	rm -rf $(CLASS_DIR) $(DOCS_DIR) $(JAR_DIR)
+
+.PHONY: all clean classes docs jar tests runtests directories
