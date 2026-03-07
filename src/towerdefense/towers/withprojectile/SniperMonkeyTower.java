@@ -1,4 +1,4 @@
-package towerdefense.towers.projectile;
+package towerdefense.towers.withprojectile;
 
 import towerdefense.projectiles.VerySharpDartProjectile;
 import towerdefense.strategy.Strategy;
