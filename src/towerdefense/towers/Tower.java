@@ -29,7 +29,7 @@ public abstract class Tower {
     private  Set<String> activeUpgrades;
     /** A list of upgrades this tower is allowed to buy*/
     private  Set<String> allowedUpgradeIds;
-    /** */
+    /** the  original stats*/
     protected int baseDamge;
 
     /**
@@ -113,6 +113,14 @@ public abstract class Tower {
      */
     public List<Balloon> getTargets() {
         return this.strategy.selectTarget();
+    }
+
+    /**
+     * get the base damage of the tower
+     * @return the base damage of the tower
+     */
+    public int getBaseDamage(){
+        return this.baseDamge;
     }
 
     
