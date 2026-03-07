@@ -1,4 +1,4 @@
-package towerdefense.towers.projectile;
+package towerdefense.towers.withprojectile;
 
 import java.util.List;
 
