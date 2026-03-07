@@ -13,7 +13,7 @@ public class StatModifierTest {
 
     @BeforeEach
     public void before(){
-        this.statModifier = new StatModifier("range", 25, true, 100) ;
+        this.statModifier = new StatModifier("range", 25, false, 100) ;
     }
 
     @Test
@@ -27,8 +27,8 @@ public class StatModifierTest {
     }
 
     @Test
-    public void testIsMultiplierReturnsTrue() {
-        assertTrue(this.statModifier.isMultiplier());
+    public void testIsMultiplierReturnsFalse() {
+        assertFalse(this.statModifier.isMultiplier());
     }
 
     @Test
