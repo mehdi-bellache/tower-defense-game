@@ -178,6 +178,13 @@ public abstract class Tower {
         this.lastShootTime = lastShootTime;
     }
 
+    /**
+     * Makes the tower act, fires an arrow, a bomb, triggers an effect, depending on whether it can shoot or not
+     * @param currentTick current tick of the game to calculate if the shoot is possible or not
+     */
+    public abstract void act(int currentTick);
+
+
     // <<< DEBUG >>> //
 
     /**
@@ -208,10 +215,6 @@ public abstract class Tower {
         return "🗼 ";
     }
 
-    /**
-     * Méthode abstraite que chaque tour doit implémenter 
-     * pour définir comment elle attaque au tick actuel.
-     */
-    public abstract void attack();
+    
 
 }

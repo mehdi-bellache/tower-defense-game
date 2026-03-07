@@ -19,7 +19,7 @@ public class BombTower extends ProjectileTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public BombTower(Position position, Strategy strategy) {
-        super(600, 150, 1800, position, strategy, new BombProjectile());
+        super(600, 150, 16, position, strategy, new BombProjectile());
     }
 
     /**

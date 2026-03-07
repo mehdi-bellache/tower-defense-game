@@ -20,7 +20,7 @@ public class NeedleTower extends ProjectileTower {
      * 
      */
     public NeedleTower(Position position, Strategy strategy) {
-        super(350, 80, 1200, position, strategy, new NeedleProjectile());
+        super(350, 80, 7, position, strategy, new NeedleProjectile());
     }
 
     /**

@@ -61,6 +61,7 @@ public abstract class ProjectileTower extends Tower {
     @Override
     public void act(int currentTick) {
         if (this.canShoot(currentTick)) {
+            this.setLastShootTime(currentTick);
             this.applyDamage();
         }
     }
@@ -74,9 +75,4 @@ public abstract class ProjectileTower extends Tower {
         this.projectile.hit(target);
     }
 
-
-    @Override
-    public void attack(){
-        this.applyDamage();
-    }
 }

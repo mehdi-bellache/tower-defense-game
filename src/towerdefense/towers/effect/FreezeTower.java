@@ -19,7 +19,7 @@ public class FreezeTower extends EffectTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public FreezeTower(Position position, Strategy strategy) {
-        super(400, 100, 1500, position, strategy, Effect.FREEZE);
+        super(400, 100, 12, position, strategy, Effect.FREEZE);
     }
 
     /**

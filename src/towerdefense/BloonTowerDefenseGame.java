@@ -102,15 +102,11 @@ public class BloonTowerDefenseGame {
      * - Triggers the action of the towers
      */
     public void tick() {
-        for (Tower t : this.towers){
-            if (t.canShoot(this.currentTick)){
-                t.attack();
-                t.setLastShootTime(this.currentTick);
-
-            }
+        for (Tower t : board.getActiveTowers()){
+            t.act(currentTick);
         }
 
-        for (Balloon balloon : this.board.getActiveBalloons()){
+        for (Balloon balloon : board.getActiveBalloons()){
             balloon.update();
         }
 

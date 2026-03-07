@@ -19,7 +19,7 @@ public class GorrillaTower extends ProjectileTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public GorrillaTower(Position position, Strategy strategy) {
-        super(1200, 200, 300, position, strategy, new SharpDartProjectile());
+        super(1200, 200, 10, position, strategy, new SharpDartProjectile());
     }
 
      /**
