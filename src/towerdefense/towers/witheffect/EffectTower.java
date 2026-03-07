@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:src/towerdefense/towers/witheffect/EffectTower.java
 package towerdefense.towers.witheffect;
+========
+package towerdefense.towers.towerwitheffect;
+>>>>>>>> dev:src/towerdefense/towers/towerwitheffect/EffectTower.java
 
 import java.util.List;
 

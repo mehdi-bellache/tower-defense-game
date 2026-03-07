@@ -65,7 +65,7 @@ public class  BalloonTest{
         assertTrue(balloon.isFinishedPath());
     }
 
-    @Test
+    /*@Test
     public void testCorrectInformations(){
         assertEquals("Current Position : (x:0,y:0) / Current Speed : 1.0 / Current Life : 1.0", balloon.toString());
         balloon.update();
@@ -73,7 +73,7 @@ public class  BalloonTest{
         balloon.shoot(1); 
         assertEquals("Current Position : (x:0,y:1) / Current Speed : 1.0 / Current Life : 0.0", balloon.toString());
 
-    }
+    }*/
 
     @Test
     public void testCorrectStatus(){

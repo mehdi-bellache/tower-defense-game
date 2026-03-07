@@ -1,4 +1,4 @@
-package towerdefense.towers.effect;
+package towerdefense.towers.towerwitheffect;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,7 +37,7 @@ public class FreezeTowerTest {
 
     @Test
     public void testGetCadence() {
-        assertEquals(1500, this.freezeTower.getCadence());
+        assertEquals(12, this.freezeTower.getCadence());
     }
 
     @Test
@@ -78,7 +78,7 @@ public class FreezeTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.freezeTower.canShoot(200));
+        assertFalse(this.freezeTower.canShoot(8));
     }
 
     @Test

@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:src/towerdefense/towers/withprojectile/GorrillaTower.java
 package towerdefense.towers.withprojectile;
+========
+package towerdefense.towers.towerwithprojectiles;
+>>>>>>>> dev:src/towerdefense/towers/towerwithprojectiles/GorrillaTower.java
 
 import towerdefense.projectiles.SharpDartProjectile;
 import towerdefense.strategy.Strategy;

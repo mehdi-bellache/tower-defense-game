@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:src/towerdefense/towers/witheffect/FreezeTower.java
 package towerdefense.towers.witheffect;
+========
+package towerdefense.towers.towerwitheffect;
+>>>>>>>> dev:src/towerdefense/towers/towerwitheffect/FreezeTower.java
 
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;

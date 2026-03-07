@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:src/towerdefense/towers/withprojectile/NeedleTower.java
 package towerdefense.towers.withprojectile;
+========
+package towerdefense.towers.towerwithprojectiles;
+>>>>>>>> dev:src/towerdefense/towers/towerwithprojectiles/NeedleTower.java
 
 import towerdefense.projectiles.NeedleProjectile;
 import towerdefense.strategy.Strategy;
