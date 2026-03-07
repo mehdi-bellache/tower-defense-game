@@ -180,7 +180,6 @@ public abstract class Tower {
     }
 
     /**
-<<<<<<< HEAD
      * Adds the upgrade from the active list.
      * @param id id The unique identifier of the upgrade
      */
@@ -216,22 +215,6 @@ public abstract class Tower {
         return  this.allowedUpgradeIds.contains(id) && ! (this.hasUpgrade(id)) ;
          
     }
-=======
-     * sets the last time the tower shot
-     * @param lastShootTime
-     */
-
-    public void setLastShootTime(int lastShootTime) {
-        this.lastShootTime = lastShootTime;
-    }
-
-    /**
-     * Makes the tower act, fires an arrow, a bomb, triggers an effect, depending on whether it can shoot or not
-     * @param currentTick current tick of the game to calculate if the shoot is possible or not
-     */
-    public abstract void act(int currentTick);
-
->>>>>>> dev
 
     // <<< DEBUG >>> //
 
