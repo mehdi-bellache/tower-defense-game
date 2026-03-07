@@ -204,6 +204,13 @@ public abstract class Tower {
         }
         this.activeUpgrades.remove(id);
     }
+     /* sets the last time the tower shot
+     * 
+     * @param lastShootTime the lastShootTime of Tower Object
+     */
+    public void setLastShootTime(int lastShootTime) {
+        this.lastShootTime = lastShootTime;
+    }
 
     /**
      * Checks if the tower already has a specific upgrade.

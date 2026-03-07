@@ -33,6 +33,8 @@ public class UpgradeRegistry {
     /**
      *  Returns the mod of the UpgradeRegistry Object
      * 
+     * @param id the id of UpgradeRegistry object
+     * 
      * @return mod the mod of UpgradeRegistry Object
      */
     public StatModifier getMod(String id) {
