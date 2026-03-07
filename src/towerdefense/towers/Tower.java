@@ -29,6 +29,8 @@ public abstract class Tower {
     private  Set<String> activeUpgrades;
     /** A list of upgrades this tower is allowed to buy*/
     private  Set<String> allowedUpgradeIds;
+    /** */
+    protected int baseDamge;
 
     /**
      * Create a new tower
@@ -187,7 +189,7 @@ public abstract class Tower {
      */
     public void removeUpgrade(String id){
         if ( ! this.activeUpgrades.contains(id)){
-            System.out.println("this id doesn't exits");
+            System.out.println("this id doesn't exits on this tower");
         }
         this.activeUpgrades.remove(id);
     }
