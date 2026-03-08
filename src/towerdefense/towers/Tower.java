@@ -159,14 +159,14 @@ public abstract class Tower {
     // */
     // public void applyEvolution();
 
-    /**
-     * Returns the amount of money earned when selling the tower.
-     *
-     * @return half of the original cost
-     */
-    public int sell() {
-        return this.cost / 2;
-    }
+    // /**
+    //  * Returns the amount of money earned when selling the tower.
+    //  *
+    //  * @return half of the original cost
+    //  */
+    // public int sell() {
+    //     return this.cost / 2;
+    // }
 
     /**
      * Checks whether the tower can shoot at the current tick.

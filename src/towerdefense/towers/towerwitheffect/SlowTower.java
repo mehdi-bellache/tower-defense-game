@@ -1,8 +1,4 @@
-<<<<<<<< HEAD:src/towerdefense/towers/witheffect/SlowTower.java
-package towerdefense.towers.witheffect;
-========
 package towerdefense.towers.towerwitheffect;
->>>>>>>> dev:src/towerdefense/towers/towerwitheffect/SlowTower.java
 
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;

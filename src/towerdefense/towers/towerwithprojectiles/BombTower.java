@@ -1,8 +1,4 @@
-<<<<<<<< HEAD:src/towerdefense/towers/withprojectile/BombTower.java
-package towerdefense.towers.withprojectile;
-========
 package towerdefense.towers.towerwithprojectiles;
->>>>>>>> dev:src/towerdefense/towers/towerwithprojectiles/BombTower.java
 
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.Strategy;

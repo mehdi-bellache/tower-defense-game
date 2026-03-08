@@ -1,26 +1,19 @@
 package towerdefense.towers.evolutions;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.Map ;
-import java.util.HashMap ;
-
-import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
-
 
 public class UpgradeRegistryTest {
 
-    private StatModifier statModifier ;
-    private UpgradeRegistry upgradeRegistry ;
-
-
-
+    private StatModifier statModifier;
+    private UpgradeRegistry upgradeRegistry;
 
     @BeforeEach
-    public void before(){
-        this.statModifier = new StatModifier("range", 25, false, 100) ;
-        this.upgradeRegistry = new UpgradeRegistry() ;
-        this.upgradeRegistry.register("range-NeedleTower", statModifier) ;
+    public void before() {
+        this.statModifier = new StatModifier("range", 25, false, 100);
+        this.upgradeRegistry = new UpgradeRegistry();
+        this.upgradeRegistry.register("range-NeedleTower", statModifier);
     }
 
     @Test

@@ -6,13 +6,8 @@ import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
 import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
-<<<<<<< HEAD
-import towerdefense.towers.witheffect.*;
-import towerdefense.towers.withprojectile.*;
-=======
 import towerdefense.towers.towerwitheffect.*;
 import towerdefense.towers.towerwithprojectiles.*;
->>>>>>> dev
 import towerdefense.util.Position;
 
 /**

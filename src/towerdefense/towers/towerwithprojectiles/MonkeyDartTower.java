@@ -1,8 +1,4 @@
-<<<<<<<< HEAD:src/towerdefense/towers/withprojectile/MonkeyDartTower.java
-package towerdefense.towers.withprojectile;
-========
 package towerdefense.towers.towerwithprojectiles;
->>>>>>>> dev:src/towerdefense/towers/towerwithprojectiles/MonkeyDartTower.java
 
 import towerdefense.projectiles.DartProjectile;
 import towerdefense.strategy.Strategy;
