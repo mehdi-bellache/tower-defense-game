@@ -188,6 +188,11 @@ public abstract class Tower {
     }
 
     /**
+     * Makes the tower act, fires an arrow, a bomb, triggers an effect, etc
+     */
+    public abstract void act(int tick);
+
+    /**
      * Adds the upgrade from the active list.
      * @param id id The unique identifier of the upgrade
      */

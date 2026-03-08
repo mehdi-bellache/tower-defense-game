@@ -1,8 +1,6 @@
 package towerdefense.towers.towerwitheffect;
 
-
 import towerdefense.strategy.Strategy;
-import towerdefense.towers.Tower;
 import towerdefense.util.*;
 
 /**
