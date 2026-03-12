@@ -139,6 +139,11 @@ public abstract class Tower {
         return this.baseRange == -1;
     }
 
+    /**
+     * Returns the list of all board cells that are within the tower's attack range.
+     * @param board board the game board
+     * @return the list of reachable cells
+     */
     public List<Cell> getCellsInRange(Board board) {
     int cellRange = this.getRange() / 100;
     Cell myCell = board.getCell(this.position);

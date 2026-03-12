@@ -202,6 +202,9 @@ public abstract class Balloon {
         updateExactPosition();
     }
 
+    /**
+     * Updates the precise coordinates of the balloon between its current cell and the next one.
+     */
     private void updateExactPosition() {
         Position currentPos = trajectory.getCell(this.getCurrentIndex()).getPosition();
         
@@ -215,6 +218,9 @@ public abstract class Balloon {
         }
     }
 
+    /**
+     * Manages the remaining duration of the active effect and resets it when finished.
+     */
     private void handleEffects() {
         if (this.effectDuration > 0) {
             this.effectDuration--;
