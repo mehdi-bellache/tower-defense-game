@@ -24,6 +24,7 @@ public class Player {
         this.money = DEFAULT_MONEY;
     }
 
+
     /**
      * Creates a player based on the given parameters.
      * @param life the desired life for the player
@@ -48,6 +49,22 @@ public class Player {
      */
     public int getMoney() {
         return money;
+    }
+
+    /**
+     * Set the life of the player, can be used to remove or add life
+     * @param life the number of "life points" given
+     */
+    public void setLife(int life) {
+        this.life = life;
+    }
+
+    /**
+     * Set the money of the player, can be used to remove or add money
+     * @param money the amount of money given
+     */
+    public void setMoney(int money) {
+        this.money = money;
     }
 
 }

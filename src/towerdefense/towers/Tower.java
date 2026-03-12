@@ -1,13 +1,12 @@
 package towerdefense.towers;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
 import towerdefense.strategy.Strategy;
+import towerdefense.towers.evolutions.StatModifier;
 import towerdefense.util.Position;
 
 
@@ -19,8 +18,10 @@ public abstract class Tower {
 
     /** Cost of the tower */
     protected int cost;
-    /** Attack range of the tower */
+    /** Attack range of the tower without any upgrades */
     protected int baseRange;
+    /** Damage from a tower attack without any upgrades */
+    protected int baseDamage;
     /** Number of ticks between two shots */
     protected int cadence;
     /** Last tick when the tower fired */
@@ -30,18 +31,17 @@ public abstract class Tower {
     /** Strategy used to select a target */
     protected Strategy strategy;
     /** The upgrades the tower currently has */
-    private  Set<String> activeUpgrades;
-    /** A list of upgrades this tower is allowed to buy*/
-    private  Set<String> allowedUpgradeIds;
-    /** the  original stats*/
-    protected int baseDamge;
+    private List<StatModifier> activeUpgrades;
+    /** A list of upgrades this tower is allowed to buy */
+    private List<StatModifier> allowedUpgrades;
+    
 
     /**
      * Create a new tower
      * 
-     * @param cost the cost the player will have to spend to place this tower
-     * @param range the tower's attack range
-     * @param cadence the tower's rate of fire
+     * @param cost     the cost the player will have to spend to place this tower
+     * @param range    the tower's attack range
+     * @param cadence  the tower's rate of fire
      * @param position the current position of the tower
      * @param strategy the strategy used by the tower
      */
@@ -52,9 +52,11 @@ public abstract class Tower {
         this.lastShootTime = 0;
         this.position = position;
         this.strategy = strategy;
-        this.activeUpgrades = new HashSet<>();
-        this.allowedUpgradeIds = new  HashSet<>();
+        this.activeUpgrades = new ArrayList<>();
+        this.allowedUpgrades = new ArrayList<>();
     }
+
+    /// <<< GETTERS & SETTERS >>> //
 
     /**
      * get the cost of the tower
@@ -121,13 +123,32 @@ public abstract class Tower {
 
     /**
      * get the base damage of the tower
+     * 
      * @return the base damage of the tower
      */
-    public int getBaseDamage(){
-        return this.baseDamge;
+    public int getBaseDamage() {
+        return this.baseDamage;
     }
 
-    
+    /*
+     * sets the last time the tower shot
+     * 
+     * @param lastShootTime the lastShootTime of Tower Object
+     */
+    public void setLastShootTime(int lastShootTime) {
+        this.lastShootTime = lastShootTime;
+    }
+
+    /**
+     * Sets the targeting strategy of the tower
+     * 
+     * @param strategy the strategy to assign to this tower
+     */
+    public void setStrategy(Strategy strategy) {
+        this.strategy = strategy;
+    }
+
+    /// <<< TOOLS >>> //
 
     /**
      * return a bolean to see if a Tower object has an infinite range or not
@@ -164,20 +185,6 @@ public abstract class Tower {
        return reachableCells.contains(balloonCell);
     }
 
-    // /**
-    // *
-    // */
-    // public void applyEvolution();
-
-    // /**
-    //  * Returns the amount of money earned when selling the tower.
-    //  *
-    //  * @return half of the original cost
-    //  */
-    // public int sell() {
-    //     return this.cost / 2;
-    // }
-
     /**
      * Checks whether the tower can shoot at the current tick.
      * 
@@ -188,63 +195,66 @@ public abstract class Tower {
         return (currentTick - lastShootTime) >= cadence;
     }
 
+    // << Upgrade Managment >> //
+
     /**
-     * Sets the targeting strategy of the tower
-     * 
-     * @param strategy the strategy to assign to this tower
+     * Returns the amount of money earned when selling the tower.
+     *
+     * @return half of the original cost
      */
-    public void setStrategy(Strategy strategy) {
-        this.strategy = strategy;
+    public int sell() {
+        return this.cost / 2;
     }
+
+    /**
+     * Adds the upgrade from the active list.
+     * 
+     * @param id id The unique identifier of the upgrade
+     */
+    public void addUpgrade(StatModifier upgrade) {
+        this.activeUpgrades.add(upgrade);
+    }
+
+    /**
+     * Remove the upgrade from the active list.
+     * 
+     * @param id id The unique identifier of the upgrade
+     */
+    public void removeUpgrade(StatModifier upgrade) {
+        if (!this.activeUpgrades.contains(upgrade)) {
+            System.out.println(upgrade + " doesn't exits on this tower");
+        }
+        this.activeUpgrades.remove(upgrade);
+    }
+
+    /**
+     * Checks if the tower already has a specific upgrade.
+     * 
+     * @param id id The unique identifier of the upgrade
+     * @return
+     */
+    public boolean hasUpgrade(StatModifier upgrade) {
+        return this.activeUpgrades.contains(upgrade);
+    }
+
+    /**
+     * Checks if the tower is allowed to have this upgrade and doesn't already own
+     * it
+     * 
+     * @param id id The unique identifier of the upgrade
+     * @return true if the upgrade can be applied, false otherwise
+     */
+    public boolean canAcceptUpgrade(StatModifier upgrade) {
+        return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
+
+    }
+
+    // <<< abstract >> //
 
     /**
      * Makes the tower act, fires an arrow, a bomb, triggers an effect, etc
      */
     public abstract void act(int tick);
-
-    /**
-     * Adds the upgrade from the active list.
-     * @param id id The unique identifier of the upgrade
-     */
-    public void addUpgrade(String id){
-        this.activeUpgrades.add(id);
-    }
-    /**
-     * Remove the upgrade from the active list.
-     * @param id id The unique identifier of the upgrade
-     */
-    public void removeUpgrade(String id){
-        if ( ! this.activeUpgrades.contains(id)){
-            System.out.println("this id doesn't exits on this tower");
-        }
-        this.activeUpgrades.remove(id);
-    }
-     /* sets the last time the tower shot
-     * 
-     * @param lastShootTime the lastShootTime of Tower Object
-     */
-    public void setLastShootTime(int lastShootTime) {
-        this.lastShootTime = lastShootTime;
-    }
-
-    /**
-     * Checks if the tower already has a specific upgrade.
-     * @param id id The unique identifier of the upgrade
-     * @return
-     */
-    public boolean hasUpgrade(String id){
-        return this.activeUpgrades.contains(id);
-    }
-
-    /**
-     * Checks if the tower is allowed to have this upgrade and doesn't already own it
-     * @param id id The unique identifier of the upgrade
-     * @return true if the upgrade can be applied, false otherwise
-     */
-    public boolean canAcceptUpgrade(String id){
-        return  this.allowedUpgradeIds.contains(id) && ! (this.hasUpgrade(id)) ;
-         
-    }
 
     // <<< DEBUG >>> //
 
@@ -261,9 +271,10 @@ public abstract class Tower {
 
     /**
      * Get a String representation of this tower
+     * 
      * @return a String reprensentation of this tower
      */
-    public String toString(){
+    public String toString() {
         return "T";
     }
 
@@ -275,7 +286,5 @@ public abstract class Tower {
     public String getSymbol() {
         return "🗼 ";
     }
-
-    
 
 }
