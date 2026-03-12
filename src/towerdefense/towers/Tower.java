@@ -5,8 +5,12 @@ import java.util.List;
 import java.util.Set;
 
 import towerdefense.balloons.Balloon;
+import towerdefense.boards.Board;
+import towerdefense.cell.Cell;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
+
+
 
 /**
  * Represent a tower in the Bloons Tower Defense game
@@ -135,6 +139,12 @@ public abstract class Tower {
         return this.baseRange == -1;
     }
 
+    public List<Cell> getCellsInRange(Board board) {
+    int cellRange = this.getRange() / 100;
+    Cell myCell = board.getCell(this.position);
+    return board.getAdjacentCells(myCell, cellRange);
+}
+
     /**
      * Checks whether a balloon is inside the tower range.
      *
@@ -142,16 +152,11 @@ public abstract class Tower {
      * @return <code>true</code> if balloon is in range, <code>false</code>
      *         otherwise.
      */
-    protected boolean isInRange(Balloon balloon) {
+    protected boolean isInRange(Balloon balloon,Board board) {
 
-        Position balloonPos = balloon.getCurrentCell().getPosition();
-
-        int dx = this.getPosition().getX() - balloonPos.getX();
-        int dy = this.getPosition().getY() - balloonPos.getY();
-
-        double distance = Math.sqrt(dx * dx + dy * dy);
-
-        return distance <= this.baseRange;
+       List<Cell> reachableCells = this.getCellsInRange(board);
+       Cell balloonCell = board.getCell(balloon.getPosition());
+       return reachableCells.contains(balloonCell);
     }
 
     // /**
