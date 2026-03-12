@@ -1,0 +1,19 @@
+package towerdefense.towers.evolutions.statmodifier;
+
+
+/** A class that extends from StatModifier Represents a modification for a tower's stat. */
+public class PowerStatModifier extends StatModifier {
+
+    /**
+     * Constructor that creats a PowerStatModifier Object.
+     *
+     * @param statName Name of the stat
+     * @param value Value of the modification
+     * @param isMultiplier True if multiplier, false if addition
+     * @param cost Cost of the modification
+     */
+    public PowerStatModifier(String statName, double value, boolean isMultiplier, int cost){
+        super(statName, value, isMultiplier, cost);
+    }
+
+}
