@@ -6,17 +6,17 @@ package towerdefense.util;
 public class Position{
 
   /** attribute for the x */
-  private int x ;
+  private double   x ;
 
   /** attribute for the y */
-  private int y ;
+  private double  y ;
 
   /**
   * constructor for the position
   * @param  x the x position
   * @param  y the y position
   */
-  public Position(int x, int y){
+  public Position(double  x, double  y){
     this.x = x ;
     this.y = y ;
   }
@@ -25,7 +25,7 @@ public class Position{
    * getter for the x position
    * @return the x position
    */
-  public int getX(){
+  public double  getX(){
     return this.x ;
   }
 
@@ -33,7 +33,7 @@ public class Position{
    * getter for the y position
    * @return the y position
    */
-  public int getY(){
+  public double  getY(){
     return this.y ; 
   }
 
