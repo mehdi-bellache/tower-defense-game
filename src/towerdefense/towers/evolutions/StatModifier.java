@@ -2,7 +2,7 @@ package towerdefense.towers.evolutions;
 
 
 /** Represents a modification for a tower's stat. */
-public class StatModifier {
+public abstract class StatModifier {
 
     /** Name of the stat to modify for example "range", "cadence" */
     private String statName;
@@ -64,4 +64,29 @@ public class StatModifier {
     public int getCost() {
         return this.cost;
     }
+
+    /**
+     * Returns <code>true</code> if the other's name matches the name of this, <code>false</code> otherwise.
+     * Case is not taken into account.
+     * @param other The other StateModifier to compare
+     * @return <code>true</code> if the other's name matches the name of this, <code>false</code> otherwise
+     */
+    public boolean equals(StatModifier other){
+        return this.statName.equalsIgnoreCase(other.statName);
+    }
+
+    /**
+     * Returns a String representation of a StatModifier
+     * @return a String representation of a StatModifier
+     */
+    public String toString(){
+        String mult = this.isMultiplier ? "a multiplier of " : "a value of ";
+        return "The upgrade of type " + this.getType() + "with the name '" + this.statName + "' and " + mult; 
+    }
+
+    /**
+     * Returns a String describing the type of upgrade that this is
+     * @return the type of upgrade that this is
+     */
+    protected abstract String getType();
 }
