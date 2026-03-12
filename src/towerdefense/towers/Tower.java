@@ -1,12 +1,13 @@
 package towerdefense.towers;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
 import towerdefense.strategy.Strategy;
-import towerdefense.towers.evolutions.StatModifier;
+import towerdefense.towers.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 
