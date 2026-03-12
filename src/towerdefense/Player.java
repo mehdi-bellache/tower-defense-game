@@ -39,7 +39,7 @@ public class Player {
      * @return the current life of the player
      */
     public int getLife() {
-        return life;
+        return this.life;
     }
 
     /**
@@ -47,7 +47,7 @@ public class Player {
      * @return the current money of the player
      */
     public int getMoney() {
-        return money;
+        return this.money;
     }
 
 }

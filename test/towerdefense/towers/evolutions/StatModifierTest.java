@@ -13,26 +13,36 @@ public class StatModifierTest {
 
     @BeforeEach
     public void before(){
-        this.statModifier = new StatModifier("range", 25, false, 100) ;
+        this.rangeStatModifier = new RangeStatModifier("range", 25, false, 100) ;
+        this.powerStatModifier = new PowerStatModifier("power", 1, false, 250) ;
+        this.cadenceAtatModifier = new CadenceStatModifier("cadence", 25, false, 150) ;
     }
 
     @Test
     public void testGetStatName() {
-        assertEquals("range", this.statModifier.getStatName());
+        assertEquals("range", this.rangestatModifier.getStatName());
+        assertEquals("power", this.powerstatModifier.getStatName());
+        assertEquals("cadence", this.cadenceStatModifier.getStatName());
     }
 
     @Test
     public void testGetValue() {
-        assertEquals(25, this.statModifier.getValue());
+        assertEquals(25, this.rangeStatModifier.getValue());
+        assertEquals(1, this.powerStatModifier.getValue());
+        assertEquals(25, this.cadenceStatModifier.getValue());
     }
 
     @Test
     public void testIsMultiplierReturnsFalse() {
-        assertFalse(this.statModifier.isMultiplier());
+        assertFalse(this.rangeStatModifier.isMultiplier());
+        assertFalse(this.powerStatModifier.isMultiplier());
+        assertFalse(this.cadenceStatModifier.isMultiplier());
     }
 
     @Test
     public void testGetCost() {
-        assertEquals(100, this.statModifier.getCost());
+        assertEquals(100, this.rangeStatModifier.getCost());
+        assertEquals(250, this.powerStatModifier.getCost());
+        assertEquals(150, this.cadenceStatModifier.getCost());
     }
 }
