@@ -2,6 +2,7 @@ package towerdefense.towers.evolutions;
 
 import towerdefense.Player;
 import towerdefense.towers.Tower;
+import towerdefense.towers.evolutions.statmodifier.StatModifier;
 
 public class UpgradeManager {
     
