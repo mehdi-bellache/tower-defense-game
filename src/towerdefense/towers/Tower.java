@@ -41,7 +41,7 @@ public abstract class Tower {
      * Create a new tower
      * 
      * @param cost     the cost the player will have to spend to place this tower
-     * @param range    the tower's attack range
+     * @param baseRange    the tower's attack range
      * @param cadence  the tower's rate of fire
      * @param position the current position of the tower
      * @param strategy the strategy used by the tower
@@ -74,7 +74,17 @@ public abstract class Tower {
      * @return the cadence of the tower
      */
     public int getCadence() {
-        return this.cadence;
+        double finalCadence = this.cadence;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("cadence")) {
+            if (mod.isMultiplier()) {
+                finalCadence *= mod.getValue();
+            } else {
+                finalCadence -= mod.getValue();
+            }
+        }
+    }
+        return Math.max(1, (int) Math.round(finalCadence));
     }
 
     /**
@@ -83,7 +93,17 @@ public abstract class Tower {
      * @return the range of the tower
      */
     public int getRange() {
-        return this.baseRange;
+        double totalRange = this.baseRange;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("range")) {
+            if (mod.isMultiplier()) {
+                totalRange *= mod.getValue();
+            } else {
+                totalRange += mod.getValue();
+            }
+        }
+    }
+        return (int)totalRange;
     }
 
     /**
@@ -128,7 +148,17 @@ public abstract class Tower {
      * @return the base damage of the tower
      */
     public int getBaseDamage() {
-        return this.baseDamage;
+        double totalDamage = this.baseDamage;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("damage")) {
+            if (mod.isMultiplier()) {
+                totalDamage *= mod.getValue();
+            } else {
+                totalDamage += mod.getValue();
+            }
+        }
+    }
+        return (int) Math.round(totalDamage);
     }
 
     /*
