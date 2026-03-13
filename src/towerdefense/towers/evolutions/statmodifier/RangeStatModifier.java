@@ -18,11 +18,6 @@ public class RangeStatModifier extends StatModifier {
 
     @Override
     public String getType(){
-        return this.toString();
-    }
-
-    @Override
-    public String getType(){
         return "Range" ;
     }
 

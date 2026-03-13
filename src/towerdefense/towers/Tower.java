@@ -31,10 +31,10 @@ public abstract class Tower {
     protected Position position;
     /** Strategy used to select a target */
     protected Strategy strategy;
-    /** The upgrades the tower currently has */
-    private List<StatModifier> activeUpgrades;
-    /** A list of upgrades this tower is allowed to buy */
-    private List<StatModifier> allowedUpgrades;
+    /** The upgrades that Tower currently has */
+    protected List<StatModifier> activeUpgrades;
+    /** A list of upgrades that Tower is allowed to buy */
+    protected List<StatModifier> allowedUpgrades;
     
 
     /**
@@ -106,6 +106,7 @@ public abstract class Tower {
         return (int)totalRange;
     }
 
+
     /**
      * get the last shoot of the tower
      * 
@@ -142,6 +143,7 @@ public abstract class Tower {
         return this.strategy.selectTarget();
     }
 
+
     /**
      * get the base damage of the tower
      * 
@@ -160,6 +162,7 @@ public abstract class Tower {
     }
         return (int) Math.round(totalDamage);
     }
+
 
     /*
      * sets the last time the tower shot
@@ -191,6 +194,7 @@ public abstract class Tower {
         return this.baseRange == -1;
     }
 
+
     /**
      * Returns the list of all board cells that are within the tower's attack range. up/left/right/down/even diagonals
      * Usage of the method in Board getAjdacentCells
@@ -203,6 +207,8 @@ public abstract class Tower {
         Cell myCell = board.getCell(this.position);
         return board.getAdjacentCells(myCell, cellRange, true);
     }
+
+
     /**
      * Checks whether a balloon is inside the tower range.
      *
@@ -237,58 +243,6 @@ public abstract class Tower {
     public int sell() {
         return this.cost / 2;
     }
-
-    /**
-     * Adds the upgrade from the active list.
-     * 
-     * @param id id The unique identifier of the upgrade
-     */
-    public void addUpgrade(StatModifier upgrade) {
-        this.activeUpgrades.add(upgrade);
-    }
-
-    /**
-     * Remove the upgrade from the active list.
-     * 
-     * @param id id The unique identifier of the upgrade
-     */
-    public void removeUpgrade(StatModifier upgrade) {
-        if (!this.activeUpgrades.contains(upgrade)) {
-            System.out.println(upgrade + " doesn't exits on this tower");
-        }
-        this.activeUpgrades.remove(upgrade);
-    }
-
-    /**
-     * Checks if the tower already has a specific upgrade.
-     * 
-     * @param id id The unique identifier of the upgrade
-     * @return
-     */
-    public boolean hasUpgrade(StatModifier upgrade) {
-        return this.activeUpgrades.contains(upgrade);
-    }
-
-    /**
-     * Checks if the tower is allowed to have this upgrade and doesn't already own
-     * it
-     * 
-     * @param id id The unique identifier of the upgrade
-     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
-     */
-    public boolean canAcceptUpgrade(StatModifier upgrade) {
-        return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
-
-    }
-    /**
-     * Adds an upgrade to the list of available evolutions for this tower.
-     * * @param upgrade the modifier to be made available for purchase
-     */
-    public void addAllowedUpgrade(StatModifier upgrade) {
-        if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
-            this.allowedUpgrades.add(upgrade);
-        }
-}
 
     // <<< abstract >> //
 

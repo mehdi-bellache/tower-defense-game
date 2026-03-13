@@ -1,19 +1,28 @@
 package towerdefense.towers.towerwithprojectiles;
 
+
+import java.util.List ; 
+import java.util.ArrayList ; 
+
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.util.Position;
+import towerdefense.towers.evolutions.* ;
+import towerdefense.towers.evolutions.statmodifier.* ; 
+import towerdefense.util.Position; 
+
 
 /**
- * class for BombeTower that extends from ProjectileTower
+ * class for BombeTower that extends from ProjectileTower and implements Upgradeable
  * 
  * @see ProjectileTower
+ * @see Upgradeable
  */
-public class BombTower extends ProjectileTower {
+public class BombTower extends ProjectileTower implements Upgradeable{
+
 
     /**
-     * building a BombeTower object with cost, range, cadence, position and strategy
+     * building a BombeTower object with cost, range, cadence, position and strategy.
      * 
      * @param position the position of BombeTower object
      * @param strategy the strategy that is used to select the balloons to shoot
@@ -29,5 +38,64 @@ public class BombTower extends ProjectileTower {
     public String getSymbol() {
         return "💣";
     }
+
+    /**
+     * Adds the upgrade from the active list.
+     * 
+     * @param id id The unique identifier of the upgrade
+     */
+    @Override
+    public void addUpgrade(StatModifier upgrade) {
+        this.activeUpgrades.add(upgrade);
+    }
+
+    /**
+     * Remove the upgrade from the active list.
+     * 
+     * @param id id The unique identifier of the upgrade
+     */
+    @Override
+    public void removeUpgrade(StatModifier upgrade) {
+        if (!this.activeUpgrades.contains(upgrade)) {
+            System.out.println(upgrade + " doesn't exits on this tower");
+        }
+        this.activeUpgrades.remove(upgrade);
+    }
+
+    /**
+     * Checks if the tower already has a specific upgrade.
+     * 
+     * @param id The unique identifier of the upgrade
+     * 
+     * @return <code>true</code> if the BombTower Object has already the upgrade, <code>false</code> otherwise.
+     */
+    @Override
+    public boolean hasUpgrade(StatModifier upgrade) {
+        return this.activeUpgrades.contains(upgrade);
+    }
+
+    /**
+     * Checks if the tower is allowed to have this upgrade and doesn't already own
+     * it
+     * 
+     * @param id id The unique identifier of the upgrade
+     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
+     */
+    @Override
+    public boolean canAcceptUpgrade(StatModifier upgrade) {
+        return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
+
+    }
+    /**
+     * Adds an upgrade to the list of available evolutions for this tower.
+     * * @param upgrade the modifier to be made available for purchase
+     */
+    @Override
+    public void addAllowedUpgrade(StatModifier upgrade) {
+        if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
+            this.allowedUpgrades.add(upgrade);
+        }
+    }
+
 
 }
