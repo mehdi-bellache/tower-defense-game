@@ -16,5 +16,9 @@ public class RangeStatModifier extends StatModifier {
         super(statName, value, isMultiplier, cost);
     }
 
+    @Override
+    public String getType(){
+        return this.toString();
+    }
 
 }

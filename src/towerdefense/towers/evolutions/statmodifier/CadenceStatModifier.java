@@ -15,4 +15,9 @@ public class CadenceStatModifier extends StatModifier {
     public CadenceStatModifier(String statName, double value, boolean isMultiplier, int cost){
         super(statName, value, isMultiplier, cost);
     }
+
+    @Override
+    public String getType(){
+        return this.toString();
+    }
 }

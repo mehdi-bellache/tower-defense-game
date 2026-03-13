@@ -16,4 +16,9 @@ public class PowerStatModifier extends StatModifier {
         super(statName, value, isMultiplier, cost);
     }
 
+
+    @Override
+    public String getType(){
+        return this.toString();
+    }
 }

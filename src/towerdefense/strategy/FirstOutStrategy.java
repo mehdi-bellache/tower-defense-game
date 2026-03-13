@@ -62,19 +62,26 @@ public class FirstOutStrategy implements Strategy {
      * @return the furthest balloon in the path
      */
     public Balloon getFurtherBalloon() {
-        Cell towerCell = board.getCell(this.tower.getPosition());
-        List<Cell> inRangeCells = this.board.getAdjacentCells(towerCell, this.tower.getRange());
-        Balloon furthestBalloon = null;
-        int maxIndex = -1;
-        for (Balloon b : board.getActiveBalloons()) {
-            if (inRangeCells.contains(b.getCurrentCell())) {
-                if (b.getCurrentIndex() > maxIndex) {
-                    maxIndex = b.getCurrentIndex();
-                    furthestBalloon = b;
+        List<Balloon> candidates = new ArrayList<>();
+        if (this.tower.hasInfiniteRange()) {
+            candidates = board.getActiveBalloons();
+        } else {
+            List<Cell> inRangeCells = this.tower.getCellsInRange(board);
+            for (Balloon b : board.getActiveBalloons()) {
+                if (inRangeCells.contains(b.getCurrentCell())) {
+                    candidates.add(b);
                 }
             }
         }
 
+        Balloon furthestBalloon = null;
+        int maxIndex = -1;
+        for (Balloon b : candidates) {
+            if (b.getCurrentIndex() > maxIndex) {
+                maxIndex = b.getCurrentIndex();
+                furthestBalloon = b;
+            }
+        }
         return furthestBalloon;
     }
 }
