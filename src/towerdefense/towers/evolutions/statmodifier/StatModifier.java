@@ -88,9 +88,9 @@ public abstract class StatModifier {
      * @return a textual representation for A StatModifier Object
      */
     public String toString(){
-        if (isMultiplier) {
-        return "Upgrade: " + statName + " x" + value + " | Cost: " + cost;
+        if (this.isMultiplier) {
+        return "Type: " + this.getType()+ " | "+"Upgrade: " + this.statName + " x" + this.value + " | Cost: " + this.cost;
         } 
-        return "Upgrade: +" + value + " " + statName + " | Cost: " + cost;
+        return "Type: " + this.getType()+ " | "+"Upgrade: +" + this.value + " " + this.statName + " | Cost: " + this.cost;
     }
 }

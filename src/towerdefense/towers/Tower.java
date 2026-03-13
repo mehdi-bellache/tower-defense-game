@@ -273,7 +273,7 @@ public abstract class Tower {
      * it
      * 
      * @param id id The unique identifier of the upgrade
-     * @return true if the upgrade can be applied, false otherwise
+     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
      */
     public boolean canAcceptUpgrade(StatModifier upgrade) {
         return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));

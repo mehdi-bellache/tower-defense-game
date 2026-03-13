@@ -17,4 +17,10 @@ public class RangeStatModifier extends StatModifier {
     }
 
 
+    @Override
+    public String getType(){
+        return "Range" ;
+    }
+
+
 }
