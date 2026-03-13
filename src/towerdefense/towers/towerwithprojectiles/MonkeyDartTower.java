@@ -60,11 +60,11 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * Checks if the tower already has a specific upgrade.
+     * Checks if the MonkeyDartTower already has a specific upgrade.
      * 
      * @param id The unique identifier of the upgrade
      * 
-     * @return <code>true</code> if the BombTower Object has already the upgrade, <code>false</code> otherwise.
+     * @return <code>true</code> if the MonkeyDartTower Object has already the upgrade, <code>false</code> otherwise.
      */
     @Override
     public boolean hasUpgrade(StatModifier upgrade) {
@@ -72,7 +72,7 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * Checks if the tower is allowed to have this upgrade and doesn't already own
+     * Checks if the MonkeyDartTower is allowed to have this upgrade and doesn't already own
      * it
      * 
      * @param id id The unique identifier of the upgrade

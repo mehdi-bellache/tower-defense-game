@@ -60,11 +60,11 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * Checks if the tower already has a specific upgrade.
+     * Checks if the SniperMonkeyTower already has a specific upgrade.
      * 
      * @param id The unique identifier of the upgrade
      * 
-     * @return <code>true</code> if the BombTower Object has already the upgrade, <code>false</code> otherwise.
+     * @return <code>true</code> if the SniperMonkeyTower Object has already the upgrade, <code>false</code> otherwise.
      */
     @Override
     public boolean hasUpgrade(StatModifier upgrade) {

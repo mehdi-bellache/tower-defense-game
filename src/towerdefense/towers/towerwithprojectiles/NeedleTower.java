@@ -61,11 +61,11 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * Checks if the tower already has a specific upgrade.
+     * Checks if the NeedleTower already has a specific upgrade.
      * 
      * @param id The unique identifier of the upgrade
      * 
-     * @return <code>true</code> if the BombTower Object has already the upgrade, <code>false</code> otherwise.
+     * @return <code>true</code> if the NeedleTower Object has already the upgrade, <code>false</code> otherwise.
      */
     @Override
     public boolean hasUpgrade(StatModifier upgrade) {
@@ -73,11 +73,11 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * Checks if the tower is allowed to have this upgrade and doesn't already own
+     * Checks if the NeedleTower is allowed to have this upgrade and doesn't already own
      * it
      * 
      * @param id id The unique identifier of the upgrade
-     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
+     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise.
      */
     @Override
     public boolean canAcceptUpgrade(StatModifier upgrade) {
