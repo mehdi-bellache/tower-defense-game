@@ -21,5 +21,17 @@ public class RangeStatModifier extends StatModifier {
         return "Range" ;
     }
 
+    /** 
+     * An method that privdes a textual representation for A StatModifier Object
+     * 
+     * @return a textual representation for A StatModifier Object
+     */
+    public String toString(){
+        if (this.isMultiplier()) {
+        return "Type: " + this.getType()+ " | "+"Upgrade: " + this.getStatName() + " x" + this.getValue() + " | Cost: " + this.getCost() ;
+        } 
+        return "Type: " + this.getType()+ " | "+"Upgrade: +" + this.getValue() + " " + this.getStatName() + " | Cost: " + this.getCost() ;
+    }
+
 
 }
