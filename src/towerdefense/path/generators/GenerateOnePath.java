@@ -86,7 +86,7 @@ public class GenerateOnePath extends GeneratePath {
      */
     private Cell getNextCellPath(Cell currentCell) {
         List<Cell> potentialNeighbours = new ArrayList<>();
-        List<Cell> adjacentCells = board.getAdjacentCells(currentCell,1);  // Range of 1 for the moment, wait for Boris instructions.
+        List<Cell> adjacentCells = board.getAdjacentCells(currentCell,1,false);  
 
         for (Cell cell : adjacentCells) {
             if (!cell.isOnPath()) {

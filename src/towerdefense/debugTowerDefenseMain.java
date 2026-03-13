@@ -16,9 +16,9 @@ import java.util.List;
  */
 public class debugTowerDefenseMain {
     public static void main(String[] args) {
-        int rows = 15;
-        int cols = 15;
-        int nbBalloons = 10;
+        int rows = 6;
+        int cols = 6;
+        int nbBalloons = 3;
         Board board = new ClassicalBoard(rows, cols);
         BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons);
         Position[] positions = {
@@ -30,11 +30,11 @@ public class debugTowerDefenseMain {
         
         // Projectiles towers
 
-        allTowers.add(new MonkeyDartTower(positions[0], null));
-        allTowers.add(new BombTower(positions[1], null));
-        allTowers.add(new GorrillaTower(positions[2], null));
-        allTowers.add(new NeedleTower(positions[3], null));
-        allTowers.add(new SniperMonkeyTower(positions[4], null));
+        //allTowers.add(new MonkeyDartTower(positions[0], null));
+        //allTowers.add(new BombTower(positions[1], null));
+        //allTowers.add(new GorrillaTower(positions[2], null));
+        //allTowers.add(new NeedleTower(positions[3], null));
+        //allTowers.add(new SniperMonkeyTower(positions[4], null));
         
         // Effect Towers
 
@@ -44,6 +44,7 @@ public class debugTowerDefenseMain {
         System.out.println("--- Initialisation des Tours ---");
         for (towerdefense.towers.Tower t : allTowers) {
             Strategy strat = new FirstOutStrategy(t, board);
+            t.setLastShootTime(-t.getCadence());
             t.setStrategy(strat);
             board.addTower(t);
             System.out.println("Ajoutée : " + t.getSymbol() + " en " + t.getPosition());

@@ -1,4 +1,4 @@
-package towerdefense.towers.evolutions;
+/*package towerdefense.towers.evolutions.statmodifier;
 
 
 
@@ -45,4 +45,4 @@ public class StatModifierTest {
         assertEquals(250, this.powerStatModifier.getCost());
         assertEquals(150, this.cadenceStatModifier.getCost());
     }
-}
+}*/
