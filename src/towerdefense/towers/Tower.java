@@ -279,6 +279,15 @@ public abstract class Tower {
         return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
 
     }
+    /**
+     * Adds an upgrade to the list of available evolutions for this tower.
+     * * @param upgrade the modifier to be made available for purchase
+     */
+    public void addAllowedUpgrade(StatModifier upgrade) {
+        if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
+            this.allowedUpgrades.add(upgrade);
+        }
+}
 
     // <<< abstract >> //
 
