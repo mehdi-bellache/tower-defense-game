@@ -192,16 +192,17 @@ public abstract class Tower {
     }
 
     /**
-     * Returns the list of all board cells that are within the tower's attack range.
+     * Returns the list of all board cells that are within the tower's attack range. up/left/right/down/even diagonals
+     * Usage of the method in Board getAjdacentCells
      * @param board board the game board
      * @return the list of reachable cells
      */
-    public List<Cell> getCellsInRange(Board board) {
-    int cellRange = this.getRange() / 100;
-    Cell myCell = board.getCell(this.position);
-    return board.getAdjacentCells(myCell, cellRange);
-}
 
+    public List<Cell> getCellsInRange(Board board) {
+        int cellRange = this.getRange() / 50;
+        Cell myCell = board.getCell(this.position);
+        return board.getAdjacentCells(myCell, cellRange, true);
+    }
     /**
      * Checks whether a balloon is inside the tower range.
      *

@@ -65,6 +65,7 @@ public abstract class EffectTower extends Tower {
     @Override
     public void act(int currentTick) {
         if (this.canShoot(currentTick)) {
+            this.setLastShootTime(currentTick);
             this.applyEffect();
         }
     }

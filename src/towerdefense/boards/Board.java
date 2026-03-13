@@ -214,30 +214,38 @@ public abstract class Board {
     }
 
     /**
-     * return the possible neighbours of a cell within a certain range
-     * using the cardinal directions (UP, DOWN, LEFT, RIGHT).
+     * return the neighboors of a cell, if the boolean is true we have all the 
+     * neighbours even the diagonals one but if false it exclude the diagonals cells
      * 
      * @param currentCell the cell we are starting from
-     * @param range       the distance to look for cells
+     * @param range the range of neighboors we want
+     * @param isDiagonal boolean true if we want diagonal neighbours false if not
      * @return the list of cells found in those directions within range
      */
 
-    public List<Cell> getAdjacentCells(Cell currentCell, int range) {
+    public List<Cell> getAdjacentCells(Cell currentCell, int range, boolean isDiagonal) {
         List<Cell> neighbours = new ArrayList<>();
-        double startX = currentCell.getPosition().getX();
-        double startY = currentCell.getPosition().getY();
+        int startX = (int) currentCell.getPosition().getX();
+        int startY = (int) currentCell.getPosition().getY();
 
         for (int i = -range; i <= range; i++) {
             for (int j = -range; j <= range; j++) {
-                double newX = startX + i;
-                double newY = startY + j;
+                // Optionnel : exclure la cellule de départ elle-même
+                if (i == 0 && j == 0) continue;
+                if (!isDiagonal && (i != 0 && j != 0)) {
+                    continue;
+                }
+
+                int newX = startX + i;
+                int newY = startY + j;
                 if (inBounds(newX, newY)) {
-                    neighbours.add(this.grid[(int)newX][(int)newY]);
+                    neighbours.add(this.getGrid()[newX][newY]);
                 }
             }
         }
         return neighbours;
     }
+
 
     // ### PATH GENERATION ### //
 
