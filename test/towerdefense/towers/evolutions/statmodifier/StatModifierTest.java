@@ -1,4 +1,4 @@
-package towerdefense.towers.evolutions;
+package towerdefense.towers.evolutions.statmodifier;
 
 
 
@@ -8,20 +8,22 @@ import org.junit.jupiter.api.*;
 
 public class StatModifierTest {
 
-    private StatModifier statModifier ; 
+    private StatModifier rangeStatModifier ; 
+    private StatModifier powerStatModifier ; 
+    private StatModifier cadenceStatModifier ; 
 
 
     @BeforeEach
     public void before(){
         this.rangeStatModifier = new RangeStatModifier("range", 25, false, 100) ;
         this.powerStatModifier = new PowerStatModifier("power", 1, false, 250) ;
-        this.cadenceAtatModifier = new CadenceStatModifier("cadence", 25, false, 150) ;
+        this.cadenceStatModifier = new CadenceStatModifier("cadence", 25, false, 150) ;
     }
 
     @Test
     public void testGetStatName() {
-        assertEquals("range", this.rangestatModifier.getStatName());
-        assertEquals("power", this.powerstatModifier.getStatName());
+        assertEquals("range", this.rangeStatModifier.getStatName());
+        assertEquals("power", this.powerStatModifier.getStatName());
         assertEquals("cadence", this.cadenceStatModifier.getStatName());
     }
 
@@ -44,5 +46,13 @@ public class StatModifierTest {
         assertEquals(100, this.rangeStatModifier.getCost());
         assertEquals(250, this.powerStatModifier.getCost());
         assertEquals(150, this.cadenceStatModifier.getCost());
+    }
+
+
+    @Test
+    public void testGetType() {
+        assertEquals("Range", this.rangeStatModifier.getType());
+        assertEquals("Power", this.powerStatModifier.getType());
+        assertEquals("Cadence", this.cadenceStatModifier.getType());
     }
 }

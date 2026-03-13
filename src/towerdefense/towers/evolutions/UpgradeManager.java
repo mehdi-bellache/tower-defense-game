@@ -14,20 +14,20 @@ public class UpgradeManager {
         int price = upgrade.getCost();
 
         if(!t.canAcceptUpgrade(upgrade)){
-            System.out.println("The tower " + t + " cannot have the upgrade " + upgrade);
+            System.out.println("The tower " + t + " cannot have the upgrade \n" + upgrade);
         }
 
         if(t.hasUpgrade(upgrade)){
-            System.out.println("The upgrade " + t + " -> " + upgrade + "is already acquired");
+            System.out.println("The upgrade " + t + " -> " + upgrade + "is already acquired\n");
         }
 
         if(p.getMoney() >= price){
             p.setMoney(p.getMoney() - price);
             t.addUpgrade(upgrade);
-            System.out.println("The upgrade " + upgrade + " was added to the tower " + t);
+            System.out.println("The upgrade " + upgrade + " was added to the tower \n" + t);
         }   
         else{
-            System.out.println("Sorry, you don't have the funds to buy the upgrade " + upgrade);
+            System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
         }
         
     }
