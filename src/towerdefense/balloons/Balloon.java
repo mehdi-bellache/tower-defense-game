@@ -1,10 +1,10 @@
 package towerdefense.balloons ;
 
 
-
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.util.Effect;
+import towerdefense.util.Position;
 
 
 
@@ -38,6 +38,9 @@ public abstract class Balloon {
     /** Remaning duration of the currenteffect */
     protected int effectDuration = 0;
 
+    /**the exacat position of the balloon int the cell */
+    protected  Position exactPosition;
+
     /**
      * Creates a balloon following a given trajectory.
      *
@@ -52,6 +55,8 @@ public abstract class Balloon {
         this.currentWaitingTime = 0;
         this.speed = this.getDefaultSpeed();
         this.life = this.getDefaultLife();
+        Position startPos = trajectory.getCell(0).getPosition();
+        this.exactPosition = new Position(startPos.getX(), startPos.getY());
     }
 
     /* << GETTERS & SETTERS >> */
@@ -63,6 +68,10 @@ public abstract class Balloon {
      */
     public Cell getCurrentCell() {
         return this.trajectory.getCell(currentIndex);
+    }
+
+    public Position getPosition(){
+        return this.exactPosition;
     }
 
     /**
@@ -169,7 +178,7 @@ public abstract class Balloon {
         /* Managing effects */
         handleEffects();
 
-        double distanceToCover = 0;
+        double distanceToCover;
 
         if (this.effect == Effect.FREEZE) {
             distanceToCover = 0;
@@ -182,7 +191,7 @@ public abstract class Balloon {
         /* Waiting time */
         this.currentWaitingTime += distanceToCover;
 
-        while (this.currentWaitingTime >= WAITINGTIME) {
+        while (this.currentWaitingTime >= 1.0 && ! isFinishedPath()) {
             this.currentIndex++;
             this.currentWaitingTime -= 1.0;
 
@@ -190,8 +199,28 @@ public abstract class Balloon {
                 this.currentWaitingTime = 0;
             }
         }
+        updateExactPosition();
     }
 
+    /**
+     * Updates the precise coordinates of the balloon between its current cell and the next one.
+     */
+    private void updateExactPosition() {
+        Position currentPos = trajectory.getCell(this.getCurrentIndex()).getPosition();
+        
+        if (isFinishedPath()) {
+            this.exactPosition = new Position(currentPos.getX(), currentPos.getY());
+        } else {
+            Position nextPos = trajectory.getCell(this.getCurrentIndex() + 1).getPosition();
+            double realX = currentPos.getX() + (nextPos.getX() - currentPos.getX()) * this.currentWaitingTime;
+            double realY = currentPos.getY() + (nextPos.getY() - currentPos.getY()) * this.currentWaitingTime;
+            this.exactPosition = new Position(realX, realY);
+        }
+    }
+
+    /**
+     * Manages the remaining duration of the active effect and resets it when finished.
+     */
     private void handleEffects() {
         if (this.effectDuration > 0) {
             this.effectDuration--;

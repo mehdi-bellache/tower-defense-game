@@ -1,12 +1,14 @@
 package towerdefense.boards;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.towers.Tower;
-import towerdefense.util.*;
+import towerdefense.util.Position;
 
 /**
  * Representate a board for the Bloons Tower Defense Game
@@ -138,7 +140,12 @@ public abstract class Board {
      * @return a cell on the board
      */
     public Cell getCell(Position position) {
-        return this.grid[position.getX()][position.getY()];
+        int x = (int) position.getX();
+        int y = (int) position.getY();
+        if (!inBounds(x, y)) {
+        return null; 
+    }
+        return this.grid[x][y];
     }
 
     // ### SETTERS ###
@@ -189,7 +196,7 @@ public abstract class Board {
      * @param y the y value
      * @return true if (x,y) is within the board
      */
-    public boolean inBounds(int x, int y) {
+    public boolean inBounds(double  x, double  y) {
         return x >= 0 && x < this.getRows() && y >= 0 && y < this.getColumns();
     }
 
@@ -200,8 +207,8 @@ public abstract class Board {
      * @return true if the cell is on the border , false otherwise.
      */
     public boolean isOnBorder(Cell cell) {
-        int x = cell.getPosition().getX();
-        int y = cell.getPosition().getY();
+        double x = cell.getPosition().getX();
+        double y = cell.getPosition().getY();
         return x == 0 || x == this.getRows() - 1 ||
                 y == 0 || y == this.getColumns() - 1;
     }
@@ -217,15 +224,15 @@ public abstract class Board {
 
     public List<Cell> getAdjacentCells(Cell currentCell, int range) {
         List<Cell> neighbours = new ArrayList<>();
-        int startX = currentCell.getPosition().getX();
-        int startY = currentCell.getPosition().getY();
+        double startX = currentCell.getPosition().getX();
+        double startY = currentCell.getPosition().getY();
 
         for (int i = -range; i <= range; i++) {
             for (int j = -range; j <= range; j++) {
-                int newX = startX + i;
-                int newY = startY + j;
+                double newX = startX + i;
+                double newY = startY + j;
                 if (inBounds(newX, newY)) {
-                    neighbours.add(this.grid[newX][newY]);
+                    neighbours.add(this.grid[(int)newX][(int)newY]);
                 }
             }
         }
