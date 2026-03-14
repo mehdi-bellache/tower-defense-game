@@ -26,6 +26,8 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
      */
     public SniperMonkeyTower(Position position, Strategy strategy) {
         super(500, -1, 10, position, strategy, new VerySharpDartProjectile());
+        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
+        this.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
     }
 
     /**

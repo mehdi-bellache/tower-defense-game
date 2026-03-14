@@ -27,6 +27,8 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
      */
     public NeedleTower(Position position, Strategy strategy) {
         super(350, 80, 7, position, strategy, new NeedleProjectile());
+        this.addAllowedUpgrade(new RangeStatModifier("range", 1.20, true, 150));
+        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
     }
 
     /**

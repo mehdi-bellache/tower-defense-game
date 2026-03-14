@@ -26,6 +26,9 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
      */
     public MonkeyDartTower(Position position, Strategy strategy) {
         super(200, 100, 5, position, strategy, new DartProjectile());
+        this.addAllowedUpgrade(new RangeStatModifier("range", 1.25, true, 100));
+        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 150));
+        this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
     }
 
      /**

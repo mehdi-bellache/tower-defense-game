@@ -31,9 +31,9 @@ public abstract class Tower {
     protected Position position;
     /** Strategy used to select a target */
     protected Strategy strategy;
-    /** The upgrades that Tower currently has */
+    /** The upgrades the tower currently has */
     protected List<StatModifier> activeUpgrades;
-    /** A list of upgrades that Tower is allowed to buy */
+    /** A list of upgrades this tower is allowed to buy */
     protected List<StatModifier> allowedUpgrades;
     
 
@@ -106,7 +106,6 @@ public abstract class Tower {
         return (int)totalRange;
     }
 
-
     /**
      * get the last shoot of the tower
      * 
@@ -143,7 +142,6 @@ public abstract class Tower {
         return this.strategy.selectTarget();
     }
 
-
     /**
      * get the base damage of the tower
      * 
@@ -162,7 +160,6 @@ public abstract class Tower {
     }
         return (int) Math.round(totalDamage);
     }
-
 
     /*
      * sets the last time the tower shot
@@ -194,7 +191,6 @@ public abstract class Tower {
         return this.baseRange == -1;
     }
 
-
     /**
      * Returns the list of all board cells that are within the tower's attack range. up/left/right/down/even diagonals
      * Usage of the method in Board getAjdacentCells
@@ -207,8 +203,6 @@ public abstract class Tower {
         Cell myCell = board.getCell(this.position);
         return board.getAdjacentCells(myCell, cellRange, true);
     }
-
-
     /**
      * Checks whether a balloon is inside the tower range.
      *

@@ -26,6 +26,9 @@ public class GorrillaTower extends ProjectileTower implements Upgradeable {
      */
     public GorrillaTower(Position position, Strategy strategy) {
         super(1200, 200, 10, position, strategy, new SharpDartProjectile());
+        this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 400));
+        this.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 600));
+        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.33, true, 1000));
     }
 
      /**

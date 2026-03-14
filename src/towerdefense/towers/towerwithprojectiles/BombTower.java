@@ -5,6 +5,7 @@ import java.util.List ;
 import java.util.ArrayList ; 
 
 import towerdefense.projectiles.BombProjectile;
+import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.* ;
@@ -29,6 +30,10 @@ public class BombTower extends ProjectileTower implements Upgradeable{
      */
     public BombTower(Position position, Strategy strategy) {
         super(600, 150, 16, position, strategy, new BombProjectile());
+        this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 200));
+        this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));
+        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 300));
+        this.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()));
     }
 
     /**
