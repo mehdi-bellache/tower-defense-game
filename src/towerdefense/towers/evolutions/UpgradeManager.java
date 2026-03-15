@@ -31,4 +31,21 @@ public class UpgradeManager {
         }
         
     }
-}*/
+
+}
+
+    public static void sellUpgrade(Player p, Tower t, StatModifier upgrade) {
+    
+        if (!t.hasUpgrade(upgrade)) {
+            System.out.println("Error: The tower does not have the upgrade: " + upgrade.getStatName());
+            return; 
+        }
+        int sellPrice = (int) (upgrade.getCost() * 0.5);
+        t.removeUpgrade(upgrade);
+        p.setMoney(p.getMoney() + sellPrice);
+        System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
+        System.out.println("New balance: " + p.getMoney());
+}
+}
+*/
+
