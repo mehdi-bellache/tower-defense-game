@@ -723,19 +723,20 @@ To Do List **générale**
 
 **Finir les tâches non finis à l'heure**
 
-
-- [ ]  Mettre au clair via l'UML et notre discussion la décision prise pour l'implémentation des améliorations
-- [ ]  Implémentation de `StatModifier` - **Mehdi**
-- [ ]  Implémentation de `UpdateRegistery` - **Mehdi et Boris**
-- [ ]  Modification de `Tower` afin d'implémenter les améliorations - **Boris et Serigne**
-- [ ]  Implémentation de `UpgradeManager` - **Serigne et Hélio**
+**Voir "Ce qui a été réalisé"**
 
 Objectif d'accomplissement pour le **08/03**: 
 Avoir finis les tâches du 05/03 et avoir commencé les tâches ci-dessus, chacun doit arriver Lundi à la réunion en **connaissant** le code des autres fait pendant le week-end
 
 
-
 ### Ce qui a été réalisé
+
+- [ ]  Mettre au clair via l'UML et notre discussion la décision prise pour l'implémentation des améliorations
+- [X]  Implémentation de `StatModifier` - **Mehdi**
+- [X]  Implémentation de `UpdateRegistery` - **Mehdi et Boris**
+- [X]  Modification de `Tower` afin d'implémenter les améliorations - **Boris et Serigne**
+- [X]  Implémentation de `UpgradeManager` - **Serigne et Hélio**
+
 
 ### Difficultés rencontrées
 
@@ -745,9 +746,49 @@ En date du 05/03/26, nous avons eu des difficultés à lié proprement la modula
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+**Objectif :** Réussir à finir le livrable avant la semaine prochaine et prendre de l'avance
+
+**Répartition du travail** : Voir *"Ce qui a été réalisé"*
+
 ### Ce qui a été réalisé
 
+Voici l'état de la Check-List à la fin de la semaine :
+
+- [X] Vérifier **complétement** le bon fonctionnement des tours - **Boris** 
+
+- [ ] Calculer les améliorations combinés aux dégâts par défauts - **Boris** et **Serigne** 
+
+- [X] Faire la liste des améliorations pour chaque tour (***Se référer au sujet***) - **Boris** **Serigne** 
+
+- [X]  Modifier Tower pour l'`UpgradeManager` - **Hélio** 
+
+- [X] Faire la méthode de vente dans `UpgradeManager` - **Serigne**  
+
+- [ ] Modifier le game pour mettre la liste de toutes les améliorations - **Hélio** 
+
+- [X] Implémenter l'interface upgradable ou nom similaire -  **Mehdi**
+
+- [X] Vérifier que `getAdjacentCells` prends les cellules **hors diagonales**, modifier le nom de la méthode et sa documentation si possible pour éviter les ambiguitées - **Boris** 
+
+- [ ] Modifier les ballons et `Position` pour qu'ils prennent non plus des `int` mais des `float` - **Serigne** 
+
+- [ ] Avoir une méthode dans `Tower` qui récupère les cellules dans le range, avec pour paramètre le board - **Serigne** 
+
+- [X] Modifier `isInRange` pour les positions en float - **Serigne** 
+
+- [X] Modifier `StatModifier` et ajouter ses sous-classes afin de définir chaque type d'amélioration - **Mehdi**
+
+- [ ] Méthode pour changer les `allowedUpgrades` dans `Upgradable` - **Serigne** 
+
+
+
+**OBJECTIF D'ACCOMPLISSEMENT : Dimanche 15/03/26** 
+
 ### Difficultés rencontrées
+
+Nous avons dû revoir partiellement notre structuration après le TP de lundi, nous retardans légèrement.
+
+En ce dimanche 15 mars, certaines tâches n'ont pas encore était réalisé, nous entrons dans la phase critique de rendu, il est donc urgent de finir rapidement la programmation afin de faire face à toutes éventualités avant la date du rendu.
 
 ## Semaine 9
 
