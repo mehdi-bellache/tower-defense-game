@@ -48,8 +48,9 @@ public abstract class ProjectileTower extends Tower {
      */
     protected void applyDamage() {
         List<Balloon> balloons = this.getTargets();
+        double damageToApply = (double) this.getDamage();
         for (Balloon balloon : balloons) {
-            balloon.shoot(this.projectile.getDamage());
+            balloon.shoot(damageToApply);
         }
     }
 
@@ -62,7 +63,10 @@ public abstract class ProjectileTower extends Tower {
     public void act(int currentTick) {
         if (this.canShoot(currentTick)) {
             this.setLastShootTime(currentTick);
-            this.applyDamage();
+            List<Balloon> targets = this.getTargets();
+            if (!targets.isEmpty()) {
+                this.applyDamage();
+            }
         }
     }
 

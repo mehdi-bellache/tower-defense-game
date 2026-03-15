@@ -147,7 +147,7 @@ public abstract class Tower {
      * 
      * @return the base damage of the tower
      */
-    public int getBaseDamage() {
+    public int getDamage() {
         double totalDamage = this.baseDamage;
         for (StatModifier mod : activeUpgrades) {
         if (mod.getStatName().equalsIgnoreCase("damage")) {
@@ -224,7 +224,7 @@ public abstract class Tower {
      * @return true if enough time passed since last shot
      */
     public boolean canShoot(int currentTick) {
-        return (currentTick - lastShootTime) >= cadence;
+        return (currentTick - lastShootTime) >= getCadence();
     }
 
     // << Upgrade Managment >> //
@@ -237,6 +237,58 @@ public abstract class Tower {
     public int sell() {
         return this.cost / 2;
     }
+
+    /**
+     * Adds the upgrade from the active list.
+     * 
+     * @param id id The unique identifier of the upgrade
+     */
+    public void addUpgrade(StatModifier upgrade) {
+        this.activeUpgrades.add(upgrade);
+    }
+
+    /**
+     * Remove the upgrade from the active list.
+     * 
+     * @param id id The unique identifier of the upgrade
+     */
+    public void removeUpgrade(StatModifier upgrade) {
+        if (!this.activeUpgrades.contains(upgrade)) {
+            System.out.println(upgrade + " doesn't exits on this tower");
+        }
+        this.activeUpgrades.remove(upgrade);
+    }
+
+    /**
+     * Checks if the tower already has a specific upgrade.
+     * 
+     * @param id id The unique identifier of the upgrade
+     * @return
+     */
+    public boolean hasUpgrade(StatModifier upgrade) {
+        return this.activeUpgrades.contains(upgrade);
+    }
+    /**
+     * Checks if the tower is allowed to have this upgrade and doesn't already own
+     * it
+     * 
+     * @param id id The unique identifier of the upgrade
+     * @return true if the upgrade can be applied, false otherwise
+     */
+    public boolean canAcceptUpgrade(StatModifier upgrade) {
+        return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
+
+    }
+    /**
+     * Adds an upgrade to the list of available evolutions for this tower.
+     * * @param upgrade the modifier to be made available for purchase
+     */
+    public void addAllowedUpgrade(StatModifier upgrade) {
+        if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
+            this.allowedUpgrades.add(upgrade);
+        }
+    }
+
 
     // <<< abstract >> //
 

@@ -1,15 +1,18 @@
 package towerdefense;
 
-import towerdefense.boards.Board;
-import towerdefense.boards.ClassicalBoard;
-import towerdefense.towers.towerwithprojectiles.*;
-import towerdefense.towers.towerwitheffect.*;
-import towerdefense.strategy.FirstOutStrategy;
-import towerdefense.strategy.Strategy;
-import towerdefense.util.Position;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import towerdefense.boards.Board;
+import towerdefense.boards.ClassicalBoard;
+import towerdefense.strategy.FirstOutStrategy;
+import towerdefense.strategy.Strategy;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.towerwitheffect.FreezeTower;
+import towerdefense.towers.towerwitheffect.SlowTower;
+import towerdefense.util.Position;
 
 /**
  * Classe de test pour vérifier le fonctionnement de TOUTES les tours.
@@ -37,17 +40,43 @@ public class debugTowerDefenseMain {
         //allTowers.add(new SniperMonkeyTower(positions[4], null));
         
         // Effect Towers
+        // --- 1. Initialisation des Tours ---
+        FreezeTower freeze = new FreezeTower(positions[5], null);
+        SlowTower slow = new SlowTower(positions[6], null);
+        
+        // --- 2. Configuration des Évolutions (Test) ---
+        
+        
+        RangeStatModifier bigRange = new RangeStatModifier("range", 100, false, 50);
+        freeze.addAllowedUpgrade(bigRange);
+        freeze.addUpgrade(bigRange); 
 
 
-        allTowers.add(new FreezeTower(positions[5], null));
-        allTowers.add(new SlowTower(positions[6], null));
+        PowerStatModifier superPower = new PowerStatModifier("damage", 1.0, false, 100);
+        slow.addAllowedUpgrade(superPower);
+        slow.addUpgrade(superPower);
+        
+        CadenceStatModifier fastSlow = new CadenceStatModifier("cadence", 5, false, 30);
+        slow.addAllowedUpgrade(fastSlow);
+        slow.addUpgrade(fastSlow);
+
+        allTowers.add(freeze);
+        allTowers.add(slow);
+
+        System.out.println("--- Report of evolutions ---");
+        for (towerdefense.towers.Tower t : allTowers) {
+            System.out.println("Tower : " + t.getClass().getSimpleName());
+            System.out.println(" > Real Range  : " + t.getRange());
+            System.out.println(" > Real Damage  : " + t.getDamage());
+            System.out.println(" > Real Cadence  : " + t.getCadence());
+        }
         System.out.println("--- Initialisation des Tours ---");
         for (towerdefense.towers.Tower t : allTowers) {
             Strategy strat = new FirstOutStrategy(t, board);
             t.setLastShootTime(-t.getCadence());
             t.setStrategy(strat);
             board.addTower(t);
-            System.out.println("Ajoutée : " + t.getSymbol() + " en " + t.getPosition());
+            System.out.println("added : " + t.getSymbol() + " in " + t.getPosition());
         }
 
         System.out.println("\n--- Lancement du Test de tir/effets ---");
