@@ -52,8 +52,12 @@ public abstract class EffectTower extends Tower {
      */
     protected void applyEffect() {
         List<Balloon> balloons = this.getTargets();
+        double damageToDeal = (double) this.getDamage();
         for (Balloon balloon : balloons) {
             balloon.applyEffect(this.getEffect());
+            if (damageToDeal > 0) {
+                balloon.shoot(damageToDeal);
+            }
         }
     }
 
