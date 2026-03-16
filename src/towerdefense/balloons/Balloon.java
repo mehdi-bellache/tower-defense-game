@@ -128,6 +128,12 @@ public abstract class Balloon {
      * @return the speed in cells per tick
      */
     public double getSpeed() {
+        if (this.effect == Effect.FREEZE) {
+        return 0.0;
+        }
+        if (this.effect == Effect.SLOWED) {
+            return this.speed * this.effect.getSpeedEffect();
+        }
         return this.speed;
     }
 
@@ -181,15 +187,7 @@ public abstract class Balloon {
         /* Managing effects */
         handleEffects();
 
-        double distanceToCover;
-
-        if (this.effect == Effect.FREEZE) {
-            distanceToCover = 0;
-        } else if (this.effect == Effect.SLOWED) { // Can we avoid if.. if .. here (TO DO)
-            distanceToCover = this.getSpeed() * this.effect.getSpeedEffect();
-        } else {
-            distanceToCover = this.getSpeed();
-        }
+        double distanceToCover = getSpeed();
 
         /* Waiting time */
         this.currentWaitingTime += distanceToCover;
@@ -198,9 +196,6 @@ public abstract class Balloon {
             this.currentIndex++;
             this.currentWaitingTime -= 1.0;
 
-            if (this.isFinishedPath()) {
-                this.currentWaitingTime = 0;
-            }
         }
         updateExactPosition();
     }
