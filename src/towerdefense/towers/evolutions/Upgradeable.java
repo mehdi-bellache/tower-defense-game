@@ -1,5 +1,6 @@
 package towerdefense.towers.evolutions ; 
 
+import towerdefense.Player;
 import towerdefense.towers.evolutions.statmodifier.StatModifier ;
 
 /**
@@ -41,5 +42,20 @@ public interface Upgradeable{
      *  @param upgrade the stat modifier to allow
      */
     public void addAllowedUpgrade(StatModifier upgrade);
+
+
+    /**
+     * Purchase an upgrade for this tower if the tower accepts this upgrade and the player has the money to buy it
+     * @param p the player who is buying the upgrade
+     * @param upgrade the stat modifier to apply to the tower
+     */
+    public void buyUpgrade(Player p, StatModifier upgrade);
+
+    /**
+     * Selling an upgrade from this tower.
+     * @param p the player who will receive the refund
+     * @param upgrade the stat modifier to be sold
+     */
+    public void sellUpgrade(Player p, StatModifier upgrade);
   
 }
