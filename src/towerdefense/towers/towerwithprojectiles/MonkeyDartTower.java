@@ -1,13 +1,11 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import towerdefense.Player;
 import towerdefense.projectiles.DartProjectile ;
 import towerdefense.strategy.Strategy ;
 import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.Upgradeable;
-import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier; 
-import towerdefense.towers.evolutions.statmodifier.PowerStatModifier ;
-import towerdefense.towers.evolutions.statmodifier.RangeStatModifier ;
-import towerdefense.towers.evolutions.statmodifier.StatModifier;
+import towerdefense.towers.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**
@@ -95,6 +93,47 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
         if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
             this.allowedUpgrades.add(upgrade);
         }
+    }
+
+    /**
+     * @see Upgradeable#buyUpgrade(Player, StatModifier)
+     */
+    public void buyUpgrade(Player p, StatModifier upgrade){
+        int price = upgrade.getCost();
+
+        if(!this.canAcceptUpgrade(upgrade)){
+            System.out.println("The tower " + this + " cannot have the upgrade \n" + upgrade);
+        }
+
+        if(this.hasUpgrade(upgrade)){
+            System.out.println("The upgrade " + this + " -> " + upgrade + "is already acquired\n");
+        }
+
+        if(p.getMoney() >= price){
+            p.setMoney(p.getMoney() - price);
+            this.addUpgrade(upgrade);
+            System.out.println("The upgrade " + upgrade + " was added to the tower \n" + this);
+        }   
+        else{
+            System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
+        }
+    }
+
+    /**
+     * @see Upgradeable#sellUpgrade(Player, StatModifier)
+     */
+    public void sellUpgrade(Player p, StatModifier upgrade){
+        if (!this.hasUpgrade(upgrade)) {
+            System.out.println("Error: The tower does not have the upgrade: " + upgrade.getStatName());
+            return; 
+        }
+
+        int sellPrice = (int) (upgrade.getCost() * 0.5);
+        this.removeUpgrade(upgrade);
+        p.setMoney(p.getMoney() + sellPrice);
+
+        System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
+        System.out.println("New balance: " + p.getMoney());
     }
 
 }
