@@ -72,7 +72,11 @@ public abstract class StatModifier {
      * @return <code>true</code> if the other's name matches the name of this, <code>false</code> otherwise
      */
     public boolean equals(StatModifier other){
-        return this.statName.equalsIgnoreCase(other.statName);
+        return this.getType().equals(other.getType()) 
+               && (this.statName.equalsIgnoreCase(other.statName)) 
+               && (this.getValue() == other.getValue()) 
+               && (this.isMultiplier() == other.isMultiplier()) 
+               && (this.getCost() == other.getCost());
     }
 
     /**

@@ -1,9 +1,13 @@
 package towerdefense;
 
+import java.util.*;
+
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
+import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
+import towerdefense.towers.evolutions.statmodifier.*;
 
 
 /**
@@ -22,14 +26,15 @@ public class BloonTowerDefenseGame {
     private int playerLife;
     /** TEMPORARY: Number of balloons required (Deliverable2) */
     private int balloonNumber;
+    /* List of all upgrades available */
+    private List<StatModifier> upgradesAvailable;
     
 
     /**
      * Initialize the Bloon Tower Defense game
      * 
      * @param board         the board on which we play
-     * @param debug         if debug = <code>True</code> then debug information will
-     *                      be displayed
+     * @param debug         if debug = <code>True</code> then debug information will be displayed
      * @param balloonNumber the desired number of balloons
      */
     public BloonTowerDefenseGame(Board board, boolean debug, int balloonNumber) {
@@ -39,6 +44,33 @@ public class BloonTowerDefenseGame {
         this.currentTick = 0;
         this.playerLife = 100; /* Temporary default value */
         this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
+
+        // Initialization of all upgrades available
+        this.upgradesAvailable = new ArrayList<>(List.of(
+            // Bomb Tower
+            new PowerStatModifier("damage", 1.0, false, 200),
+            new RangeStatModifier("range", 1.50, true, 250),
+            new CadenceStatModifier("cadence", 0.75, true, 300),
+            new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()),
+            // Gorilla Tower
+            new RangeStatModifier("range", 1.50, true, 400),
+            new PowerStatModifier("damage", 2.0, false, 600),
+            new CadenceStatModifier("cadence", 0.33, true, 1000),
+            // MonketDartTower
+            new RangeStatModifier("range", 1.25, true, 100),
+            new CadenceStatModifier("cadence", 0.75, true, 150),
+            new PowerStatModifier("damage", 1.0, false, 100),
+            // NeedleTower
+            new RangeStatModifier("range", 1.20, true, 150),
+            new CadenceStatModifier("cadence", 0.75, true, 200), 
+            // SniperMonkeyTower
+            new CadenceStatModifier("cadence", 0.75, true, 200),
+            new PowerStatModifier("damage", 2.0, false, 300)
+        ));
+                  
+
+        
+        
     }
 
     /**
