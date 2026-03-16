@@ -107,35 +107,21 @@ public class BombTowerTest {
     }
 
    @Test
-public void testBombTowerDamageAOE() {
-    // 1. On force la stratégie et on s'assure qu'elle connaît la tour et le board
-    this.strategy = new BombStrategy(this.bombTower, this.board);
-    this.bombTower.setStrategy(this.strategy);
-    
-    // 2. On crée les ballons sur le chemin
-    Path path = this.board.getPathOfIndex(0);
-    Balloon balloonA = new CumulusBalloon(path);
-    Balloon balloonB = new CumulusBalloon(path);
-    
-    // 3. CRUCIAL : On ajoute les ballons au board
-    this.board.getActiveBalloons().clear();
-    this.board.getActiveBalloons().add(balloonA);
-    this.board.getActiveBalloons().add(balloonB);
-    
-    // 4. On force la position des ballons et de la tour au même point (0,0)
-    // Si tes ballons n'ont pas de setPosition, on place au moins la tour sur le début du chemin
-    if (path != null && path.getStart() != null) {
-        this.bombTower = new BombTower(path.getStart().getPosition(), this.strategy);
+    public void testBombTowerDamageAOE() {
+        this.strategy = new BombStrategy(this.bombTower, this.board);
+        this.bombTower.setStrategy(this.strategy);
+        Path path = this.board.getPathOfIndex(0);
+        Balloon balloonA = new CumulusBalloon(path);
+        Balloon balloonB = new CumulusBalloon(path);
+        this.board.getActiveBalloons().clear();
+        this.board.getActiveBalloons().add(balloonA);
+        this.board.getActiveBalloons().add(balloonB);
+        if (path != null && path.getStart() != null) {
+            this.bombTower = new BombTower(path.getStart().getPosition(), this.strategy);
+        }
+        this.bombTower.shoot(balloonA); 
+        double damage = this.bombTower.getProjectile().getDamage();
+        double expected = 1.0 - damage; 
+        assertEquals(expected, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
     }
-
-    // 5. ON FORCE LE TIR DIRECTEMENT (sans passer par act() qui peut bloquer)
-    // On appelle shoot() qui est la méthode qui inflige les dégâts
-    this.bombTower.shoot(balloonA); 
-
-    // 6. On vérifie les PV
-    double damage = this.bombTower.getProjectile().getDamage();
-    double expected = 1.0 - damage; // 1.0 (Cumulus) - 2.0 (Bomb) = -1.0
-
-    assertEquals(expected, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
-}
 }
