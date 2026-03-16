@@ -4,13 +4,23 @@ import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.ClassicalBoard;
 import towerdefense.towers.generator.RandomTowerGenerator;
 
+/**
+ * Main class for the Livrable 3a demonstration.
+ * This class executes the specific scenarios required for the 3a milestone.
+ */
 public class Livrable3a {
 
     /**
-     * Private constructor to prevent instantiation.
-     */
+    * Private constructor to prevent instantiation of this utility class.
+    */
     private Livrable3a() {
+
     }
+
+    /**
+    * Entry point for the Livrable 3b execution.
+    * @param args command line arguments
+    */
     public static void main(String[] args) {
 
         if (args.length < 3) {

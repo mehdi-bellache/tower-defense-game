@@ -12,7 +12,7 @@ public class ProjectileStatModifier extends StatModifier {
 
     /**
      * Constructs a new ProjectileStatModifier.
-     * * @param statName   The name of the statistic being modified
+     * @param statName   The name of the statistic being modified
      * @param cost       The cost of this upgrade
      * @param projectile The new projectile to be used by the tower
      */
@@ -33,7 +33,7 @@ public class ProjectileStatModifier extends StatModifier {
 
     /**
      * Returns the projectile associated with this modifier.
-     * * @return the projectile object
+     * @return the projectile object
      */
     public Projectile getProjectile(){
         return this.projectile ;

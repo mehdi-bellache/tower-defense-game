@@ -4,11 +4,26 @@ import towerdefense.Player;
 import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.statmodifier.StatModifier;
 
+
+/**
+ * Manages the purchasing and selling of tower upgrades.
+ * This class handles the transactions between the player's gold and the tower's statistics.
+ */
 public class UpgradeManager {
     
-     
+
+    /**
+     * Private constructor to prevent instantiation of this utility class.
+     */
     public UpgradeManager(){};
 
+
+    /**
+     * Facilitates the purchase of an upgrade for a specific tower.
+     * @param p the player who is buying the upgrade
+     * @param t the tower to be upgraded
+     * @param upgrade the stat modifier to apply to the tower
+     */
     public static void buyUpgrade(Player p, Tower t,StatModifier upgrade){
 
         int price = upgrade.getCost();
@@ -32,6 +47,12 @@ public class UpgradeManager {
         
     }
 
+    /**
+     * Facilitates the selling of an upgrade from a specific tower.
+     * @param p the player who will receive the refund
+     * @param t the tower from which to remove the upgrade
+     * @param upgrade the stat modifier to be sold
+     */
     public static void sellUpgrade(Player p, Tower t, StatModifier upgrade) {
     
         if (!t.hasUpgrade(upgrade)) {

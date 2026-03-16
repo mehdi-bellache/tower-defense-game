@@ -161,10 +161,9 @@ public abstract class Tower {
         return (int) Math.round(totalDamage);
     }
 
-    /*
-     * sets the last time the tower shot
-     * 
-     * @param lastShootTime the lastShootTime of Tower Object
+    /**
+     * Updates the timestamp of the last shot fired by this tower.
+     * @param lastShootTime the tick at which the last shot occurred
      */
     public void setLastShootTime(int lastShootTime) {
         this.lastShootTime = lastShootTime;
