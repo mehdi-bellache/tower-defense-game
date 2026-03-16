@@ -43,8 +43,11 @@ public class UpgradeManager {
         p.setMoney(p.getMoney() + sellPrice);
         System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
         System.out.println("New balance: " + p.getMoney());
+
 }
+
 }
+
 
 
 
