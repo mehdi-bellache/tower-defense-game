@@ -1,17 +1,45 @@
 package towerdefense.towers.evolutions ; 
 
-import towerdefense.towers.evolutions.statmodifier.* ;
+import towerdefense.towers.evolutions.statmodifier.StatModifier ;
 
+/**
+ * Interface representing an object that can be improved using stat modifiers.
+ * Any class implementing this interface must manage a list of active upgrades
+ * and a set of allowed upgrades.
+ */
 public interface Upgradeable{
 
+    /**
+     * Adds an upgrade to the object to modify its statistics.
+     *  @param upgrade the stat modifier to be applied
+     */
     public void addUpgrade(StatModifier upgrade);
 
+    /**
+     * Removes a previously applied upgrade from the object.
+     *  @param upgrade the stat modifier to be removed
+     */
     public void removeUpgrade(StatModifier upgrade);
 
+    /**
+     * Checks if a specific upgrade is already applied to the object.
+     *  @param upgrade the stat modifier to check
+     * @return true if the upgrade is present, false otherwise
+     */
     public boolean hasUpgrade(StatModifier upgrade);
 
+    /**
+     * Determines if the object is eligible to receive a specific upgrade.
+     * Usually checks if the upgrade is in the allowed list and if requirements are met.
+     *  @param upgrade the stat modifier to evaluate
+     * @return true if the upgrade can be accepted, false otherwise
+     */
     public boolean canAcceptUpgrade(StatModifier upgrade);
 
+    /**
+     * Adds an upgrade to the list of authorized improvements for this object.
+     *  @param upgrade the stat modifier to allow
+     */
     public void addAllowedUpgrade(StatModifier upgrade);
   
 }

@@ -1,13 +1,12 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.List ; 
-import java.util.ArrayList ; 
-
-import towerdefense.projectiles.NeedleProjectile;
-import towerdefense.strategy.Strategy;
+import towerdefense.projectiles.NeedleProjectile ;
+import towerdefense.strategy.Strategy ;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.* ;
-import towerdefense.towers.evolutions.statmodifier.* ; 
+import towerdefense.towers.evolutions.Upgradeable;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier; 
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier ;
+import towerdefense.towers.evolutions.statmodifier.StatModifier ;
 import towerdefense.util.Position;
 
 /**
@@ -42,7 +41,7 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
     /**
      * Adds the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The stat modifier to add.
      */
     @Override
     public void addUpgrade(StatModifier upgrade) {
@@ -52,7 +51,7 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
     /**
      * Remove the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The stat modifier to remove.
      */
     @Override
     public void removeUpgrade(StatModifier upgrade) {
@@ -65,7 +64,7 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
     /**
      * Checks if the NeedleTower already has a specific upgrade.
      * 
-     * @param id The unique identifier of the upgrade
+     * @param upgrade The stat modifier to check.
      * 
      * @return <code>true</code> if the NeedleTower Object has already the upgrade, <code>false</code> otherwise.
      */
@@ -78,7 +77,7 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
      * Checks if the NeedleTower is allowed to have this upgrade and doesn't already own
      * it
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The stat modifier to evaluate.
      * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise.
      */
     @Override

@@ -1,22 +1,20 @@
 package towerdefense.towers.evolutions.statmodifier;
 
-import towerdefense.projectiles.* ;
+import towerdefense.projectiles.Projectile ;
 
 
-/** A  class that extends StatModifier and Represents a modification for a tower's stat. */
+/**
+ * A stat modifier that changes the type of projectile used by a tower.
+ */
 public class ProjectileStatModifier extends StatModifier {
 
     private Projectile projectile ;
 
     /**
-     * Constructor that creats a ProjectileStatModifier Object.
-     *
-     * @param statName Name of the stat
-     * @param value Value of the modification
-     * @param isMultiplier True if multiplier, false if addition
-     * @param cost Cost of the modification
-     * @param newProjectile the newProjectile of the modification
-     * 
+     * Constructs a new ProjectileStatModifier.
+     * * @param statName   The name of the statistic being modified
+     * @param cost       The cost of this upgrade
+     * @param projectile The new projectile to be used by the tower
      */
     public ProjectileStatModifier(String statName, int cost, Projectile projectile){
         super(statName, -1, false, cost);
@@ -33,6 +31,10 @@ public class ProjectileStatModifier extends StatModifier {
         return "Projectile" ;
     }
 
+    /**
+     * Returns the projectile associated with this modifier.
+     * * @return the projectile object
+     */
     public Projectile getProjectile(){
         return this.projectile ;
     }

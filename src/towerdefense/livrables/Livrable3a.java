@@ -5,6 +5,12 @@ import towerdefense.boards.ClassicalBoard;
 import towerdefense.towers.generator.RandomTowerGenerator;
 
 public class Livrable3a {
+
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private Livrable3a() {
+    }
     public static void main(String[] args) {
 
         if (args.length < 3) {

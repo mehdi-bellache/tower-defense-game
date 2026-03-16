@@ -15,9 +15,22 @@ import towerdefense.towers.towerwitheffect.SlowTower;
 import towerdefense.util.Position;
 
 /**
- * Classe de test pour vérifier le fonctionnement de TOUTES les tours.
+ * Main class for debugging the Tower Defense game.
+ * This class contains the entry point to launch specific test scenarios.
  */
 public class debugTowerDefenseMain {
+
+    /**
+     * Private constructor to prevent instantiation of this utility class.
+     */
+    private debugTowerDefenseMain() {
+        // Utility class, no instantiation needed
+    }
+
+    /**
+     * Entry point of the debug application.
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
         int rows = 6;
         int cols = 6;

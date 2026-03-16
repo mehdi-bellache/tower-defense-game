@@ -1,13 +1,13 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.List ; 
-import java.util.ArrayList ; 
-
-import towerdefense.projectiles.DartProjectile;
-import towerdefense.strategy.Strategy;
+import towerdefense.projectiles.DartProjectile ;
+import towerdefense.strategy.Strategy ;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.* ;
-import towerdefense.towers.evolutions.statmodifier.* ; 
+import towerdefense.towers.evolutions.Upgradeable;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier; 
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier ;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier ;
+import towerdefense.towers.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -40,9 +40,9 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * Adds the upgrade from the active list.
+     * Adds an upgrade to the Monkey Dart Tower.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The modifier to be added.
      */
     @Override
     public void addUpgrade(StatModifier upgrade) {
@@ -50,9 +50,9 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * Remove the upgrade from the active list.
+     * Remove the upgrade from the Monkey Dart Tower.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The modifier to be removed.
      */
     @Override
     public void removeUpgrade(StatModifier upgrade) {
@@ -65,7 +65,7 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
     /**
      * Checks if the MonkeyDartTower already has a specific upgrade.
      * 
-     * @param id The unique identifier of the upgrade
+     * @param upgrade The modifier to check.
      * 
      * @return <code>true</code> if the MonkeyDartTower Object has already the upgrade, <code>false</code> otherwise.
      */
@@ -78,7 +78,7 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
      * Checks if the MonkeyDartTower is allowed to have this upgrade and doesn't already own
      * it
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The modifier to test.
      * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
      */
     @Override
