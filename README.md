@@ -402,6 +402,7 @@ Bonne journée :) !
 
 ## Livrable 4
 
+
 ### Atteinte des objectifs
 
 ### Difficultés restant à résoudre
@@ -677,7 +678,7 @@ Aucune difficultés n'a était remontées
 <u>En date du 20/02/26</u>
 
 Toutes les tâches ont était réalisées avec succès, les livrables sont fonctionnels !
-
+ 
 ### Difficultés rencontrées
 
 Aucune difficultés n'a était remontées, excepté le temps restreint dû aux partiels, mais prévu par notre organisation en amont pour éviter les erreurs faîtes au livrable 2
@@ -756,7 +757,7 @@ Voici l'état de la Check-List à la fin de la semaine :
 
 - [X] Vérifier **complétement** le bon fonctionnement des tours - **Boris** 
 
-- [ ] Calculer les améliorations combinés aux dégâts par défauts - **Boris** et **Serigne** 
+- [X] Calculer les améliorations combinés aux dégâts par défauts - **Boris** et **Serigne** 
 
 - [X] Faire la liste des améliorations pour chaque tour (***Se référer au sujet***) - **Boris** **Serigne** 
 
@@ -770,15 +771,15 @@ Voici l'état de la Check-List à la fin de la semaine :
 
 - [X] Vérifier que `getAdjacentCells` prends les cellules **hors diagonales**, modifier le nom de la méthode et sa documentation si possible pour éviter les ambiguitées - **Boris** 
 
-- [ ] Modifier les ballons et `Position` pour qu'ils prennent non plus des `int` mais des `float` - **Serigne** 
+- [X] Modifier les ballons et `Position` pour qu'ils prennent non plus des `int` mais des `float` - **Serigne** 
 
-- [ ] Avoir une méthode dans `Tower` qui récupère les cellules dans le range, avec pour paramètre le board - **Serigne** 
+- [X] Avoir une méthode dans `Tower` qui récupère les cellules dans le range, avec pour paramètre le board - **Serigne** 
 
 - [X] Modifier `isInRange` pour les positions en float - **Serigne** 
 
 - [X] Modifier `StatModifier` et ajouter ses sous-classes afin de définir chaque type d'amélioration - **Mehdi**
 
-- [ ] Méthode pour changer les `allowedUpgrades` dans `Upgradable` - **Serigne** 
+- [X] Méthode pour changer les `allowedUpgrades` dans `Upgradable` - **Serigne** 
 
 
 
@@ -792,11 +793,18 @@ En ce dimanche 15 mars, certaines tâches n'ont pas encore était réalisé, nou
 
 ## Semaine 9
 
-### Objectifs pour la semaine et répartition du travail par membre
+**Objectif :** Finir le Livrable 4 avec un jour d'avance et commencer l'implémentation du Livrable 5
+
+### **Répartition du travail** : 
+
+Répartition **abstraite** :
+-> Serigne & Hélio : Faire les finitions du Livrable 4 (*Objectif d'accomplissement : 17/03/26*)
+-> Boris & Mehdi : Commencer le Livrable 5 sur la branche `player-functionalities` (*Objectif d'accomplissement : 19/03/26*) 
 
 ### Ce qui a été réalisé
 
 ### Difficultés rencontrées
+
 
 ## Semaine 10
 
