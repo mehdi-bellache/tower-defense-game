@@ -1,4 +1,4 @@
-/*package towerdefense.towers.evolutions;
+package towerdefense.towers.evolutions;
 
 import towerdefense.Player;
 import towerdefense.towers.Tower;
@@ -6,7 +6,7 @@ import towerdefense.towers.evolutions.statmodifier.StatModifier;
 
 public class UpgradeManager {
     
-    // Really useful ? Can we remove it ? 
+     
     public UpgradeManager(){};
 
     public static void buyUpgrade(Player p, Tower t,StatModifier upgrade){
@@ -32,8 +32,6 @@ public class UpgradeManager {
         
     }
 
-}
-
     public static void sellUpgrade(Player p, Tower t, StatModifier upgrade) {
     
         if (!t.hasUpgrade(upgrade)) {
@@ -47,5 +45,6 @@ public class UpgradeManager {
         System.out.println("New balance: " + p.getMoney());
 }
 }
-*/
+
+
 
