@@ -69,7 +69,10 @@ public abstract class Balloon {
     public Cell getCurrentCell() {
         return this.trajectory.getCell(currentIndex);
     }
-
+    /**
+     * Return the exact posotion of balloon in the cell
+     * @return the exact position of the balloon
+     */
     public Position getPosition(){
         return this.exactPosition;
     }

@@ -1,16 +1,17 @@
 package towerdefense.towers.towerwithprojectiles;
 
 
-import java.util.List ; 
-import java.util.ArrayList ; 
-
-import towerdefense.projectiles.BombProjectile;
-import towerdefense.projectiles.ExtraBombProjectile;
+import towerdefense.projectiles.BombProjectile ;
+import towerdefense.projectiles.ExtraBombProjectile ;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.* ;
-import towerdefense.towers.evolutions.statmodifier.* ; 
-import towerdefense.util.Position; 
+import towerdefense.towers.evolutions.Upgradeable;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier ; 
+import towerdefense.towers.evolutions.statmodifier.ProjectileStatModifier ;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.evolutions.statmodifier.StatModifier;
+import towerdefense.util.Position;
 
 
 /**
@@ -47,7 +48,7 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     /**
      * Adds the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade the modifier to be made available for purchase
      */
     @Override
     public void addUpgrade(StatModifier upgrade) {
@@ -57,7 +58,7 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     /**
      * Remove the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade the modifier to be made available for purchase
      */
     @Override
     public void removeUpgrade(StatModifier upgrade) {
@@ -70,7 +71,7 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     /**
      * Checks if the BombeTower already has a specific upgrade.
      * 
-     * @param id The unique identifier of the upgrade
+     * @param upgrade the modifier to be made available for purchase
      * 
      * @return <code>true</code> if the BombeTower Object has already the upgrade, <code>false</code> otherwise.
      */
@@ -83,7 +84,7 @@ public class BombTower extends ProjectileTower implements Upgradeable{
      * Checks if the BombeTower is allowed to have this upgrade and doesn't already own
      * it
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade the modifier to be made available for purchase
      * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
      */
     @Override
