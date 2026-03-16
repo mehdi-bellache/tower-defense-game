@@ -122,6 +122,7 @@ public class BombTowerTest {
         this.bombTower.shoot(balloonA); 
         double damage = this.bombTower.getProjectile().getDamage();
         double expected = 1.0 - damage; 
+    
         assertEquals(expected, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
     }
 }
