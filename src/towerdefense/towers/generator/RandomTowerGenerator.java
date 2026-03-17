@@ -43,7 +43,7 @@ public class RandomTowerGenerator {
 
             if (canPlace) {
                 Tower tower = factory.create(position);
-                board.addTower(tower);
+                tower.addToBoard(board);
                 placed++;
             }
         }
