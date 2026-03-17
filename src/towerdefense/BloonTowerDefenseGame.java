@@ -80,6 +80,9 @@ public class BloonTowerDefenseGame {
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
         Player player = new Player(100, 1000000);
 
+        if(this.debug){
+            System.out.println(board.getTextualRepresentation());
+        }
         while (player.getLife() > 0) {
             /* Player choice : */
             /* Choose tower */
@@ -93,7 +96,6 @@ public class BloonTowerDefenseGame {
             balloonRandomGenerator.generateBalloons(this.balloonNumber, board); // <- In board.activeBalloonsList
 
             /* ------- INITIAL BOARD [Before Round] ------- */
-            System.out.println(board.getTextualRepresentation());
             if (this.debug) {
                 System.out.println(allInformationsDebug());
             }
@@ -113,6 +115,39 @@ public class BloonTowerDefenseGame {
                 
             }
             
+            if(this.currentRound <= 5){
+                boolean upgraded = false;
+                for(Upgradeable tower : board.getActiveUpgradableTowers()){
+                    int i = 0;
+                    while(i < this.upgradesAvailable.size() && !upgraded){
+                        StatModifier upgrade = this.upgradesAvailable.get(i);
+                        if(tower.canAcceptUpgrade(upgrade)){
+                            System.out.println("DEBUG : " + upgrade + "added");
+                            tower.addUpgrade(upgrade);
+                            upgraded = true;
+                        }
+                        i++;
+                    }
+                    upgraded = false;  
+                }
+            }
+            else{
+                boolean downgraded = false;
+                for(Upgradeable tower: board.getActiveUpgradableTowers()){
+                    int i = 0;
+                    while(i < this.upgradesAvailable.size() && !downgraded){
+                        StatModifier upgrade = this.upgradesAvailable.get(i);
+                        if(tower.hasUpgrade(upgrade)){
+                            tower.removeUpgrade(upgrade);
+                            downgraded = true;
+                        }
+                        i++;
+                    }
+                    downgraded = false;
+                }
+            }
+
+
             if(this.currentRound == 10){ /* To be consistent with deliverable 2-> 4 (will be modified later) */
                 player.dealDamage(player.getLife());
             }
@@ -191,7 +226,7 @@ public class BloonTowerDefenseGame {
         debugResult += "\n" + board.getTowersInformation();
         debugResult += "\n" + board.getBalloonsStillAlive();
 
-        debugResult += "---------- END DEBUG ----------";
+        debugResult += "\n\n---------- END DEBUG ----------";
         return debugResult;
     }
 }
