@@ -8,6 +8,7 @@ import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.towers.Tower;
+import towerdefense.towers.evolutions.Upgradeable;
 import towerdefense.util.Position;
 
 /**
@@ -34,7 +35,9 @@ public abstract class Board {
     protected Path path;
 
     /* List of all active towers on the board */
-    private List<Tower> activeTowersList;
+    private List<Tower> allActiveTowersList;
+    /* List of active upgradeable towers */
+    private List<Upgradeable> activeUpgradeables;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -49,7 +52,8 @@ public abstract class Board {
         this.activeBalloonsList = new ArrayList<>();
         this.nbPath = nbPath;
         this.pathsList = new HashMap<>();
-        this.activeTowersList = new ArrayList<>();
+        this.allActiveTowersList = new ArrayList<>();
+        this.activeUpgradeables = new ArrayList<>();
         this.grid = new Cell[rows][columns];
         this.generateGrid();
     }
@@ -97,8 +101,17 @@ public abstract class Board {
      * 
      * @return the list of all active towers
      */
-    public List<Tower> getActiveTowers() {
-        return this.activeTowersList;
+    public List<Tower> getAllActiveTowers() {
+        return this.allActiveTowersList;
+    }
+
+    /**
+     * Get the list of upgradable active towers
+     * 
+     * @return the list of all active towers
+     */
+    public List<Upgradeable> getActiveUpgradableTowers() {
+        return this.activeUpgradeables;
     }
 
     /**
@@ -165,7 +178,16 @@ public abstract class Board {
      * @param tower the tower to be added
      */
     public void addTower(Tower tower) {
-        this.activeTowersList.add(tower);
+        this.allActiveTowersList.add(tower);
+    }
+
+    /**
+     * Add the selected tower to the list of active upgradeable towers
+     * 
+     * @param tower the tower to be added
+     */
+    public void addUpgradableTower(Upgradeable tower) {
+        this.activeUpgradeables.add(tower);
     }
 
     /**
@@ -297,7 +319,7 @@ public abstract class Board {
                     }
                 }
                 if (content == null){
-                    for (Tower t : this.activeTowersList) {
+                    for (Tower t : this.allActiveTowersList) {
                         if (t.getPosition().equals(pos)){
                             content = t;
                         }
@@ -350,7 +372,7 @@ public abstract class Board {
                     }
                 }
                 if (content == null){
-                    for (Tower t : this.activeTowersList) {
+                    for (Tower t : this.allActiveTowersList) {
                         if (t.getPosition().equals(pos)){
                             content = t.getSymbol();
                         }
@@ -425,12 +447,12 @@ public abstract class Board {
      * @return text information about towers
      */
     public String getTowersInformation() {
-        if (this.activeTowersList.isEmpty()) {
+        if (this.allActiveTowersList.isEmpty()) {
             return "No Towers active!";
         }
 
         String data = "\n\n--- Towers Info ---\n";
-        for (Tower tower : this.activeTowersList) {
+        for (Tower tower : this.allActiveTowersList) {
             data += tower.getTextualRepresentation() + "\n";
         }
         return data;
