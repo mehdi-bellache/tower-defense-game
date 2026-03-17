@@ -71,7 +71,9 @@ public abstract class StatModifier {
      * @param other The other StateModifier to compare
      * @return <code>true</code> if the other's name matches the name of this, <code>false</code> otherwise
      */
-    public boolean equals(StatModifier other){
+    @Override
+    public boolean equals(Object o){
+        StatModifier other = (StatModifier) o;
         return this.getType().equals(other.getType()) 
                && (this.statName.equalsIgnoreCase(other.statName)) 
                && (this.getValue() == other.getValue()) 
