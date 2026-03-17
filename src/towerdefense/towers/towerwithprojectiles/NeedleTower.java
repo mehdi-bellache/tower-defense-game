@@ -1,6 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import towerdefense.Player;
+import towerdefense.boards.Board;
 import towerdefense.projectiles.NeedleProjectile ;
 import towerdefense.strategy.Strategy ;
 import towerdefense.towers.Tower;
@@ -27,6 +28,16 @@ public class NeedleTower extends ProjectileTower implements Upgradeable {
         super(350, 80, 7, position, strategy, new NeedleProjectile());
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.20, true, 150));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
+    }
+
+    /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     */
+    @Override
+    public void addToBoard(Board board) {
+        super.addToBoard(board);
+        board.addUpgradableTower(this);
     }
 
     /**

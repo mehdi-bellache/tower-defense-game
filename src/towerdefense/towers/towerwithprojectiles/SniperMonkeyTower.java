@@ -1,6 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import towerdefense.Player;
+import towerdefense.boards.Board;
 import towerdefense.projectiles.VerySharpDartProjectile ;
 import towerdefense.strategy.Strategy ;
 import towerdefense.towers.Tower;
@@ -26,6 +27,16 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
         super(500, -1, 10, position, strategy, new VerySharpDartProjectile());
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
+    }
+
+    /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     */
+    @Override
+    public void addToBoard(Board board) {
+        super.addToBoard(board);
+        board.addUpgradableTower(this);
     }
 
     /**

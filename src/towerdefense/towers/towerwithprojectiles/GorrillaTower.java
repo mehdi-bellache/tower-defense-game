@@ -1,6 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import towerdefense.Player;
+import towerdefense.boards.Board;
 import towerdefense.projectiles.SharpDartProjectile ;
 import towerdefense.strategy.Strategy ;
 import towerdefense.towers.Tower;
@@ -29,7 +30,18 @@ public class GorrillaTower extends ProjectileTower implements Upgradeable {
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.33, true, 1000));
     }
 
-     /**
+    /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     */
+    @Override
+    public void addToBoard(Board board) {
+        super.addToBoard(board);
+        board.addUpgradableTower(this);
+    }
+
+
+    /**
      * @see Tower#getSymbol()
      */
     @Override

@@ -1,6 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import towerdefense.Player;
+import towerdefense.boards.Board;
 import towerdefense.projectiles.DartProjectile ;
 import towerdefense.strategy.Strategy ;
 import towerdefense.towers.Tower;
@@ -29,7 +30,17 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
     }
 
-     /**
+    /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     */
+    @Override
+    public void addToBoard(Board board) {
+        super.addToBoard(board);
+        board.addUpgradableTower(this);
+    }
+
+    /**
      * @see Tower#getSymbol()
      */
     @Override

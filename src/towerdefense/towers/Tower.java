@@ -180,6 +180,16 @@ public abstract class Tower {
 
     /// <<< TOOLS >>> //
 
+
+    /**
+     * Add this tower to the active towers list of the board given as a parameter
+     * @param board the board in which this tower will be added to the active towers
+     */
+    public void addToBoard(Board board) {
+        board.getAllActiveTowers().add(this);
+    }
+
+
     /**
      * return a bolean to see if a Tower object has an infinite range or not
      * 
@@ -309,7 +319,7 @@ public abstract class Tower {
     public String getTextualRepresentation() {
         return "Type: " + this.getClass().getSimpleName() +
                 " / Position: " + this.getPosition() +
-                " / Strategy: " + this.getStrategy().getClass().getSimpleName();
+                " / Strategy: " + this.getStrategy().getClass().getSimpleName();  
     }
 
     /**
