@@ -143,4 +143,13 @@ public class BombTower extends ProjectileTower implements Upgradeable {
         System.out.println("New balance: " + p.getMoney());
     }
 
+    /**
+     * @see Tower#getTextualRepresentation()
+     */
+    @Override
+    public String getTextualRepresentation(){
+        String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
+        return super.getTextualRepresentation() + " / Upgrade(s) : " + upgrades;
+    }
+
 }
