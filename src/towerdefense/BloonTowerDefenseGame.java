@@ -7,6 +7,7 @@ import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
+import towerdefense.towers.evolutions.Upgradeable;
 import towerdefense.towers.evolutions.statmodifier.*;
 
 
@@ -22,8 +23,6 @@ public class BloonTowerDefenseGame {
     private int currentRound;
     /** Current time / "tick" of the game */
     private int currentTick;
-    /** Player's life */
-    private int playerLife;
     /** TEMPORARY: Number of balloons required (Deliverable2) */
     private int balloonNumber;
     /* List of all upgrades available */
@@ -42,7 +41,6 @@ public class BloonTowerDefenseGame {
         this.debug = debug;
         this.currentRound = 0;
         this.currentTick = 0;
-        this.playerLife = 100; /* Temporary default value */
         this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
 
         // Initialization of all upgrades available
@@ -80,8 +78,9 @@ public class BloonTowerDefenseGame {
 
         /* Tools generation */
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
+        Player player = new Player(100, 1000000);
 
-        while (playerLife > 0) {
+        while (player.getLife() > 0) {
             /* Player choice : */
             /* Choose tower */
             /* Buy/Sell tower */
@@ -93,7 +92,7 @@ public class BloonTowerDefenseGame {
             /* Generate balloons */
             balloonRandomGenerator.generateBalloons(this.balloonNumber, board); // <- In board.activeBalloonsList
 
-            /* ------- INITIAL BOARD ------- */
+            /* ------- INITIAL BOARD [Before Round] ------- */
             System.out.println(board.getTextualRepresentation());
             if (this.debug) {
                 System.out.println(allInformationsDebug());
@@ -113,8 +112,11 @@ public class BloonTowerDefenseGame {
                 this.clearUnusedBalloons();
                 
             }
-
-            playerTakeDamages(100); /* To be consistent with deliverable 2 and 3 (will be modified later) */
+            
+            if(this.currentRound == 10){ /* To be consistent with deliverable 2-> 4 (will be modified later) */
+                player.dealDamage(player.getLife());
+            }
+            
 
             /*
              * If a the end there is still balloon alive remove life and reset
@@ -134,7 +136,7 @@ public class BloonTowerDefenseGame {
      * - Triggers the action of the towers
      */
     public void tick() {
-        for (Tower t : board.getActiveTowers()){
+        for (Tower t : board.getAllActiveTowers()){
             t.act(currentTick);
         }
 
@@ -153,14 +155,7 @@ public class BloonTowerDefenseGame {
         board.getActiveBalloons().removeIf(balloon -> balloon.isDead() || balloon.isFinishedPath());
     }
 
-    /**
-     * Removes health points from the player
-     * 
-     * @param points the number of hit points to remove
-     */
-    public void playerTakeDamages(int points) {
-        this.playerLife -= points;
-    }
+    
 
     /* <<< DEBUG METHODS >>> */
 
