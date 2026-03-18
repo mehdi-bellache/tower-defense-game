@@ -142,7 +142,7 @@ public class BombTowerTest {
     @Test
     public void testEvolutionDamage() {
         int initialDamage = this.bombTower.getDamage();
-        // On ajoute 2 aux dégâts de base
+        
         PowerStatModifier upgrade = new PowerStatModifier("damage", 2.0, false, 150);
         
         this.bombTower.addAllowedUpgrade(upgrade);
@@ -153,14 +153,13 @@ public class BombTowerTest {
 
     @Test
     public void testEvolutionCadenceMultiplier() {
-        int initialCadence = this.bombTower.getCadence(); // 16
-        // Test d'un multiplicateur (ex: x0.5 pour tirer 2x plus vite)
+        int initialCadence = this.bombTower.getCadence(); 
+
         CadenceStatModifier upgrade = new CadenceStatModifier("cadence", 0.5, true, 200);
         
         this.bombTower.addAllowedUpgrade(upgrade);
         this.bombTower.addUpgrade(upgrade);
 
-        // 16 * 0.5 = 8
         assertEquals(8, this.bombTower.getCadence());
     }
 }
