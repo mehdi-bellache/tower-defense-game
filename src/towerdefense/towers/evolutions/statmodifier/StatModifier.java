@@ -68,7 +68,7 @@ public abstract class StatModifier {
     /**
      * Returns <code>true</code> if the other's name matches the name of this, <code>false</code> otherwise.
      * Case is not taken into account.
-     * @param other The other StateModifier to compare
+     * @param o The other StateModifier to compare
      * @return <code>true</code> if the other's name matches the name of this, <code>false</code> otherwise
      */
     @Override
