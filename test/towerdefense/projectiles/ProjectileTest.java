@@ -4,9 +4,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.CumulusBalloon;
-import towerdefense.boards.DebugBoard;
+import towerdefense.boards.*;
 import towerdefense.path.Path;
 import towerdefense.util.Position;
+import towerdefense.towers.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 

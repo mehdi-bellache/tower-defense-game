@@ -1,7 +1,7 @@
 package towerdefense.livrables ;
 
-import towerdefense.* ;
-import towerdefense.boards.* ;
+import towerdefense.BloonTowerDefenseGame ;
+import towerdefense.boards.ClassicalBoard ;
 
 
 
@@ -10,6 +10,12 @@ import towerdefense.boards.* ;
  * {@code ClassicalBoard} and the random generation of a single path.
  */
 public class Livrable2a{
+
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private Livrable2a() {
+    }
 
     /**
      * Main method used to demonstrate the functionalities of the ClassicalBoard

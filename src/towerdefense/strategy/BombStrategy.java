@@ -4,6 +4,10 @@ import towerdefense.boards.Board;
 import towerdefense.towers.*;
 import towerdefense.cell.Cell;
 import java.util.*;
+
+/**
+ * This class offers a bomb strategy; in other words, it's the algorithm that allows attacking multiple balloons in a single attack.
+ */
 public class BombStrategy implements Strategy{
    /** the tower that use this fire Strategy */
     private Tower tower;
@@ -11,7 +15,8 @@ public class BombStrategy implements Strategy{
     private Board board;
     /**
      * constructor of the Tower
-     * @param tower the strategie the tower uses
+     * @param tower the strategy the tower uses
+     * @param board the board where this projectile will be used
      */
     public BombStrategy(Tower tower,Board board){
         this.tower = tower;
@@ -30,7 +35,7 @@ public class BombStrategy implements Strategy{
         if (furthBalloon != null){
             // voir ou le damage Zone, Faut-il que la strategie comme le projectile voir une maniere plus efficace de gerer ca
             Cell furthBalloonCell = furthBalloon.getCurrentCell();
-            List<Cell> inDamageZoneCells = this.board.getAdjacentCells(furthBalloonCell, 1);
+            List<Cell> inDamageZoneCells = this.board.getAdjacentCells(furthBalloonCell, 1,true);
             for (Balloon b : board.getActiveBalloons()){
                 if(inDamageZoneCells.contains(b.getCurrentCell())){
                     targets.add(b);
@@ -46,12 +51,12 @@ public class BombStrategy implements Strategy{
 
      /** 
      * give us the furthest balloons in the path
+     * @see Strategy#getFurtherBalloon()
      * @return the furthest balloon in the path
      */
     @Override
     public Balloon getFurtherBalloon(){
-        Cell towerCell = board.getCell(this.tower.getPosition());
-        List<Cell> inRangeCells = this.board.getAdjacentCells(towerCell, this.tower.getRange());
+        List<Cell> inRangeCells = this.tower.getCellsInRange(board);
         Balloon furthestBalloon = null;
         int maxIndex = -1;
         for (Balloon b : board.getActiveBalloons()) {

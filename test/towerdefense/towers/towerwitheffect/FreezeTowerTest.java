@@ -1,15 +1,16 @@
-package towerdefense.towers.multitarget;
+package towerdefense.towers.towerwitheffect;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.*;
 
 import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.*;
+
 
 public class FreezeTowerTest {
 
@@ -20,8 +21,8 @@ public class FreezeTowerTest {
 
     @BeforeEach
     public void before() {
-        this.board = new ClassicalBoard(14, 7);
-        this.position = new Position(3, 3);
+        this.board = new DebugBoard();
+        this.position = new Position(4, 0);
         this.freezeTower = new FreezeTower(this.position, null);
         this.strategy = new FirstOutStrategy(this.freezeTower, this.board);
         this.freezeTower.setStrategy(this.strategy);
@@ -39,7 +40,7 @@ public class FreezeTowerTest {
 
     @Test
     public void testGetCadence() {
-        assertEquals(1500, this.freezeTower.getCadence());
+        assertEquals(12, this.freezeTower.getCadence());
     }
 
     @Test
@@ -80,44 +81,35 @@ public class FreezeTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.freezeTower.canShoot(200));
+        assertFalse(this.freezeTower.canShoot(8));
     }
 
     @Test
     public void testApplyEffectOnCumulusBalloons() {
-
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-
-        List<Balloon> balloons = new ArrayList<>();
-        balloons.add(balloon);
-
-        this.freezeTower.applyEffect(balloons);
+        this.board.getActiveBalloons().add(balloon);
+        
+        this.freezeTower.act(1600);
 
         assertEquals(Effect.FREEZE, balloon.getEffect());
     }
 
     @Test
     public void testApplyEffectOnStratusBalloons() {
-
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
+        this.board.getActiveBalloons().add(balloon);
 
-        List<Balloon> balloons = new ArrayList<>();
-        balloons.add(balloon);
-
-        this.freezeTower.applyEffect(balloons);
+        this.freezeTower.act(1600);
 
         assertEquals(Effect.FREEZE, balloon.getEffect());
     }
 
     @Test
     public void testApplyEffectOnZephyrBalloons() {
-
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
+        this.board.getActiveBalloons().add(balloon);
 
-        List<Balloon> balloons = new ArrayList<>();
-        balloons.add(balloon);
-
-        this.freezeTower.applyEffect(balloons);
+        this.freezeTower.act(1600);
 
         assertEquals(Effect.FREEZE, balloon.getEffect());
     }

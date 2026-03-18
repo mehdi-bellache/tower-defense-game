@@ -1,8 +1,5 @@
-package towerdefense.towers.multitarget;
+package towerdefense.towers.towerwitheffect;
 
-import java.util.List;
-
-import towerdefense.balloons.Balloon;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Effect;
 import towerdefense.util.Position;
@@ -22,15 +19,16 @@ public class FreezeTower extends EffectTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public FreezeTower(Position position, Strategy strategy) {
-        super(400, 100, 1500, position, strategy, Effect.FREEZE);
+        super(400, 100, 12, position, strategy, Effect.FREEZE);
     }
 
+    /**
+     * Returns the visual symbol for the FreezeTower.
+     * @return the ice cube emoji symbol
+     */
     @Override
-    public void applyEffect(List<Balloon> balloons) {
-        for (Balloon balloon : balloons) {
-            balloon.applyEffect(this.getEffect());
-        }
-
+    public String getSymbol() {
+        return "🧊";
     }
 
 }

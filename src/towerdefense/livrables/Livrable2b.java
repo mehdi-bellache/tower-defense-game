@@ -1,8 +1,8 @@
 package towerdefense.livrables ;
 
 
-import towerdefense.* ;
-import towerdefense.boards.* ;
+import towerdefense.BloonTowerDefenseGame ;
+import towerdefense.boards.RandomBoard ;
 
 
 /**
@@ -10,6 +10,12 @@ import towerdefense.boards.* ;
  * {@code RandomBoard} and the random generation of one or more paths.
  */
 public class Livrable2b{
+
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private Livrable2b() {
+    }
 
     /**
      * Main method used to demonstrate the functionalities of the RandomBoard

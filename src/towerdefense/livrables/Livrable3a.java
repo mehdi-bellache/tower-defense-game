@@ -1,20 +1,26 @@
 package towerdefense.livrables;
 
-import java.util.List;
-import java.util.Random;
-
 import towerdefense.BloonTowerDefenseGame;
-import towerdefense.balloons.Balloon;
-import towerdefense.balloons.StratusBalloon;
-import towerdefense.balloons.ZephyrBalloon;
 import towerdefense.boards.ClassicalBoard;
-import towerdefense.strategy.FirstOutStrategy;
-import towerdefense.towers.Tower;
-import towerdefense.towers.multitarget.SlowTower;
-import towerdefense.towers.singletarget.MonkeyDartTower;
-import towerdefense.util.Position;
+import towerdefense.towers.generator.RandomTowerGenerator;
 
+/**
+ * Main class for the Livrable 3a demonstration.
+ * This class executes the specific scenarios required for the 3a milestone.
+ */
 public class Livrable3a {
+
+    /**
+    * Private constructor to prevent instantiation of this utility class.
+    */
+    private Livrable3a() {
+
+    }
+
+    /**
+    * Entry point for the Livrable 3b execution.
+    * @param args command line arguments
+    */
     public static void main(String[] args) {
 
         if (args.length < 3) {
@@ -22,73 +28,29 @@ public class Livrable3a {
             return;
         }
 
+        int CURRENT_NB_TOWERS = 7 * 2; // For delivreable 3
         int rows = Integer.parseInt(args[0]);
         int cols = Integer.parseInt(args[1]);
         int nb = Integer.parseInt(args[2]);
 
+        // Generate the board
         ClassicalBoard board = new ClassicalBoard(rows, cols);
-        BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, false, nb);
-        Random r = new Random();
 
-        for (int i = 0; i < nb; i++) {
-            if (r.nextBoolean()) {
-                Balloon zephBalloon = new ZephyrBalloon(board.getPathOfIndex(0));
-                board.addBalloon(zephBalloon); 
-            } else {
-                Balloon strBalloon = new StratusBalloon(board.getPathOfIndex(0));
-                board.addBalloon(strBalloon); 
-            }
+        // If there are not enough cells to place all the towers and the path, display an error.
+        if((rows * cols) <= CURRENT_NB_TOWERS + board.getNumberOfPathsCells()){ 
+            System.out.println("There are not enough cells to place all the towers and the path \nPlease increase the size of the board");
+            return;
         }
+         
+        // Generate the game
+        BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nb);
 
-        int placed = 0;
-        while (placed < 2) {
-            Position p = new Position(r.nextInt(rows), r.nextInt(cols));
-            
-            if (!board.getCell(p).isOnPath()) {
-                Tower monkey = new MonkeyDartTower(p, null);
-                monkey.setStrategy(new FirstOutStrategy(monkey, board));
-                
-                Tower slow = new SlowTower(p, null);
-                slow.setStrategy(new FirstOutStrategy(slow, board));
-                
-                board.addTower(monkey);
-                board.addTower(slow);
-                game.addTower(monkey);
-                game.addTower(slow);
-                placed++;
-            }
-        }
+        // Generate all towers, two times
+        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator();
+        randomTowerGenerator.towerGeneration(board, false);
 
         System.out.println("--- Starting Livrable 3a Simulation ---");
-        List<Balloon> active = board.getActiveBalloons();
-
-        while (active.size() > 0) {
-            int currentTime = game.getCurrentTick();
-            game.tick();
-
-            board.display();
-            
-            System.out.println("Tick: " + currentTime);
-            System.out.println(board.getTowersInformation());
-            System.out.println(board.getBalloonsStillAlive());
-
-            for (int i = active.size() - 1; i >= 0; i--) {
-                Balloon b = active.get(i);
-
-                if (b.isDead()) {
-                    System.out.println("Time " + currentTime + ": Balloon " + b.getStatus() + " DESTROYED!");
-                    active.remove(i);
-                } else if (b.isFinishedPath()) {
-                    System.out.println("Time " + currentTime + ": Balloon " + b.getStatus() + " ESCAPED!");
-                    active.remove(i);
-                } else {
-                    
-                    if (b.getSpeed() < 1.0) { 
-                         System.out.println("Time " + currentTime + ": Balloon " + b.getStatus() + " is currently SLOWED.");
-                    }
-                }
-            }
-        }
-        System.out.println("--- Simulation Finished: All balloons are gone ---");
+        game.play();
+        System.out.println("\n --- Livrable 3a Simulation Finished ---");
     }
 }

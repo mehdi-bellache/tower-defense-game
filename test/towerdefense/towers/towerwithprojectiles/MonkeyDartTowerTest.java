@@ -1,4 +1,4 @@
-package towerdefense.towers.singletarget;
+package towerdefense.towers.towerwithprojectiles;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,8 +6,11 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.DartProjectile;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.Position;
 
 public class MonkeyDartTowerTest {
@@ -37,7 +40,7 @@ public class MonkeyDartTowerTest {
 
     @Test
     public void testGetCadence() {
-        assertEquals(1000, this.monkeyDartTower.getCadence());
+        assertEquals(5, this.monkeyDartTower.getCadence());
     }
 
     @Test
@@ -63,7 +66,7 @@ public class MonkeyDartTowerTest {
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.monkeyDartTower.getProjectile() instanceof DartProjectile);
+        assertSame(DartProjectile.class, this.monkeyDartTower.getProjectile().getClass());
     }
 
     @Test
@@ -78,7 +81,7 @@ public class MonkeyDartTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.monkeyDartTower.canShoot(200));
+        assertFalse(this.monkeyDartTower.canShoot(2));
     }
 
     @Test
@@ -104,5 +107,50 @@ public class MonkeyDartTowerTest {
         this.monkeyDartTower.shoot(balloon);
         assertEquals(balloon.getDefaultLife() - this.monkeyDartTower.getProjectile().getDamage(), balloon.getLife());
     }
+    @Test
+    public void testEvolutionRange() {
+        int initialRange = this.monkeyDartTower.getRange();
+        
+        RangeStatModifier upgrade = new RangeStatModifier("range", 25, false, 50);
+        
+        this.monkeyDartTower.addAllowedUpgrade(upgrade);
+        this.monkeyDartTower.addUpgrade(upgrade);
+
+        assertEquals(initialRange + 25, this.monkeyDartTower.getRange());
+    }
+
+    @Test
+    public void testEvolutionDamage() {
+        int initialDamage = this.monkeyDartTower.getDamage();
+        
+        PowerStatModifier upgrade = new PowerStatModifier("damage", 1.0, false, 100);
+        
+        this.monkeyDartTower.addAllowedUpgrade(upgrade);
+        this.monkeyDartTower.addUpgrade(upgrade);
+
+        assertEquals(initialDamage + 1, this.monkeyDartTower.getDamage());
+    }
+
+    @Test
+    public void testEvolutionCadenceMultiplier() {
+        int initialCadence = this.monkeyDartTower.getCadence();
+
+        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", 0.5, true, 150);
+        
+        this.monkeyDartTower.addAllowedUpgrade(upgrade);
+        this.monkeyDartTower.addUpgrade(upgrade);
+
+        assertEquals(Math.round(initialCadence * 0.5), this.monkeyDartTower.getCadence());
+    } 
+    @Test
+    public void testRangeUpgradeImpact() {
+        
+        RangeStatModifier rangeUp = new RangeStatModifier("range", 50.0, false, 50);
+        this.monkeyDartTower.addAllowedUpgrade(rangeUp);
+        this.monkeyDartTower.addUpgrade(rangeUp);
+
+        assertEquals(150, this.monkeyDartTower.getRange());
+    }
+
 
 }

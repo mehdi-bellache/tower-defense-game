@@ -1,15 +1,16 @@
-package towerdefense.towers.multitarget;
+package towerdefense.towers.towerwitheffect;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.*;
 
 import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.*;
+
 
 public class SlowTowerTest {
 
@@ -20,8 +21,8 @@ public class SlowTowerTest {
 
     @BeforeEach
     public void before() {
-        this.board = new ClassicalBoard(14, 7);
-        this.position = new Position(3, 3);
+        this.board = new DebugBoard();
+        this.position = new Position(4, 0);
         this.slowTower = new SlowTower(this.position, null);
         this.strategy = new FirstOutStrategy(this.slowTower, this.board);
         this.slowTower.setStrategy(this.strategy);
@@ -39,7 +40,7 @@ public class SlowTowerTest {
 
     @Test
     public void testGetCadence() {
-        assertEquals(1500, this.slowTower.getCadence());
+        assertEquals(15, this.slowTower.getCadence());
     }
 
     @Test
@@ -80,46 +81,36 @@ public class SlowTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.slowTower.canShoot(200));
+        assertFalse(this.slowTower.canShoot(8));
     }
 
     @Test
     public void testApplyEffectOnCumulusBalloons() {
-
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-
-        List<Balloon> balloons = new ArrayList<>();
-        balloons.add(balloon);
-
-        this.slowTower.applyEffect(balloons);
+        this.board.getActiveBalloons().add(balloon);
+        
+        this.slowTower.act(1600);
 
         assertEquals(Effect.SLOWED, balloon.getEffect());
     }
 
     @Test
     public void testApplyEffectOnStratusBalloons() {
-
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
+        this.board.getActiveBalloons().add(balloon);
 
-        List<Balloon> balloons = new ArrayList<>();
-        balloons.add(balloon);
-
-        this.slowTower.applyEffect(balloons);
+        this.slowTower.act(1600);
 
         assertEquals(Effect.SLOWED, balloon.getEffect());
     }
 
     @Test
     public void testApplyEffectOnZephyrBalloons() {
-
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
+        this.board.getActiveBalloons().add(balloon);
 
-        List<Balloon> balloons = new ArrayList<>();
-        balloons.add(balloon);
-
-        this.slowTower.applyEffect(balloons);
+        this.slowTower.act(1600);
 
         assertEquals(Effect.SLOWED, balloon.getEffect());
     }
-
-}
+    }

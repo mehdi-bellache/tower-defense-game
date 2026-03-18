@@ -3,8 +3,12 @@ package towerdefense.towers;
 import java.util.List;
 
 import towerdefense.balloons.Balloon;
+import towerdefense.boards.Board;
+import towerdefense.cell.Cell;
 import towerdefense.strategy.Strategy;
 import towerdefense.util.Position;
+
+
 
 /**
  * Represent a tower in the Bloons Tower Defense game
@@ -13,33 +17,39 @@ public abstract class Tower {
 
     /** Cost of the tower */
     protected int cost;
-    /** Attack range of the tower */
-    protected int range;
-    /** Number of ticks between two shots */
-    protected int cadence;
+    /** Attack range of the tower without any upgrades */
+    protected int baseRange;
+    /** Damage from a tower attack without any upgrades */
+    protected int baseDamage;
+    /** Number of ticks between two shots without any upgrades */
+    protected int baseCadence;
     /** Last tick when the tower fired */
     protected int lastShootTime;
     /** Position of the tower on the board */
     protected Position position;
     /** Strategy used to select a target */
     protected Strategy strategy;
-
+    
+    
     /**
      * Create a new tower
      * 
-     * @param cost
-     * @param range
-     * @param cadence
-     * @param position
+     * @param cost     the cost the player will have to spend to place this tower
+     * @param baseRange    the tower's attack range
+     * @param cadence  the tower's rate of fire
+     * @param position the current position of the tower
+     * @param strategy the strategy used by the tower
      */
-    public Tower(int cost, int range, int cadence, Position position, Strategy strategy) {
-        this.cadence = cadence;
+    public Tower(int cost, int baseRange, int cadence, Position position, Strategy strategy) {
+        this.baseCadence = cadence;
         this.cost = cost;
-        this.range = range;
+        this.baseRange = baseRange;
         this.lastShootTime = 0;
         this.position = position;
         this.strategy = strategy;
     }
+
+    /// <<< GETTERS & SETTERS >>> //
 
     /**
      * get the cost of the tower
@@ -56,16 +66,16 @@ public abstract class Tower {
      * @return the cadence of the tower
      */
     public int getCadence() {
-        return this.cadence;
+        return this.baseCadence;
     }
-
+    
     /**
      * get the range of the tower
      * 
      * @return the range of the tower
      */
     public int getRange() {
-        return this.range;
+        return this.baseRange;
     }
 
     /**
@@ -105,56 +115,20 @@ public abstract class Tower {
     }
 
     /**
-     * return a bolean to see if a Tower object has an infinite range or not
+     * get the base damage of the tower
      * 
-     * @return <code>true </code> if the tower has an infinite range,
-     *         <code>false</code> otherwise.
+     * @return the base damage of the tower
      */
-    public boolean hasInfiniteRange() {
-        return this.range == -1;
+    public int getDamage() {
+        return this.baseDamage;
     }
 
     /**
-     * Checks whether a balloon is inside the tower range.
-     *
-     * @param balloon balloon to test
-     * @return <code>true</code> if balloon is in range, <code>false</code>
-     *         otherwise.
+     * Updates the timestamp of the last shot fired by this tower.
+     * @param lastShootTime the tick at which the last shot occurred
      */
-    protected boolean isInRange(Balloon balloon) {
-
-        Position balloonPos = balloon.getCurrentCell().getPosition();
-
-        int dx = this.getPosition().getX() - balloonPos.getX();
-        int dy = this.getPosition().getY() - balloonPos.getY();
-
-        double distance = Math.sqrt(dx * dx + dy * dy);
-
-        return distance <= this.range;
-    }
-
-    // /**
-    // *
-    // */
-    // public void applyEvolution();
-
-    /**
-     * Returns the amount of money earned when selling the tower.
-     *
-     * @return half of the original cost
-     */
-    public int sell() {
-        return this.cost / 2;
-    }
-
-    /**
-     * Checks whether the tower can shoot at the current tick.
-     * 
-     * @param currentTick current game tick
-     * @return true if enough time passed since last shot
-     */
-    public boolean canShoot(int currentTick) {
-        return (currentTick - lastShootTime) >= cadence;
+    public void setLastShootTime(int lastShootTime) {
+        this.lastShootTime = lastShootTime;
     }
 
     /**
@@ -166,6 +140,84 @@ public abstract class Tower {
         this.strategy = strategy;
     }
 
+    /// <<< TOOLS >>> //
+
+
+    /**
+     * Add this tower to the active towers list of the board given as a parameter
+     * @param board the board in which this tower will be added to the active towers
+     */
+    public void addToBoard(Board board) {
+        board.getAllActiveTowers().add(this);
+    }
+
+
+    /**
+     * return a bolean to see if a Tower object has an infinite range or not
+     * 
+     * @return <code>true </code> if the tower has an infinite range,
+     *         <code>false</code> otherwise.
+     */
+    public boolean hasInfiniteRange() {
+        return this.baseRange == -1;
+    }
+
+    /**
+     * Returns the list of all board cells that are within the tower's attack range. up/left/right/down/even diagonals
+     * Usage of the method in Board getAjdacentCells
+     * @param board board the game board
+     * @return the list of reachable cells
+     */
+
+    public List<Cell> getCellsInRange(Board board) {
+        int cellRange = this.getRange() / 50;
+        Cell myCell = board.getCell(this.position);
+        return board.getAdjacentCells(myCell, cellRange, true);
+    }
+    /**
+     * Checks whether a balloon is inside the tower range.
+     *
+     * @param balloon balloon to test
+     * @param board the board that contains balloon
+     * @return <code>true</code> if balloon is in range, <code>false</code>
+     *         otherwise.
+     */
+    protected boolean isInRange(Balloon balloon,Board board) {
+
+       List<Cell> reachableCells = this.getCellsInRange(board);
+       Cell balloonCell = board.getCell(balloon.getPosition());
+       return reachableCells.contains(balloonCell);
+    }
+
+    /**
+     * Checks whether the tower can shoot at the current tick.
+     * 
+     * @param currentTick current game tick
+     * @return true if enough time passed since last shot
+     */
+    public boolean canShoot(int currentTick) {
+        return (currentTick - lastShootTime) >= getCadence();
+    }
+
+    // << Upgrade Managment >> //
+
+    /**
+     * Returns the amount of money earned when selling the tower.
+     *
+     * @return half of the original cost
+     */
+    public int sell() {
+        return this.cost / 2;
+    }
+
+
+    // <<< abstract >> //
+
+    /**
+     * Makes the tower act, fires an arrow, a bomb, triggers an effect, etc
+     * @param  tick the time 
+     */
+    public abstract void act(int tick);
 
     // <<< DEBUG >>> //
 
@@ -177,14 +229,15 @@ public abstract class Tower {
     public String getTextualRepresentation() {
         return "Type: " + this.getClass().getSimpleName() +
                 " / Position: " + this.getPosition() +
-                " / Strategy: " + this.getStrategy().getClass().getSimpleName();
+                " / Strategy: " + this.getStrategy().getClass().getSimpleName();  
     }
 
     /**
      * Get a String representation of this tower
+     * 
      * @return a String reprensentation of this tower
      */
-    public String toString(){
+    public String toString() {
         return "T";
     }
 
@@ -194,13 +247,7 @@ public abstract class Tower {
      * @return the symbol representing the tower
      */
     public String getSymbol() {
-        if (this instanceof towerdefense.towers.multitarget.SlowTower) {
-            return " ❄️ ";
-        }
-        if (this instanceof towerdefense.towers.singletarget.MonkeyDartTower) {
-            return " 🐒 ";
-        }
-        return " 🗼 ";
+        return "🗼 ";
     }
 
 }

@@ -1,10 +1,10 @@
 package towerdefense.balloons ;
 
 
-
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.util.Effect;
+import towerdefense.util.Position;
 
 
 
@@ -13,7 +13,7 @@ import towerdefense.util.Effect;
  * A balloon follows a predefined trajectory and moves according to its speed
  * at each game tick.
  */
-public abstract class Balloon{
+public abstract class Balloon {
     /** The trajectory followed by the balloon */
     protected Path trajectory;
 
@@ -38,20 +38,25 @@ public abstract class Balloon{
     /** Remaning duration of the currenteffect */
     protected int effectDuration = 0;
 
+    /**the exacat position of the balloon int the cell */
+    protected  Position exactPosition;
+
     /**
      * Creates a balloon following a given trajectory.
      *
      * @param trajectory the path the balloon must follow
      */
-    public  Balloon(Path trajectory){
-        if (trajectory == null){
+    public Balloon(Path trajectory) {
+        if (trajectory == null) {
             throw new IllegalArgumentException("A balloon needs a trajectory");
         }
         this.trajectory = trajectory;
-        this.currentIndex= 0;
-        this.currentWaitingTime=0;
-        this.speed= this.getDefaultSpeed();
-        this.life = this.getDefaultLife();   
+        this.currentIndex = 0;
+        this.currentWaitingTime = 0;
+        this.speed = this.getDefaultSpeed();
+        this.life = this.getDefaultLife();
+        Position startPos = trajectory.getCell(0).getPosition();
+        this.exactPosition = new Position(startPos.getX(), startPos.getY());
     }
 
     /* << GETTERS & SETTERS >> */
@@ -64,17 +69,26 @@ public abstract class Balloon{
     public Cell getCurrentCell() {
         return this.trajectory.getCell(currentIndex);
     }
+    /**
+     * Return the exact posotion of balloon in the cell
+     * @return the exact position of the balloon
+     */
+    public Position getPosition(){
+        return this.exactPosition;
+    }
 
     /**
      * gets the effect being applied on the ballon
-     * @return effect 
+     * 
+     * @return effect
      */
-    public Effect getEffect(){
+    public Effect getEffect() {
         return this.effect;
     }
 
     /**
      * return the current index in the trajectory
+     * 
      * @return the current index
      */
     public int getCurrentIndex() {
@@ -104,7 +118,7 @@ public abstract class Balloon{
      *
      * @return the life points
      */
-    public double getLife(){
+    public double getLife() {
         return this.life;
     }
 
@@ -113,7 +127,13 @@ public abstract class Balloon{
      *
      * @return the speed in cells per tick
      */
-    public  double getSpeed(){
+    public double getSpeed() {
+        if (this.effect == Effect.FREEZE) {
+        return 0.0;
+        }
+        if (this.effect == Effect.SLOWED) {
+            return this.speed * this.effect.getSpeedEffect();
+        }
         return this.speed;
     }
 
@@ -131,69 +151,76 @@ public abstract class Balloon{
      */
     public abstract double getDefaultSpeed();
 
-
-    /* << SETTERS >>  */
+    /* << SETTERS >> */
 
     /**
      * change the life of Balloon object
      * 
-     * @param life the new life of balloon 
+     * @param life the new life of balloon
      */
-    public void setLife(double life){
-        this.life = life ;
+    public void setLife(double life) {
+        this.life = life;
     }
 
-
-    /* << TOOLS >>  */
+    /* << TOOLS >> */
 
     /**
      * applies the effect on the ballons
+     * 
      * @param effect the effect we want to apply
      */
-    public void applyEffect(Effect effect){
+    public void applyEffect(Effect effect) {
         this.effect = effect;
         this.effectDuration = effect.getDuration();
     }
 
-
-
     /* << EXPLOITATION >> */
-    
+
     /**
-     * method that updates the cell for ballons, so it move the ballons from one cell to another
+     * method that updates the cell for ballons, so it move the ballons from one
+     * cell to another
      */
-    public  void update(){
-        if (this.isDead() || this.isFinishedPath()) return;
+    public void update() {
+        if (this.isDead() || this.isFinishedPath())
+            return;
 
         /* Managing effects */
         handleEffects();
 
-        
-        double distanceToCover = 0;
-
-        if (this.effect == Effect.FREEZE) {
-            distanceToCover = 0; 
-        } else if (this.effect == Effect.SLOWED) { // Can we avoid if.. if .. here (TO DO)
-            distanceToCover = this.getSpeed() * this.effect.getSpeedEffect() ; 
-        } else {
-            distanceToCover = this.getSpeed(); 
-        }
+        double distanceToCover = getSpeed();
 
         /* Waiting time */
         this.currentWaitingTime += distanceToCover;
 
-        while (this.currentWaitingTime >= WAITINGTIME){
+        while (this.currentWaitingTime >= 1.0 && ! isFinishedPath()) {
             this.currentIndex++;
             this.currentWaitingTime -= 1.0;
-            
-            if(this.isFinishedPath()){
-                this.currentWaitingTime = 0;
-            }
+
+        }
+        updateExactPosition();
+    }
+
+    /**
+     * Updates the precise coordinates of the balloon between its current cell and the next one.
+     */
+    private void updateExactPosition() {
+        Position currentPos = trajectory.getCell(this.getCurrentIndex()).getPosition();
+        
+        if (isFinishedPath()) {
+            this.exactPosition = new Position(currentPos.getX(), currentPos.getY());
+        } else {
+            Position nextPos = trajectory.getCell(this.getCurrentIndex() + 1).getPosition();
+            double realX = currentPos.getX() + (nextPos.getX() - currentPos.getX()) * this.currentWaitingTime;
+            double realY = currentPos.getY() + (nextPos.getY() - currentPos.getY()) * this.currentWaitingTime;
+            this.exactPosition = new Position(realX, realY);
         }
     }
 
-    private void handleEffects(){
-        if(this.effectDuration > 0){
+    /**
+     * Manages the remaining duration of the active effect and resets it when finished.
+     */
+    private void handleEffects() {
+        if (this.effectDuration > 0) {
             this.effectDuration--;
         } else {
             this.effect = Effect.NONE;
@@ -202,20 +229,34 @@ public abstract class Balloon{
 
     /**
      * Remove hit points from the balloon
+     * 
      * @param points the number of life points to be removed
      */
-    public void shoot(double points){
+    public void shoot(double points) {
         this.life -= points;
+        if(this.life <0){
+            this.life = 0;
+        }
     }
 
     /* <<< OTHERS >>> */
+
+
+    /**
+     * A textual representation of this balloon
+     * @return a textual representation of this balloon
+     */
+    public String getTextualRepresentation(){
+        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife() + " / Current Effect : " + this.getEffect() ; 
+    }
+
 
     /**
      * A String representation of this balloon
      * @return a representation of this balloon
      */
     public String toString() {
-        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife(); 
+        return "B";
     }
 
 
