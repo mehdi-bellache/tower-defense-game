@@ -8,6 +8,9 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.NeedleProjectile;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.Position;
 
 public class NeedleTowerTest {
@@ -103,6 +106,41 @@ public class NeedleTowerTest {
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
         this.needleTower.shoot(balloon);
         assertEquals(balloon.getDefaultLife() - this.needleTower.getProjectile().getDamage(), balloon.getLife());
+    }
+    @Test
+    public void testEvolutionRange() {
+        int initialRange = this.needleTower.getRange();
+        
+        RangeStatModifier upgrade = new RangeStatModifier("range", 40, false, 80);
+        
+        this.needleTower.addAllowedUpgrade(upgrade);
+        this.needleTower.addUpgrade(upgrade);
+
+        assertEquals(initialRange + 40, this.needleTower.getRange());
+    }
+
+    @Test
+    public void testEvolutionDamage() {
+        int initialDamage = this.needleTower.getDamage();
+    
+        PowerStatModifier upgrade = new PowerStatModifier("damage", 1.0, false, 120);
+        
+        this.needleTower.addAllowedUpgrade(upgrade);
+        this.needleTower.addUpgrade(upgrade);
+
+        assertEquals(initialDamage + 1, this.needleTower.getDamage());
+    }
+
+    @Test
+    public void testMultipleUpgradesCadence() {
+        int initialCadence = this.needleTower.getCadence();
+        
+        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", -2, false, 60);
+        
+        this.needleTower.addAllowedUpgrade(upgrade);
+        this.needleTower.addUpgrade(upgrade);
+
+        assertEquals(initialCadence - 2, this.needleTower.getCadence());
     }
 
 }

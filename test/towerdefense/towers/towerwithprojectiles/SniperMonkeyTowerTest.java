@@ -8,6 +8,8 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.VerySharpDartProjectile;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
 import towerdefense.util.Position;
 
 public class SniperMonkeyTowerTest {
@@ -103,6 +105,29 @@ public class SniperMonkeyTowerTest {
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
         this.sniperMonkeyTower.shoot(balloon);
         assertEquals(balloon.getDefaultLife() - this.sniperMonkeyTower.getProjectile().getDamage(), balloon.getLife());
+    }
+    @Test
+    public void testEvolutionDamage() {
+        int initialDamage = this.sniperMonkeyTower.getDamage();
+        
+        PowerStatModifier upgrade = new PowerStatModifier("damage", 5.0, false, 200);
+        
+        this.sniperMonkeyTower.addAllowedUpgrade(upgrade);
+        this.sniperMonkeyTower.addUpgrade(upgrade);
+
+        assertEquals(initialDamage + 5, this.sniperMonkeyTower.getDamage(), "Les dégâts du Sniper devraient être augmentés de 5");
+    }
+
+    @Test
+    public void testEvolutionCadence() {
+        int initialCadence = this.sniperMonkeyTower.getCadence();
+
+        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", -3, false, 150);
+        
+        this.sniperMonkeyTower.addAllowedUpgrade(upgrade);
+        this.sniperMonkeyTower.addUpgrade(upgrade);
+
+        assertEquals(initialCadence - 3, this.sniperMonkeyTower.getCadence(), "Le Sniper devrait tirer plus vite (délai 7)");
     }
 
 }
