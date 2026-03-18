@@ -7,6 +7,8 @@ import org.junit.jupiter.api.*;
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.*;
 
 public class FreezeTowerTest {
@@ -110,5 +112,44 @@ public class FreezeTowerTest {
 
         assertEquals(Effect.FREEZE, balloon.getEffect());
     }
+    @Test
+    public void testEvolutionRange() {
+        double initialRange = this.freezeTower.getRange();
 
+        RangeStatModifier upgrade = new RangeStatModifier("Range", 50, false, 100);
+        
+        this.freezeTower.addAllowedUpgrade(upgrade);
+        this.freezeTower.addUpgrade(upgrade);
+
+        assertEquals(initialRange + 50, this.freezeTower.getRange());
+    }
+
+    @Test
+    public void testEvolutionCadence() {
+        int initialCadence = this.freezeTower.getCadence();
+        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", -4, false, 50);
+        
+        this.freezeTower.addAllowedUpgrade(upgrade);
+        this.freezeTower.addUpgrade(upgrade);
+
+        assertEquals(initialCadence - 4, this.freezeTower.getCadence());
+    }
+
+   @Test
+    public void testMultipleUpgrades() {
+        int initialRange = this.freezeTower.getRange();
+        
+        RangeStatModifier up1 = new RangeStatModifier("range", 10, false, 0);
+        RangeStatModifier up2 = new RangeStatModifier("range", 20, false, 0);
+        
+        this.freezeTower.addAllowedUpgrade(up1);
+        this.freezeTower.addAllowedUpgrade(up2);
+        this.freezeTower.addUpgrade(up1);
+        this.freezeTower.addUpgrade(up2);
+    
+        int expected = initialRange + 30;
+        int actual = this.freezeTower.getRange();
+        
+        assertEquals(expected, actual);
+}
 }

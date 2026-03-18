@@ -80,7 +80,7 @@ public abstract class Tower {
             if (mod.isMultiplier()) {
                 finalCadence *= mod.getValue();
             } else {
-                finalCadence -= mod.getValue();
+                finalCadence += mod.getValue();
             }
         }
     }
