@@ -1,5 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import java.util.*;
+
 import towerdefense.Player;
 import towerdefense.boards.Board;
 import towerdefense.projectiles.DartProjectile ;
@@ -17,6 +19,12 @@ import towerdefense.util.Position;
  */
 public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
 
+    /** The upgrades the tower currently has */
+    protected List<StatModifier> activeUpgrades;
+    /** A list of upgrades this tower is allowed to buy */
+    protected List<StatModifier> allowedUpgrades;
+
+
     /***
      * building a MonkeyDartTower object with cost, range, cadence, position and strategy
      * 
@@ -25,9 +33,72 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
      */
     public MonkeyDartTower(Position position, Strategy strategy) {
         super(200, 100, 5, position, strategy, new DartProjectile());
+        this.activeUpgrades = new ArrayList<>();
+        this.allowedUpgrades = new ArrayList<>();
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.25, true, 100));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 150));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
+    }
+
+    /**
+     * Get the cadence of the tower depending on the active updates on this
+     * 
+     * @see Tower#getCadence()
+     */
+    @Override
+    public int getCadence() {
+        double finalCadence = this.baseCadence;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("cadence")) {
+            if (mod.isMultiplier()) {
+                finalCadence *= mod.getValue();
+            } else {
+                finalCadence -= mod.getValue();
+            }
+        }
+    }
+        return Math.max(1, (int) Math.round(finalCadence));
+    }
+
+    /**
+     * get the range of the tower depending on the active updates on this
+     * 
+     * @see Tower#getRange()
+     */
+    @Override
+    public int getRange() {
+        double totalRange = this.baseRange;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("range")) {
+            if (mod.isMultiplier()) {
+                totalRange *= mod.getValue();
+            } else {
+                totalRange += mod.getValue();
+            }
+        }
+    }
+        return (int)totalRange;
+    }
+
+
+    /**
+     * get the base damage of the tower depending on the active updates on this
+     * 
+     * @see Tower#getDamage()
+     */
+    @Override
+    public int getDamage() {
+        double totalDamage = this.baseDamage;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("damage")) {
+            if (mod.isMultiplier()) {
+                totalDamage *= mod.getValue();
+            } else {
+                totalDamage += mod.getValue();
+            }
+        }
+    }
+        return (int) Math.round(totalDamage);
     }
 
     /**
