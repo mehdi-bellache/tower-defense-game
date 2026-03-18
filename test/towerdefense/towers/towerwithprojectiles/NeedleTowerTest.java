@@ -6,7 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.NeedleProjectile;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
 import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
@@ -66,8 +66,9 @@ public class NeedleTowerTest {
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.needleTower.getProjectile() instanceof NeedleProjectile);
+        assertSame(NeedleProjectile.class, this.needleTower.getProjectile().getClass());
     }
+
 
     @Test
     public void testHasInfiniteRangeReturnsFalse() {

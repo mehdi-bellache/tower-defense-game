@@ -6,7 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.DartProjectile;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
 import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
@@ -66,7 +66,7 @@ public class MonkeyDartTowerTest {
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.monkeyDartTower.getProjectile() instanceof DartProjectile);
+        assertSame(DartProjectile.class, this.monkeyDartTower.getProjectile().getClass());
     }
 
     @Test

@@ -67,7 +67,7 @@ public class BombTowerTest {
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.bombTower.getProjectile() instanceof BombProjectile);
+        assertSame(BombProjectile.class, this.bombTower.getProjectile().getClass());
     }
 
     @Test

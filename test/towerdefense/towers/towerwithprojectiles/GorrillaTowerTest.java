@@ -6,7 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.SharpDartProjectile;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
 import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
@@ -66,8 +66,9 @@ public class GorrillaTowerTest {
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.gorrillaTower.getProjectile() instanceof SharpDartProjectile);
+        assertSame(SharpDartProjectile.class, this.gorrillaTower.getProjectile().getClass());
     }
+    
 
     @Test
     public void testHasInfiniteRangeReturnsFalse() {

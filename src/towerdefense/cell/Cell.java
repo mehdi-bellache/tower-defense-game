@@ -58,14 +58,11 @@ public class Cell {
    * @return true if the cell are identical
    */
   public boolean equals(Object o) {
-    if (!(o instanceof Cell)) {
-      return false;
-    } else {
-      Cell otherCell = (Cell) o;
-      return this.getPosition().getX() == otherCell.getPosition().getX() &&
-          this.getPosition().getY() == otherCell.getPosition().getY();
-    }
-
+    if (this == o) {return true;};
+    if(o == null || this.getClass() != o.getClass()) {return false;};
+    Cell otherCell = (Cell) o;
+    return this.getPosition().getX() == otherCell.getPosition().getX() &&
+        this.getPosition().getY() == otherCell.getPosition().getY();
   }
 
   /**
