@@ -18,6 +18,15 @@ import towerdefense.util.Position;
  * Classe de test pour vérifier le fonctionnement de TOUTES les tours.
  */
 public class debugTowerDefenseMain {
+
+    public debugTowerDefenseMain(){
+        
+    }
+
+    /**
+    * Entry point for the debug execution.
+    * @param args command line arguments
+    */
     public static void main(String[] args) {
         int rows = 15;
         int cols = 15;
