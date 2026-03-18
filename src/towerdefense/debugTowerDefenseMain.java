@@ -7,9 +7,6 @@ import towerdefense.boards.Board;
 import towerdefense.boards.ClassicalBoard;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.strategy.Strategy;
-import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.towers.towerwitheffect.FreezeTower;
 import towerdefense.towers.towerwitheffect.SlowTower;
 import towerdefense.util.Position;
@@ -56,18 +53,18 @@ public class debugTowerDefenseMain {
         // --- 2. Configuration des Évolutions (Test) ---
         
         
-        RangeStatModifier bigRange = new RangeStatModifier("range", 100, false, 50);
-        freeze.addAllowedUpgrade(bigRange);
-        freeze.addUpgrade(bigRange); 
+        // RangeStatModifier bigRange = new RangeStatModifier("range", 100, false, 50);
+        // freeze.addAllowedUpgrade(bigRange);
+        // freeze.addUpgrade(bigRange); 
 
 
-        PowerStatModifier superPower = new PowerStatModifier("damage", 1.0, false, 100);
-        slow.addAllowedUpgrade(superPower);
-        slow.addUpgrade(superPower);
+        // PowerStatModifier superPower = new PowerStatModifier("damage", 1.0, false, 100);
+        // slow.addAllowedUpgrade(superPower);
+        // slow.addUpgrade(superPower);
         
-        CadenceStatModifier fastSlow = new CadenceStatModifier("cadence", 5, false, 30);
-        slow.addAllowedUpgrade(fastSlow);
-        slow.addUpgrade(fastSlow);
+        // CadenceStatModifier fastSlow = new CadenceStatModifier("cadence", 5, false, 30);
+        // slow.addAllowedUpgrade(fastSlow);
+        // slow.addUpgrade(fastSlow);
 
         allTowers.add(freeze);
         allTowers.add(slow);
