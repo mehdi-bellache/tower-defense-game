@@ -14,7 +14,7 @@
 
 ## <u>Tours et ses éléments associés</u>
 
-<img src="/UMLs/TowersAndAssociates.svg" title="" alt="TowersAndAssociates.svg" width="794">
+![TowersAndAssociates.svg](/UMLs/TowersAndAssociates.svg)
 
 
 
@@ -22,7 +22,7 @@
 
 ## <u>Balloons</u>
 
-<img src="/UMLs/Balloons.svg" title="" alt="Balloons.svg" width="701">
+![Balloons.svg"](/UMLs/Balloons.svg)
 
 
 
@@ -30,4 +30,10 @@
 
 ## <u>Util</u>
 
-<img src="/UMLs/Util.svg" title="" alt="Util.svg" width="693">
+![Util.svg](/UMLs/Util.svg)
+
+<div style="page-break-after: always;"></div>
+
+## <u>TowerDefense Package</u>
+
+![BTD_Package.svg](/UMLs/BTD_Package.svg)
