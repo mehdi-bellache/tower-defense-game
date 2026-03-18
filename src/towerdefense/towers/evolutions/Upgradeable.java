@@ -18,6 +18,7 @@ public interface Upgradeable{
      * Get the cadence of the tower depending on the active updates on this
      * 
      * @see Tower#getCadence()
+     * @return the cadence of the tower depending on the active updates on this
      */
     public int getCadence();
 
@@ -25,15 +26,17 @@ public interface Upgradeable{
      * Get the range of the tower depending on the active updates on this
      * 
      * @see Tower#getRange()
+     * @return the range of the tower depending on the active updates on this
      */
     
     public int getRange();
 
 
     /**
-     * get the base damage of the tower depending on the active updates on this
+     * get the damage of the tower depending on the active updates on this
      * 
      * @see Tower#getDamage()
+     * @return the damage of the tower depending on the active updates on this
      */
     public int getDamage();
 
@@ -41,6 +44,7 @@ public interface Upgradeable{
     /**
      * Add to the complete list and the list of upgradeable towers
      * @see Tower#addToBoard(Board)
+     * @param board the board that has the lists of towers
      */
     public void addToBoard(Board board);
 
@@ -108,12 +112,19 @@ public interface Upgradeable{
 
 
     /**
+     * Adding informations about upgradable towers
+     * 
      * @see Tower#getTextualRepresentation()
+     * @return a representation of this tower
      */
     public String getTextualRepresentation();
 
     /**
+     * Return the specific symbol of this tower 
+     * (Used to acces to it despite the implementation of Upgradable)
+     * 
      * @see Tower#getSymbol()
+     * @return the symbol of this tower
      */
     public String getSymbol();
   

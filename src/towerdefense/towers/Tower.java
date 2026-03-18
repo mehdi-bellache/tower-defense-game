@@ -36,7 +36,7 @@ public abstract class Tower {
      * 
      * @param cost     the cost the player will have to spend to place this tower
      * @param baseRange    the tower's attack range
-     * @param baseCadence  the tower's rate of fire
+     * @param cadence  the tower's rate of fire
      * @param position the current position of the tower
      * @param strategy the strategy used by the tower
      */
