@@ -234,6 +234,9 @@ public abstract class Balloon {
      */
     public void shoot(double points) {
         this.life -= points;
+        if(this.life <0){
+            this.life = 0;
+        }
     }
 
     /* <<< OTHERS >>> */

@@ -142,5 +142,5 @@ public class NeedleTowerTest {
 
         assertEquals(initialCadence - 2, this.needleTower.getCadence());
     }
-
+  
 }

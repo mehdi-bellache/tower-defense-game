@@ -10,6 +10,7 @@ import towerdefense.projectiles.VerySharpDartProjectile;
 import towerdefense.strategy.*;
 import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.Position;
 
 public class SniperMonkeyTowerTest {
@@ -130,4 +131,16 @@ public class SniperMonkeyTowerTest {
         assertEquals(initialCadence - 3, this.sniperMonkeyTower.getCadence(), "Le Sniper devrait tirer plus vite (délai 7)");
     }
 
+    @Test
+    public void testCadenceUpgradeImpact() {
+        this.sniperMonkeyTower.setLastShootTime(100);
+        
+        assertFalse(this.sniperMonkeyTower.canShoot(105));
+
+        CadenceStatModifier speedUp = new CadenceStatModifier("cadence", -6.0, false, 200);
+        this.sniperMonkeyTower.addAllowedUpgrade(speedUp);
+        this.sniperMonkeyTower.addUpgrade(speedUp);
+
+        assertTrue(this.sniperMonkeyTower.canShoot(105));
+    }
 }

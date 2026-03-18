@@ -145,4 +145,5 @@ public class GorrillaTowerTest {
         assertEquals(initialCadence - 4, this.gorrillaTower.getCadence(), "La cadence devrait être de 6");
     }
 
+
 }

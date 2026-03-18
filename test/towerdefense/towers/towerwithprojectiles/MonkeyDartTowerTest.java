@@ -142,4 +142,15 @@ public class MonkeyDartTowerTest {
 
         assertEquals(Math.round(initialCadence * 0.5), this.monkeyDartTower.getCadence());
     } 
+    @Test
+    public void testRangeUpgradeImpact() {
+        
+        RangeStatModifier rangeUp = new RangeStatModifier("range", 50.0, false, 50);
+        this.monkeyDartTower.addAllowedUpgrade(rangeUp);
+        this.monkeyDartTower.addUpgrade(rangeUp);
+
+        assertEquals(150, this.monkeyDartTower.getRange());
+    }
+
+
 }
