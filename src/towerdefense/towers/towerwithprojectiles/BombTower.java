@@ -26,6 +26,8 @@ public class BombTower extends ProjectileTower implements Upgradeable {
     protected List<StatModifier> allowedUpgrades;
 
 
+    
+
     /**
      * building a BombeTower object with cost, range, cadence, position and
      * strategy.
@@ -115,11 +117,19 @@ public class BombTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * @see Tower#getSymbol()
+     * Get active upgrades on this
+     * @return active upgrades of this
      */
-    @Override
-    public String getSymbol() {
-        return "💣";
+    public List<StatModifier> getActiveUpgrades() {
+        return this.activeUpgrades;
+    }
+
+    /**
+     * Get allowed upgrades of this
+     * @return allowed upgrades of this
+     */
+    public List<StatModifier> getAllowedUpgrades() {
+        return this.allowedUpgrades;
     }
 
     /**
@@ -231,7 +241,16 @@ public class BombTower extends ProjectileTower implements Upgradeable {
     @Override
     public String getTextualRepresentation(){
         String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
-        return super.getTextualRepresentation() + " / Upgrade(s) : " + upgrades;
+        return super.getTextualRepresentation() + " / Upgrade(s) " + this.activeUpgrades.size() + " : " + upgrades;
+    }
+
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "💣";
     }
 
 }

@@ -60,7 +60,7 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * get the range of the tower depending on the active updates on this
+     * Get the range of the tower depending on the active updates on this
      * 
      * @see Tower#getRange()
      */
@@ -111,12 +111,22 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
         board.addUpgradableTower(this);
     }
 
+    
+
     /**
-     * @see Tower#getSymbol()
+     * Get active upgrades on this
+     * @return active upgrades of this
      */
-    @Override
-    public String getSymbol() {
-        return "🎯";
+    public List<StatModifier> getActiveUpgrades() {
+        return this.activeUpgrades;
+    }
+
+    /**
+     * Get allowed upgrades of this
+     * @return allowed upgrades of this
+     */
+    public List<StatModifier> getAllowedUpgrades() {
+        return this.allowedUpgrades;
     }
 
     /**
@@ -225,6 +235,14 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
     public String getTextualRepresentation(){
         String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
         return super.getTextualRepresentation() + " / Upgrade(s) " + this.activeUpgrades.size() + " : " + upgrades;
+    }
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "🎯";
     }
 
 }
