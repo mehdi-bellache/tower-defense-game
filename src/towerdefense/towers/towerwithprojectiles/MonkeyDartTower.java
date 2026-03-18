@@ -1,14 +1,18 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import towerdefense.Player;
-import towerdefense.boards.Board;
+import towerdefense.boards.Board ;
 import towerdefense.projectiles.DartProjectile ;
-import towerdefense.strategy.Strategy ;
+import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.Upgradeable;
-import towerdefense.towers.evolutions.statmodifier.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -53,7 +57,7 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
             if (mod.isMultiplier()) {
                 finalCadence *= mod.getValue();
             } else {
-                finalCadence -= mod.getValue();
+                finalCadence += mod.getValue();
             }
         }
     }

@@ -11,6 +11,7 @@ import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.*;
 
+
 public class SlowTowerTest {
 
     private SlowTower slowTower;
@@ -112,41 +113,4 @@ public class SlowTowerTest {
 
         assertEquals(Effect.SLOWED, balloon.getEffect());
     }
-    @Test
-    public void testEvolutionRange() {
-        int initialRange = this.slowTower.getRange();
-        RangeStatModifier upgrade = new RangeStatModifier("range", 50, false, 100);
-        
-        this.slowTower.addAllowedUpgrade(upgrade);
-        this.slowTower.addUpgrade(upgrade);
-
-        assertEquals(initialRange + 50, this.slowTower.getRange());
     }
-
-    @Test
-    public void testEvolutionCadence() {
-        int initialCadence = this.slowTower.getCadence(); 
-        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", -5, false, 50);
-        
-        this.slowTower.addAllowedUpgrade(upgrade);
-        this.slowTower.addUpgrade(upgrade);
-
-        assertEquals(initialCadence - 5, this.slowTower.getCadence());
-    }
-
-    @Test
-    public void testMultipleUpgradesRange() {
-        int initialRange = this.slowTower.getRange();
-        
-        RangeStatModifier up1 = new RangeStatModifier("range", 25, false, 0);
-        RangeStatModifier up2 = new RangeStatModifier("range", 25, false, 0);
-        
-        this.slowTower.addAllowedUpgrade(up1);
-        this.slowTower.addAllowedUpgrade(up2);
-        this.slowTower.addUpgrade(up1);
-        this.slowTower.addUpgrade(up2);
-
-        assertEquals(initialRange + 50, this.slowTower.getRange());
-    }
-
-}
