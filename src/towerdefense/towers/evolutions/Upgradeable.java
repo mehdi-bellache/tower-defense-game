@@ -1,6 +1,10 @@
 package towerdefense.towers.evolutions ; 
 
+import java.util.List;
+
 import towerdefense.Player;
+import towerdefense.boards.Board;
+import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.statmodifier.StatModifier ;
 
 /**
@@ -9,6 +13,50 @@ import towerdefense.towers.evolutions.statmodifier.StatModifier ;
  * and a set of allowed upgrades.
  */
 public interface Upgradeable{
+
+    /**
+     * Get the cadence of the tower depending on the active updates on this
+     * 
+     * @see Tower#getCadence()
+     */
+    public int getCadence();
+
+    /**
+     * Get the range of the tower depending on the active updates on this
+     * 
+     * @see Tower#getRange()
+     */
+    
+    public int getRange();
+
+
+    /**
+     * get the base damage of the tower depending on the active updates on this
+     * 
+     * @see Tower#getDamage()
+     */
+    public int getDamage();
+
+
+    /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     */
+    public void addToBoard(Board board);
+
+    
+
+    /**
+     * Get active upgrades on this
+     * @return active upgrades of this
+     */
+    public List<StatModifier> getActiveUpgrades();
+
+    /**
+     * Get allowed upgrades of this
+     * @return allowed upgrades of this
+     */
+    public List<StatModifier> getAllowedUpgrades();
 
     /**
      * Adds an upgrade to the object to modify its statistics.
@@ -57,5 +105,16 @@ public interface Upgradeable{
      * @param upgrade the stat modifier to be sold
      */
     public void sellUpgrade(Player p, StatModifier upgrade);
+
+
+    /**
+     * @see Tower#getTextualRepresentation()
+     */
+    public String getTextualRepresentation();
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    public String getSymbol();
   
 }
