@@ -22,9 +22,75 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 
 
 **Voir le fichier** [Details UMLs](/UMLs/Details_UMLs.pdf)
-*Le fichier est à jour pour le Livrable 3, mais pour voir en direct c'est ici -> [Notre UML](https://lucid.app/lucidchart/691fc627-9ab1-4d8a-9394-962e2c26e809/edit?view_items=CJtyf3MmPtho%2CVkSnGXb~hx95%2CeItytzTrvchP%2CYItyOP8ffj_j%2CfSgqWVdMO868%2CBnjnSNqZ-Sc_%2CNmSnQK81ku1e&page=0_0&invitationId=inv_adfeb370-4c46-4202-afb4-04b4ac389879)*
+
+*Le fichier est **à jour** pour le Livrable 4, il est toute fois possible de consulter nos UMLs ici  -> [Notre UML](https://lucid.app/lucidchart/691fc627-9ab1-4d8a-9394-962e2c26e809/edit?view_items=CJtyf3MmPtho%2CVkSnGXb~hx95%2CeItytzTrvchP%2CYItyOP8ffj_j%2CfSgqWVdMO868%2CBnjnSNqZ-Sc_%2CNmSnQK81ku1e&page=0_0&invitationId=inv_adfeb370-4c46-4202-afb4-04b4ac389879)*
+
+
+### Menu Rapide
+
+- [Livrable 1](#livrable-1)
+- [Livrable 2](#livrable-2)
+- [Livrable 3](#livrable-3)
+- [Livrable 4](#livrable-4)
+
+
+### Utilisation du MakeFile
+
+#### **Génération de la documentation**
+```bash
+make docs
+```
+
+#### **Génération des sources**
+```bash
+make classes
+```
+#### **Génération des tests**
+```bash
+make tests
+```
+#### **Génération des executables**
+```bash
+make jar
+```
+#### **Exécution des tests**
+```bash
+make runtests
+```
+#### **Exécution des executables**
+```bash
+make run<A|B><N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
+```
+**Exemple : `make runA4 ARGS="10 10 5"`**
+
+<br>
+
+#### **Exécution globale**
+```bash
+make
+```
+-> Générera les classes, les exécutables et la documentation
+#### **Nettoyage**
+```bash
+make clean
+```
+-> Supprimera les dossiers contenant, les classes compilées (fichiers de tests inclus), les exécutables et la documentation
+
+
+> [!NOTE]
+> - Pour faciliter la lecture, il est conseiller de placer l'affichage de la sortie standard dans un fichier texte : `make runA4 ARGS="10 10 5" > trace.txt`
+> - Certains avertissements mineurs peuvent persister, ils peuvent ne pas être pris en compte.
+> - Les commandes ci-dessous, n'utilisant pas le Makefile, restent utilisables.
+
+---
 
 ### Instructions :
+
+> [!WARNING]
+> A partir du Livrable 4, il est fortement recommandé d'utiliser le **MakeFile**, voir son utilisation ci-dessus
+
+
+<br>
 
  `git pull`  *placez-vous ensuite dans le dossier `l2s4-projet-2026`*
 
@@ -304,7 +370,7 @@ En isolant la sélection de la cible dans ce package bien distinct, nous pouvons
 
 
 3. **Le Package projectiles** 
-4. 
+  
 Les projectiles représentent "l'impact réel" de l'attaque. Ils portent les valeurs de dégâts et les spécificités de l'impact (comme la zone de dégâts pour une bombe). Cette distinction permet d'avoir des projectiles qui évoluent indépendamment de la tour qui les a lancés (par exemple, pour des améliorations de dégâts globaux).
 
 
@@ -402,10 +468,39 @@ Bonne journée :) !
 
 ## Livrable 4
 
+### Instructions
+
+**Voir [utilisation du MakeFile](#utilisation-du-makefile)**
 
 ### Atteinte des objectifs
 
+Les objectifs sont atteints bien plus sereinement ..... et à l'heure !
+Le projet dans son état actuel répond aux attentes, les classes, les tests, la documentation ainsi que le MakeFile, ont étaient vérifiés.
+
+Nous avons eu des difficultés à nous décider concernant l'implémentation des améliorations des tours, nous avons tout d'abord réfléchis à ce qui ressemblait à une espèce de registre de toutes les améliorations, assez vague, alors nous nous sommes tournés vers une interface : `Upgradeable` (sous les conseils de notre chargé de TD :) ) nous évitant de nous retrouver dans une situation complexe de double héritage et d'héritage en diamant, ce qui est impossible en Java.
+
+#### Description des nouvelles modélisations :
+
+Nous avons la classe **abstraite** `StatModifier` et ses sous-classes définissant les différents types d'améliorations pouvant être fait à une tour.
+
+L'interface `Upgradeable` quant à elle, définit les méthodes nécessaires afin qu'une tour puisse être améliorable.
+
+Des modifications ont été faites dans `Board` afin d'avoir différentes listes de tours, ce qui nous sera utile pour la **gestion des menus** du joueur, pour le Livrable 5.
+
 ### Difficultés restant à résoudre
+
+Aucunes difficultés restantes, néanmoins nous pensons changer l'organisation de nos tours afin d'éviter trop de répétition dans les tours (*voir les tours implémentant l'interface `Upgradeable`*)
+
+<br>
+
+**Mot du "leader"**
+
+Je fût très satisfait de ce livrable, nous avons su apprendre de nos erreurs afin d'éviter de finir dans la précipitation la livraison du livrable.
+
+J'aimerais ajouter que leader est un bien trop grand mot pour un tel projet, celui-ci n'avancerait pas aussi vite seul, alors soyons fier de nous et surtout **soyez fier de vous** !
+C'est avec plaisir que je passe le flambeau à **Mehdi** pour nous guider vers le Livrable 5.
+
+Bonne soirée :) !
 
 ## Livrable 5
 
