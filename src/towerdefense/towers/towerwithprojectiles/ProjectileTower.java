@@ -62,10 +62,12 @@ public abstract class ProjectileTower extends Tower {
     @Override
     public void act(int currentTick) {
         if (this.canShoot(currentTick)) {
-            this.setLastShootTime(currentTick);
             List<Balloon> targets = this.getTargets();
+            
             if (!targets.isEmpty()) {
-                this.applyDamage();
+                Balloon prBalloon = targets.get(0);
+                this.shoot(prBalloon);
+                this.setLastShootTime(currentTick);
             }
         }
     }

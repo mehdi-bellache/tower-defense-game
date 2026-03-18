@@ -1,13 +1,12 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.List ; 
-import java.util.ArrayList ; 
-
-import towerdefense.projectiles.VerySharpDartProjectile;
-import towerdefense.strategy.Strategy;
-import towerdefense.towers.Tower ;
-import towerdefense.towers.evolutions.* ;
-import towerdefense.towers.evolutions.statmodifier.* ; 
+import towerdefense.Player;
+import towerdefense.boards.Board;
+import towerdefense.projectiles.VerySharpDartProjectile ;
+import towerdefense.strategy.Strategy ;
+import towerdefense.towers.Tower;
+import towerdefense.towers.evolutions.Upgradeable;
+import towerdefense.towers.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**
@@ -31,6 +30,16 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     */
+    @Override
+    public void addToBoard(Board board) {
+        super.addToBoard(board);
+        board.addUpgradableTower(this);
+    }
+
+    /**
      * @see Tower#getSymbol()
      */
     @Override
@@ -41,7 +50,7 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
     /**
      * Adds the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The stat modifier to add.
      */
     @Override
     public void addUpgrade(StatModifier upgrade) {
@@ -51,7 +60,7 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
     /**
      * Remove the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The stat modifier to remove.
      */
     @Override
     public void removeUpgrade(StatModifier upgrade) {
@@ -64,7 +73,7 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
     /**
      * Checks if the SniperMonkeyTower already has a specific upgrade.
      * 
-     * @param id The unique identifier of the upgrade
+     * @param upgrade The stat modifier to check.
      * 
      * @return <code>true</code> if the SniperMonkeyTower Object has already the upgrade, <code>false</code> otherwise.
      */
@@ -77,7 +86,7 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
      * Checks if the tower is allowed to have this upgrade and doesn't already own
      * it
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade the State modifier to evaluate
      * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
      */
     @Override
@@ -94,6 +103,56 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
         if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
             this.allowedUpgrades.add(upgrade);
         }
+    }
+
+    /**
+     * @see Upgradeable#buyUpgrade(Player, StatModifier)
+     */
+    public void buyUpgrade(Player p, StatModifier upgrade){
+        int price = upgrade.getCost();
+
+        if(!this.canAcceptUpgrade(upgrade)){
+            System.out.println("The tower " + this + " cannot have the upgrade \n" + upgrade);
+        }
+
+        if(this.hasUpgrade(upgrade)){
+            System.out.println("The upgrade " + this + " -> " + upgrade + "is already acquired\n");
+        }
+
+        if(p.getMoney() >= price){
+            p.setMoney(p.getMoney() - price);
+            this.addUpgrade(upgrade);
+            System.out.println("The upgrade " + upgrade + " was added to the tower \n" + this);
+        }   
+        else{
+            System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
+        }
+    }
+
+    /**
+     * @see Upgradeable#sellUpgrade(Player, StatModifier)
+     */
+    public void sellUpgrade(Player p, StatModifier upgrade){
+        if (!this.hasUpgrade(upgrade)) {
+            System.out.println("Error: The tower does not have the upgrade: " + upgrade.getStatName());
+            return; 
+        }
+
+        int sellPrice = (int) (upgrade.getCost() * 0.5);
+        this.removeUpgrade(upgrade);
+        p.setMoney(p.getMoney() + sellPrice);
+
+        System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
+        System.out.println("New balance: " + p.getMoney());
+    }
+
+    /**
+     * @see Tower#getTextualRepresentation()
+     */
+    @Override
+    public String getTextualRepresentation(){
+        String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
+        return super.getTextualRepresentation() + " / Upgrade(s) : " + upgrades;
     }
 
 }

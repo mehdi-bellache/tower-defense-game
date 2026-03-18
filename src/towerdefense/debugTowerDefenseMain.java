@@ -19,8 +19,8 @@ import towerdefense.util.Position;
  */
 public class debugTowerDefenseMain {
     public static void main(String[] args) {
-        int rows = 6;
-        int cols = 6;
+        int rows = 15;
+        int cols = 15;
         int nbBalloons = 3;
         Board board = new ClassicalBoard(rows, cols);
         BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons);

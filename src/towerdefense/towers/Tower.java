@@ -161,10 +161,9 @@ public abstract class Tower {
         return (int) Math.round(totalDamage);
     }
 
-    /*
-     * sets the last time the tower shot
-     * 
-     * @param lastShootTime the lastShootTime of Tower Object
+    /**
+     * Updates the timestamp of the last shot fired by this tower.
+     * @param lastShootTime the tick at which the last shot occurred
      */
     public void setLastShootTime(int lastShootTime) {
         this.lastShootTime = lastShootTime;
@@ -180,6 +179,16 @@ public abstract class Tower {
     }
 
     /// <<< TOOLS >>> //
+
+
+    /**
+     * Add this tower to the active towers list of the board given as a parameter
+     * @param board the board in which this tower will be added to the active towers
+     */
+    public void addToBoard(Board board) {
+        board.getAllActiveTowers().add(this);
+    }
+
 
     /**
      * return a bolean to see if a Tower object has an infinite range or not
@@ -207,6 +216,7 @@ public abstract class Tower {
      * Checks whether a balloon is inside the tower range.
      *
      * @param balloon balloon to test
+     * @param board the board that contains balloon
      * @return <code>true</code> if balloon is in range, <code>false</code>
      *         otherwise.
      */
@@ -241,7 +251,8 @@ public abstract class Tower {
     /**
      * Adds the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The modifier to add to the tower
+     * 
      */
     public void addUpgrade(StatModifier upgrade) {
         this.activeUpgrades.add(upgrade);
@@ -250,7 +261,7 @@ public abstract class Tower {
     /**
      * Remove the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The modifier to add to the tower
      */
     public void removeUpgrade(StatModifier upgrade) {
         if (!this.activeUpgrades.contains(upgrade)) {
@@ -262,8 +273,8 @@ public abstract class Tower {
     /**
      * Checks if the tower already has a specific upgrade.
      * 
-     * @param id id The unique identifier of the upgrade
-     * @return
+     * @param upgrade The modifier to add to the tower
+     * @return the actives upgrade for the tower
      */
     public boolean hasUpgrade(StatModifier upgrade) {
         return this.activeUpgrades.contains(upgrade);
@@ -272,7 +283,7 @@ public abstract class Tower {
      * Checks if the tower is allowed to have this upgrade and doesn't already own
      * it
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade The modifier to add to the tower
      * @return true if the upgrade can be applied, false otherwise
      */
     public boolean canAcceptUpgrade(StatModifier upgrade) {
@@ -281,7 +292,7 @@ public abstract class Tower {
     }
     /**
      * Adds an upgrade to the list of available evolutions for this tower.
-     * * @param upgrade the modifier to be made available for purchase
+     * @param upgrade the modifier to be made available for purchase
      */
     public void addAllowedUpgrade(StatModifier upgrade) {
         if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
@@ -294,6 +305,7 @@ public abstract class Tower {
 
     /**
      * Makes the tower act, fires an arrow, a bomb, triggers an effect, etc
+     * @param  tick the time 
      */
     public abstract void act(int tick);
 
@@ -307,7 +319,7 @@ public abstract class Tower {
     public String getTextualRepresentation() {
         return "Type: " + this.getClass().getSimpleName() +
                 " / Position: " + this.getPosition() +
-                " / Strategy: " + this.getStrategy().getClass().getSimpleName();
+                " / Strategy: " + this.getStrategy().getClass().getSimpleName();  
     }
 
     /**

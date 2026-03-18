@@ -6,9 +6,9 @@ package towerdefense.util;
 public enum Effect {
 
     /** Slow down a balloon */
-    SLOWED(1,0.5),
+    SLOWED(10,0.5),
     /** Completely blocks (freezes) the ballon */
-    FREEZE(1,1.0),
+    FREEZE(10,1.0),
     /** No effect is applied (return to normal) */
     NONE(0,1.0);
 

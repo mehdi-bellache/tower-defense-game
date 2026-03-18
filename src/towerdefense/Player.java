@@ -53,6 +53,8 @@ public class Player {
 
     /**
      * Set the life of the player, can be used to remove or add life
+     * Use it for player initialization. 
+     * It is preferable to use the methods {@link #dealDamage(int)} and {@link #restoreHealth(int)} during gameplay.
      * @param life the number of "life points" given
      */
     public void setLife(int life) {
@@ -61,10 +63,47 @@ public class Player {
 
     /**
      * Set the money of the player, can be used to remove or add money
+     * Use it for player initialization. 
+     * It is preferable to use the methods {@link #gainMoney(int)} and {@link #spendMoney(int)} during gameplay.
      * @param money the amount of money given
      */
     public void setMoney(int money) {
         this.money = money;
     }
+
+    
+    /**
+     * Removes a certain amount of health from the player
+     * @param amount the amount of life to be deducted from the player
+     */
+    public void dealDamage(int amount) {
+        this.life -= amount;
+    }
+
+    /**
+     * Add a certain amount of health to the player
+     * @param amount the amount of life to add to the player
+     */
+    public void restoreHealth(int amount) {
+        this.life += amount;
+    }
+
+    /**
+     * Removes a certain amount of money from the player
+     * @param amount the amount of money to be deducted from the player
+     */
+    public void spendMoney(int amount) {
+        this.money -= amount;
+    }
+
+    /**
+     * Add a certain amount of money to the player
+     * @param amount the amount of money to add to the player
+     */
+    public void gainMoney(int amount) {
+        this.money += amount;
+    }  
+    
+    
 
 }

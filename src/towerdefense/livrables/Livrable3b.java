@@ -5,6 +5,12 @@ import towerdefense.boards.RandomBoard;
 import towerdefense.towers.generator.RandomTowerGenerator;
 
 public class Livrable3b {
+    
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private Livrable3b() {
+    }
     public static void main(String[] args) {
         if (args.length < 3) {
             System.out.println("Usage: java Livrable3b <rows> <columns> <nbPaths>");

@@ -1,7 +1,8 @@
 package towerdefense.towers.towerwitheffect;
 
 import towerdefense.strategy.Strategy;
-import towerdefense.util.*;
+import towerdefense.util.Effect;
+import towerdefense.util.Position;
 
 /**
  * class for FreezeTower that extends from EffectTower
@@ -22,7 +23,8 @@ public class FreezeTower extends EffectTower {
     }
 
     /**
-     * @see Tower#getSymbol()
+     * Returns the visual symbol for the FreezeTower.
+     * @return the ice cube emoji symbol
      */
     @Override
     public String getSymbol() {

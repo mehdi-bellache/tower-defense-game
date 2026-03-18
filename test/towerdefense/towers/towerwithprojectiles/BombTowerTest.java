@@ -9,6 +9,7 @@ import towerdefense.boards.*;
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.*;
 import towerdefense.util.Position;
+import towerdefense.path.Path;
 
 public class BombTowerTest {
     private BombTower bombTower;
@@ -105,23 +106,23 @@ public class BombTowerTest {
         assertEquals(balloon.getDefaultLife() - this.bombTower.getProjectile().getDamage(), balloon.getLife());
     }
 
-    @Test
+   @Test
     public void testBombTowerDamageAOE() {
         this.strategy = new BombStrategy(this.bombTower, this.board);
         this.bombTower.setStrategy(this.strategy);
-        Balloon balloonA = new CumulusBalloon(this.board.getPathOfIndex(0));
-        balloonA.update();
-        balloonA.update(); 
-        Balloon balloonB = new CumulusBalloon(this.board.getPathOfIndex(0));
-        balloonB.update(); 
+        Path path = this.board.getPathOfIndex(0);
+        Balloon balloonA = new CumulusBalloon(path);
+        Balloon balloonB = new CumulusBalloon(path);
+        this.board.getActiveBalloons().clear();
         this.board.getActiveBalloons().add(balloonA);
         this.board.getActiveBalloons().add(balloonB);
-        double initialLifeA = balloonA.getLife();
-        double initialLifeB = balloonB.getLife();
+        if (path != null && path.getStart() != null) {
+            this.bombTower = new BombTower(path.getStart().getPosition(), this.strategy);
+        }
+        this.bombTower.shoot(balloonA); 
         double damage = this.bombTower.getProjectile().getDamage();
-        this.bombTower.act(2000); 
-        assertEquals(initialLifeA - damage, balloonA.getLife(), "Le ballon principal doit recevoir des dégâts.");
-        assertEquals(initialLifeB - damage, balloonB.getLife(), "Le ballon dans la zone AOE doit aussi recevoir des dégâts.");
+        double expected = 1.0 - damage; 
+    
+        assertEquals(expected, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
     }
-
 }

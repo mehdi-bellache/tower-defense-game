@@ -1,29 +1,26 @@
 package towerdefense.towers.towerwithprojectiles;
 
-
-import java.util.List ; 
-import java.util.ArrayList ; 
-
-import towerdefense.projectiles.BombProjectile;
-import towerdefense.projectiles.ExtraBombProjectile;
+import towerdefense.Player;
+import towerdefense.boards.Board;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.* ;
-import towerdefense.towers.evolutions.statmodifier.* ; 
-import towerdefense.util.Position; 
-
+import towerdefense.towers.evolutions.Upgradeable;
+import towerdefense.towers.evolutions.statmodifier.*;
+import towerdefense.util.Position;
 
 /**
- * class for BombeTower that extends from ProjectileTower and implements Upgradeable
+ * class for BombeTower that extends from ProjectileTower and implements
+ * Upgradeable
  * 
  * @see ProjectileTower
  * @see Upgradeable
  */
-public class BombTower extends ProjectileTower implements Upgradeable{
-
+public class BombTower extends ProjectileTower implements Upgradeable {
 
     /**
-     * building a BombeTower object with cost, range, cadence, position and strategy.
+     * building a BombeTower object with cost, range, cadence, position and
+     * strategy.
      * 
      * @param position the position of BombeTower object
      * @param strategy the strategy that is used to select the balloons to shoot
@@ -37,6 +34,16 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     }
 
     /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     */
+    @Override
+    public void addToBoard(Board board) {
+        super.addToBoard(board);
+        board.addUpgradableTower(this);
+    }
+
+    /**
      * @see Tower#getSymbol()
      */
     @Override
@@ -47,7 +54,7 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     /**
      * Adds the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade the modifier to be made available for purchase
      */
     @Override
     public void addUpgrade(StatModifier upgrade) {
@@ -57,7 +64,7 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     /**
      * Remove the upgrade from the active list.
      * 
-     * @param id id The unique identifier of the upgrade
+     * @param upgrade the modifier to be made available for purchase
      */
     @Override
     public void removeUpgrade(StatModifier upgrade) {
@@ -70,9 +77,10 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     /**
      * Checks if the BombeTower already has a specific upgrade.
      * 
-     * @param id The unique identifier of the upgrade
+     * @param upgrade the modifier to be made available for purchase
      * 
-     * @return <code>true</code> if the BombeTower Object has already the upgrade, <code>false</code> otherwise.
+     * @return <code>true</code> if the BombeTower Object has already the upgrade,
+     *         <code>false</code> otherwise.
      */
     @Override
     public boolean hasUpgrade(StatModifier upgrade) {
@@ -80,17 +88,20 @@ public class BombTower extends ProjectileTower implements Upgradeable{
     }
 
     /**
-     * Checks if the BombeTower is allowed to have this upgrade and doesn't already own
+     * Checks if the BombeTower is allowed to have this upgrade and doesn't already
+     * own
      * it
      * 
-     * @param id id The unique identifier of the upgrade
-     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
+     * @param upgrade the modifier to be made available for purchase
+     * @return <code>true</code> if the upgrade can be applied, <code>false</code>
+     *         otherwise
      */
     @Override
     public boolean canAcceptUpgrade(StatModifier upgrade) {
         return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
 
     }
+
     /**
      * Adds an upgrade to the list of available evolutions for this tower.
      * * @param upgrade the modifier to be made available for purchase
@@ -102,5 +113,54 @@ public class BombTower extends ProjectileTower implements Upgradeable{
         }
     }
 
+    /**
+     * @see Upgradeable#buyUpgrade(Player, StatModifier)
+     */
+    public void buyUpgrade(Player p, StatModifier upgrade){
+        int price = upgrade.getCost();
+
+        if(!this.canAcceptUpgrade(upgrade)){
+            System.out.println("The tower " + this + " cannot have the upgrade \n" + upgrade);
+        }
+
+        if(this.hasUpgrade(upgrade)){
+            System.out.println("The upgrade " + this + " -> " + upgrade + "is already acquired\n");
+        }
+
+        if(p.getMoney() >= price){
+            p.setMoney(p.getMoney() - price);
+            this.addUpgrade(upgrade);
+            System.out.println("The upgrade " + upgrade + " was added to the tower \n" + this);
+        }   
+        else{
+            System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
+        }
+    }
+
+    /**
+     * @see Upgradeable#sellUpgrade(Player, StatModifier)
+     */
+    public void sellUpgrade(Player p, StatModifier upgrade){
+        if (!this.hasUpgrade(upgrade)) {
+            System.out.println("Error: The tower does not have the upgrade: " + upgrade.getStatName());
+            return; 
+        }
+
+        int sellPrice = (int) (upgrade.getCost() * 0.5);
+        this.removeUpgrade(upgrade);
+        p.setMoney(p.getMoney() + sellPrice);
+
+        System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
+        System.out.println("New balance: " + p.getMoney());
+    }
+
+    /**
+     * @see Tower#getTextualRepresentation()
+     */
+    @Override
+    public String getTextualRepresentation(){
+        String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
+        return super.getTextualRepresentation() + " / Upgrade(s) : " + upgrades;
+    }
 
 }
