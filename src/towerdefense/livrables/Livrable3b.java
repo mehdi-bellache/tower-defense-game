@@ -11,6 +11,11 @@ public class Livrable3b {
      */
     private Livrable3b() {
     }
+
+    /**
+    * Entry point for the Livrable 3b execution.
+    * @param args command line arguments
+    */
     public static void main(String[] args) {
         if (args.length < 3) {
             System.out.println("Usage: java Livrable3b <rows> <columns> <nbPaths>");

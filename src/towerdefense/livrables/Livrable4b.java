@@ -11,6 +11,11 @@ public class Livrable4b {
      */
     private Livrable4b() {
     }
+
+    /**
+    * Entry point for the Livrable 4b execution.
+    * @param args command line arguments
+    */
     public static void main(String[] args) {
         if (args.length < 3) {
             System.out.println("Usage: java Livrable4b <rows> <columns> <nbPaths>");

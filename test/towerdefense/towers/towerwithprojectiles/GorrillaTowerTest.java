@@ -6,8 +6,11 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.SharpDartProjectile;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.Position;
 
 public class GorrillaTowerTest {
@@ -63,8 +66,9 @@ public class GorrillaTowerTest {
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.gorrillaTower.getProjectile() instanceof SharpDartProjectile);
+        assertSame(SharpDartProjectile.class, this.gorrillaTower.getProjectile().getClass());
     }
+    
 
     @Test
     public void testHasInfiniteRangeReturnsFalse() {
@@ -104,5 +108,43 @@ public class GorrillaTowerTest {
         this.gorrillaTower.shoot(balloon);
         assertEquals(balloon.getDefaultLife() - this.gorrillaTower.getProjectile().getDamage(), balloon.getLife());
     }
+    @Test
+    public void testEvolutionRange() {
+        int initialRange = this.gorrillaTower.getRange();
+        RangeStatModifier upgrade = new RangeStatModifier("range", 100, false, 300);
+        
+        this.gorrillaTower.addAllowedUpgrade(upgrade);
+        this.gorrillaTower.addUpgrade(upgrade);
+
+        assertEquals(initialRange + 100, this.gorrillaTower.getRange(), "La portée devrait être de 300 après l'upgrade");
+    }
+
+    @Test
+    public void testEvolutionDamageMultiplier() {
+        int initialDamage = this.gorrillaTower.getDamage();
+        
+        PowerStatModifier upgrade = new PowerStatModifier("damage", 2.0, true, 500);
+        
+        this.gorrillaTower.addAllowedUpgrade(upgrade);
+        this.gorrillaTower.addUpgrade(upgrade);
+
+        assertEquals(initialDamage * 2, this.gorrillaTower.getDamage(), "Les dégâts devraient avoir doublé");
+    }
+
+    @Test
+    public void testMultipleUpgradesCadence() {
+        int initialCadence = this.gorrillaTower.getCadence();
+        
+        CadenceStatModifier up1 = new CadenceStatModifier("cadence", -2, false, 100);
+        CadenceStatModifier up2 = new CadenceStatModifier("cadence", -2, false, 100);
+        
+        this.gorrillaTower.addAllowedUpgrade(up1);
+        this.gorrillaTower.addAllowedUpgrade(up2);
+        this.gorrillaTower.addUpgrade(up1);
+        this.gorrillaTower.addUpgrade(up2);
+
+        assertEquals(initialCadence - 4, this.gorrillaTower.getCadence(), "La cadence devrait être de 6");
+    }
+
 
 }

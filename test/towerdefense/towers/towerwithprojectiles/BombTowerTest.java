@@ -8,6 +8,9 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.Position;
 import towerdefense.path.Path;
 
@@ -64,7 +67,7 @@ public class BombTowerTest {
 
     @Test
     public void testGetProjectileReturnsProjectile() {
-        assertTrue(this.bombTower.getProjectile() instanceof BombProjectile);
+        assertSame(BombProjectile.class, this.bombTower.getProjectile().getClass());
     }
 
     @Test
@@ -124,5 +127,39 @@ public class BombTowerTest {
         double expected = 1.0 - damage; 
     
         assertEquals(expected, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
+    }
+    @Test
+    public void testEvolutionRange() {
+        int initialRange = this.bombTower.getRange();
+        RangeStatModifier upgrade = new RangeStatModifier("range", 50, false, 100);
+        
+        this.bombTower.addAllowedUpgrade(upgrade);
+        this.bombTower.addUpgrade(upgrade);
+
+        assertEquals(initialRange + 50, this.bombTower.getRange());
+    }
+
+    @Test
+    public void testEvolutionDamage() {
+        int initialDamage = this.bombTower.getDamage();
+        
+        PowerStatModifier upgrade = new PowerStatModifier("damage", 2.0, false, 150);
+        
+        this.bombTower.addAllowedUpgrade(upgrade);
+        this.bombTower.addUpgrade(upgrade);
+
+        assertEquals(initialDamage + 2, this.bombTower.getDamage(), "Les dégâts devraient augmenter de 2");
+    }
+
+    @Test
+    public void testEvolutionCadenceMultiplier() {
+        int initialCadence = this.bombTower.getCadence(); 
+
+        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", 0.5, true, 200);
+        
+        this.bombTower.addAllowedUpgrade(upgrade);
+        this.bombTower.addUpgrade(upgrade);
+
+        assertEquals(8, this.bombTower.getCadence());
     }
 }

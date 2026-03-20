@@ -51,11 +51,10 @@ public class Position{
    * @return <code>True</code> if the other object is a position and if its coordinates (x,y) are equal to those of this, <code>False</code> otherwise.
    */
   public boolean equals(Object o){
-    if(o instanceof Position){
+      if(this == o) {return true;};
+      if (o == null || this.getClass() != o.getClass()) {return false;};
       Position other = (Position) o;
       return (this.getX() == other.getX()) && (this.getY() == other.getY());
-    }
-    return false;
   }
   
 }  

@@ -7,7 +7,10 @@ import org.junit.jupiter.api.*;
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.util.*;
+
 
 public class FreezeTowerTest {
 

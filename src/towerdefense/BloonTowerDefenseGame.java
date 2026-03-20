@@ -122,7 +122,7 @@ public class BloonTowerDefenseGame {
                     while(i < this.upgradesAvailable.size() && !upgraded){
                         StatModifier upgrade = this.upgradesAvailable.get(i);
                         if(tower.canAcceptUpgrade(upgrade)){
-                            System.out.println("DEBUG : " + upgrade + "added");
+                            System.out.println("DEBUG : " + upgrade.getStatName() + " added to " + tower.getClass().getSimpleName());
                             tower.addUpgrade(upgrade);
                             upgraded = true;
                         }
@@ -132,18 +132,13 @@ public class BloonTowerDefenseGame {
                 }
             }
             else{
-                boolean downgraded = false;
                 for(Upgradeable tower: board.getActiveUpgradableTowers()){
-                    int i = 0;
-                    while(i < this.upgradesAvailable.size() && !downgraded){
-                        StatModifier upgrade = this.upgradesAvailable.get(i);
-                        if(tower.hasUpgrade(upgrade)){
-                            tower.removeUpgrade(upgrade);
-                            downgraded = true;
-                        }
-                        i++;
+                    List<StatModifier> active = tower.getActiveUpgrades();
+                    if(!active.isEmpty()){
+                        StatModifier lastUpgrade = active.get(active.size() - 1);
+                        tower.removeUpgrade(lastUpgrade);
+                        System.out.println("DEBUG : " + lastUpgrade.getStatName() + " removed from " +  tower.getClass().getSimpleName());
                     }
-                    downgraded = false;
                 }
             }
 

@@ -1,6 +1,10 @@
 package towerdefense.towers.evolutions ; 
 
+import java.util.List;
+
 import towerdefense.Player;
+import towerdefense.boards.Board;
+import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.statmodifier.StatModifier ;
 
 /**
@@ -9,6 +13,54 @@ import towerdefense.towers.evolutions.statmodifier.StatModifier ;
  * and a set of allowed upgrades.
  */
 public interface Upgradeable{
+
+    /**
+     * Get the cadence of the tower depending on the active updates on this
+     * 
+     * @see Tower#getCadence()
+     * @return the cadence of the tower depending on the active updates on this
+     */
+    public int getCadence();
+
+    /**
+     * Get the range of the tower depending on the active updates on this
+     * 
+     * @see Tower#getRange()
+     * @return the range of the tower depending on the active updates on this
+     */
+    
+    public int getRange();
+
+
+    /**
+     * get the damage of the tower depending on the active updates on this
+     * 
+     * @see Tower#getDamage()
+     * @return the damage of the tower depending on the active updates on this
+     */
+    public int getDamage();
+
+
+    /**
+     * Add to the complete list and the list of upgradeable towers
+     * @see Tower#addToBoard(Board)
+     * @param board the board that has the lists of towers
+     */
+    public void addToBoard(Board board);
+
+    
+
+    /**
+     * Get active upgrades on this
+     * @return active upgrades of this
+     */
+    public List<StatModifier> getActiveUpgrades();
+
+    /**
+     * Get allowed upgrades of this
+     * @return allowed upgrades of this
+     */
+    public List<StatModifier> getAllowedUpgrades();
 
     /**
      * Adds an upgrade to the object to modify its statistics.
@@ -57,5 +109,23 @@ public interface Upgradeable{
      * @param upgrade the stat modifier to be sold
      */
     public void sellUpgrade(Player p, StatModifier upgrade);
+
+
+    /**
+     * Adding informations about upgradable towers
+     * 
+     * @see Tower#getTextualRepresentation()
+     * @return a representation of this tower
+     */
+    public String getTextualRepresentation();
+
+    /**
+     * Return the specific symbol of this tower 
+     * (Used to acces to it despite the implementation of Upgradable)
+     * 
+     * @see Tower#getSymbol()
+     * @return the symbol of this tower
+     */
+    public String getSymbol();
   
 }

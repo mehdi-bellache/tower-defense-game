@@ -1,12 +1,20 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import towerdefense.Player;
 import towerdefense.boards.Board;
-import towerdefense.projectiles.*;
+import towerdefense.projectiles.BombProjectile;
+import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.Upgradeable;
-import towerdefense.towers.evolutions.statmodifier.*;
+import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.evolutions.statmodifier.ProjectileStatModifier;
+import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -18,6 +26,14 @@ import towerdefense.util.Position;
  */
 public class BombTower extends ProjectileTower implements Upgradeable {
 
+    /** The upgrades the tower currently has */
+    protected List<StatModifier> activeUpgrades;
+    /** A list of upgrades this tower is allowed to buy */
+    protected List<StatModifier> allowedUpgrades;
+
+
+    
+
     /**
      * building a BombeTower object with cost, range, cadence, position and
      * strategy.
@@ -27,10 +43,73 @@ public class BombTower extends ProjectileTower implements Upgradeable {
      */
     public BombTower(Position position, Strategy strategy) {
         super(600, 150, 16, position, strategy, new BombProjectile());
+        this.activeUpgrades = new ArrayList<>();
+        this.allowedUpgrades = new ArrayList<>();
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 200));
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 300));
         this.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()));
+    }
+
+    /**
+     * Get the cadence of the tower depending on the active updates on this
+     * 
+     * @see Tower#getCadence()
+     */
+    @Override
+    public int getCadence() {
+        double finalCadence = this.baseCadence;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("cadence")) {
+            if (mod.isMultiplier()) {
+                finalCadence *= mod.getValue();
+            } else {
+                finalCadence += mod.getValue();
+            }
+        }
+    }
+        return Math.max(1, (int) Math.round(finalCadence));
+    }
+
+    /**
+     * get the range of the tower depending on the active updates on this
+     * 
+     * @see Tower#getRange()
+     */
+    @Override
+    public int getRange() {
+        double totalRange = this.baseRange;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("range")) {
+            if (mod.isMultiplier()) {
+                totalRange *= mod.getValue();
+            } else {
+                totalRange += mod.getValue();
+            }
+        }
+    }
+        return (int)totalRange;
+    }
+
+
+    /**
+     * get the base damage of the tower depending on the active updates on this
+     * 
+     * @see Tower#getDamage()
+     */
+    @Override
+    public int getDamage() {
+        double totalDamage = this.baseDamage;
+        for (StatModifier mod : activeUpgrades) {
+        if (mod.getStatName().equalsIgnoreCase("damage")) {
+            if (mod.isMultiplier()) {
+                totalDamage *= mod.getValue();
+            } else {
+                totalDamage += mod.getValue();
+            }
+        }
+    }
+        return (int) Math.round(totalDamage);
     }
 
     /**
@@ -44,11 +123,19 @@ public class BombTower extends ProjectileTower implements Upgradeable {
     }
 
     /**
-     * @see Tower#getSymbol()
+     * Get active upgrades on this
+     * @return active upgrades of this
      */
-    @Override
-    public String getSymbol() {
-        return "💣";
+    public List<StatModifier> getActiveUpgrades() {
+        return this.activeUpgrades;
+    }
+
+    /**
+     * Get allowed upgrades of this
+     * @return allowed upgrades of this
+     */
+    public List<StatModifier> getAllowedUpgrades() {
+        return this.allowedUpgrades;
     }
 
     /**
@@ -160,7 +247,16 @@ public class BombTower extends ProjectileTower implements Upgradeable {
     @Override
     public String getTextualRepresentation(){
         String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
-        return super.getTextualRepresentation() + " / Upgrade(s) : " + upgrades;
+        return super.getTextualRepresentation() + " / Upgrade(s) " + this.activeUpgrades.size() + " : " + upgrades;
+    }
+
+
+    /**
+     * @see Tower#getSymbol()
+     */
+    @Override
+    public String getSymbol() {
+        return "💣";
     }
 
 }

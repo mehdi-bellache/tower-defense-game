@@ -1,13 +1,11 @@
 package towerdefense.towers;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
 import towerdefense.strategy.Strategy;
-import towerdefense.towers.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 
@@ -23,20 +21,16 @@ public abstract class Tower {
     protected int baseRange;
     /** Damage from a tower attack without any upgrades */
     protected int baseDamage;
-    /** Number of ticks between two shots */
-    protected int cadence;
+    /** Number of ticks between two shots without any upgrades */
+    protected int baseCadence;
     /** Last tick when the tower fired */
     protected int lastShootTime;
     /** Position of the tower on the board */
     protected Position position;
     /** Strategy used to select a target */
     protected Strategy strategy;
-    /** The upgrades the tower currently has */
-    protected List<StatModifier> activeUpgrades;
-    /** A list of upgrades this tower is allowed to buy */
-    protected List<StatModifier> allowedUpgrades;
     
-
+    
     /**
      * Create a new tower
      * 
@@ -47,14 +41,12 @@ public abstract class Tower {
      * @param strategy the strategy used by the tower
      */
     public Tower(int cost, int baseRange, int cadence, Position position, Strategy strategy) {
-        this.cadence = cadence;
+        this.baseCadence = cadence;
         this.cost = cost;
         this.baseRange = baseRange;
         this.lastShootTime = 0;
         this.position = position;
         this.strategy = strategy;
-        this.activeUpgrades = new ArrayList<>();
-        this.allowedUpgrades = new ArrayList<>();
     }
 
     /// <<< GETTERS & SETTERS >>> //
@@ -74,36 +66,16 @@ public abstract class Tower {
      * @return the cadence of the tower
      */
     public int getCadence() {
-        double finalCadence = this.cadence;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("cadence")) {
-            if (mod.isMultiplier()) {
-                finalCadence *= mod.getValue();
-            } else {
-                finalCadence -= mod.getValue();
-            }
-        }
+        return this.baseCadence;
     }
-        return Math.max(1, (int) Math.round(finalCadence));
-    }
-
+    
     /**
      * get the range of the tower
      * 
      * @return the range of the tower
      */
     public int getRange() {
-        double totalRange = this.baseRange;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("range")) {
-            if (mod.isMultiplier()) {
-                totalRange *= mod.getValue();
-            } else {
-                totalRange += mod.getValue();
-            }
-        }
-    }
-        return (int)totalRange;
+        return this.baseRange;
     }
 
     /**
@@ -148,17 +120,7 @@ public abstract class Tower {
      * @return the base damage of the tower
      */
     public int getDamage() {
-        double totalDamage = this.baseDamage;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("damage")) {
-            if (mod.isMultiplier()) {
-                totalDamage *= mod.getValue();
-            } else {
-                totalDamage += mod.getValue();
-            }
-        }
-    }
-        return (int) Math.round(totalDamage);
+        return this.baseDamage;
     }
 
     /**
@@ -246,58 +208,6 @@ public abstract class Tower {
      */
     public int sell() {
         return this.cost / 2;
-    }
-
-    /**
-     * Adds the upgrade from the active list.
-     * 
-     * @param upgrade The modifier to add to the tower
-     * 
-     */
-    public void addUpgrade(StatModifier upgrade) {
-        this.activeUpgrades.add(upgrade);
-    }
-
-    /**
-     * Remove the upgrade from the active list.
-     * 
-     * @param upgrade The modifier to add to the tower
-     */
-    public void removeUpgrade(StatModifier upgrade) {
-        if (!this.activeUpgrades.contains(upgrade)) {
-            System.out.println(upgrade + " doesn't exits on this tower");
-        }
-        this.activeUpgrades.remove(upgrade);
-    }
-
-    /**
-     * Checks if the tower already has a specific upgrade.
-     * 
-     * @param upgrade The modifier to add to the tower
-     * @return the actives upgrade for the tower
-     */
-    public boolean hasUpgrade(StatModifier upgrade) {
-        return this.activeUpgrades.contains(upgrade);
-    }
-    /**
-     * Checks if the tower is allowed to have this upgrade and doesn't already own
-     * it
-     * 
-     * @param upgrade The modifier to add to the tower
-     * @return true if the upgrade can be applied, false otherwise
-     */
-    public boolean canAcceptUpgrade(StatModifier upgrade) {
-        return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
-
-    }
-    /**
-     * Adds an upgrade to the list of available evolutions for this tower.
-     * @param upgrade the modifier to be made available for purchase
-     */
-    public void addAllowedUpgrade(StatModifier upgrade) {
-        if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
-            this.allowedUpgrades.add(upgrade);
-        }
     }
 
 
