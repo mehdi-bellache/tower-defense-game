@@ -898,8 +898,20 @@ Répartition **abstraite** :
 
 ### Ce qui a été réalisé
 
+Voici la check-list réalisé par **Mehdi :**
+
+- [ ] Faire la méthode `sellTower()` → **Sergine** 
+- [ ] Trouver une solution pour le range → **Boris & Hélio** 
+- [X] Corriger le board pour afficher des nombres au lieu de caractères → **Hélio** 
+- [X] Faire la méthode `buyTower()` → **Mehdi** 
+- [X] Faire l’enum des choix → **Mehdi** 
+- [ ] Commencer le code de gestion des actions du joueur → **Boris & Serigne** 
+
+**OBJECTIF D'ACCOMPLISSEMENT : Dimanche 22/03/26** 
+
 ### Difficultés rencontrées
 
+N/A
 
 ## Semaine 10
 
