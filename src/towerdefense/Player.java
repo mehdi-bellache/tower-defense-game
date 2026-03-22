@@ -1,14 +1,8 @@
 package towerdefense;
 
-import towerdefense.boards.* ;
-import towerdefense.cell.* ;
-import towerdefense.path.* ;
-import towerdefense.path.generators.* ;
-import towerdefense.strategy.* ;
+import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
-import towerdefense.towers.towerwitheffect.* ;
-import towerdefense.towers.towerwithprojectiles.* ;
-import towerdefense.util.* ;
+import towerdefense.util.Position ;
 /**
  * Represents a player in the Bloon Tower Defense game
  */
@@ -150,6 +144,16 @@ public class Player {
         }
 
     }
+
+    public void sellTower(Board board, Tower tower) {
+    if (tower == null || board == null) {
+        return;
+    }
+    int refund = (int) (tower.getCost() * 0.5);
+    this.gainMoney(refund);
+    board.getAllActiveTowers().remove(tower);
+    System.out.println("Tower sold for " + refund + ". New balance: " + this.getMoney());
+}
     
 
 }
