@@ -145,6 +145,11 @@ public class Player {
 
     }
 
+    /**
+    * Sells a tower, refunds the player and removes it from the board.
+    * @param board The board where the tower is located
+    * @param tower The tower to be sold
+    */
     public void sellTower(Board board, Tower tower) {
     if (tower == null || board == null) {
         return;
