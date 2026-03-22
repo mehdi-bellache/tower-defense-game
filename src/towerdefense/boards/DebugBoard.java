@@ -13,7 +13,7 @@ public class DebugBoard extends Board {
      * Create a classical board and generates its path
      */
     public DebugBoard() {
-        super(10, 10, 1);
+        super(10, 10, 1, false);
         this.generatePath();
     }
 

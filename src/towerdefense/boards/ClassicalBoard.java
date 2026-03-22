@@ -14,9 +14,11 @@ public class ClassicalBoard extends Board {
      * @param columns number of columns
      */
     public ClassicalBoard(int rows, int columns) {
-        super(rows, columns, 1);
+        super(rows, columns, 1, false);
+        this.allowTowersOnPath = false ;
         this.generatePath();
     }
+
 
     /**
      * Generates a single path with a random shape on the board

@@ -132,6 +132,15 @@ public abstract class Tower {
     }
 
     /**
+     * set a new position for the Tower object
+     * 
+     * @param position the new position to set.
+     */
+    public void setPosition(Position position){
+        this.position = position ;
+    }
+
+    /**
      * Sets the targeting strategy of the tower
      * 
      * @param strategy the strategy to assign to this tower

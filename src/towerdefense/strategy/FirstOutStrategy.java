@@ -30,6 +30,7 @@ public class FirstOutStrategy implements Strategy {
         this.board = board;
     }
 
+
     /**
      * getter for the board
      * 
@@ -37,6 +38,17 @@ public class FirstOutStrategy implements Strategy {
      */
     public Board getBoard() {
         return this.board;
+    }
+
+
+    /**
+     * set a new tower for the FirstOutStrategy object.
+     * 
+     * @param tower the new tower for the FirstOutStrategy object.
+     */
+    @Override
+    public void setTower(Tower tower){
+        this.tower = tower ; 
     }
 
     /**

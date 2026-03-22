@@ -1,9 +1,12 @@
 package towerdefense.strategy;
+
+import java.util.*;
+
 import towerdefense.balloons.Balloon;
 import towerdefense.boards.Board;
 import towerdefense.towers.*;
 import towerdefense.cell.Cell;
-import java.util.*;
+
 
 /**
  * This class offers a bomb strategy; in other words, it's the algorithm that allows attacking multiple balloons in a single attack.
@@ -21,6 +24,16 @@ public class BombStrategy implements Strategy{
     public BombStrategy(Tower tower,Board board){
         this.tower = tower;
         this.board = board;
+    }
+
+    /**
+     * set a new tower for the BomStrategy object.
+     * 
+     * @param tower the new tower for the BomStrategy object.
+     */
+    @Override
+    public void setTower(Tower tower){
+        this.tower = tower ; 
     }
 
     

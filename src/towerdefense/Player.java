@@ -1,14 +1,23 @@
 package towerdefense;
 
+import towerdefense.boards.* ;
+import towerdefense.cell.* ;
+import towerdefense.path.* ;
+import towerdefense.path.generators.* ;
+import towerdefense.strategy.* ;
+import towerdefense.towers.Tower ;
+import towerdefense.towers.towerwitheffect.* ;
+import towerdefense.towers.towerwithprojectiles.* ;
+import towerdefense.util.* ;
 /**
  * Represents a player in the Bloon Tower Defense game
  */
 public class Player {
     
     /** Default health points of a player */
-    private static final int DEFAULT_LIFE = 100;
+    private static final int DEFAULT_LIFE = 20;
     /** Default money given to the player */
-    private static final int DEFAULT_MONEY = 2000;
+    private static final int DEFAULT_MONEY = 2500;
 
     /** Health points of a player */
     private int life;
@@ -102,8 +111,45 @@ public class Player {
      */
     public void gainMoney(int amount) {
         this.money += amount;
-    }  
-    
+    }
+
+
+    public void buyTower(BloonTowerDefenseGame game, Board board, double x, double y, String choice){
+
+        if( ! game.getAvailableTowers().containsKey(choice)){
+            System.out.println("You entered a wrong choice.\n");
+            return ;
+        }
+
+        if( ! board.inBounds(x, y)){
+            System.out.println("the position entered is out the board bounds.\n");
+            return ;
+        }
+
+        Position position = new Position(x, y);
+
+        if( ! board.getAllowTowersOnPath() && board.getCell(position).isOnPath()){
+            System.out.println("the position entered is a path position.\n");
+            return ; 
+        }
+
+        Tower tower = game.getAvailableTowers().get(choice).get() ;
+        tower.getStrategy().setTower(tower) ;
+        tower.setPosition(position) ;
+
+        if(tower.getCost() > this.getMoney()){
+            System.out.println("Sorry, You don't have enough money to buy the tower.\n");
+            return ;
+        }
+
+        if(tower.getCost() <= this.getMoney()){
+            this.spendMoney(tower.getCost());
+            board.addTower(tower) ;
+            System.out.println("The buying of the tower went succesfully !\n");
+            return ;
+        }
+
+    }
     
 
 }

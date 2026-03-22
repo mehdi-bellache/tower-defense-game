@@ -38,6 +38,8 @@ public abstract class Board {
     private List<Tower> allActiveTowersList;
     /* List of active upgradeable towers */
     private List<Upgradeable> activeUpgradeables;
+    /** check wether placing towers on the path is allowed. */
+    private boolean allowTowersOnPath ;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -46,7 +48,7 @@ public abstract class Board {
      * @param columns desired number of columns
      * @param nbPath  desired number of paths
      */
-    public Board(int rows, int columns, int nbPath) {
+    public Board(int rows, int columns, int nbPath, boolean allowTowersOnPath) {
         this.rows = rows;
         this.columns = columns;
         this.activeBalloonsList = new ArrayList<>();
@@ -55,6 +57,7 @@ public abstract class Board {
         this.allActiveTowersList = new ArrayList<>();
         this.activeUpgradeables = new ArrayList<>();
         this.grid = new Cell[rows][columns];
+        this.allowTowersOnPath = allowTowersOnPath ;
         this.generateGrid();
     }
 
@@ -157,9 +160,20 @@ public abstract class Board {
         int y = (int) position.getY();
         if (!inBounds(x, y)) {
         return null; 
-    }
+        }
         return this.grid[x][y];
     }
+
+    /**
+     * check if the board does allow placing towers on the path. 
+     * 
+     * @return <code>true</code> if the board does allow placing towers on the path, <code>false</code> otherwise.
+     */
+    public boolean getAllowTowersOnPath(){
+        return this.allowTowersOnPath ;
+    }
+
+
 
     // ### SETTERS ###
 

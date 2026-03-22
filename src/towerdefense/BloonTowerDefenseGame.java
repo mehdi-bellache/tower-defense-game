@@ -1,12 +1,17 @@
 package towerdefense;
 
+
 import java.util.*;
+import java.util.function.Supplier;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.projectiles.ExtraBombProjectile;
+import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
+import towerdefense.towers.towerwitheffect.*;
+import towerdefense.towers.towerwithprojectiles.*;
 import towerdefense.towers.evolutions.Upgradeable;
 import towerdefense.towers.evolutions.statmodifier.*;
 
@@ -27,7 +32,9 @@ public class BloonTowerDefenseGame {
     private int balloonNumber;
     /* List of all upgrades available */
     private List<StatModifier> upgradesAvailable;
-    
+
+    /** Map of available towers. The key is the tower name, the value creates a new tower.*/
+    private Map<String, Supplier<Tower>> availableTowers ;
 
     /**
      * Initialize the Bloon Tower Defense game
@@ -43,7 +50,7 @@ public class BloonTowerDefenseGame {
         this.currentTick = 0;
         this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
 
-        // Initialization of all upgrades available
+        // Initialization of all available upgrades
         this.upgradesAvailable = new ArrayList<>(List.of(
             // Bomb Tower
             new PowerStatModifier("damage", 1.0, false, 200),
@@ -65,10 +72,9 @@ public class BloonTowerDefenseGame {
             new CadenceStatModifier("cadence", 0.75, true, 200),
             new PowerStatModifier("damage", 2.0, false, 300)
         ));
-                  
 
-        
-        
+        this.availableTowers = new HashMap<>() ;
+        this.registerTowers();   
     }
 
     /**
@@ -158,7 +164,23 @@ public class BloonTowerDefenseGame {
 
     }
 
-   
+    /**
+     * Registers all available towers in the game.
+     */
+    private void registerTowers(){
+
+        Strategy firstOutStrategy = new FirstOutStrategy(null, this.board);
+        Strategy bombStrategy = new BombStrategy(null, this.board);
+
+
+        this.availableTowers.put("Freeze_Tower", () -> new FreezeTower(null, firstOutStrategy ));
+        this.availableTowers.put("Slow_Tower", () -> new SlowTower(null, firstOutStrategy ));
+        this.availableTowers.put("Bomb_Tower", () -> new BombTower(null, bombStrategy));
+        this.availableTowers.put("Gorrilla_Tower", () -> new GorrillaTower(null, firstOutStrategy));
+        this.availableTowers.put("Monkey_Dart_Tower", () -> new MonkeyDartTower(null, firstOutStrategy ));
+        this.availableTowers.put("Needle_Tower", () -> new NeedleTower(null, firstOutStrategy));
+        this.availableTowers.put("Sniper_Monkey_Tower", () -> new SniperMonkeyTower(null, firstOutStrategy));
+    }
 
     /**
      * Advances the game by one tick.
@@ -189,6 +211,8 @@ public class BloonTowerDefenseGame {
 
     /* <<< DEBUG METHODS >>> */
 
+
+
     /**
      * Get the current round of the game
      * 
@@ -206,6 +230,16 @@ public class BloonTowerDefenseGame {
     public int getCurrentTick() {
         return this.currentTick;
     }
+
+    /**
+     * Returns the available towers.
+     * 
+     * @return the map of available towers
+     */
+    public Map<String, Supplier<Tower>> getAvailableTowers(){
+        return this.availableTowers ;   
+    }
+
 
     /**
      * [DEBUG PURPOSE]
