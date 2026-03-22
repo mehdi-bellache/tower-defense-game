@@ -311,11 +311,11 @@ public abstract class Board {
      */
     public void display() {
         String dataOfALine = "";
-        String displayLettersAbove = "";
+        String displayNumbersAbove = "";
         for (int k = 0; k < this.grid[0].length; k++) {
-            displayLettersAbove += "    " + (char) (65 + k);
+            displayNumbersAbove += "    " + k;
         }
-        System.out.println(displayLettersAbove);
+        System.out.println(displayNumbersAbove);
         for (int i = 0; i < this.grid.length; i++) {
             // Separator
             System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
@@ -353,7 +353,7 @@ public abstract class Board {
 
             
 
-            System.out.println((i + 1) + " " + dataOfALine);
+            System.out.println((i) + " " + dataOfALine);
             dataOfALine = "";
         }
         System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
