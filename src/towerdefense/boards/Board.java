@@ -266,7 +266,6 @@ public abstract class Board {
 
         for (int i = -range; i <= range; i++) {
             for (int j = -range; j <= range; j++) {
-                // Optionnel : exclure la cellule de départ elle-même
                 if (i == 0 && j == 0) continue;
                 if (!isDiagonal && (i != 0 && j != 0)) {
                     continue;

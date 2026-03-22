@@ -179,7 +179,10 @@ public abstract class Tower {
      */
 
     public List<Cell> getCellsInRange(Board board) {
-        int cellRange = this.getRange() / 50;
+        double boardDimension = Math.max(board.getColumns(), board.getRows());
+        double rangeFactor = this.getRange()/100;
+        int cellRange = (int) Math.round(rangeFactor * (boardDimension * 0.15)); // on prend 15 car on assume que pour une tour de 100 porte il couvre 15 pourcent du grid.
+        cellRange = Math.max(1, cellRange);
         Cell myCell = board.getCell(this.position);
         return board.getAdjacentCells(myCell, cellRange, true);
     }
@@ -192,7 +195,6 @@ public abstract class Tower {
      *         otherwise.
      */
     protected boolean isInRange(Balloon balloon,Board board) {
-
        List<Cell> reachableCells = this.getCellsInRange(board);
        Cell balloonCell = board.getCell(balloon.getPosition());
        return reachableCells.contains(balloonCell);
