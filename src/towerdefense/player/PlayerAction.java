@@ -9,6 +9,11 @@ import towerdefense.boards.Board;
  */
 public interface  PlayerAction {
 
+    /**
+     * This method starts the action.
+     * * @param player The player who spends money or gains money.
+     * @param board  The board where we add or remove towers.
+     */
     void action(Player player, Board board);
     
 }
