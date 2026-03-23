@@ -36,8 +36,4 @@ public class RandomBoard extends Board {
         generator.generate(); // In-place modification
 
     }
-
-    public boolean getAllowTowersOnPath(){
-        return this.allowTowerOnPath ;
-    }
 }

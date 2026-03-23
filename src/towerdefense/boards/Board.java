@@ -39,7 +39,7 @@ public abstract class Board {
     /* List of active upgradeable towers */
     private List<Upgradeable> activeUpgradeables;
     /** check wether placing towers on the path is allowed. */
-    private boolean allowTowersOnPath ;
+    protected boolean allowTowersOnPath ;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -47,6 +47,7 @@ public abstract class Board {
      * @param rows    desired number of rows
      * @param columns desired number of columns
      * @param nbPath  desired number of paths
+     * @param allowTowersOnPath wether is allowed to place towers on the path on not.
      */
     public Board(int rows, int columns, int nbPath, boolean allowTowersOnPath) {
         this.rows = rows;

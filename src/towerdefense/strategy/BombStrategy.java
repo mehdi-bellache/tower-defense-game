@@ -26,16 +26,6 @@ public class BombStrategy implements Strategy{
         this.board = board;
     }
 
-    /**
-     * set a new tower for the BomStrategy object.
-     * 
-     * @param tower the new tower for the BomStrategy object.
-     */
-    @Override
-    public void setTower(Tower tower){
-        this.tower = tower ; 
-    }
-
     
      /**
      * Return balloons that will be aimed at by the tower

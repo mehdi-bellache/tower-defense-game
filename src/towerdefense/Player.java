@@ -128,7 +128,7 @@ public class Player {
         }
 
         Tower tower = game.getAvailableTowers().get(choice).get() ;
-        tower.getStrategy().setTower(tower) ;
+        // tower.getStrategy().setTower(tower) ;
         tower.setPosition(position) ;
 
         if(tower.getCost() > this.getMoney()){

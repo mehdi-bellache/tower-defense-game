@@ -42,16 +42,6 @@ public class FirstOutStrategy implements Strategy {
 
 
     /**
-     * set a new tower for the FirstOutStrategy object.
-     * 
-     * @param tower the new tower for the FirstOutStrategy object.
-     */
-    @Override
-    public void setTower(Tower tower){
-        this.tower = tower ; 
-    }
-
-    /**
      * Selects the balloon furthest along its path from those within range.
      * 
      * @return a list containing the target balloon (or an empty list if no balloons

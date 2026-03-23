@@ -10,14 +10,6 @@ import towerdefense.towers.Tower ;
  */
 public interface Strategy {
 
-
-    /**
-     * set a new tower for the Strategy object.
-     * 
-     * @param tower the new tower for the Strategy object.
-     */
-    public void setTower(Tower tower);
-
     /**
      * Selects a balloon among all active balloons.
      * 
