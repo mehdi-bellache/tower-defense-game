@@ -2,8 +2,8 @@ package towerdefense.towers.evolutions ;
 
 import java.util.List;
 
-import towerdefense.Player;
 import towerdefense.boards.Board;
+import towerdefense.player.Player;
 import towerdefense.towers.Tower;
 import towerdefense.towers.evolutions.statmodifier.StatModifier ;
 

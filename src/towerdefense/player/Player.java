@@ -1,5 +1,6 @@
-package towerdefense;
+package towerdefense.player;
 
+import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
 import towerdefense.util.Position ;

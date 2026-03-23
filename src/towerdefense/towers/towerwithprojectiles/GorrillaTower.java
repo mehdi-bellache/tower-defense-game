@@ -3,8 +3,8 @@ package towerdefense.towers.towerwithprojectiles;
 import java.util.ArrayList;
 import java.util.List;
 
-import towerdefense.Player;
 import towerdefense.boards.Board ;
+import towerdefense.player.Player;
 import towerdefense.projectiles.SharpDartProjectile ;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;

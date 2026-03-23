@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
+import towerdefense.player.Player;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
