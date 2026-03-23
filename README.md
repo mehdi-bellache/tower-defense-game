@@ -898,10 +898,12 @@ Répartition **abstraite** :
 
 ### Ce qui a été réalisé
 
+*Les tâches pour la finalisation du Livrable 4 ont étaient réalisées dans les temps.*
+
 Voici la check-list réalisé par **Mehdi :**
 
-- [ ] Faire la méthode `sellTower()` → **Sergine** 
-- [ ] Trouver une solution pour le range → **Boris & Hélio** 
+- [X] Faire la méthode `sellTower()` → **Sergine** 
+- [X] Trouver une solution pour le range → **Boris & Hélio** 
 - [X] Corriger le board pour afficher des nombres au lieu de caractères → **Hélio** 
 - [X] Faire la méthode `buyTower()` → **Mehdi** 
 - [X] Faire l’enum des choix → **Mehdi** 
@@ -911,11 +913,26 @@ Voici la check-list réalisé par **Mehdi :**
 
 ### Difficultés rencontrées
 
-N/A
+Aucune difficultés rencontrées. 
 
 ## Semaine 10
 
+
 ### Objectifs pour la semaine et répartition du travail par membre
+
+**Objectif :** Avancer sur le Livrable 5 et corriger les erreurs restantes.
+
+Répartition **temporaire et non exhaustive** :
+- Génération des tours via la Factory - Hélio
+- Faire différentes améliorations dont nous avons discuter précèdemment - Hélio
+- Implémentation / vérification du bon fonctionnement du ***range proportionnel*** - Boris
+- Corriger les nouvelles implémentations - Mehdi
+- Interface ou classe abstraite de `PlayerAction` - Serigne 
+- Sous-classes de `PlayerAction` - Serigne & Mehdi
+- Changer le game pour correspondre à l'utilisation de `listchooser` - Boris 
+
+
+**OBJECTIF D'ACCOMPLISSEMENT (50%) : Jeudi 26/03/26** 
 
 ### Ce qui a été réalisé
 
