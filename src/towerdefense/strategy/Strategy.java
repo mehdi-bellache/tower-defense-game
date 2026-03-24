@@ -3,7 +3,6 @@ package towerdefense.strategy;
 import java.util.List;
 
 import towerdefense.balloons.Balloon;
-import towerdefense.towers.Tower ;
 
 /**
  * Strategy used by a tower to select a target balloon.
