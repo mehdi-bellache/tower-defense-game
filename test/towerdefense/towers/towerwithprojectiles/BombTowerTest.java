@@ -153,7 +153,6 @@ public class BombTowerTest {
 
     @Test
     public void testEvolutionCadenceMultiplier() {
-        int initialCadence = this.bombTower.getCadence(); 
 
         CadenceStatModifier upgrade = new CadenceStatModifier("cadence", 0.5, true, 200);
         
@@ -162,4 +161,6 @@ public class BombTowerTest {
 
         assertEquals(8, this.bombTower.getCadence());
     }
+
+    
 }
