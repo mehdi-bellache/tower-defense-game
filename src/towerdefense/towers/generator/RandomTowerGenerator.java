@@ -1,35 +1,32 @@
 package towerdefense.towers.generator;
 
-import java.util.*;
+import java.util.Random;
 
 import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
-import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
-import towerdefense.towers.towerwitheffect.*;
-import towerdefense.towers.towerwithprojectiles.*;
 import towerdefense.util.Position;
 
 /**
  * Generates Towers of random types
  */
-public class RandomTowerGenerator {
+public class RandomTowerGenerator extends TowerGenerator {
 
     /**
      * Generates towers randomly for every type on the board
      */
-    public RandomTowerGenerator() {
+    public RandomTowerGenerator(Board board) {
+        super(board);
     }
 
     /**
      * Create and place a certain number of towers of a certain type on the board.
      * 
-     * @param board       the board on which the tower will be placed
      * @param factory     the type of tower we will place on the board
      * @param nbToCreate  the number of towers that will be built
      * @param allowOnPath allow the placement of towers on the path(s)
      */
-    private void placeTowersRandomly(Board board, TowerFactory factory, int nbToCreate, boolean allowOnPath) {
+    private void placeTowersRandomly(TowerFactory factory, int nbToCreate, boolean allowOnPath) {
         Random rand = new Random();
         int placed = 0;
 
@@ -51,62 +48,14 @@ public class RandomTowerGenerator {
 
     /**
      * Deliverable3 objective: Generate all types of towers, twice, at random positions on the board.
-     * @param board the board on which the tower will be placed
-     * @param allowOnPath allow the placement of towers on the path(s)
      */
-    public void towerGeneration(Board board, boolean allowOnPath) {
-        // Associate a position to a tower (p -> Tower)
-        List<TowerFactory> types = List.of(
-                // Towers With Projectile
-                p -> {
-                    Tower t = new BombTower(p, null);
-                    t.setStrategy(new BombStrategy(t, board));
-                    return t;
-                },
-
-                p -> {
-                    Tower t = new GorrillaTower(p, null);
-                    t.setStrategy(new FirstOutStrategy(t, board));
-                    return t;
-                },
-
-                p -> {
-                    Tower t = new MonkeyDartTower(p, null);
-                    t.setStrategy(new FirstOutStrategy(t, board));
-                    return t;
-                },
-
-                p -> {
-                    Tower t = new NeedleTower(p, null);
-                    t.setStrategy(new FirstOutStrategy(t, board));
-                    return t;
-                },
-
-                p -> {
-                    Tower t = new SniperMonkeyTower(p, null);
-                    t.setStrategy(new FirstOutStrategy(t, board));
-                    return t;
-                },
-
-                // Towers With Effect
-
-                p -> {
-                    Tower t = new FreezeTower(p, null);
-                    t.setStrategy(new FirstOutStrategy(t, board));
-                    return t;
-                },
-
-                p -> {
-                    Tower t = new SlowTower(p, null);
-                    t.setStrategy(new FirstOutStrategy(t, board));
-                    return t;
-                }
-
-        );
-
-        for (TowerFactory type : types) {
-            placeTowersRandomly(board, type, 2, allowOnPath);
+    public void towerGeneration() {
+        boolean allowOnPath = this.board.getAllowTowersOnPath();
+        for (TowerFactory type : this.towersReceipes) {
+            placeTowersRandomly(type, 2, allowOnPath);
         }
     }
+
+    
 
 }
