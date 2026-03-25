@@ -111,10 +111,10 @@ public class Player {
 
     public void buyTower(BloonTowerDefenseGame game, Board board, double x, double y, String choice){
 
-        if( ! game.getAvailableTowers().containsKey(choice)){
-            System.out.println("You entered a wrong choice.\n");
-            return ;
-        }
+        // if( ! game.getAvailableTowers().containsKey(choice)){
+        //     System.out.println("You entered a wrong choice.\n");
+        //     return ;
+        // }
 
         if( ! board.inBounds(x, y)){
             System.out.println("the position entered is out the board bounds.\n");
@@ -128,21 +128,21 @@ public class Player {
             return ; 
         }
 
-        Tower tower = game.getAvailableTowers().get(choice).get() ;
+        // Tower tower = game.getAvailableTowers().get(choice).get() ;
         // tower.getStrategy().setTower(tower) ;
-        tower.setPosition(position) ;
+        // tower.setPosition(position) ;
 
-        if(tower.getCost() > this.getMoney()){
-            System.out.println("Sorry, You don't have enough money to buy the tower.\n");
-            return ;
-        }
+        // if(tower.getCost() > this.getMoney()){
+        //     System.out.println("Sorry, You don't have enough money to buy the tower.\n");
+        //     return ;
+        // }
 
-        if(tower.getCost() <= this.getMoney()){
-            this.spendMoney(tower.getCost());
-            board.addTower(tower) ;
-            System.out.println("The buying of the tower went succesfully !\n");
-            return ;
-        }
+        // if(tower.getCost() <= this.getMoney()){
+        //     this.spendMoney(tower.getCost());
+        //     board.addTower(tower) ;
+        //     System.out.println("The buying of the tower went succesfully !\n");
+        //     return ;
+        // }
 
     }
 
