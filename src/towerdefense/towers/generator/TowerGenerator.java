@@ -1,6 +1,6 @@
 package towerdefense.towers.generator;
 
-import java.util.List;
+import java.util.*;
 
 import towerdefense.boards.Board;
 import towerdefense.strategy.*;
@@ -27,7 +27,7 @@ public class TowerGenerator {
         this.board = board;
 
         // Associate a position to a tower (p -> Tower)
-        this.towersReceipes = List.of(
+        this.towersReceipes = new ArrayList<>(List.of(
             // Single Target Towers
             p -> {
                 Tower t = new BombTower(p, null);
@@ -72,7 +72,7 @@ public class TowerGenerator {
                 t.setStrategy(new FirstOutStrategy(t, board));
                 return t;
             }
-        );
+        ));
     }
 
     /**
@@ -92,12 +92,27 @@ public class TowerGenerator {
     }
 
     /**
+     * Get the TowerFactory instance corresponding to the given index.
+     * Display an error message if the index is not between 0 and the list size (non include).
+     * @param index the desired TowerFactory instance index
+     * @return the TowerFactory instance corresponding to the given index.
+     */
+    public TowerFactory getRecipe(int index){
+        if(index < 0 || index >= this.towersReceipes.size()){
+            System.out.println("Sorry, The index indicated is not part of the list of recipes");
+            return null;
+        }
+        return this.towersReceipes.get(index);
+    }
+
+
+    /**
      * Set the list of recipes for the towers using {@link TowerFactory}
      * Note: A list is already configured by default.
      * @param towersReceipes the list of recipes for the towers
      */
     public void setTowersRecipes(List<TowerFactory> towersReceipes) {
-        this.towersReceipes = towersReceipes;
+        this.towersReceipes = new ArrayList<TowerFactory>(towersReceipes); // Deep copy
     }
 
     /**
@@ -120,12 +135,12 @@ public class TowerGenerator {
 
     /**
      * DEV USAGE
-     * Removes a recipe from the list if it is contained therein; otherwise, displays an error.
-     * @param receipe the recipe to be removed
+     * Removes a recipe from the list if it is contained in; otherwise, displays an error.
+     * @param i the index of the recipe to be removed
      */
-    public void removeRecipe(TowerFactory receipe){
-        if(this.containsRecipe(receipe)){
-            this.towersReceipes.remove(receipe);
+    public void removeRecipe(int i){
+        if(i >= 0 && i < this.towersReceipes.size()){
+            this.towersReceipes.remove(i);
         } else {
             System.out.println("DEV ERROR :  Please specify a recipe from the recipe list \n" + 
             "Hint : Use the getter to get information about the current status of the list");
@@ -145,17 +160,13 @@ public class TowerGenerator {
         }
 
         // NOTE : Double security with the buyTower method of the Player class
-        if(board.getAllowTowersOnPath() && board.getCell(coordinates).isOnPath()){
-            Tower tower = recipe.create(coordinates);
-            tower.addToBoard(this.board);
-        } else {
+        if(!board.getAllowTowersOnPath() && board.getCell(coordinates).isOnPath()){
             System.out.println("Sorry, you cannot place the tower on this coordinates : " + coordinates);
+            return;
         }
-        return;
-        
+
+        Tower tower = recipe.create(coordinates);
+        tower.addToBoard(this.board);  
+
     }
-
-    
-
-    
 }
