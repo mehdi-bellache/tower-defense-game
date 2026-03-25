@@ -87,7 +87,7 @@ public class TowerGenerator {
      * Get all the recipes for the towers 
      * @return all the recipes for the towers 
      */
-    public List<TowerFactory> getTowersReceipes() {
+    public List<TowerFactory> getTowersRecipes() {
         return towersReceipes;
     }
 
@@ -96,7 +96,7 @@ public class TowerGenerator {
      * Note: A list is already configured by default.
      * @param towersReceipes the list of recipes for the towers
      */
-    public void setTowersReceipes(List<TowerFactory> towersReceipes) {
+    public void setTowersRecipes(List<TowerFactory> towersReceipes) {
         this.towersReceipes = towersReceipes;
     }
 
@@ -105,7 +105,7 @@ public class TowerGenerator {
      * @param receipe The recipe to check
      * @return true if the recipe is in the list, false otherwise
      */
-    public boolean containsReceipe(TowerFactory receipe){
+    public boolean containsRecipe(TowerFactory receipe){
         return this.towersReceipes.contains(receipe);
     }
 
@@ -114,7 +114,7 @@ public class TowerGenerator {
      * Adds a recipe to the existing list
      * @param receipe the recipe to be added
      */
-    public void addReceipe(TowerFactory receipe){
+    public void addRecipe(TowerFactory receipe){
         this.towersReceipes.add(receipe);
     }
 
@@ -123,8 +123,8 @@ public class TowerGenerator {
      * Removes a recipe from the list if it is contained therein; otherwise, displays an error.
      * @param receipe the recipe to be removed
      */
-    public void removeReceipe(TowerFactory receipe){
-        if(this.containsReceipe(receipe)){
+    public void removeRecipe(TowerFactory receipe){
+        if(this.containsRecipe(receipe)){
             this.towersReceipes.remove(receipe);
         } else {
             System.out.println("DEV ERROR :  Please specify a recipe from the recipe list \n" + 
@@ -139,7 +139,7 @@ public class TowerGenerator {
      */
     public void placeTower(TowerFactory recipe,Position coordinates){
 
-        if (!this.containsReceipe(recipe)) {
+        if (!this.containsRecipe(recipe)) {
             System.out.println("Sorry, either you don't have this recipe or it doesn't exist.");
             return;
         }
