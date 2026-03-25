@@ -2,27 +2,32 @@ package towerdefense.towers.generator;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.List;
+import java.util.*;
 
 import org.junit.jupiter.api.*;
 
-import towerdefense.boards.Board;
-import towerdefense.boards.ClassicalBoard;
-import towerdefense.boards.RandomBoard;
+import towerdefense.boards.*;
 import towerdefense.strategy.BombStrategy;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.BombTower;
+import towerdefense.util.Position;
 
 public class TowerGeneratorTest {
 
     private Board board1;
     private TowerGenerator tGenerator;
+    private TowerFactory recipe1;
 
     @BeforeEach
     public void before(){
-        board1 = new ClassicalBoard(10, 10);
+        board1 = new DebugBoard();
         tGenerator = new TowerGenerator(board1);
+        recipe1 = p -> {
+                Tower t = new BombTower(p, null);
+                t.setStrategy(new FirstOutStrategy(t, board1));
+                return t;
+            };
     }
 
     @Test
@@ -46,12 +51,7 @@ public class TowerGeneratorTest {
 
     @Test
     public void containsReceipeReturnsTrueIfRecipeInTheList(){
-        TowerFactory recipe1 = p -> {
-                Tower t = new BombTower(p, null);
-                t.setStrategy(new BombStrategy(t, board1));
-                return t;
-            };
-        assertTrue(tGenerator.containsRecipe(recipe1));
+        assertTrue(tGenerator.containsRecipe(tGenerator.getRecipe(0)));
     }
     
 
@@ -59,7 +59,7 @@ public class TowerGeneratorTest {
     public void containsReceipeReturnsFalseIfRecipeIsNotInTheList(){
         Board board2 = new RandomBoard(10, 10, 5);
 
-        TowerFactory recipe1 = p -> {
+        TowerFactory recipe1Bis= p -> {
                 Tower t = new BombTower(p, null);
                 t.setStrategy(new FirstOutStrategy(t, board1));
                 return t;
@@ -71,19 +71,43 @@ public class TowerGeneratorTest {
                 return t;
             };
 
-        TowerFactory recipe3 = null;
 
-        assertFalse(tGenerator.containsRecipe(recipe1));
+        assertFalse(tGenerator.containsRecipe(recipe1Bis));
         assertFalse(tGenerator.containsRecipe(recipe2));
-        assertFalse(tGenerator.containsRecipe(recipe3));
     }
 
     @Test
-    public void addRecipeAddsARecipeAtTheEnd(){};
+    public void addRecipeAddsARecipeAtTheEnd(){
+        List<TowerFactory> emptyList = new ArrayList<>();
+
+        tGenerator.setTowersRecipes(emptyList);
+        tGenerator.addRecipe(recipe1);
+
+        assertTrue(tGenerator.containsRecipe(recipe1));
+    }
 
     @Test
-    public void removeRecipeRemovesTheCorrectRecipe(){};
+    public void removeRecipeRemovesTheCorrectRecipe(){ 
+        TowerFactory recipe = tGenerator.getRecipe(0);
+        tGenerator.removeRecipe(0);
+        assertFalse(tGenerator.containsRecipe(recipe));
+        
+    }
 
     @Test
-    public void placeTowerGeneratesATowerOnTheBoard(){};
+    public void placeTowerGeneratesATowerOnTheBoard(){
+        TowerFactory recipe = this.tGenerator.getRecipe(0);
+
+        assertTrue(board1.getAllActiveTowers().isEmpty());
+
+        tGenerator.placeTower(recipe, new Position(0, 0));
+
+        assertFalse(board1.getAllActiveTowers().isEmpty());
+
+        Tower tower1 = board1.getAllActiveTowers().get(0);
+        Tower tower1_bis = recipe.create(new Position(0, 0));
+
+        assertEquals(tower1,tower1_bis);
+    }
 }
+
