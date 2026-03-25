@@ -7,13 +7,14 @@ import towerdefense.boards.Board;
  * It helps to buy, sell, or upgrade towers.
  * 
  */
-public interface  PlayerAction {
+public interface PlayerAction {
 
     /**
      * This method starts the action.
-     * * @param player The player who spends money or gains money.
+     * 
+     * @param player The player who spends money or gains money.
      * @param board  The board where we add or remove towers.
      */
-    void action(Player player, Board board);
+    public void action(Player player, Board board);
     
 }
