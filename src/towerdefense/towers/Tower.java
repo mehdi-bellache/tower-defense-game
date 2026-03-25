@@ -217,6 +217,19 @@ public abstract class Tower {
         return (currentTick - lastShootTime) >= getCadence();
     }
 
+
+    public boolean equals(Object o){
+        if (this == o) {return true;};
+        if(o == null || this.getClass() != o.getClass()) {return false;};
+        Tower other = (Tower) o;
+        return (this.position.equals(other.getPosition())) && 
+               (this.baseCadence == other.getCadence()) &&
+               (this.baseRange == other.getRange()) &&
+               (this.baseDamage == other.getDamage());
+
+    }
+
+
     // << Upgrade Managment >> //
 
     /**
