@@ -1,6 +1,7 @@
-package towerdefense.player;
+package towerdefense.player.actions;
 
 import towerdefense.boards.Board;
+import towerdefense.player.Player;
 
 /** class for BuyTowerAction that implements PlayerAction
  * 

@@ -1,6 +1,7 @@
-package towerdefense.player;
+package towerdefense.player.actions ;
 
 import towerdefense.boards.Board;
+import towerdefense.player.Player ;
 
 /**
  * This interface is for actions in the game.

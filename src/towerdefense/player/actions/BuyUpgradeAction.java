@@ -1,12 +1,13 @@
-package towerdefense.player;
+package towerdefense.player.actions;
 
 import towerdefense.boards.Board;
+import towerdefense.player.Player;
 
-/** class for SellTowerAction that implements PlayerAction
+/** class for BuyUpgradeAction that implements PlayerAction
  * 
  * @see PlayerAction
  */
-public class SellTowerAction implements PlayerAction {
+public class BuyUpgradeAction implements PlayerAction {
 
     /**
      * This method starts the action.
