@@ -40,8 +40,8 @@ public class Livrable4b {
         BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbPaths); // As many paths as balloons
 
         // Generate all towers, two times
-        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator();
-        randomTowerGenerator.towerGeneration(board, true);
+        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator(board);
+        randomTowerGenerator.towerGeneration();
 
         System.out.println("--- Starting Livrable 4b (Multi-Path) ---");
         game.play();

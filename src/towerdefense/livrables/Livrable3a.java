@@ -46,8 +46,8 @@ public class Livrable3a {
         BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nb);
 
         // Generate all towers, two times
-        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator();
-        randomTowerGenerator.towerGeneration(board, false);
+        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator(board);
+        randomTowerGenerator.towerGeneration();
 
         System.out.println("--- Starting Livrable 3a Simulation ---");
         game.play();
