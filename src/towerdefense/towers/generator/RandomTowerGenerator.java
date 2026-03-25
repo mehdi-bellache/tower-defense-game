@@ -57,7 +57,7 @@ public class RandomTowerGenerator {
     public void towerGeneration(Board board, boolean allowOnPath) {
         // Associate a position to a tower (p -> Tower)
         List<TowerFactory> types = List.of(
-                // Single Target Towers
+                // Towers With Projectile
                 p -> {
                     Tower t = new BombTower(p, null);
                     t.setStrategy(new BombStrategy(t, board));
@@ -88,7 +88,7 @@ public class RandomTowerGenerator {
                     return t;
                 },
 
-                // Multi-Target Tower
+                // Towers With Effect
 
                 p -> {
                     Tower t = new FreezeTower(p, null);
