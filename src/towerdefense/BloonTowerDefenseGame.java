@@ -2,19 +2,16 @@ package towerdefense;
 
 
 import java.util.*;
-import java.util.function.Supplier;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.projectiles.ExtraBombProjectile;
-import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
-import towerdefense.towers.towerwitheffect.*;
-import towerdefense.towers.towerwithprojectiles.*;
 import towerdefense.towers.evolutions.Upgradeable;
 import towerdefense.towers.evolutions.statmodifier.*;
+import towerdefense.towers.generator.TowerGenerator;
 
 
 /**
@@ -73,13 +70,22 @@ public class BloonTowerDefenseGame {
     }
 
     /**
+     * Get the Board on which the game wil be played
+     * @return the Board on which the game wil be played
+     */
+    public Board getBoard(){
+        return this.board;
+    }
+
+    /**
      * Run the Bloon Tower Defense game loop
      */
     public void play() {
 
-        /* Tools generation */
+        /* Generation of components */
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
-        Player player = new Player(100, 1000000);
+        TowerGenerator towerGenerator = new TowerGenerator(this.board);
+        Player player = new Player(100, 1000000,this); // Random values for delivrable, will be change
 
         if(this.debug){
             System.out.println(board.getTextualRepresentation());

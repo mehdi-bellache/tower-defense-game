@@ -18,14 +18,19 @@ public class Player {
     private int life;
     /** Money of the player */
     private int money;
-
+    /** The game on which the player will evolve */
+    private BloonTowerDefenseGame game;
+    /** The board on which the game will be played */
+    private Board board;
 
     /**
      * Constructs a player without parameters, and therefore uses default values
      */
-    public Player(){
+    public Player(BloonTowerDefenseGame game){
         this.life = DEFAULT_LIFE;
         this.money = DEFAULT_MONEY;
+        this.game = game;
+        this.board = game.getBoard();
     }
 
 
@@ -34,9 +39,11 @@ public class Player {
      * @param life the desired life for the player
      * @param money the desired money available for the player
      */
-    public Player(int life, int money){
+    public Player(int life, int money,BloonTowerDefenseGame game){
         this.life = life;
         this.money = money;
+        this.game = game;
+        this.board = game.getBoard();
     }
 
     /**
@@ -54,6 +61,7 @@ public class Player {
     public int getMoney() {
         return this.money;
     }
+
 
     /**
      * Set the life of the player, can be used to remove or add life
@@ -109,7 +117,7 @@ public class Player {
     }
 
 
-    public void buyTower(BloonTowerDefenseGame game, Board board, double x, double y, String choice){
+    public void buyTower(double x, double y, String choice){
 
         // if( ! game.getAvailableTowers().containsKey(choice)){
         //     System.out.println("You entered a wrong choice.\n");
