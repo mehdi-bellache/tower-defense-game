@@ -22,6 +22,7 @@ public class TowerGenerator {
 
     /**
      * Generates towers for every type on the board
+     * @param board the board on which the towers will be placed
      */
     public TowerGenerator(Board board) {
         this.board = board;

@@ -14,6 +14,7 @@ public class RandomTowerGenerator extends TowerGenerator {
 
     /**
      * Generates towers randomly for every type on the board
+     * @param board the board on which the towers will be placed
      */
     public RandomTowerGenerator(Board board) {
         super(board);
