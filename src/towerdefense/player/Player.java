@@ -18,13 +18,14 @@ public class Player {
     private int life;
     /** Money of the player */
     private int money;
-    /** The game on which the player will evolve */
+    /** The game in which the player will evolve */
     private BloonTowerDefenseGame game;
     /** The board on which the game will be played */
     private Board board;
 
     /**
      * Constructs a player without parameters, and therefore uses default values
+     * @param game the game in which the player will evolve
      */
     public Player(BloonTowerDefenseGame game){
         this.life = DEFAULT_LIFE;
@@ -38,6 +39,7 @@ public class Player {
      * Creates a player based on the given parameters.
      * @param life the desired life for the player
      * @param money the desired money available for the player
+     * @param game the game in which the player will evolve
      */
     public Player(int life, int money,BloonTowerDefenseGame game){
         this.life = life;
