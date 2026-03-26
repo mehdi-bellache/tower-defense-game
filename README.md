@@ -923,18 +923,53 @@ Aucune difficultés rencontrées.
 **Objectif :** Avancer sur le Livrable 5 et corriger les erreurs restantes.
 
 Répartition **temporaire et non exhaustive** :
-- Génération des tours via la Factory - Hélio
-- Faire différentes améliorations dont nous avons discuter précèdemment - Hélio
-- Implémentation / vérification du bon fonctionnement du ***range proportionnel*** - Boris
-- Corriger les nouvelles implémentations - Mehdi
-- Interface ou classe abstraite de `PlayerAction` - Serigne 
-- Sous-classes de `PlayerAction` - Serigne & Mehdi
-- Changer le game pour correspondre à l'utilisation de `listchooser` - Boris 
+- Génération des tours via la Factory - **Hélio**
+- Faire différentes améliorations dont nous avons discuter précèdemment - **Hélio**
+- Implémentation / vérification du bon fonctionnement du ***range proportionnel*** - **Boris**
+- Corriger les nouvelles implémentations - **Mehdi**
+- Interface ou classe abstraite de `PlayerAction` - **Serigne** 
+- Sous-classes de `PlayerAction` - **Serigne** & **Mehdi**
+- Changer le game pour correspondre à l'utilisation de `listchooser` - **Boris** 
 
 
 **OBJECTIF D'ACCOMPLISSEMENT (50%) : Jeudi 26/03/26** 
 
+<u>Reunion du 26/03/2026</u>
+
+> Discussion autour de la conception à partir du mail envoyé par le professeur, notamment sur l’implémentation de la ListChooser dans notre jeu
+
+> aussi sur la manière de définir la méthode action pour les sous-classes d’actions.
+
+**Nouvelles taches** :
+
+- Compléter la SellTowerAction - **Serigne** 
+- Completer la SellUpgradeAction  - **Serigne**
+- Compléter la classe BuyUpgradeAction - **Helio** 
+- Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- Créer un package listchooser et mettre ça dedans - **Boris**
+- Copier la classe Input et la mettre dans  le package util - **Boris**
+- Faire la QuitAction - **Boris**
+- Completer la methode BuyTower - **Mehdi**
+- Compléter la  classeBuyTowerAction - **Mehdi**
+
+**OBJECTIF D'ACCOMPLISSEMENT (75%) : Lundi 30/03/26** 
+
+
+
 ### Ce qui a été réalisé
+
+
+
+- [X] Génération des tours via la Factory - **Hélio**
+- [ ] Faire différentes améliorations dont nous avons discuter précèdemment - **Hélio**
+- [X] Implémentation / vérification du bon fonctionnement du ***range proportionnel*** - **Boris**
+- [X] Corriger les nouvelles implémentations - **Mehdi**
+- [X] Interface ou classe abstraite de `PlayerAction` - **Serigne** 
+- [X] Sous-classes de `PlayerAction` - **Serigne** et **Mehdi**
+
+
+
 
 ### Difficultés rencontrées
 
