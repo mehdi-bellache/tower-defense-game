@@ -1,7 +1,5 @@
 package towerdefense.towers.evolutions ; 
 
-import java.util.List;
-
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.towers.Tower;
@@ -49,18 +47,6 @@ public interface Upgradeable{
     public void addToBoard(Board board);
 
     
-
-    /**
-     * Get active upgrades on this
-     * @return active upgrades of this
-     */
-    public List<StatModifier> getActiveUpgrades();
-
-    /**
-     * Get allowed upgrades of this
-     * @return allowed upgrades of this
-     */
-    public List<StatModifier> getAllowedUpgrades();
 
     /**
      * Adds an upgrade to the object to modify its statistics.
