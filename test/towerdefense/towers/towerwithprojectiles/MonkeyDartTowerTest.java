@@ -8,6 +8,7 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
@@ -153,6 +154,16 @@ public class MonkeyDartTowerTest {
 
         assertEquals(150, this.monkeyDartTower.getRange());
     }
+
+    @Test
+    public void equalsReturnsTrueIfTowersAreIdentic(){
+        Tower t2 = new MonkeyDartTower(this.position, this.strategy);
+        assertEquals(this.monkeyDartTower, t2);
+    }
+
+    // setProjectile missing 
+    // @Test
+    // public void equalsReturnsFalseIfTowersAreNotIdentic(){}
 
 
 }

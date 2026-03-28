@@ -8,6 +8,7 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
+import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
@@ -147,6 +148,16 @@ public class GorrillaTowerTest {
 
         assertEquals(initialCadence - 4, this.gorrillaTower.getCadence(), "La cadence devrait être de 6");
     }
+
+    @Test
+    public void equalsReturnsTrueIfTowersAreIdentic(){
+        Tower t2 = new GorrillaTower(this.position, this.strategy);
+        assertEquals(this.gorrillaTower, t2);
+    }
+
+    // setProjectile missing 
+    // @Test
+    // public void equalsReturnsFalseIfTowersAreNotIdentic(){}
 
 
 }
