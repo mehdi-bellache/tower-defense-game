@@ -18,10 +18,22 @@ import towerdefense.util.Position;
  * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class BombTower extends ProjectileTowerLogic implements Upgradeable {
+public class BombTower extends Tower implements Upgradeable, ProjectileTower{
+
+    /** The cost for this type of tower */
+    private static final int COST = 600;
+    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_RANGE = 150;
+    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_CADANCE = 16;
+    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final Projectile BASE_PROJECTILE = new BombProjectile();
 
     /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
     private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();
+
+    /** The "Projectile logic" that will be used to fulfill the methods requested by ProjectileTower interface */
+    private final ProjectileTowerLogic projectileLogic = new ProjectileTowerLogic(BASE_PROJECTILE);
 
     /**
      * building a BombeTower object with cost, range, cadence, position and
@@ -31,11 +43,46 @@ public class BombTower extends ProjectileTowerLogic implements Upgradeable {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public BombTower(Position position, Strategy strategy) {
-        super(600, 150, 16, position, strategy, new BombProjectile());
+        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy);
         upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 200));
         upgradeLogic.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 300));
         upgradeLogic.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()));
+    }
+
+    /**********************************/
+    /*                                */
+    /*        Projectile Logic        */
+    /*                                */
+    /**********************************/
+
+    /**
+     * return the projectile of ProjectileTower
+     * 
+     * @return projectile the projectile of ProjectileTower
+     */
+    public Projectile getProjectile() {
+        return projectileLogic.getProjectile();
+    }
+
+    /**
+     * Really useful ? 
+     * 
+     * applies the damage on the target
+     */
+    public void applyDamage() {
+        projectileLogic.applyDamage(this.getTargets(),this.getDamage());
+    }
+
+    /**
+     * Apply damage to balloons if the tower can shoot
+     * 
+     * @see Tower#act
+     */
+    @Override
+    public void act(int currentTick) {
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
+        this.setLastShootTime(currentTick);
     }
 
     /**********************************/
