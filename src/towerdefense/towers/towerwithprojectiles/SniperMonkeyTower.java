@@ -1,23 +1,23 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.*;
+import java.util.List;
 
 import towerdefense.boards.Board ;
 import towerdefense.player.Player;
 import towerdefense.projectiles.VerySharpDartProjectile ;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.*;
-import towerdefense.towers.evolutions.statmodifier.*;
+import towerdefense.towers.tools.evolutions.*;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**
  * class for SniperMonkeyTower that extends from ProjectileTower and implements Upgradeable
  * 
- * @see ProjectileTower
+ * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
+public class SniperMonkeyTower extends ProjectileTowerLogic implements Upgradeable {
 
     /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
     private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();

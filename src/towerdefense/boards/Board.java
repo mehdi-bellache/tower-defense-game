@@ -1,14 +1,12 @@
 package towerdefense.boards;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.util.Position;
 
 /**

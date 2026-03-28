@@ -1,9 +1,9 @@
-package towerdefense.towers.evolutions;
+package towerdefense.towers.tools.evolutions;
 
 import java.util.*;
 
 import towerdefense.player.Player;
-import towerdefense.towers.evolutions.statmodifier.StatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 
 public class UpgradeableLogic {
 
