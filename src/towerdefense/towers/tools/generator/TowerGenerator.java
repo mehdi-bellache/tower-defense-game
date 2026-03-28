@@ -1,4 +1,4 @@
-package towerdefense.towers.generator;
+package towerdefense.towers.tools.generator;
 
 import java.util.*;
 

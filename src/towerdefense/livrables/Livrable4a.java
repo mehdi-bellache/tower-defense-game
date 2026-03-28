@@ -2,7 +2,7 @@ package towerdefense.livrables;
 
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.ClassicalBoard;
-import towerdefense.towers.generator.RandomTowerGenerator;
+import towerdefense.towers.tools.generator.RandomTowerGenerator;
 
 /**
  * Main class for the Livrable 4a demonstration.

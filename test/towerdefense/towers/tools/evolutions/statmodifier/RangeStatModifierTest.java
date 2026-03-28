@@ -1,4 +1,4 @@
-package towerdefense.towers.evolutions.statmodifier;
+package towerdefense.towers.tools.evolutions.statmodifier;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;

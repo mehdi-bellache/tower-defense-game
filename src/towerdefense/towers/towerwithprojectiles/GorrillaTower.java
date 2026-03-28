@@ -7,17 +7,17 @@ import towerdefense.player.Player;
 import towerdefense.projectiles.SharpDartProjectile ;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.*;
-import towerdefense.towers.evolutions.statmodifier.*;
+import towerdefense.towers.tools.evolutions.*;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**
  * class for GorrillaTower that extends from ProjectileTower and implements Upgradeable
  * 
- * @see ProjectileTower
+ * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class GorrillaTower extends ProjectileTower implements Upgradeable {
+public class GorrillaTower extends ProjectileTowerLogic implements Upgradeable {
 
     /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
     private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();

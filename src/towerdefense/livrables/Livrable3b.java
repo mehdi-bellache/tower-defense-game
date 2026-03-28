@@ -2,7 +2,7 @@ package towerdefense.livrables;
 
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.RandomBoard;
-import towerdefense.towers.generator.RandomTowerGenerator;
+import towerdefense.towers.tools.generator.RandomTowerGenerator;
 
 public class Livrable3b {
     

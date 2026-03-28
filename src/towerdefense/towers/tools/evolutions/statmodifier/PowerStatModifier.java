@@ -1,5 +1,4 @@
-package towerdefense.towers.evolutions.statmodifier;
-
+package towerdefense.towers.tools.evolutions.statmodifier;
 
 /** A class that extends from StatModifier and Represents a modification for a tower's stat. */
 public class PowerStatModifier extends StatModifier {
