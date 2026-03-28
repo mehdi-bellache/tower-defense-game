@@ -77,6 +77,22 @@ public class SniperMonkeyTower extends ProjectileTowerLogic implements Upgradeab
     }
 
     /**
+     * Get active upgrades on this
+     * @return active upgrades of this
+     */
+    public List<StatModifier> getActiveUpgrades() {
+        return upgradeLogic.getActiveUpgrades();
+    }
+
+    /**
+     * Get allowed upgrades of this
+     * @return allowed upgrades of this
+     */
+    public List<StatModifier> getAllowedUpgrades() {
+        return upgradeLogic.getAllowedUpgrades();
+    }
+
+    /**
      * Add to the complete list and the list of upgradeable towers
      * @see Tower#addToBoard(Board)
      */
