@@ -4,33 +4,24 @@ import java.util.List;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.projectiles.Projectile;
-import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.util.Position;
 
 /**
  * class for ProjectileTower that extends from Tower
  * 
  * @see Tower
  */
-public abstract class ProjectileTowerLogic extends Tower {
+public class ProjectileTowerLogic {
 
-    /** projectile A projectile that represent the weapon to shoot the balloons */
+    /**  A projectile that represent the weapon to shoot the balloons */
     private Projectile projectile;
 
     /***
-     * building a ProjectileTower object with cost, range, cadence, position and strategy
-     * 
-     * @param cost the cost of ProjectileTower object
-     * @param range the range of ProjectileTower object
-     * @param cadence the cande of ProjectileTower object
-     * @param position the position of ProjectileTower object
-     * @param strategy the strategy that is used to select the balloons to shoot
+     * Building a ProjectileTower object with the projectile that is used by the tower
+     *
      * @param projectile the projectile that is used to shoot balloons with
      */
-    public ProjectileTowerLogic(int cost, int range, int cadence, Position position, Strategy strategy,
-            Projectile projectile) {
-        super(cost, range, cadence, position, strategy);
+    public ProjectileTowerLogic(Projectile projectile) {
         this.projectile = projectile;
     }
 
@@ -44,12 +35,13 @@ public abstract class ProjectileTowerLogic extends Tower {
     }
 
     /**
+     * // NOT USED ? 
+     * 
      * applies the damage on the target
      */
-    protected void applyDamage() {
-        List<Balloon> balloons = this.getTargets();
-        double damageToApply = (double) this.getDamage();
-        for (Balloon balloon : balloons) {
+    protected void applyDamage(List<Balloon> targets, int damage) {
+        double damageToApply = (double) damage;
+        for (Balloon balloon : targets) {
             balloon.shoot(damageToApply);
         }
     }
@@ -59,16 +51,10 @@ public abstract class ProjectileTowerLogic extends Tower {
      * 
      * @see Tower#act
      */
-    @Override
-    public void act(int currentTick) {
-        if (this.canShoot(currentTick)) {
-            List<Balloon> targets = this.getTargets();
-            
-            if (!targets.isEmpty()) {
+    public void act(List<Balloon> targets, boolean canShoot) {
+        if (canShoot && (!targets.isEmpty())) {            
                 Balloon prBalloon = targets.get(0);
                 this.shoot(prBalloon);
-                this.setLastShootTime(currentTick);
-            }
         }
     }
 
@@ -77,7 +63,7 @@ public abstract class ProjectileTowerLogic extends Tower {
      * 
      * @param target the balloon to shoot on
      */
-    public void shoot(Balloon target) {
+    protected void shoot(Balloon target) {
         this.projectile.hit(target);
     }
 
