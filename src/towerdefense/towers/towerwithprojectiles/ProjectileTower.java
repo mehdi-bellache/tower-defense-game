@@ -13,6 +13,13 @@ public interface ProjectileTower {
     public Projectile getProjectile();
 
     /**
+     * get the base damage of the tower
+     * 
+     * @return the base damage of the tower
+     */
+    public int getDamage();
+
+    /**
      * applies the damage on the target
      */
     public void applyDamage();
@@ -23,5 +30,11 @@ public interface ProjectileTower {
      * @see Tower#act
      */
     public void act(int currentTick);
+
+    /**
+     * Override the Tower's method to check if the two objects have the same projectile.
+     * @see Tower#equals(Object)
+     */
+    public boolean equals(Object o);
 
 }

@@ -32,14 +32,6 @@ public interface Upgradeable{
     public int getRange();
 
 
-    /**
-     * get the damage of the tower depending on the active updates on this
-     * 
-     * @see Tower#getDamage()
-     * @return the damage of the tower depending on the active updates on this
-     */
-    public int getDamage();
-
 
     /**
      * Add to the complete list and the list of upgradeable towers

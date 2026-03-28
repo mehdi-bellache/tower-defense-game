@@ -61,12 +61,10 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
     }
 
     /**
-     * Really useful ? 
-     * 
      * applies the damage on the target
      */
     public void applyDamage() {
-        projectileLogic.applyDamage(this.getTargets(),this.getDamage());
+        projectileLogic.applyDamage(this.getTargets());
     }
 
     /**
@@ -76,9 +74,11 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
      */
     @Override
     public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick),this.getDamage());
         this.setLastShootTime(currentTick);
     }
+
+    
 
 
     /**********************************/
@@ -118,6 +118,7 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
      */
     @Override
     public int getDamage() {
+        int baseDamage = (int) projectileLogic.getDamage();
         double totalDamage = upgradeLogic.valuesUpgrader(baseDamage, "damage");
         return (int) Math.round(totalDamage);
     }

@@ -35,14 +35,20 @@ public class ProjectileTowerLogic {
     }
 
     /**
-     * // NOT USED ? 
+     * get the base damage of the tower
      * 
+     * @return the base damage of the tower
+     */
+    public double getDamage() {
+        return this.projectile.getDamage();
+    }
+
+    /**
      * applies the damage on the target
      */
-    protected void applyDamage(List<Balloon> targets, int damage) {
-        double damageToApply = (double) damage;
+    protected void applyDamage(List<Balloon> targets) {
         for (Balloon balloon : targets) {
-            balloon.shoot(damageToApply);
+            balloon.shoot(this.getDamage());
         }
     }
 
@@ -51,20 +57,19 @@ public class ProjectileTowerLogic {
      * 
      * @see Tower#act
      */
-    public void act(List<Balloon> targets, boolean canShoot) {
+    public void act(List<Balloon> targets, boolean canShoot,int damage) {
         if (canShoot && (!targets.isEmpty())) {            
-                Balloon prBalloon = targets.get(0);
-                this.shoot(prBalloon);
+            applyDamage(targets);
         }
     }
 
-    /**
-     * shoot on target
-     * 
-     * @param target the balloon to shoot on
-     */
-    protected void shoot(Balloon target) {
-        this.projectile.hit(target);
-    }
+    // /**              REMOVE ?
+    //  * shoot on target
+    //  * 
+    //  * @param target the balloon to shoot on
+    //  */
+    // protected void shoot(Balloon target) {
+    //     this.projectile.hit(target);
+    // }
 
 }

@@ -64,12 +64,10 @@ public class NeedleTower extends Tower implements Upgradeable, ProjectileTower {
     }
 
     /**
-     * Really useful ? 
-     * 
      * applies the damage on the target
      */
     public void applyDamage() {
-        projectileLogic.applyDamage(this.getTargets(),this.getDamage());
+        projectileLogic.applyDamage(this.getTargets());
     }
 
     /**
@@ -79,7 +77,7 @@ public class NeedleTower extends Tower implements Upgradeable, ProjectileTower {
      */
     @Override
     public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick),this.getDamage());
         this.setLastShootTime(currentTick);
     }
 
@@ -123,6 +121,7 @@ public class NeedleTower extends Tower implements Upgradeable, ProjectileTower {
      */
     @Override
     public int getDamage() {
+        int baseDamage = (int) projectileLogic.getDamage();
         double totalDamage = upgradeLogic.valuesUpgrader(baseDamage, "damage");
         return (int) Math.round(totalDamage);
     }
