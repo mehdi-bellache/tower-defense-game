@@ -4,7 +4,7 @@ import java.util.List;
 
 import towerdefense.boards.Board ;
 import towerdefense.player.Player;
-import towerdefense.projectiles.SharpDartProjectile ;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.*;
@@ -17,10 +17,22 @@ import towerdefense.util.Position;
  * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class GorrillaTower extends ProjectileTowerLogic implements Upgradeable {
+public class GorrillaTower extends Tower implements Upgradeable, ProjectileTower{
+
+    /** The cost for this type of tower */
+    private static final int COST = 1200;
+    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_RANGE = 200;
+    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_CADANCE = 10;
+    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final Projectile BASE_PROJECTILE = new SharpDartProjectile();
 
     /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
     private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();
+
+    /** The "Projectile logic" that will be used to fulfill the methods requested by ProjectileTower interface */
+    private final ProjectileTowerLogic projectileLogic = new ProjectileTowerLogic(BASE_PROJECTILE);
 
 
     /***
@@ -30,10 +42,45 @@ public class GorrillaTower extends ProjectileTowerLogic implements Upgradeable {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public GorrillaTower(Position position, Strategy strategy) {
-        super(1200, 200, 10, position, strategy, new SharpDartProjectile());
+        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy);
         upgradeLogic.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 400));
         upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 600));
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.33, true, 1000));
+    }
+
+    /**********************************/
+    /*                                */
+    /*        Projectile Logic        */
+    /*                                */
+    /**********************************/
+
+    /**
+     * return the projectile of ProjectileTower
+     * 
+     * @return projectile the projectile of ProjectileTower
+     */
+    public Projectile getProjectile() {
+        return projectileLogic.getProjectile();
+    }
+
+    /**
+     * Really useful ? 
+     * 
+     * applies the damage on the target
+     */
+    public void applyDamage() {
+        projectileLogic.applyDamage(this.getTargets(),this.getDamage());
+    }
+
+    /**
+     * Apply damage to balloons if the tower can shoot
+     * 
+     * @see Tower#act
+     */
+    @Override
+    public void act(int currentTick) {
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
+        this.setLastShootTime(currentTick);
     }
 
     /**********************************/
