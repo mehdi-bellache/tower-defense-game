@@ -81,6 +81,16 @@ public class GorrillaTower extends Tower implements Upgradeable, ProjectileTower
         this.setLastShootTime(currentTick);
     }
 
+    /**
+     * Override the Tower's method to check if the two objects have the same projectile.
+     * @see Tower#equals(Object)
+     */
+    @Override
+    public boolean equals(Object o){
+        GorrillaTower other = (GorrillaTower) o;
+        return super.equals(o) && this.getProjectile().getClass().equals(other.getProjectile().getClass());
+    };
+
     /**********************************/
     /*                                */
     /*       Upgradeable Logic        */
