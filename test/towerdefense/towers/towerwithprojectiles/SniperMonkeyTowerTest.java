@@ -6,8 +6,9 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.*;
+import towerdefense.projectiles.VerySharpDartProjectile;
 import towerdefense.strategy.*;
+import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
@@ -145,4 +146,16 @@ public class SniperMonkeyTowerTest {
 
         assertTrue(this.sniperMonkeyTower.canShoot(105));
     }
+
+    @Test
+    public void equalsReturnsTrueIfTowersAreIdentic(){
+        Tower t2 = new SniperMonkeyTower(this.position, this.strategy);
+        assertEquals(this.sniperMonkeyTower, t2);
+        assertTrue(this.sniperMonkeyTower.equals(t2));
+    }
+
+    // setProjectile missing 
+    // @Test
+    // public void equalsReturnsFalseIfTowersAreNotIdentic(){}
+
 }

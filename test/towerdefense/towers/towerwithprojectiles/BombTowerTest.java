@@ -8,6 +8,7 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.*;
+import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 import towerdefense.path.Path;
@@ -164,6 +165,16 @@ public class BombTowerTest {
 
         assertEquals(8, this.bombTower.getCadence());
     }
+
+    @Test
+    public void equalsReturnsTrueIfTowersAreIdentic(){
+        Tower t2 = new BombTower(this.position, this.strategy);
+        assertEquals(this.bombTower, t2);
+    }
+
+    // setProjectile missing 
+    // @Test
+    // public void equalsReturnsFalseIfTowersAreNotIdentic(){}
 
     
 }
