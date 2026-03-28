@@ -16,6 +16,8 @@ public class QuitAction implements PlayerAction {
      * @param board  The board where we add or remove towers.
      */
     @Override
-    public void action(Player player, Board board){};
+    public void action(Player player, Board board){
+        
+    };
     
 }
