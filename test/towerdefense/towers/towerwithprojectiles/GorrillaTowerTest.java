@@ -19,11 +19,12 @@ public class GorrillaTowerTest {
 
     @BeforeEach
     public void before() {
-        this.board = new ClassicalBoard(14, 7);
-        this.position = new Position(3, 3);
+        this.board = new DebugBoard();
+        this.position = new Position(4, 0);
         this.gorrillaTower = new GorrillaTower(this.position, null);
         this.strategy = new FirstOutStrategy(this.gorrillaTower, this.board);
         this.gorrillaTower.setStrategy(this.strategy);
+        this.board.addTower(gorrillaTower);
     }
 
     @Test
@@ -87,24 +88,27 @@ public class GorrillaTowerTest {
     public void testShootOnCumulusBalloon() {
 
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-        this.gorrillaTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.gorrillaTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.gorrillaTower.act(this.gorrillaTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
     @Test
     public void testShootOnStratusBalloon() {
 
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
-        this.gorrillaTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.gorrillaTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.gorrillaTower.act(this.gorrillaTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
     @Test
     public void testShootOnZephyrBalloon() {
 
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
-        this.gorrillaTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.gorrillaTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.gorrillaTower.act(this.gorrillaTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
     @Test
     public void testEvolutionRange() {
