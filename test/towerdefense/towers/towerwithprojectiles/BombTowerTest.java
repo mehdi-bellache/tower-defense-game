@@ -125,10 +125,7 @@ public class BombTowerTest {
             this.bombTower = new BombTower(path.getStart().getPosition(), this.strategy);
         }
         this.board.addTower(bombTower);
-        this.board.display();
-        System.out.println("Value of balloon before attack : " + balloonA.getDefaultLife());
         this.bombTower.act(this.bombTower.getCadence());
-        System.out.println("Value of balloon after attack : " + balloonA.getLife());
 
     
         assertEquals(0, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
