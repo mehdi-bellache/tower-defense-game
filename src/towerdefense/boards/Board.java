@@ -362,19 +362,17 @@ public abstract class Board {
      */
     public void visualDisplay() {
         String dataOfALine = "";
-        String displayLettersAbove = "";
+        String displayNumbersAbove = "  ";
         for (int k = 0; k < this.grid[0].length; k++) {
-            displayLettersAbove += " " + (char) (65 + k);
+            displayNumbersAbove += " " + k;
         }
-        System.out.println(displayLettersAbove);
+        System.out.println(displayNumbersAbove);
         for (int i = 0; i < this.grid.length; i++) {
-            // Separator
-            System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
-
-            // Display Towers
+            
+            // Display Ballons and Towers
             for (int j = 0; j < this.grid[i].length; j++) {
                 Position pos = new Position(i, j);
-                Object content = null;
+                String content = null;
 
 
 
@@ -392,17 +390,21 @@ public abstract class Board {
                 }
 
 
-
+                // Adding the content of the cell to the line
                 if (content != null) {
-                    dataOfALine += ("| " + content + " |");
+                    dataOfALine += content;
                 } else {
-                    dataOfALine += ("| " + this.grid[i][j] + " |");
+                    dataOfALine += this.grid[i][j].getSymbol();
                 }
+
+                
             }
-            System.out.println((i + 1) + " " + dataOfALine);
+
+            
+
+            System.out.println((i) + " " + dataOfALine);
             dataOfALine = "";
         }
-        System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
     }
 
 
@@ -441,9 +443,9 @@ public abstract class Board {
             Balloon lastBalloon = this.activeBalloonsList.get(this.activeBalloonsList.size() - 1);
             for (Balloon balloon : this.activeBalloonsList) {
                 if (balloon.equals(lastBalloon)) {
-                    tab_rep += balloon.getStatus();
+                    tab_rep += " " + balloon.getStatus() + " ";
                 } else {
-                    tab_rep += balloon.getStatus() + "|";
+                    tab_rep += " " + balloon.getStatus() + " |";
                 }
                 // data += balloon.getTextualRepresentation() + "\n";
             }
