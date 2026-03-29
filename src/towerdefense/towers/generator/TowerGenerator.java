@@ -94,13 +94,11 @@ public class TowerGenerator {
 
     /**
      * Get the TowerFactory instance corresponding to the given index.
-     * Display an error message if the index is not between 0 and the list size (non include).
      * @param index the desired TowerFactory instance index
      * @return the TowerFactory instance corresponding to the given index.
      */
     public TowerFactory getRecipe(int index){
         if(index < 0 || index >= this.towersRecipes.size()){
-            System.out.println("Sorry, The index indicated is not part of the list of recipes");
             return null;
         }
         return this.towersRecipes.get(index);
@@ -156,9 +154,10 @@ public class TowerGenerator {
     public void placeTower(TowerFactory recipe,Position coordinates){
 
         if (!this.containsRecipe(recipe)) {
-            System.out.println("Sorry, either you don't have this recipe or it doesn't exist.");
+            System.out.println("Sorry, either you don't have this recipe or it doesn't exist.\n");
             return;
         }
+
 
         // NOTE : Double security with the buyTower method of the Player class
         if(!board.getAllowTowersOnPath() && board.getCell(coordinates).isOnPath()){
