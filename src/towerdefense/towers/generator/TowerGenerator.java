@@ -110,7 +110,7 @@ public class TowerGenerator {
     /**
      * Set the list of recipes for the towers using {@link TowerFactory}
      * Note: A list is already configured by default.
-     * @param towersReceipes the list of recipes for the towers
+     * @param towersRecipes the list of recipes for the towers
      */
     public void setTowersRecipes(List<TowerFactory> towersRecipes) {
         this.towersRecipes = new ArrayList<TowerFactory>(towersRecipes); // Deep copy
