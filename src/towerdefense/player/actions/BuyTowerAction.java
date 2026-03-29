@@ -1,21 +1,76 @@
-package towerdefense.player.actions;
+    package towerdefense.player.actions;
 
-import towerdefense.boards.Board;
-import towerdefense.player.Player;
+    import java.util.List ;
+    import java.util.ArrayList ;
+    import java.util.Scanner ;
 
-/** class for BuyTowerAction that implements PlayerAction
- * 
- * @see PlayerAction
- */
-public class BuyTowerAction implements PlayerAction {
+    import towerdefense.boards.Board;
+    import towerdefense.player.Player;
 
     /**
-     * This method starts the action.
+     *  class for BuyTowerAction that implements PlayerAction
      * 
-     * @param player The player who spends money or gains money.
-     * @param board  The board where we add or remove towers.
+     * @see PlayerAction
      */
-    @Override
-    public void action(Player player, Board board){};
-    
-}
+    public class BuyTowerAction implements PlayerAction {
+
+        /** Stores the names of all towers that the player can buy. */
+        private List<String> allTowers ;
+
+
+
+        /** 
+         *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names.
+         * 
+         */
+        BuyTowerAction(){
+
+            this.allTowers = List.of(
+            "BombTower",
+            "GorrillaTower",
+            "MonkeyDartTower",
+            "NeedleTower",
+            "SniperMonkeyTower",
+            "FreezeTower",
+            "SlowTower"
+            ) ;
+        }
+
+
+
+        /**
+         * Action that allows a player to buy and place a tower on the board, The player selects coordinates and chooses a tower type by index.
+         * 
+         * @param player The player who spends money or gains money.
+         * @param board  The board where we add or remove towers.
+         */
+        @Override
+        public void action(Player player, Board board){
+
+            Scanner scanner = new Scanner(System.in) ;
+            
+            System.out.println("enter the coordinates x-axis and y-axis.");
+
+            System.out.println("x-axis = ");
+            double x = scanner.nextDouble() ;
+
+            System.out.println();
+
+            System.out.println("y-axis = ");
+            double y = scanner.nextDouble() ;
+
+            System.out.println();
+
+            System.out.println("here is the list of all towers : " + this.allTowers);
+
+            System.out.println("enter the index of the tower you want to buy(start from 0):");
+
+            System.out.println("choice =  ");
+            int choice = scanner.nextInt();
+
+            System.out.println();
+
+            player.buyTower(x, y, choice);
+        
+        }
+    }

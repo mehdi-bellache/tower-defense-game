@@ -137,31 +137,31 @@ public class Player {
         TowerFactory towerFactory = towerGenerator.getRecipe(choice) ;
 
         if( towerFactory == null){
-            System.out.println("Sorry, The index indicated is not part of the list of recipes\n");
+            System.out.println("Sorry, The index indicated is not part of the list of recipes.");
             return ; 
         }
 
         if( ! this.board.inBounds(x, y)){
-            System.out.println("the position entered is out the board bounds.\n");
+            System.out.println("the position entered is out the board bounds.");
             return ;
         }
 
+        Position position = new Position(x, y);
 
         if(!this.board.getAllowTowersOnPath() && this.board.getCell(position).isOnPath()){
-            System.out.println("the position entered is a path position.\n");
+            System.out.println("the position entered is a path position.");
             return;
         }
 
-        Position position = new Position(x, y);
         Tower tower = towerFactory.create(position) ;
 
         if(tower.getCost() > this.getMoney()){
-            System.out.println("Sorry, You don't have enough money to buy the tower.\n");
+            System.out.println("Sorry, You don't have enough money to buy the tower.");
             return ;
         }
 
         if(tower.getCost() <= this.getMoney()){
-            System.out.println("The buying of the tower went succesfully !\n");
+            System.out.println("The buying of the tower went succesfully !");
             this.spendMoney(tower.getCost());
             tower.addToBoard(this.board); 
             return ;

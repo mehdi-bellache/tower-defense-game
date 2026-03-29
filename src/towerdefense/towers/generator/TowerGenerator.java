@@ -154,7 +154,7 @@ public class TowerGenerator {
     public void placeTower(TowerFactory recipe,Position coordinates){
 
         if (!this.containsRecipe(recipe)) {
-            System.out.println("Sorry, either you don't have this recipe or it doesn't exist.\n");
+            System.out.println("Sorry, either you don't have this recipe or it doesn't exist.");
             return;
         }
 
