@@ -17,7 +17,12 @@ public class QuitAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        
+        System.out.println("The balloons are comming");
     };
+
+    @Override 
+    public String toString(){
+        return "Round buy Finished";
+    }
     
 }
