@@ -106,7 +106,7 @@ public class BloonTowerDefenseGame {
             if (this.debug) {
                 System.out.println(allInformationsDebug());
             }
-            board.display();
+            board.visualDisplay();
 
             /* Balloons travels the path */
             while (!(board.getActiveBalloons().isEmpty())) {
@@ -117,7 +117,7 @@ public class BloonTowerDefenseGame {
                 if (this.debug) {
                     System.out.println(allInformationsDebug());
                 }
-                board.display();
+                board.visualDisplay();
                 this.clearUnusedBalloons();
                 
             }
