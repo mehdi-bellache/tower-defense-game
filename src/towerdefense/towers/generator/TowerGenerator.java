@@ -15,7 +15,7 @@ import towerdefense.util.Position;
 public class TowerGenerator {
 
     /** List of recipes for all towers, allowing the generation of Tower-type instances */
-    protected List<TowerFactory> towersReceipes;
+    protected List<TowerFactory> towersRecipes;
 
     /** The board on which the towers will be placed */
     protected Board board;
@@ -28,7 +28,7 @@ public class TowerGenerator {
         this.board = board;
 
         // Associate a position to a tower (p -> Tower)
-        this.towersReceipes = new ArrayList<>(List.of(
+        this.towersRecipes = new ArrayList<>(List.of(
             // Single Target Towers
             p -> {
                 Tower t = new BombTower(p, null);
@@ -89,7 +89,7 @@ public class TowerGenerator {
      * @return all the recipes for the towers 
      */
     public List<TowerFactory> getTowersRecipes() {
-        return towersReceipes;
+        return towersRecipes;
     }
 
     /**
@@ -99,11 +99,11 @@ public class TowerGenerator {
      * @return the TowerFactory instance corresponding to the given index.
      */
     public TowerFactory getRecipe(int index){
-        if(index < 0 || index >= this.towersReceipes.size()){
+        if(index < 0 || index >= this.towersRecipes.size()){
             System.out.println("Sorry, The index indicated is not part of the list of recipes");
             return null;
         }
-        return this.towersReceipes.get(index);
+        return this.towersRecipes.get(index);
     }
 
 
@@ -112,26 +112,26 @@ public class TowerGenerator {
      * Note: A list is already configured by default.
      * @param towersReceipes the list of recipes for the towers
      */
-    public void setTowersRecipes(List<TowerFactory> towersReceipes) {
-        this.towersReceipes = new ArrayList<TowerFactory>(towersReceipes); // Deep copy
+    public void setTowersRecipes(List<TowerFactory> towersRecipes) {
+        this.towersRecipes = new ArrayList<TowerFactory>(towersRecipes); // Deep copy
     }
 
     /**
      * Checks if the recipe is in the list; <code>True</code> if it is, <code>False</code> otherwise
-     * @param receipe The recipe to check
+     * @param recipe The recipe to check
      * @return true if the recipe is in the list, false otherwise
      */
-    public boolean containsRecipe(TowerFactory receipe){
-        return this.towersReceipes.contains(receipe);
+    public boolean containsRecipe(TowerFactory recipe){
+        return this.towersRecipes.contains(recipe);
     }
 
     /**
      * DEV USAGE
      * Adds a recipe to the existing list
-     * @param receipe the recipe to be added
+     * @param recipe the recipe to be added
      */
-    public void addRecipe(TowerFactory receipe){
-        this.towersReceipes.add(receipe);
+    public void addRecipe(TowerFactory recipe){
+        this.towersRecipes.add(recipe);
     }
 
     /**
@@ -140,8 +140,8 @@ public class TowerGenerator {
      * @param i the index of the recipe to be removed
      */
     public void removeRecipe(int i){
-        if(i >= 0 && i < this.towersReceipes.size()){
-            this.towersReceipes.remove(i);
+        if(i >= 0 && i < this.towersRecipes.size()){
+            this.towersRecipes.remove(i);
         } else {
             System.out.println("DEV ERROR :  Please specify a recipe from the recipe list \n" + 
             "Hint : Use the getter to get information about the current status of the list");

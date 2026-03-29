@@ -52,7 +52,7 @@ public class RandomTowerGenerator extends TowerGenerator {
      */
     public void towerGeneration() {
         boolean allowOnPath = this.board.getAllowTowersOnPath();
-        for (TowerFactory type : this.towersReceipes) {
+        for (TowerFactory type : this.towersRecipes) {
             placeTowersRandomly(type, 2, allowOnPath);
         }
     }
