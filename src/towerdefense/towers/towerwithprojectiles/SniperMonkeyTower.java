@@ -122,9 +122,7 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
     /**
      * Get the base damage of the tower depending on the active updates on this
      * 
-     * @see Tower#getDamage()
      */
-    @Override
     public int getDamage() {
         int baseDamage = (int) projectileLogic.getDamage();
         double totalDamage = upgradeLogic.valuesUpgrader(baseDamage, "damage");
@@ -177,7 +175,7 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
         if (!upgradeLogic.hasUpgrade(upgrade)) {
             System.out.println(upgrade + " doesn't exits on this tower");
         }
-        upgradeLogic.removeUpgrade(upgrade);;
+        upgradeLogic.removeUpgrade(upgrade);
     }
 
     /**

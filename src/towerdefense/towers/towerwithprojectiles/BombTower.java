@@ -182,7 +182,7 @@ public class BombTower extends Tower implements Upgradeable, ProjectileTower{
         if (!upgradeLogic.hasUpgrade(upgrade)) {
             System.out.println(upgrade + " doesn't exits on this tower");
         }
-        upgradeLogic.removeUpgrade(upgrade);;
+        upgradeLogic.removeUpgrade(upgrade);
     }
 
     /**

@@ -235,7 +235,7 @@ public abstract class Tower {
 
     /**
      * Makes the tower act, fires an arrow, a bomb, triggers an effect, etc
-     * @param  tick the time 
+     * @param tick the current "state" of the game, also known as tickrate 
      */
     public abstract void act(int tick);
 

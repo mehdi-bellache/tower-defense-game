@@ -68,14 +68,4 @@ public class ProjectileTowerLogic {
             applyDamage(targets);
         }
     }
-
-    // /**              REMOVE ?
-    //  * shoot on target
-    //  * 
-    //  * @param target the balloon to shoot on
-    //  */
-    // protected void shoot(Balloon target) {
-    //     this.projectile.hit(target);
-    // }
-
 }

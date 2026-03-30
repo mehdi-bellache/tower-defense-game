@@ -41,18 +41,19 @@ public class EffectTowerLogic {
 
     /**
      * Apply effect to a list of balloons
+     * @param targets the balloons on which the damage will be applied
      */
     protected void applyEffect(List<Balloon> targets) {
         for (Balloon balloon : targets) {
             balloon.applyEffect(this.getEffect());
-            // if (damageToDeal > 0) {                   USEFUL ?
-            //     balloon.shoot(damageToDeal);
-            // }
         }
     }
 
     /**
      * Apply damage to balloons if the tower can shoot
+     * 
+     * @param targets the balloons on which the damage will be applied
+     * @param canShoot allows the tower to fire or not
      * 
      * @see Tower#act
      */

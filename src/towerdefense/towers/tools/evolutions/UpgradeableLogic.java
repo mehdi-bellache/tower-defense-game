@@ -5,6 +5,9 @@ import java.util.*;
 import towerdefense.player.Player;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 
+/**
+ * Interface imposing the "contract" for a tower to be an upgradeable tower
+ */
 public class UpgradeableLogic {
 
     /** The upgrades the tower currently has */
@@ -12,6 +15,9 @@ public class UpgradeableLogic {
     /** A list of upgrades this tower is allowed to buy */
     protected List<StatModifier> allowedUpgrades;
 
+    /**
+     * Create the upgradable logic for a tower
+     */
     public UpgradeableLogic(){
         this.activeUpgrades = new ArrayList<>();
         this.allowedUpgrades = new ArrayList<>();
@@ -79,18 +85,18 @@ public class UpgradeableLogic {
     }
 
     /**
-     * Checks if the NeedleTower already has a specific upgrade.
+     * Checks if the tower already has a specific upgrade.
      * 
      * @param upgrade The stat modifier to check.
      * 
-     * @return <code>true</code> if the NeedleTower Object has already the upgrade, <code>false</code> otherwise.
+     * @return <code>true</code> if the tower has already the upgrade, <code>false</code> otherwise.
      */
     public boolean hasUpgrade(StatModifier upgrade) {
         return this.activeUpgrades.contains(upgrade);
     }
 
     /**
-     * Checks if the NeedleTower is allowed to have this upgrade and doesn't already own
+     * Checks if the tower is allowed to have this upgrade and doesn't already own
      * it
      * 
      * @param upgrade The stat modifier to evaluate.
@@ -102,7 +108,7 @@ public class UpgradeableLogic {
 
     /**
      * Adds an upgrade to the list of available evolutions for this tower.
-     * * @param upgrade the modifier to be made available for purchase
+     * @param upgrade the modifier to be made available for purchase
      */
     public void addAllowedUpgrade(StatModifier upgrade) {
         if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
@@ -111,6 +117,10 @@ public class UpgradeableLogic {
     }
 
     /**
+     * Purchase an upgrade for this tower if the tower accepts this upgrade and the player has the money to buy it
+     * @param p the player who is buying the upgrade
+     * @param upgrade the stat modifier to apply to the tower
+     * 
      * @see Upgradeable#buyUpgrade(Player, StatModifier)
      */
     public void buyUpgrade(Player p, StatModifier upgrade){
@@ -135,6 +145,10 @@ public class UpgradeableLogic {
     }
 
     /**
+     * Selling an upgrade from this tower.
+     * @param p the player who will receive the refund
+     * @param upgrade the stat modifier to be sold
+     * 
      * @see Upgradeable#sellUpgrade(Player, StatModifier)
      */
     public void sellUpgrade(Player p, StatModifier upgrade){

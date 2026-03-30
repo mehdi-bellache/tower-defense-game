@@ -3,6 +3,9 @@ package towerdefense.towers.towerwitheffect;
 import towerdefense.towers.Tower;
 import towerdefense.util.Effect;
 
+/**
+ * Interface imposing the "contract" for a tower to be a tower casting an effect
+ */
 public interface EffectTower {
     
     /**
@@ -15,7 +18,7 @@ public interface EffectTower {
 
     /**
      * Apply damage to balloons if the tower can shoot
-     * 
+     * @param currentTick the current "state" of the game, also known as tickrate 
      * @see Tower#act
      */
     public void act(int currentTick);

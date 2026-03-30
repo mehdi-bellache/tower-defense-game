@@ -3,6 +3,9 @@ package towerdefense.towers.towerwithprojectiles;
 import towerdefense.projectiles.Projectile;
 import towerdefense.towers.Tower;
 
+/**
+ * Interface imposing the "contract" for a tower to be a tower throwing projectiles
+ */
 public interface ProjectileTower {
     
     /**
@@ -27,6 +30,7 @@ public interface ProjectileTower {
     /**
      * Apply damage to balloons if the tower can shoot
      * 
+     * @param currentTick the current tick of the game
      * @see Tower#act
      */
     public void act(int currentTick);

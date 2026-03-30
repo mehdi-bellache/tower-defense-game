@@ -88,7 +88,7 @@ public class MonkeyDartTowerTest {
     public void testShootOnCumulusBalloon() {
 
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-        this.board.addBalloon(balloon);;
+        this.board.addBalloon(balloon);
         this.monkeyDartTower.act(this.monkeyDartTower.getCadence());
         assertEquals(0, balloon.getLife());
     }
@@ -97,7 +97,7 @@ public class MonkeyDartTowerTest {
     public void testShootOnStratusBalloon() {
 
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
-        this.board.addBalloon(balloon);;
+        this.board.addBalloon(balloon);
         this.monkeyDartTower.act(this.monkeyDartTower.getCadence());
         assertEquals(1, balloon.getLife());
     }
@@ -106,7 +106,7 @@ public class MonkeyDartTowerTest {
     public void testShootOnZephyrBalloon() {
 
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
-        this.board.addBalloon(balloon);;
+        this.board.addBalloon(balloon);
         this.monkeyDartTower.act(this.monkeyDartTower.getCadence());
         assertEquals(0, balloon.getLife());
     }
