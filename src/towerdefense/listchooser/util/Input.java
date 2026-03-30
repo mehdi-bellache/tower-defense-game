@@ -33,6 +33,7 @@ public class Input {
 	 * Allows entry of an int on standard input
 	 * 
 	 * @return the int entered
+	 * @throws java.io.IOException exception
 	 */
 	public static int readInt() throws java.io.IOException {
 	   return new Input().localReadInt();

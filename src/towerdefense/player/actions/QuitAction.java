@@ -17,7 +17,7 @@ public class QuitAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        System.out.println("The balloons are coming");
+        return;
     };
 
     @Override 
