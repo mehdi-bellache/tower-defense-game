@@ -1,10 +1,10 @@
 package towerdefense.player;
 
+import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
-import towerdefense.towers.generator.* ;
+import towerdefense.towers.tools.generator.*;
 import towerdefense.util.Position ;
-import towerdefense.BloonTowerDefenseGame;
 /**
  * Represents a player in the Bloon Tower Defense game
  */
