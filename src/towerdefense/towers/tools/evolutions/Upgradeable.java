@@ -51,6 +51,12 @@ public interface Upgradeable{
      * @return allowed upgrades of this
      */
     public List<StatModifier> getAllowedUpgrades();
+
+    /**
+     * Get upgrades that the tower doesn't yet have
+     * @return the list of upgrades that the tower does not yet have
+     */
+    public List<StatModifier> getPurchasableUpgrades();
     
 
     /**

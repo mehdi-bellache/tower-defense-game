@@ -64,6 +64,20 @@ public class UpgradeableLogic {
     }
 
     /**
+     * Get upgrades that the tower doesn't yet have
+     * @return the list of upgrades that the tower does not yet have
+     */
+    public List<StatModifier> getPurchasableUpgrades(){
+        List<StatModifier> purchasableUpgrades = new ArrayList<>();
+        for(StatModifier upgrade: this.allowedUpgrades){
+            if(!this.hasUpgrade(upgrade)){
+                purchasableUpgrades.add(upgrade);
+            }
+        }
+        return purchasableUpgrades;
+    }
+
+    /**
      * Adds the upgrade from the active list.
      * 
      * @param upgrade The stat modifier to add.

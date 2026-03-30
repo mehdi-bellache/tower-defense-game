@@ -149,6 +149,14 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
     }
 
     /**
+     * Get upgrades that the tower doesn't yet have
+     * @return the list of upgrades that the tower does not yet have
+     */
+    public List<StatModifier> getPurchasableUpgrades(){
+        return upgradeLogic.getPurchasableUpgrades();
+    }
+
+    /**
      * Add to the complete list and the list of upgradeable towers
      * @see Tower#addToBoard(Board)
      */
