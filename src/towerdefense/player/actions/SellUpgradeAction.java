@@ -14,9 +14,17 @@ import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
  */
 public class SellUpgradeAction implements PlayerAction {
 
+    /**The tower from which we want to remove an upgrade. */
     private Upgradeable tower;
+    /**The system used to let the player pick an upgrade. */
     private ListChooser<StatModifier> chooser;
 
+
+    /**
+     * Constructor for selling an upgrade.
+     * @param tower The tower from which we want to remove an upgrade.
+     * @param chooser The system used to let the player pick an upgrade.
+     */
     public SellUpgradeAction(Upgradeable tower, ListChooser<StatModifier> chooser) {
         this.tower = tower;
         this.chooser = chooser;

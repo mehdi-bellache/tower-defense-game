@@ -16,6 +16,13 @@ public class SellTowerAction implements PlayerAction {
      * @param board  The board where we add or remove towers.
      */
     @Override
-    public void action(Player player, Board board){};
+    public void action(Player player, Board board){
+        if (this.towerToSell == null) return;
+        int refund = (int) (this.towerToSell.getCost() * 0.5);
+        player.gainMoney(refund);
+        board.getActiveUpgradableTowers().remove(this.towerToSell);
+        System.out.println("Sale successful : +" + refund + " gold.");
+
+    }
     
 }
