@@ -913,7 +913,7 @@ Voici la check-list réalisé par **Mehdi :**
 
 ### Difficultés rencontrées
 
-Aucune difficultés rencontrées. 
+Aucune difficulté rencontrées. 
 
 ## Semaine 10
 
@@ -967,15 +967,44 @@ Répartition **temporaire et non exhaustive** :
 - [X] Corriger les nouvelles implémentations - **Mehdi**
 - [X] Interface ou classe abstraite de `PlayerAction` - **Serigne** 
 - [X] Sous-classes de `PlayerAction` - **Serigne** et **Mehdi**
-
-
+- [ ] Compléter la SellTowerAction - **Serigne** 
+- [ ] Completer la SellUpgradeAction  - **Serigne**
+- [ ] Compléter la classe BuyUpgradeAction - **Helio** 
+- [ ] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- [ ] Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- [ ] Créer un package listchooser et mettre ça dedans - **Boris**
+- [ ] Copier la classe Input et la mettre dans  le package util - **Boris**
+- [ ] Faire la QuitAction - **Boris**
+- [X] Completer la methode BuyTower - **Mehdi**
+- [X] Compléter la  classeBuyTowerAction - **Mehdi**
 
 
 ### Difficultés rencontrées
 
+On n'a pas eu de difficulté pour la conception, on était tous d’accord. Par contre, il y a eu des problèmes dans les tâches : certaines ne sont pas encore faites, ce qui cumule  le travail sur les membres du projet.
+
 ## Semaine 11
 
 ### Objectifs pour la semaine et répartition du travail par membre
+
+**Objectif :** Completer les choses qui n'etait pas faites la semaine derniere et finaliser entierement le livrable5.
+
+**Taches a realise le plus vite possible** :
+
+- Compléter la SellTowerAction - **Serigne** 
+- Completer la SellUpgradeAction  - **Serigne**
+- Compléter la classe BuyUpgradeAction - **Helio** 
+- Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- Créer un package listchooser et mettre ça dedans - **Boris**
+- Copier la classe Input et la mettre dans  le package util - **Boris**
+-  Faire la QuitAction - **Boris**
+
+**OBJECTIF D'ACCOMPLISSEMENT (100%) : Mardi matin 31/03/26** 
+
+
+
+
 
 ### Ce qui a été réalisé
 
