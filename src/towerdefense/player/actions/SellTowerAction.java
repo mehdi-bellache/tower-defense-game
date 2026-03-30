@@ -2,12 +2,24 @@ package towerdefense.player.actions ;
 
 import towerdefense.boards.Board;
 import towerdefense.player.Player ;
+import  towerdefense.towers.Tower;
 
 /** class for SellTowerAction that implements PlayerAction
  * 
  * @see PlayerAction
  */
 public class SellTowerAction implements PlayerAction {
+    
+    /**The tower selected by the player*/
+    private Tower tower;
+
+    /***
+     * Constructor to define which tower to sell.
+     * @param tower The tower selected by the player.
+     */
+    public SellTowerAction(Tower tower){
+        this.tower = tower;
+    }
 
     /**
      * This method starts the action.
@@ -17,10 +29,10 @@ public class SellTowerAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        if (this.towerToSell == null) return;
-        int refund = (int) (this.towerToSell.getCost() * 0.5);
+        if (this.tower == null) return;
+        int refund = (int) (this.tower.getCost() * 0.5);
         player.gainMoney(refund);
-        board.getActiveUpgradableTowers().remove(this.towerToSell);
+        board.getAllActiveTowers().remove(this.tower);
         System.out.println("Sale successful : +" + refund + " gold.");
 
     }
