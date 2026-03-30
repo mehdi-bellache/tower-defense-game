@@ -45,6 +45,8 @@ public class ProjectileTowerLogic {
 
     /**
      * applies the damage on the target
+     * 
+     * @param targets the balloons on which the damage will be applied
      */
     protected void applyDamage(List<Balloon> targets) {
         for (Balloon balloon : targets) {
@@ -52,12 +54,16 @@ public class ProjectileTowerLogic {
         }
     }
 
+
     /**
      * Apply damage to balloons if the tower can shoot
      * 
      * @see Tower#act
+     * 
+     * @param targets the balloons on which the damage will be applied
+     * @param canShoot allows the tower to fire or not
      */
-    public void act(List<Balloon> targets, boolean canShoot,int damage) {
+    public void act(List<Balloon> targets, boolean canShoot) {
         if (canShoot && (!targets.isEmpty())) {            
             applyDamage(targets);
         }

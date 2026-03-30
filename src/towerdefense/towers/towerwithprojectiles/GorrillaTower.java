@@ -73,11 +73,11 @@ public class GorrillaTower extends Tower implements Upgradeable, ProjectileTower
     /**
      * Apply damage to balloons if the tower can shoot
      * 
-     * @see Tower#act
+     * @see ProjectileTowerLogic#act(List, boolean)
      */
     @Override
     public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick),this.getDamage());
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
         this.setLastShootTime(currentTick);
     }
 

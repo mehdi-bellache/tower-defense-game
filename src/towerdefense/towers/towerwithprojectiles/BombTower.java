@@ -72,14 +72,14 @@ public class BombTower extends Tower implements Upgradeable, ProjectileTower{
         projectileLogic.applyDamage(this.getTargets());
     }
 
-    /**
+     /**
      * Apply damage to balloons if the tower can shoot
      * 
-     * @see Tower#act
+     * @see ProjectileTowerLogic#act(List, boolean)
      */
     @Override
     public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick),this.getDamage());
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
         this.setLastShootTime(currentTick);
     }
 
@@ -126,7 +126,8 @@ public class BombTower extends Tower implements Upgradeable, ProjectileTower{
     /**
      * Get the base damage of the tower depending on the active updates on this
      * 
-     * @see Tower#getDamage()
+     * @see ProjectileTowerLogic#getDamage()
+     * @see UpgradeableLogic#valuesUpgrader(int, String)
      */
     @Override
     public int getDamage() {
