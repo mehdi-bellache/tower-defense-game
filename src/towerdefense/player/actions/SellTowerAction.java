@@ -9,7 +9,7 @@ import  towerdefense.towers.Tower;
  * @see PlayerAction
  */
 public class SellTowerAction implements PlayerAction {
-    
+
     /**The tower selected by the player*/
     private Tower tower;
 
