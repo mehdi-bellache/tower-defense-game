@@ -19,8 +19,6 @@ public abstract class Tower {
     protected int cost;
     /** Attack range of the tower without any upgrades */
     protected int baseRange;
-    /** Damage from a tower attack without any upgrades */
-    protected int baseDamage;
     /** Number of ticks between two shots without any upgrades */
     protected int baseCadence;
     /** Last tick when the tower fired */
@@ -112,15 +110,6 @@ public abstract class Tower {
      */
     public List<Balloon> getTargets() {
         return this.strategy.selectTarget();
-    }
-
-    /**
-     * get the base damage of the tower
-     * 
-     * @return the base damage of the tower
-     */
-    public int getDamage() {
-        return this.baseDamage;
     }
 
     /**
@@ -224,8 +213,7 @@ public abstract class Tower {
         Tower other = (Tower) o;
         return (this.position.equals(other.getPosition())) && 
                (this.baseCadence == other.getCadence()) &&
-               (this.baseRange == other.getRange()) &&
-               (this.baseDamage == other.getDamage());
+               (this.baseRange == other.getRange());
 
     }
 
