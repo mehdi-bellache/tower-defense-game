@@ -1,7 +1,12 @@
 package towerdefense.player.actions;
 
+import java.util.List;
+
 import towerdefense.boards.Board;
+import towerdefense.listchooser.InteractiveListChooser;
 import towerdefense.player.Player;
+import towerdefense.towers.tools.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 
 /** class for BuyUpgradeAction that implements PlayerAction
  * 
@@ -9,14 +14,44 @@ import towerdefense.player.Player;
  */
 public class BuyUpgradeAction implements PlayerAction {
 
+    private final InteractiveListChooser<Upgradeable> towerILC = new InteractiveListChooser<>();
+    private final InteractiveListChooser<StatModifier> upgradeILC = new InteractiveListChooser<>();
+
     /**
-     * This method starts the action.
+     * This method starts the Interactive action.                // NOTE: We need to have mb 2 types of actions : interactiveAction and randomAction
      * 
      * @param player The player who spends money or gains money.
      * @param board  The board where we add or remove towers.
      * @return boolean depending on the action to stay in the menu or not
      */
     @Override
-    public boolean action(Player player, Board board){ return true;};
+    public void action(Player player, Board board){
+        
+        Upgradeable selectedTower = null;
+        StatModifier selectedUpgrade = null;
+
+        while(selectedUpgrade == null){
+
+        
+            // Select a tower
+            if(!board.getActiveUpgradableTowers().isEmpty()){
+                selectedTower = towerILC.choose("Choose a tower to upgrade:", board.getActiveUpgradableTowers()); // Need to select only towers who can still be upgrade
+                if(selectedTower == null){
+                    // Back to main menu
+                }
+            }
+            
+            List<StatModifier> purchasableUpgrade = selectedTower.getPurchasableUpgrades();
+
+            // Select an upgrade
+            if(!purchasableUpgrade.isEmpty()){
+                selectedUpgrade = upgradeILC.choose("Choose an upgrade for this tower :", purchasableUpgrade);
+            }
+            else{ // Double security
+                System.out.println("This tower can't be upgrade, all the upgrades were purchased.");
+            }
+            
+        };
+    }
     
 }
