@@ -1,5 +1,7 @@
 package towerdefense.player.actions ;
 
+import java.util.List;
+
 import towerdefense.boards.Board;
 import towerdefense.listchooser.ListChooser;
 import towerdefense.player.Player ;
@@ -27,6 +29,20 @@ public class SellUpgradeAction implements PlayerAction {
      * @param board  The board where we add or remove towers.
      */
     @Override
-    public void action(Player player, Board board){};
+    public void action(Player player, Board board){
+
+        List<StatModifier> upgrades = tower.getActiveUpgrades();
+        if (upgrades.isEmpty()) {
+            System.out.println("This tower has no upgrades to sell!");
+            return; 
+        }
+        StatModifier choice = this.chooser.choose("Which upgrade to sell?", upgrades);
+        if (choice != null) {
+            int moneyBack = (int) (choice.getCost() * 0.5);
+            tower.removeUpgrade(choice);
+            player.gainMoney(moneyBack);
+            System.out.println("Upgrade removed. You got " + moneyBack + "$ back.");
+        }
+    };
     
 }
