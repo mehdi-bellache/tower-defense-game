@@ -1008,6 +1008,18 @@ On n'a pas eu de difficulté pour la conception, on était tous d’accord. Par 
 
 ### Ce qui a été réalisé
 
+- [X] Compléter la SellTowerAction - **Serigne** 
+- [X] Completer la SellUpgradeAction  - **Serigne**
+- [ ] Compléter la classe BuyUpgradeAction - **Helio** 
+- [ ] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- [X] Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- [X] Créer un package listchooser et mettre ça dedans - **Boris**
+- [X] Copier la classe Input et la mettre dans  le package util - **Boris**
+- [X] Faire la QuitAction - **Boris**
+- [X] Implémentation de la logique des tours améliorables (Upgradeable logic) et mise à jour des tours concernés **Helio**
+- [X] Implémentation de la logique des projectiles des tours et des EffectTower **Helio**
+- [X] Mise à jour des tests et amélioration de la structure globale du projet pour le rendre plus  modulable **Helio**
+
 ### Difficultés rencontrées
 
 ## Semaine 12
