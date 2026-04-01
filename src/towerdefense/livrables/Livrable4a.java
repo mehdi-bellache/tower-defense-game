@@ -29,8 +29,8 @@ public class Livrable4a {
         }
 
         int CURRENT_NB_TOWERS = 7 * 2; // For delivreable 3 and 4
-        int rows = Integer.parseInt(args[0]);
-        int cols = Integer.parseInt(args[1]);
+        int cols = Integer.parseInt(args[0]);
+        int rows = Integer.parseInt(args[1]);
         int nb = Integer.parseInt(args[2]);
 
         // Generate the board
