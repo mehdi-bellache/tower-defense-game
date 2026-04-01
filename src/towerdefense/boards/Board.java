@@ -310,6 +310,9 @@ public abstract class Board {
     public void display() {
         String dataOfALine = "";
         String displayNumbersAbove = "";
+        int maxSpace = Integer.toString(this.rows).length();
+        String spaceBuffer;
+
         for (int k = 0; k < this.grid[0].length; k++) {
             displayNumbersAbove += "    " + k;
         }
@@ -351,7 +354,9 @@ public abstract class Board {
 
             
 
-            System.out.println((i) + " " + dataOfALine);
+            spaceBuffer = " ".repeat(maxSpace - Integer.toString(i).length());
+
+            System.out.println((i) + " " + spaceBuffer + dataOfALine);
             dataOfALine = "";
         }
         System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
@@ -363,6 +368,9 @@ public abstract class Board {
     public void visualDisplay() {
         String dataOfALine = "";
         String displayNumbersAbove = "  ";
+        int maxSpace = Integer.toString(this.rows).length();
+        String spaceBuffer;
+
         for (int k = 0; k < this.grid[0].length; k++) {
             displayNumbersAbove += " " + k;
         }
@@ -400,9 +408,9 @@ public abstract class Board {
                 
             }
 
-            
+            spaceBuffer = " ".repeat(maxSpace - Integer.toString(i).length());
 
-            System.out.println((i) + " " + dataOfALine);
+            System.out.println((i) + " " + spaceBuffer + dataOfALine);
             dataOfALine = "";
         }
     }
