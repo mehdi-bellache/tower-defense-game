@@ -1000,8 +1000,36 @@ On n'a pas eu de difficulté pour la conception, on était tous d’accord. Par 
 - Copier la classe Input et la mettre dans  le package util - **Boris**
 -  Faire la QuitAction - **Boris**
 
-**OBJECTIF D'ACCOMPLISSEMENT (100%) : Mardi matin 31/03/26** 
+**OBJECTIF D'ACCOMPLISSEMENT (80%) : Mardi matin 31/03/26** 
 
+
+<u>Reunion du 02/04/2026</u>
+
+> Discussion autour de la conception à partir de notre derniere discussion avec le prof qui nous a donnee plusieurs idees 
+
+> attribution des taches.
+
+**Nouvelles taches** :
+
+- Faire les filtres - **Mehdi** 
+
+- Modifier la methode action de la classe BuyTowerAction - **Mehdi** 
+
+- Ajouter les tests manquants - **Boris** 
+
+- Créer les livrables 5A et 5B (même s’ils sont pour l’instant identiques aux 4A et 4B) - **Boris** 
+
+- Ajouter la méthode action dans la classe BuyUpgradeAction - **Helio** 
+
+Décider/faire s’il faut créer une seule classe BuyUpgradeManager ou faire comme le prof a suggéré  -  **Helio** 
+
+Modifier le Makefile pour le livrable 5 - **Helio**  
+
+Modifier la classe SellTowerAction —  **Serigne** 
+
+Ajouter une nouvelle classe qui regroupe tout (créer la classe et faire tout le pseudo-code) —  **Serigne** et  **Boris**   
+
+**OBJECTIF D'ACCOMPLISSEMENT (95%) : Dimanche avant 23:59 05/04/26** 
 
 
 
