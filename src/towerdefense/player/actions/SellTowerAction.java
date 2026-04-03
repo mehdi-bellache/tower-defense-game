@@ -1,6 +1,10 @@
 package towerdefense.player.actions ;
 
+import java.util.List;
+
 import towerdefense.boards.Board;
+import towerdefense.listchooser.InteractiveListChooser;
+import towerdefense.listchooser.ListChooser;
 import towerdefense.player.Player ;
 import  towerdefense.towers.Tower;
 
@@ -10,16 +14,12 @@ import  towerdefense.towers.Tower;
  */
 public class SellTowerAction implements PlayerAction {
 
-    /**The tower selected by the player*/
-    private Tower tower;
 
     /***
      * Constructor to define which tower to sell.
-     * @param tower The tower selected by the player.
+     * 
      */
-    public SellTowerAction(Tower tower){
-        this.tower = tower;
-    }
+    public SellTowerAction(){};
 
     /**
      * This method starts the action.
@@ -29,12 +29,17 @@ public class SellTowerAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        if (this.tower == null) return;
-        int refund = (int) (this.tower.getCost() * 0.5);
-        player.gainMoney(refund);
-        board.getAllActiveTowers().remove(this.tower);
-        System.out.println("Sale successful : +" + refund + " gold.");
+
+        List<Tower> towers = board.getAllActiveTowers();
+        ListChooser<Tower> chooser = new InteractiveListChooser<>();
+        Tower selected = chooser.choose("Select a tower to sell:", towers);
+        if (selected != null) {
+            int refund = (int) (selected.getCost() * 0.5);
+            player.gainMoney(refund);
+            board.getAllActiveTowers().remove(selected);
+            System.out.println("Sale successful : +" + refund + " gold.");
 
     }
+}
     
 }
