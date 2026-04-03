@@ -8,9 +8,8 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.*;
-import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.Tower;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 import towerdefense.path.Path;
 
@@ -22,11 +21,12 @@ public class BombTowerTest {
 
     @BeforeEach
     public void before() {
-        this.board = new ClassicalBoard(14, 7);
-        this.position = new Position(3, 3);
+        this.board = new DebugBoard();
+        this.position = new Position(4, 0);
         this.bombTower = new BombTower(this.position, null);
         this.strategy = new FirstOutStrategy(this.bombTower, this.board);
         this.bombTower.setStrategy(this.strategy);
+        this.board.addTower(bombTower);
     }
 
     @Test
@@ -89,44 +89,48 @@ public class BombTowerTest {
     public void testShootOnCumulusBalloon() {
 
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-        this.bombTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.bombTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.bombTower.act(this.bombTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
     @Test
     public void testShootOnStratusBalloon() {
 
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
-        this.bombTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.bombTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.bombTower.act(this.bombTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
     @Test
     public void testShootOnZephyrBalloon() {
 
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
-        this.bombTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.bombTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.bombTower.act(this.bombTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
    @Test
     public void testBombTowerDamageAOE() {
-        this.strategy = new BombStrategy(this.bombTower, this.board);
+        this.strategy = new BombStrategy(this.bombTower, this.board);  
         this.bombTower.setStrategy(this.strategy);
+        
         Path path = this.board.getPathOfIndex(0);
         Balloon balloonA = new CumulusBalloon(path);
         Balloon balloonB = new CumulusBalloon(path);
-        this.board.getActiveBalloons().clear();
-        this.board.getActiveBalloons().add(balloonA);
-        this.board.getActiveBalloons().add(balloonB);
+        this.board.addBalloon(balloonA);
+        this.board.addBalloon(balloonB);
         if (path != null && path.getStart() != null) {
             this.bombTower = new BombTower(path.getStart().getPosition(), this.strategy);
         }
-        this.bombTower.shoot(balloonA); 
-        double damage = this.bombTower.getProjectile().getDamage();
-        double expected = 1.0 - damage; 
+        this.board.addTower(bombTower);
+        this.bombTower.act(this.bombTower.getCadence());
+
     
-        assertEquals(expected, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
+        assertEquals(0, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
+        //balloon B ?
     }
     @Test
     public void testEvolutionRange() {
@@ -161,6 +165,16 @@ public class BombTowerTest {
 
         assertEquals(8, this.bombTower.getCadence());
     }
+
+    @Test
+    public void equalsReturnsTrueIfTowersAreIdentic(){
+        Tower t2 = new BombTower(this.position, this.strategy);
+        assertEquals(this.bombTower, t2);
+    }
+
+    // setProjectile missing 
+    // @Test
+    // public void equalsReturnsFalseIfTowersAreNotIdentic(){}
 
     
 }

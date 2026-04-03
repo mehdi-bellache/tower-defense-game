@@ -1,32 +1,38 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import towerdefense.boards.Board ;
 import towerdefense.player.Player;
-import towerdefense.projectiles.DartProjectile ;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.Upgradeable;
-import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
-import towerdefense.towers.evolutions.statmodifier.StatModifier;
+import towerdefense.towers.tools.evolutions.*;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**
  * class for MonkeyDartTower that extends from ProjectileTower and implements Upgradeable
  * 
- * @see ProjectileTower
+ * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
+public class MonkeyDartTower extends Tower implements Upgradeable, ProjectileTower{
 
-    /** The upgrades the tower currently has */
-    protected List<StatModifier> activeUpgrades;
-    /** A list of upgrades this tower is allowed to buy */
-    protected List<StatModifier> allowedUpgrades;
+    /** The cost for this type of tower */
+    private static final int COST = 200;
+    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_RANGE = 100;
+    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_CADANCE = 5;
+    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final Projectile BASE_PROJECTILE = new DartProjectile();
+
+    /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
+    private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();
+
+    /** The "Projectile logic" that will be used to fulfill the methods requested by ProjectileTower interface */
+    private final ProjectileTowerLogic projectileLogic = new ProjectileTowerLogic(BASE_PROJECTILE);
 
 
     /***
@@ -36,13 +42,61 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public MonkeyDartTower(Position position, Strategy strategy) {
-        super(200, 100, 5, position, strategy, new DartProjectile());
-        this.activeUpgrades = new ArrayList<>();
-        this.allowedUpgrades = new ArrayList<>();
-        this.addAllowedUpgrade(new RangeStatModifier("range", 1.25, true, 100));
-        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 150));
-        this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
+        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy);
+        upgradeLogic.addAllowedUpgrade(new RangeStatModifier("range", 1.25, true, 100));
+        upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 150));
+        upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
     }
+
+    /**********************************/
+    /*                                */
+    /*        Projectile Logic        */
+    /*                                */
+    /**********************************/
+
+    /**
+     * return the projectile of ProjectileTower
+     * 
+     * @return projectile the projectile of ProjectileTower
+     */
+    public Projectile getProjectile() {
+        return projectileLogic.getProjectile();
+    }
+
+    /**
+     * applies the damage on the target
+     */
+    public void applyDamage() {
+        projectileLogic.applyDamage(this.getTargets());
+    }
+
+     /**
+     * Apply damage to balloons if the tower can shoot
+     * 
+     * @see ProjectileTowerLogic#act(List, boolean)
+     */
+    @Override
+    public void act(int currentTick) {
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
+        this.setLastShootTime(currentTick);
+    }
+
+    /**
+     * Override the Tower's method to check if the two objects have the same projectile.
+     * @see Tower#equals(Object)
+     */
+    @Override
+    public boolean equals(Object o){
+        MonkeyDartTower other = (MonkeyDartTower) o;
+        return super.equals(o) && this.getProjectile().getClass().equals(other.getProjectile().getClass());
+    };
+
+    /**********************************/
+    /*                                */
+    /*       Upgradeable Logic        */
+    /*                                */
+    /**********************************/
+
 
     /**
      * Get the cadence of the tower depending on the active updates on this
@@ -51,58 +105,46 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
      */
     @Override
     public int getCadence() {
-        double finalCadence = this.baseCadence;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("cadence")) {
-            if (mod.isMultiplier()) {
-                finalCadence *= mod.getValue();
-            } else {
-                finalCadence += mod.getValue();
-            }
-        }
-    }
+        double finalCadence = upgradeLogic.valuesUpgrader(baseCadence, "cadence");
         return Math.max(1, (int) Math.round(finalCadence));
     }
 
     /**
-     * get the range of the tower depending on the active updates on this
+     * Get the range of the tower depending on the active updates on this
      * 
      * @see Tower#getRange()
      */
     @Override
     public int getRange() {
-        double totalRange = this.baseRange;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("range")) {
-            if (mod.isMultiplier()) {
-                totalRange *= mod.getValue();
-            } else {
-                totalRange += mod.getValue();
-            }
-        }
-    }
+        double totalRange = upgradeLogic.valuesUpgrader(baseRange, "range");
         return (int)totalRange;
     }
 
 
     /**
-     * get the base damage of the tower depending on the active updates on this
+     * Get the base damage of the tower depending on the active updates on this
      * 
-     * @see Tower#getDamage()
      */
-    @Override
     public int getDamage() {
-        double totalDamage = this.baseDamage;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("damage")) {
-            if (mod.isMultiplier()) {
-                totalDamage *= mod.getValue();
-            } else {
-                totalDamage += mod.getValue();
-            }
-        }
-    }
+        int baseDamage = (int) projectileLogic.getDamage();
+        double totalDamage = upgradeLogic.valuesUpgrader(baseDamage, "damage");
         return (int) Math.round(totalDamage);
+    }
+
+    /**
+     * Get active upgrades on this
+     * @return active upgrades of this
+     */
+    public List<StatModifier> getActiveUpgrades() {
+        return upgradeLogic.getActiveUpgrades();
+    }
+
+    /**
+     * Get allowed upgrades of this
+     * @return allowed upgrades of this
+     */
+    public List<StatModifier> getAllowedUpgrades() {
+        return upgradeLogic.getAllowedUpgrades();
     }
 
     /**
@@ -115,121 +157,75 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
         board.addUpgradableTower(this);
     }
 
-    
-
     /**
-     * Get active upgrades on this
-     * @return active upgrades of this
-     */
-    public List<StatModifier> getActiveUpgrades() {
-        return this.activeUpgrades;
-    }
-
-    /**
-     * Get allowed upgrades of this
-     * @return allowed upgrades of this
-     */
-    public List<StatModifier> getAllowedUpgrades() {
-        return this.allowedUpgrades;
-    }
-
-    /**
-     * Adds an upgrade to the Monkey Dart Tower.
+     * Adds the upgrade from the active list.
      * 
-     * @param upgrade The modifier to be added.
+     * @param upgrade The stat modifier to add.
      */
     @Override
     public void addUpgrade(StatModifier upgrade) {
-        this.activeUpgrades.add(upgrade);
+        upgradeLogic.addUpgrade(upgrade);
     }
 
     /**
-     * Remove the upgrade from the Monkey Dart Tower.
+     * Remove the upgrade from the active list.
      * 
-     * @param upgrade The modifier to be removed.
+     * @param upgrade The stat modifier to remove.
      */
     @Override
     public void removeUpgrade(StatModifier upgrade) {
-        if (!this.activeUpgrades.contains(upgrade)) {
+        if (!upgradeLogic.hasUpgrade(upgrade)) {
             System.out.println(upgrade + " doesn't exits on this tower");
         }
-        this.activeUpgrades.remove(upgrade);
+        upgradeLogic.removeUpgrade(upgrade);
     }
 
     /**
-     * Checks if the MonkeyDartTower already has a specific upgrade.
+     * Checks if this tower already has a specific upgrade.
      * 
-     * @param upgrade The modifier to check.
+     * @param upgrade The stat modifier to check.
      * 
-     * @return <code>true</code> if the MonkeyDartTower Object has already the upgrade, <code>false</code> otherwise.
+     * @return <code>true</code> if the NeedleTower Object has already the upgrade, <code>false</code> otherwise.
      */
     @Override
     public boolean hasUpgrade(StatModifier upgrade) {
-        return this.activeUpgrades.contains(upgrade);
+        return upgradeLogic.getActiveUpgrades().contains(upgrade);
     }
 
     /**
-     * Checks if the MonkeyDartTower is allowed to have this upgrade and doesn't already own
+     * Checks if this tower is allowed to have this upgrade and doesn't already own
      * it
      * 
-     * @param upgrade The modifier to test.
-     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
+     * @param upgrade The stat modifier to evaluate.
+     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise.
      */
     @Override
     public boolean canAcceptUpgrade(StatModifier upgrade) {
-        return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
-
+        return upgradeLogic.canAcceptUpgrade(upgrade);
     }
+    
     /**
      * Adds an upgrade to the list of available evolutions for this tower.
      * * @param upgrade the modifier to be made available for purchase
      */
     @Override
     public void addAllowedUpgrade(StatModifier upgrade) {
-        if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
-            this.allowedUpgrades.add(upgrade);
-        }
+        upgradeLogic.addAllowedUpgrade(upgrade);
     }
+
 
     /**
      * @see Upgradeable#buyUpgrade(Player, StatModifier)
      */
     public void buyUpgrade(Player p, StatModifier upgrade){
-        int price = upgrade.getCost();
-
-        if(!this.canAcceptUpgrade(upgrade)){
-            System.out.println("The tower " + this + " cannot have the upgrade \n" + upgrade);
-        }
-
-        if(this.hasUpgrade(upgrade)){
-            System.out.println("The upgrade " + this + " -> " + upgrade + "is already acquired\n");
-        }
-
-        if(p.getMoney() >= price){
-            p.setMoney(p.getMoney() - price);
-            this.addUpgrade(upgrade);
-            System.out.println("The upgrade " + upgrade + " was added to the tower \n" + this);
-        }   
-        else{
-            System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
-        }
+        upgradeLogic.buyUpgrade(p, upgrade);
     }
 
     /**
      * @see Upgradeable#sellUpgrade(Player, StatModifier)
      */
     public void sellUpgrade(Player p, StatModifier upgrade){
-        if (!this.hasUpgrade(upgrade)) {
-            System.out.println("Error: The tower does not have the upgrade: " + upgrade.getStatName());
-            return; 
-        }
-
-        int sellPrice = (int) (upgrade.getCost() * 0.5);
-        this.removeUpgrade(upgrade);
-        p.setMoney(p.getMoney() + sellPrice);
-
-        System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
-        System.out.println("New balance: " + p.getMoney());
+        upgradeLogic.sellUpgrade(p, upgrade);
     }
 
     /**
@@ -237,8 +233,9 @@ public class MonkeyDartTower extends ProjectileTower implements Upgradeable {
      */
     @Override
     public String getTextualRepresentation(){
-        String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
-        return super.getTextualRepresentation() + " / Upgrade(s) " + this.activeUpgrades.size() + " : " + upgrades;
+        List<StatModifier> activeUpgrades = upgradeLogic.getActiveUpgrades();
+        String upgrades = activeUpgrades.isEmpty() ? "None" : activeUpgrades.toString();
+        return super.getTextualRepresentation() + " / Upgrade(s) " + activeUpgrades.size() + " : " + upgrades;
     }
 
     /**

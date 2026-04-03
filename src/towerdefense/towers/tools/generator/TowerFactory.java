@@ -1,4 +1,4 @@
-package towerdefense.towers.generator;
+package towerdefense.towers.tools.generator;
 
 import towerdefense.towers.Tower;
 import towerdefense.util.Position;

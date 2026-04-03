@@ -6,11 +6,10 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
-import towerdefense.projectiles.*;
+import towerdefense.projectiles.VerySharpDartProjectile;
 import towerdefense.strategy.*;
-import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.Tower;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 public class SniperMonkeyTowerTest {
@@ -21,11 +20,12 @@ public class SniperMonkeyTowerTest {
 
     @BeforeEach
     public void before() {
-        this.board = new ClassicalBoard(14, 7);
-        this.position = new Position(3, 3);
+        this.board = new DebugBoard();
+        this.position = new Position(4, 0);
         this.sniperMonkeyTower = new SniperMonkeyTower(this.position, null);
         this.strategy = new FirstOutStrategy(this.sniperMonkeyTower, this.board);
         this.sniperMonkeyTower.setStrategy(this.strategy);
+        this.board.addTower(sniperMonkeyTower);
     }
 
     @Test
@@ -88,24 +88,27 @@ public class SniperMonkeyTowerTest {
     public void testShootOnCumulusBalloon() {
 
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-        this.sniperMonkeyTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.sniperMonkeyTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.sniperMonkeyTower.act(this.sniperMonkeyTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
     @Test
     public void testShootOnStratusBalloon() {
 
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
-        this.sniperMonkeyTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.sniperMonkeyTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.sniperMonkeyTower.act(this.sniperMonkeyTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
     @Test
     public void testShootOnZephyrBalloon() {
 
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
-        this.sniperMonkeyTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.sniperMonkeyTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.sniperMonkeyTower.act(this.sniperMonkeyTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
     @Test
     public void testEvolutionDamage() {
@@ -143,4 +146,16 @@ public class SniperMonkeyTowerTest {
 
         assertTrue(this.sniperMonkeyTower.canShoot(105));
     }
+
+    @Test
+    public void equalsReturnsTrueIfTowersAreIdentic(){
+        Tower t2 = new SniperMonkeyTower(this.position, this.strategy);
+        assertEquals(this.sniperMonkeyTower, t2);
+        assertTrue(this.sniperMonkeyTower.equals(t2));
+    }
+
+    // setProjectile missing 
+    // @Test
+    // public void equalsReturnsFalseIfTowersAreNotIdentic(){}
+
 }

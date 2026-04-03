@@ -1,4 +1,4 @@
-package towerdefense.towers.evolutions.statmodifier;
+package towerdefense.towers.tools.evolutions.statmodifier;
 
 
 /** An abstract class that Represents a modification for a tower's stat. */

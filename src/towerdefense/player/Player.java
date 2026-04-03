@@ -3,6 +3,7 @@ package towerdefense.player;
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
+import towerdefense.towers.tools.generator.*;
 import towerdefense.util.Position ;
 /**
  * Represents a player in the Bloon Tower Defense game
@@ -119,41 +120,52 @@ public class Player {
     }
 
 
-    public void buyTower(double x, double y, String choice){
+    /**
+     * Buys and places a tower on the board at the given position.
+     *
+     * Checks if the tower type exists, the position is valid, and the player
+     * has enough money. If all checks pass, the tower is created, the cost
+     * is deducted, and the tower is added to the board.
+     *
+     * @param x x coordinate for the tower
+     * @param y y coordinate for the tower
+     * @param choice index of the tower type to buy
+     */
+    public void buyTower(double x, double y, int choice){
 
-        // if( ! game.getAvailableTowers().containsKey(choice)){
-        //     System.out.println("You entered a wrong choice.\n");
-        //     return ;
-        // }
+        TowerGenerator towerGenerator = new TowerGenerator(this.board) ; 
+        TowerFactory towerFactory = towerGenerator.getRecipe(choice) ;
 
-        if( ! board.inBounds(x, y)){
-            System.out.println("the position entered is out the board bounds.\n");
+        if( towerFactory == null){
+            System.out.println("Sorry, The index indicated is not part of the list of recipes.");
+            return ; 
+        }
+
+        if( ! this.board.inBounds(x, y)){
+            System.out.println("the position entered is out the board bounds.");
             return ;
         }
 
         Position position = new Position(x, y);
 
-        if( ! board.getAllowTowersOnPath() && board.getCell(position).isOnPath()){
-            System.out.println("the position entered is a path position.\n");
-            return ; 
+        if(!this.board.getAllowTowersOnPath() && this.board.getCell(position).isOnPath()){
+            System.out.println("the position entered is a path position.");
+            return;
         }
 
-        // Tower tower = game.getAvailableTowers().get(choice).get() ;
-        // tower.getStrategy().setTower(tower) ;
-        // tower.setPosition(position) ;
+        Tower tower = towerFactory.create(position) ;
 
-        // if(tower.getCost() > this.getMoney()){
-        //     System.out.println("Sorry, You don't have enough money to buy the tower.\n");
-        //     return ;
-        // }
+        if(tower.getCost() > this.getMoney()){
+            System.out.println("Sorry, You don't have enough money to buy the tower.");
+            return ;
+        }
 
-        // if(tower.getCost() <= this.getMoney()){
-        //     this.spendMoney(tower.getCost());
-        //     board.addTower(tower) ;
-        //     System.out.println("The buying of the tower went succesfully !\n");
-        //     return ;
-        // }
-
+        if(tower.getCost() <= this.getMoney()){
+            System.out.println("The buying of the tower went succesfully !");
+            this.spendMoney(tower.getCost());
+            tower.addToBoard(this.board); 
+            return ;
+        }
     }
 
     /**

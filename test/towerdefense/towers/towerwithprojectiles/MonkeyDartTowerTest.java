@@ -8,9 +8,8 @@ import towerdefense.balloons.*;
 import towerdefense.boards.*;
 import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
-import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.Tower;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 public class MonkeyDartTowerTest {
@@ -21,11 +20,12 @@ public class MonkeyDartTowerTest {
 
     @BeforeEach
     public void before() {
-        this.board = new ClassicalBoard(14, 7);
-        this.position = new Position(3, 3);
+        this.board = new DebugBoard();
+        this.position = new Position(4, 0);
         this.monkeyDartTower = new MonkeyDartTower(this.position, null);
         this.strategy = new FirstOutStrategy(this.monkeyDartTower, this.board);
         this.monkeyDartTower.setStrategy(this.strategy);
+        this.board.addTower(monkeyDartTower);
     }
 
     @Test
@@ -88,24 +88,27 @@ public class MonkeyDartTowerTest {
     public void testShootOnCumulusBalloon() {
 
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
-        this.monkeyDartTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.monkeyDartTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.monkeyDartTower.act(this.monkeyDartTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
 
     @Test
     public void testShootOnStratusBalloon() {
 
         Balloon balloon = new StratusBalloon(this.board.getPathOfIndex(0));
-        this.monkeyDartTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.monkeyDartTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.monkeyDartTower.act(this.monkeyDartTower.getCadence());
+        assertEquals(1, balloon.getLife());
     }
 
     @Test
     public void testShootOnZephyrBalloon() {
 
         Balloon balloon = new ZephyrBalloon(this.board.getPathOfIndex(0));
-        this.monkeyDartTower.shoot(balloon);
-        assertEquals(balloon.getDefaultLife() - this.monkeyDartTower.getProjectile().getDamage(), balloon.getLife());
+        this.board.addBalloon(balloon);
+        this.monkeyDartTower.act(this.monkeyDartTower.getCadence());
+        assertEquals(0, balloon.getLife());
     }
     @Test
     public void testEvolutionRange() {
@@ -151,6 +154,16 @@ public class MonkeyDartTowerTest {
 
         assertEquals(150, this.monkeyDartTower.getRange());
     }
+
+    @Test
+    public void equalsReturnsTrueIfTowersAreIdentic(){
+        Tower t2 = new MonkeyDartTower(this.position, this.strategy);
+        assertEquals(this.monkeyDartTower, t2);
+    }
+
+    // setProjectile missing 
+    // @Test
+    // public void equalsReturnsFalseIfTowersAreNotIdentic(){}
 
 
 }

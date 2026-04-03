@@ -1,11 +1,11 @@
-package towerdefense.towers.evolutions ; 
+package towerdefense.towers.tools.evolutions ; 
 
 import java.util.List;
 
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.statmodifier.StatModifier ;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 
 /**
  * Interface representing an object that can be improved using stat modifiers.
@@ -32,14 +32,6 @@ public interface Upgradeable{
     public int getRange();
 
 
-    /**
-     * get the damage of the tower depending on the active updates on this
-     * 
-     * @see Tower#getDamage()
-     * @return the damage of the tower depending on the active updates on this
-     */
-    public int getDamage();
-
 
     /**
      * Add to the complete list and the list of upgradeable towers
@@ -47,8 +39,6 @@ public interface Upgradeable{
      * @param board the board that has the lists of towers
      */
     public void addToBoard(Board board);
-
-    
 
     /**
      * Get active upgrades on this
@@ -61,6 +51,7 @@ public interface Upgradeable{
      * @return allowed upgrades of this
      */
     public List<StatModifier> getAllowedUpgrades();
+    
 
     /**
      * Adds an upgrade to the object to modify its statistics.

@@ -9,9 +9,9 @@ import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.Upgradeable;
-import towerdefense.towers.evolutions.statmodifier.*;
-import towerdefense.towers.generator.TowerGenerator;
+import towerdefense.towers.tools.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
+import towerdefense.towers.tools.generator.TowerGenerator;
 
 
 /**

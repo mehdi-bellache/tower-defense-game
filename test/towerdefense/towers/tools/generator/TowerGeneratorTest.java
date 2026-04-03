@@ -1,4 +1,4 @@
-package towerdefense.towers.generator;
+package towerdefense.towers.tools.generator;
 
 import static org.junit.jupiter.api.Assertions.*;
 

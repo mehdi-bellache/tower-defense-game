@@ -38,7 +38,8 @@ public class BombStrategy implements Strategy{
         if (furthBalloon != null){
             // voir ou le damage Zone, Faut-il que la strategie comme le projectile voir une maniere plus efficace de gerer ca
             Cell furthBalloonCell = furthBalloon.getCurrentCell();
-            List<Cell> inDamageZoneCells = this.board.getAdjacentCells(furthBalloonCell, 1,true);
+            List<Cell> inDamageZoneCells = this.board.getAdjacentCells(furthBalloonCell,tower.getRange(),true); // Values for range need to be proportional
+            inDamageZoneCells.add(furthBalloonCell); // Miss the current cell of the balloon otherwise
             for (Balloon b : board.getActiveBalloons()){
                 if(inDamageZoneCells.contains(b.getCurrentCell())){
                     targets.add(b);
