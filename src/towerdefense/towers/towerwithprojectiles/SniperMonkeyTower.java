@@ -247,6 +247,10 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
     public String getSymbol() {
         return "🎯";
     }
+    /**
+     * Returns 50% of the total gold invested (base cost + all active upgrades).
+     * @return the refund amount for this tower.
+     */
     @Override
     public int getCost() {
         int total = this.cost;

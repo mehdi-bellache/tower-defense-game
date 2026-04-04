@@ -253,6 +253,10 @@ public class NeedleTower extends Tower implements Upgradeable, ProjectileTower {
         return "🪡";
     }
     
+    /**
+     * Returns 50% of the total gold invested (base cost + all active upgrades).
+     * @return the refund amount for this tower.
+     */
     @Override
     public int getCost() {
         int total = this.cost;
