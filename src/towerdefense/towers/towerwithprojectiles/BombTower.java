@@ -1,7 +1,6 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
-
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.projectiles.BombProjectile;
@@ -265,7 +264,7 @@ public class BombTower extends Tower implements Upgradeable, ProjectileTower{
      */
     @Override
     public int sell() {
-        int total = this.cost;
+        int total = COST;
         for (StatModifier mod : this.upgradeLogic.getActiveUpgrades()) {
             total += mod.getCost();
         }

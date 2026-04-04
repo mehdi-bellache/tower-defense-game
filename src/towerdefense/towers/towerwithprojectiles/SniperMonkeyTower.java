@@ -1,7 +1,6 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
-
 import towerdefense.boards.Board ;
 import towerdefense.player.Player;
 import towerdefense.projectiles.Projectile;
@@ -253,7 +252,7 @@ public class SniperMonkeyTower extends Tower implements Upgradeable, ProjectileT
      */
     @Override
     public int  sell() {
-        int total = this.cost;
+        int total = COST;
         for (StatModifier mod : this.upgradeLogic.getActiveUpgrades()) {
             total += mod.getCost();
         }
