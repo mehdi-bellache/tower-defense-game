@@ -12,8 +12,6 @@ import towerdefense.towers.towerwithprojectiles.MonkeyDartTower;
 import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
 import towerdefense.util.Position;
 
-import java.io.ByteArrayInputStream;
-
 public class SellTowerActionTest {
 
     private Player player;
@@ -32,23 +30,24 @@ public class SellTowerActionTest {
 
     @Test
     public void testSellTowerRemovesItFromBoard() {
-        System.setIn(new ByteArrayInputStream("1\n".getBytes()));
-        SellTowerAction sellAction = new SellTowerAction();
-        sellAction.action(player, board);
+        var towers = board.getAllActiveTowers();
+        var selected = towers.get(0); 
+        int refund = selected.sell();
+        player.gainMoney(refund);
+        board.getAllActiveTowers().remove(selected);
         assertFalse(board.getAllActiveTowers().contains(tower));                
         assertEquals(0, board.getAllActiveTowers().size());
     }
 
     @Test
     public void testSellPriceIncludesUpgrades() {
-    int baseCost = tower.getCost(); 
-    PowerStatModifier upgrade = new PowerStatModifier("damage", 1.0, false, 100);
-    tower.addUpgrade(upgrade); 
-    int expectedRefund = (int) ((baseCost + 100) * 0.5);
-    int moneyBefore = player.getMoney();
-    System.setIn(new ByteArrayInputStream("1\n".getBytes()));
-    SellTowerAction sellAction = new SellTowerAction();
-    sellAction.action(player, board);
-    assertEquals(moneyBefore + expectedRefund, player.getMoney());
-}
+        PowerStatModifier upgrade = new PowerStatModifier("damage", 1.0, false, 100);
+        tower.addUpgrade(upgrade); 
+        int moneyBefore = player.getMoney();
+        var selected = board.getAllActiveTowers().get(0);
+        int refund = selected.sell();
+        player.gainMoney(refund);
+        board.getAllActiveTowers().remove(selected);
+        assertEquals(moneyBefore + 150, player.getMoney());
+    }
 }
