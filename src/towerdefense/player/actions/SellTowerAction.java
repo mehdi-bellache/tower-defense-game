@@ -34,7 +34,7 @@ public class SellTowerAction implements PlayerAction {
         ListChooser<Tower> chooser = new InteractiveListChooser<>();
         Tower selected = chooser.choose("Select a tower to sell:", towers);
         if (selected != null) {
-            int refund = (int) (selected.getCost() * 0.5);
+            int refund = (int) (selected.sell());
             player.gainMoney(refund);
             board.getAllActiveTowers().remove(selected);
             System.out.println("Sale successful : +" + refund + " gold.");

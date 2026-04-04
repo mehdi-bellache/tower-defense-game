@@ -264,7 +264,7 @@ public class BombTower extends Tower implements Upgradeable, ProjectileTower{
      * @return the refund amount for this tower.
      */
     @Override
-    public int getCost() {
+    public int sell() {
         int total = this.cost;
         for (StatModifier mod : this.upgradeLogic.getActiveUpgrades()) {
             total += mod.getCost();

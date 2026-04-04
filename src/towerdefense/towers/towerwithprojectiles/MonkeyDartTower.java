@@ -256,8 +256,8 @@ public class MonkeyDartTower extends Tower implements Upgradeable, ProjectileTow
      * @return the refund amount for this tower.
      */
     @Override
-    public int getCost() {
-        int total = this.cost;
+    public int sell() {
+        int total = COST;
         for (StatModifier mod : this.upgradeLogic.getActiveUpgrades()) {
             total += mod.getCost();
         }
