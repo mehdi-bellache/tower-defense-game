@@ -26,21 +26,22 @@ public class SellUpgradeAction implements PlayerAction {
      * 
      * @param player The player who spends money or gains money.
      * @param board  The board where we add or remove towers.
+     * @return boolean depending on the action to stay in the menu or not
      */
     @Override
-    public void action(Player player, Board board){
+    public boolean action(Player player, Board board){
         List<Upgradeable> upgradableTowers = board.getActiveUpgradableTowers();
         if (upgradableTowers.isEmpty()) {
             System.out.println("No upgradable towers on the board!");
-            return;
+            return true;
         }
         ListChooser<Upgradeable> towerChooser = new InteractiveListChooser<>();
         Upgradeable selectedTower = towerChooser.choose("From which tower do you want to sell an upgrade?", upgradableTowers);
-        if (selectedTower == null) return;
+        if (selectedTower == null) return true;
         List<StatModifier> upgrades = selectedTower.getActiveUpgrades();
         if (upgrades.isEmpty()) {
             System.out.println("This tower has no upgrades to sell!");
-            return; 
+            return true; 
         }
         ListChooser<StatModifier> upgradeChooser = new InteractiveListChooser<>();
         StatModifier choice = upgradeChooser.choose("Which upgrade to sell?", upgrades);
@@ -50,6 +51,7 @@ public class SellUpgradeAction implements PlayerAction {
             player.gainMoney(moneyBack);
             System.out.println("Upgrade removed. You got " + moneyBack + "$ back.");
         }
-    };
+        return true;
+    }
     
 }
