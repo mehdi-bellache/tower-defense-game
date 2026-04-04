@@ -23,7 +23,7 @@
          *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names.
          * 
          */
-        BuyTowerAction(){
+        public BuyTowerAction(){
 
             this.allTowers = List.of(
             "BombTower",
@@ -43,9 +43,10 @@
          * 
          * @param player The player who spends money or gains money.
          * @param board  The board where we add or remove towers.
+         * @return boolean depending on the action to stay in the menu or not
          */
         @Override
-        public void action(Player player, Board board){
+        public boolean action(Player player, Board board){
 
             Scanner scanner = new Scanner(System.in) ;
             
@@ -71,6 +72,8 @@
             System.out.println();
 
             player.buyTower(x, y, choice);
+
+            return true;
         
         }
     }
