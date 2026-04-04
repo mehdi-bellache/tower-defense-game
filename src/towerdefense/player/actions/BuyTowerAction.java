@@ -63,7 +63,7 @@ public class BuyTowerAction implements PlayerAction {
                 }
 
                 catch(java.io.IOException e){
-                    System.out.println("you shauld enter a double.");
+                    System.out.println("you should enter a double.");
                 }
             }
 
@@ -76,7 +76,7 @@ public class BuyTowerAction implements PlayerAction {
                 }
 
                 catch(java.io.IOException e){
-                    System.out.println("you shauld enter a Double.");
+                    System.out.println("you should enter a Double.");
                 }
             }
 

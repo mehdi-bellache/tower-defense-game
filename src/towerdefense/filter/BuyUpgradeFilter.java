@@ -3,7 +3,6 @@ package towerdefense.filter ;
 import java.util.List ;
 import java.util.ArrayList ;
 
-import towerdefense.player.actions.* ;
 import towerdefense.towers.tools.evolutions.statmodifier.* ;
 
 /** Filter used to keep only upgrades the player can afford. */
