@@ -250,16 +250,14 @@ public class GorrillaTower extends Tower implements Upgradeable, ProjectileTower
     public String getSymbol() {
         return "🦍";
     }
-
+    
+    @Override
     public int getCost() {
-        int totalInvestment = this.cost;
-        if (this instanceof Upgradeable) {
-            Upgradeable upgradeableTower = (Upgradeable) this;
-            for (StatModifier mod : upgradeableTower.getActiveUpgrades()) {
-                totalInvestment += mod.getCost();
-            }
+        int total = this.cost;
+        for (StatModifier mod : this.upgradeLogic.getActiveUpgrades()) {
+            total += mod.getCost();
         }
-        return (int) (totalInvestment * 0.5);
+        return (int) (total * 0.5);
     }
 
 }
