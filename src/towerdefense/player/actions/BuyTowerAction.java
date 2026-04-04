@@ -5,7 +5,9 @@
     import java.util.Scanner ;
 
     import towerdefense.boards.Board;
+    import towerdefense.listchooser.util.Input;
     import towerdefense.player.Player;
+
 
     /**
      *  class for BuyTowerAction that implements PlayerAction
@@ -14,27 +16,11 @@
      */
     public class BuyTowerAction implements PlayerAction {
 
-        /** Stores the names of all towers that the player can buy. */
-        private List<String> allTowers ;
-
-
-
         /** 
          *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names.
          * 
          */
-        BuyTowerAction(){
-
-            this.allTowers = List.of(
-            "BombTower",
-            "GorrillaTower",
-            "MonkeyDartTower",
-            "NeedleTower",
-            "SniperMonkeyTower",
-            "FreezeTower",
-            "SlowTower"
-            ) ;
-        }
+        BuyTowerAction(){};
 
 
 
@@ -48,6 +34,8 @@
         public void action(Player player, Board board){
 
             Scanner scanner = new Scanner(System.in) ;
+
+            Input input = new Input() ;
             
             System.out.println("enter the coordinates x-axis and y-axis.");
 
