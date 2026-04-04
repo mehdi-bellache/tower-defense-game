@@ -130,43 +130,43 @@ public class Player {
      * @param x x coordinate for the tower
      * @param y y coordinate for the tower
      * @param choice index of the tower type to buy
+     * 
+     * @return <code>true</code> if the buying of tower went succesfully, <code>false</code> otherwise.
      */
-    public void buyTower(double x, double y, int choice){
+    public boolean buyTower(double x, double y, int choice){
 
         TowerGenerator towerGenerator = new TowerGenerator(this.board) ; 
         TowerFactory towerFactory = towerGenerator.getRecipe(choice) ;
 
         if( towerFactory == null){
             System.out.println("Sorry, The index indicated is not part of the list of recipes.");
-            return ; 
+            return false ; 
         }
 
         if( ! this.board.inBounds(x, y)){
             System.out.println("the position entered is out the board bounds.");
-            return ;
+            return false ;
         }
 
         Position position = new Position(x, y);
 
         if(!this.board.getAllowTowersOnPath() && this.board.getCell(position).isOnPath()){
             System.out.println("the position entered is a path position.");
-            return;
+            return false ;
         }
 
         Tower tower = towerFactory.create(position) ;
 
         if(tower.getCost() > this.getMoney()){
             System.out.println("Sorry, You don't have enough money to buy the tower.");
-            return ;
+            return false ;
         }
 
-        if(tower.getCost() <= this.getMoney()){
-            System.out.println("The buying of the tower went succesfully !");
-            this.spendMoney(tower.getCost());
-            tower.addToBoard(this.board); 
-            return ;
+        System.out.println("The buying of the tower went succesfully !");
+        this.spendMoney(tower.getCost());
+        tower.addToBoard(this.board); 
+        return  true ;
         }
-    }
 
     /**
     * Sells a tower, refunds the player and removes it from the board.

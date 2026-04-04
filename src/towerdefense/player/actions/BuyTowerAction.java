@@ -16,11 +16,26 @@
      */
     public class BuyTowerAction implements PlayerAction {
 
+
+        /** Stores the names of all towers that the player can buy. */
+        private List<String> allTowers ;
+
         /** 
-         *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names.
-         * 
+         *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names. 
          */
-        BuyTowerAction(){};
+        BuyTowerAction(){
+
+            this.allTowers = List.of(
+            "BombTower",
+            "GorrillaTower",
+            "MonkeyDartTower",
+            "NeedleTower",
+            "SniperMonkeyTower",
+            "FreezeTower",
+            "SlowTower"
+            ) ;
+
+        };
 
 
 
@@ -32,33 +47,59 @@
          */
         @Override
         public void action(Player player, Board board){
-
-            Scanner scanner = new Scanner(System.in) ;
-
             Input input = new Input() ;
-            
-            System.out.println("enter the coordinates x-axis and y-axis.");
+            int choice ;
+            double x, y ;
+            while(true){    
+                System.out.println("enter the coordinates x-axis and y-axis.");
 
-            System.out.println("x-axis = ");
-            double x = scanner.nextDouble() ;
+                System.out.println("x-axis = ");
+                while(true){
+                    try{ 
+                        x = input.readDouble() ; 
+                        System.out.println();
+                        break ; 
+                    }
 
-            System.out.println();
+                    catch(java.io.IOException e){
+                        System.out.println("you shauld enter a double.");
+                    }
+                }
 
-            System.out.println("y-axis = ");
-            double y = scanner.nextDouble() ;
+                System.out.println("y-axis = ");
+                while(true){
+                    try{ 
+                        y = input.readDouble() ; 
+                        System.out.println();
+                        break ; 
+                    }
 
-            System.out.println();
+                    catch(java.io.IOException e){
+                        System.out.println("you shauld enter a Double.");
+                    }
+                }
 
-            System.out.println("here is the list of all towers : " + this.allTowers);
+                System.out.println("here is the list of all towers : " + this.allTowers);
 
-            System.out.println("enter the index of the tower you want to buy(start from 0):");
+                System.out.println("enter the index of the tower you want to buy(start from 0):");
 
-            System.out.println("choice =  ");
-            int choice = scanner.nextInt();
+                System.out.println("choice =  ");
 
-            System.out.println();
+                while(true){
+                    try{ 
+                        choice = input.readInt() ; 
+                        System.out.println();
+                        break ; 
+                    }
 
-            player.buyTower(x, y, choice);
-        
+                    catch(java.io.IOException e){
+                        System.out.println("you should enter an integer.");
+                    }
+                } 
+                if(player.buyTower(x, y, choice)){
+                    break ;
+                }
+            }
+
         }
     }
