@@ -1,4 +1,4 @@
-package towerdefense.filter;
+package towerdefense.filters;
 
 import java.util.List;
 import java.util.ArrayList;
