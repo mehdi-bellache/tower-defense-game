@@ -2,7 +2,6 @@ package towerdefense.player.actions;
 
 import java.util.List ;
 import java.util.ArrayList ;
-import java.util.Scanner ;
 
 import towerdefense.boards.Board;
 import towerdefense.listchooser.util.Input;
