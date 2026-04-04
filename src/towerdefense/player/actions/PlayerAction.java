@@ -15,7 +15,8 @@ public interface PlayerAction {
      * 
      * @param player The player who spends money or gains money.
      * @param board  The board where we add or remove towers.
+     * @return boolean depending on the action to stay in the menu or not
      */
-    public void action(Player player, Board board);
+    public boolean action(Player player, Board board);
     
 }
