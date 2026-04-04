@@ -4,11 +4,16 @@ import java.util.List;
 
 import towerdefense.boards.Board ;
 import towerdefense.player.Player;
-import towerdefense.projectiles.*;
+import towerdefense.projectiles.DartProjectile;
+import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.tools.evolutions.*;
-import towerdefense.towers.tools.evolutions.statmodifier.*;
+import towerdefense.towers.tools.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.UpgradeableLogic;
+import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -244,6 +249,16 @@ public class MonkeyDartTower extends Tower implements Upgradeable, ProjectileTow
     @Override
     public String getSymbol() {
         return "🐒";
+    }
+    public int getCost() {
+        int totalInvestment = this.cost;
+        if (this instanceof Upgradeable) {
+            Upgradeable upgradeableTower = (Upgradeable) this;
+            for (StatModifier mod : upgradeableTower.getActiveUpgrades()) {
+                totalInvestment += mod.getCost();
+            }
+        }
+        return (int) (totalInvestment * 0.5);
     }
 
 }
