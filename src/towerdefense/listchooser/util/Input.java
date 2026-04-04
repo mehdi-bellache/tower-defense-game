@@ -47,6 +47,25 @@ public class Input {
 			throw new java.io.IOException();
 		}
 	}	
+
+	/**
+	 * Allows entry of a double on standard input
+	 * 
+	 * @return the double entered
+	 * @throws java.io.IOException exception
+	 */
+	public static double readDouble() throws java.io.IOException {
+	   return new Input().localReadDouble();
+	}
+	
+	private double localReadDouble() throws java.io.IOException {
+		try {
+			return this.scanner.nextDouble();
+		} catch (Exception e) {
+			this.scanner.skip(".*");
+			throw new java.io.IOException();
+		}
+	}	
 	
 } // Input
 
