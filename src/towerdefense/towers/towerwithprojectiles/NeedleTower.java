@@ -48,7 +48,6 @@ public class NeedleTower extends BaseProjectileTower implements Upgradeable {
         upgradeLogic.addAllowedUpgrade(new RangeStatModifier("range", 1.20, true, 150));
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
     }
-
     /**********************************/
     /*                                */
     /*       Upgradeable Logic        */
