@@ -20,7 +20,7 @@ import towerdefense.util.Position;
  * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class NeedleTower extends Tower implements Upgradeable, ProjectileTower {
+public class NeedleTower extends BaseProjectileTower implements Upgradeable {
 
     /** The cost for this type of tower */
     private static final int COST = 350;
@@ -34,8 +34,6 @@ public class NeedleTower extends Tower implements Upgradeable, ProjectileTower {
     /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
     private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();
 
-    /** The "Projectile logic" that will be used to fulfill the methods requested by ProjectileTower interface */
-    private final ProjectileTowerLogic projectileLogic = new ProjectileTowerLogic(BASE_PROJECTILE);
 
     /**
      * building a NeedleTower object with cost, range, cadence, position and strategy
@@ -46,56 +44,10 @@ public class NeedleTower extends Tower implements Upgradeable, ProjectileTower {
      */
     public NeedleTower(Position position, Strategy strategy) {
         
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy);
+        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
         upgradeLogic.addAllowedUpgrade(new RangeStatModifier("range", 1.20, true, 150));
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
     }
-
-    /**********************************/
-    /*                                */
-    /*        Projectile Logic        */
-    /*                                */
-    /**********************************/
-
-    /**
-     * return the projectile of ProjectileTower
-     * 
-     * @return projectile the projectile of ProjectileTower
-     */
-    public Projectile getProjectile() {
-        return projectileLogic.getProjectile();
-    }
-
-    /**
-     * applies the damage on the target
-     */
-    public void applyDamage() {
-        projectileLogic.applyDamage(this.getTargets());
-    }
-
-     /**
-     * Apply damage to balloons if the tower can shoot
-     * 
-     * @see ProjectileTowerLogic#act(List, boolean)
-     */
-    @Override
-    public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
-        this.setLastShootTime(currentTick);
-    }
-
-    /**
-     * Override the Tower's method to check if the two objects have the same projectile.
-     * @see Tower#equals(Object)
-     */
-    @Override
-    public boolean equals(Object o){
-        NeedleTower other = (NeedleTower) o;
-        return super.equals(o) && this.getProjectile().getClass().equals(other.getProjectile().getClass());
-    };
-
-
-
 
     /**********************************/
     /*                                */
