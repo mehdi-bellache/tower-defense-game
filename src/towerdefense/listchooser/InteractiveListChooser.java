@@ -27,7 +27,7 @@ public class InteractiveListChooser<T> implements ListChooser<T> {
 		int choice = -1;
 		while ((choice < 0) || (choice > list.size())) {
 			System.out.println(msg);
-			System.out.println("      0 - none");
+			System.out.println("      0 - back");
 			int index = 1;
 			for (T element : list) {
 				System.out.println("      " + (index++) + " - " + element);
