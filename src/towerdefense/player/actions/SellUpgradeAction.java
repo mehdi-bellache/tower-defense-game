@@ -1,7 +1,6 @@
 package towerdefense.player.actions ;
 
 import java.util.List;
-
 import towerdefense.boards.Board;
 import towerdefense.listchooser.InteractiveListChooser;
 import towerdefense.listchooser.ListChooser;
@@ -46,10 +45,7 @@ public class SellUpgradeAction implements PlayerAction {
         ListChooser<StatModifier> upgradeChooser = new InteractiveListChooser<>();
         StatModifier choice = upgradeChooser.choose("Which upgrade to sell?", upgrades);
         if (choice != null) {
-            int moneyBack = (int) (choice.getCost() * 0.5);
-            selectedTower.removeUpgrade(choice);
-            player.gainMoney(moneyBack);
-            System.out.println("Upgrade removed. You got " + moneyBack + "$ back.");
+            player.sellUpgrade(selectedTower, choice);
         }
         return true;
     }
