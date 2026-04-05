@@ -185,6 +185,11 @@ public class Player {
     System.out.println("Tower sold for " + refund + ". New balance: " + this.getMoney());
 }
 
+/**
+ * Sells a specific upgrade from an upgradeable tower and refunds the player.
+ * @param tower The tower owning the upgrade
+ * @param upgrade The stat modifier to remove
+ */
 public void sellUpgrade(Upgradeable tower, StatModifier upgrade) {
     if (tower == null || upgrade == null) return;
 
