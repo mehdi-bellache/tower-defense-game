@@ -7,7 +7,7 @@ import org.junit.jupiter.api.*;
 import towerdefense.boards.DebugBoard;
 import towerdefense.player.Player;
 import towerdefense.*;
-
+import towerdefense.towers.Tower;
 
 
 public class PlayerTest {
@@ -67,6 +67,16 @@ public class PlayerTest {
         assertTrue(player.getMoney() < before);
     }
 
+    @Test
+    public void testSellTower() {
+        player.buyTower(1, 1, 0);
+        int money = player.getMoney();
+        Tower towerToSell = game.getBoard().getAllActiveTowers().get(0);
+        int expectedRefund = towerToSell.sell();
+        player.sellTower(game.getBoard(), towerToSell);
+        assertEquals(money + expectedRefund, player.getMoney());
+        assertFalse(game.getBoard().getAllActiveTowers().contains(towerToSell));
+    }
 
     // MORE TESTS NEEDED
 
