@@ -3,8 +3,10 @@ package towerdefense.player;
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
+import towerdefense.towers.tools.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier ;
 import towerdefense.towers.tools.generator.*;
-import towerdefense.util.Position ;
+import towerdefense.util.Position;
 /**
  * Represents a player in the Bloon Tower Defense game
  */
@@ -181,6 +183,17 @@ public class Player {
     this.gainMoney(refund);
     board.getAllActiveTowers().remove(tower);
     System.out.println("Tower sold for " + refund + ". New balance: " + this.getMoney());
+}
+
+public void sellUpgrade(Upgradeable tower, StatModifier upgrade) {
+    if (tower == null || upgrade == null) return;
+
+    int moneyBack = (int) (upgrade.getCost() * 0.5);
+    
+    tower.removeUpgrade(upgrade);
+    this.gainMoney(moneyBack);    
+    
+    System.out.println("Upgrade " + upgrade.getStatName() + " sold. Refund: " + moneyBack);
 }
     
 
