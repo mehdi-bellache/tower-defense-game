@@ -1,7 +1,6 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
-
 import towerdefense.boards.Board ;
 import towerdefense.player.Player;
 import towerdefense.projectiles.DartProjectile;
@@ -22,7 +21,7 @@ import towerdefense.util.Position;
  * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class MonkeyDartTower extends Tower implements Upgradeable, ProjectileTower{
+public class MonkeyDartTower extends BaseProjectileTower implements Upgradeable{
 
     /** The cost for this type of tower */
     private static final int COST = 200;
@@ -36,8 +35,7 @@ public class MonkeyDartTower extends Tower implements Upgradeable, ProjectileTow
     /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
     private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();
 
-    /** The "Projectile logic" that will be used to fulfill the methods requested by ProjectileTower interface */
-    private final ProjectileTowerLogic projectileLogic = new ProjectileTowerLogic(BASE_PROJECTILE);
+    
 
 
     /***
@@ -47,54 +45,11 @@ public class MonkeyDartTower extends Tower implements Upgradeable, ProjectileTow
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public MonkeyDartTower(Position position, Strategy strategy) {
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy);
+        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
         upgradeLogic.addAllowedUpgrade(new RangeStatModifier("range", 1.25, true, 100));
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 150));
         upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
     }
-
-    /**********************************/
-    /*                                */
-    /*        Projectile Logic        */
-    /*                                */
-    /**********************************/
-
-    /**
-     * return the projectile of ProjectileTower
-     * 
-     * @return projectile the projectile of ProjectileTower
-     */
-    public Projectile getProjectile() {
-        return projectileLogic.getProjectile();
-    }
-
-    /**
-     * applies the damage on the target
-     */
-    public void applyDamage() {
-        projectileLogic.applyDamage(this.getTargets());
-    }
-
-     /**
-     * Apply damage to balloons if the tower can shoot
-     * 
-     * @see ProjectileTowerLogic#act(List, boolean)
-     */
-    @Override
-    public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
-        this.setLastShootTime(currentTick);
-    }
-
-    /**
-     * Override the Tower's method to check if the two objects have the same projectile.
-     * @see Tower#equals(Object)
-     */
-    @Override
-    public boolean equals(Object o){
-        MonkeyDartTower other = (MonkeyDartTower) o;
-        return super.equals(o) && this.getProjectile().getClass().equals(other.getProjectile().getClass());
-    };
 
     /**********************************/
     /*                                */
