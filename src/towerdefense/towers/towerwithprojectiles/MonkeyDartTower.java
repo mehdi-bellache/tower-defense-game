@@ -35,8 +35,6 @@ public class MonkeyDartTower extends BaseProjectileTower implements Upgradeable{
     /** The "improvement logic" that will be used to fulfill the methods requested by the Upgradeable interface */
     private final UpgradeableLogic upgradeLogic = new UpgradeableLogic();
 
-    
-
 
     /***
      * building a MonkeyDartTower object with cost, range, cadence, position and strategy
