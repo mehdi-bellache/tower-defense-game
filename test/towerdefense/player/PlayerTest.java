@@ -78,7 +78,13 @@ public class PlayerTest {
         assertFalse(game.getBoard().getAllActiveTowers().contains(towerToSell));
     }
 
-    // MORE TESTS NEEDED
+    @Test
+    public void testSellTowerWithNullParamsDoesNotCrash() {
+        player.sellTower(null, null);
+        player.sellUpgrade(null, null);
+        assertTrue(true);
+    }
+
 
 }
 
