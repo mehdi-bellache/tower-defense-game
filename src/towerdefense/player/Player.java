@@ -177,7 +177,7 @@ public class Player {
     if (tower == null || board == null) {
         return;
     }
-    int refund = (int) (tower.getCost() * 0.5);
+    int refund = (int) (tower.sell());
     this.gainMoney(refund);
     board.getAllActiveTowers().remove(tower);
     System.out.println("Tower sold for " + refund + ". New balance: " + this.getMoney());
