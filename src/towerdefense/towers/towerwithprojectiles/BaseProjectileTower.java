@@ -10,8 +10,21 @@ import towerdefense.util.Position;
  */
 public abstract class BaseProjectileTower extends Tower implements ProjectileTower {
 
+    /** 
+    * The logic engine that handles projectile behavior, collisions, and damage.
+    */
     protected final ProjectileTowerLogic projectileLogic;
 
+
+    /**
+     * Constructs a new BaseProjectileTower.
+     * * @param cost the cost to purchase the tower
+     * @param range the maximum distance the tower can shoot
+     * @param cadence the delay between shots (in ticks)
+     * @param position the coordinates of the tower on the board
+     * @param strategy the targeting strategy used to select balloons
+     * @param projectile the type of projectile this tower fires
+     */
     public BaseProjectileTower(int cost, int range, int cadence, Position position, Strategy strategy, Projectile projectile) {
         super(cost, range, cadence, position, strategy);
         this.projectileLogic = new ProjectileTowerLogic(projectile);
