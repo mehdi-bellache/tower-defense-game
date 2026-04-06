@@ -18,7 +18,7 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
 
     /**
      * Constructs a new BaseProjectileTower.
-     * * @param cost the cost to purchase the tower
+     * @param cost the cost to purchase the tower
      * @param range the maximum distance the tower can shoot
      * @param cadence the delay between shots (in ticks)
      * @param position the coordinates of the tower on the board
