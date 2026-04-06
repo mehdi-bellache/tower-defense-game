@@ -71,6 +71,7 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
      * Get the base damage of the tower depending on the active updates on this
      * 
      */
+    @Override
     public int getDamage() {
         int baseDamage = (int) projectileLogic.getDamage();
         double totalDamage = upgradeLogic.valuesUpgrader(baseDamage, "damage");
@@ -81,6 +82,7 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
      * Get active upgrades on this
      * @return active upgrades of this
      */
+    @Override
     public List<StatModifier> getActiveUpgrades() {
         return upgradeLogic.getActiveUpgrades();
     }
@@ -89,6 +91,7 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
      * Get allowed upgrades of this
      * @return allowed upgrades of this
      */
+    @Override
     public List<StatModifier> getAllowedUpgrades() {
         return upgradeLogic.getAllowedUpgrades();
     }
@@ -157,6 +160,7 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
     /**
      * @see Upgradeable#buyUpgrade(Player, StatModifier)
      */
+    @Override
     public void buyUpgrade(Player p, StatModifier upgrade){
         upgradeLogic.buyUpgrade(p, upgrade);
     }
@@ -164,6 +168,7 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
     /**
      * @see Upgradeable#sellUpgrade(Player, StatModifier)
      */
+    @Override
     public void sellUpgrade(Player p, StatModifier upgrade){
         upgradeLogic.sellUpgrade(p, upgrade);
     }
