@@ -41,46 +41,6 @@ public class MonkeyDartTower extends BaseUpgradeableProjectileTower{
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
     }
 
-    /**********************************/
-    /*                                */
-    /*       Upgradeable Logic        */
-    /*                                */
-    /**********************************/
-
-
-    /**
-     * Get the cadence of the tower depending on the active updates on this
-     * 
-     * @see Tower#getCadence()
-     */
-    @Override
-    public int getCadence() {
-        double finalCadence = upgradeLogic.valuesUpgrader(baseCadence, "cadence");
-        return Math.max(1, (int) Math.round(finalCadence));
-    }
-
-    /**
-     * Get the range of the tower depending on the active updates on this
-     * 
-     * @see Tower#getRange()
-     */
-    @Override
-    public int getRange() {
-        double totalRange = upgradeLogic.valuesUpgrader(baseRange, "range");
-        return (int)totalRange;
-    }
-
-
-    /**
-     * Get the base damage of the tower depending on the active updates on this
-     * 
-     */
-    public int getDamage() {
-        int baseDamage = (int) projectileLogic.getDamage();
-        double totalDamage = upgradeLogic.valuesUpgrader(baseDamage, "damage");
-        return (int) Math.round(totalDamage);
-    }
-
     /**
      * @see Tower#getSymbol()
      */

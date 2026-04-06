@@ -6,7 +6,6 @@ import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.UpgradeableLogic;
 import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.ProjectileStatModifier;
@@ -45,49 +44,6 @@ public class BombTower extends BaseUpgradeableProjectileTower{
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 300));
         this.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()));
-    }
-
-    /**********************************/
-    /*                                */
-    /*       Upgradeable Logic        */
-    /*                                */
-    /**********************************/
-
-
-    /**
-     * Get the cadence of the tower depending on the active updates on this
-     * 
-     * @see Tower#getCadence()
-     */
-    @Override
-    public int getCadence() {
-        double finalCadence = upgradeLogic.valuesUpgrader(baseCadence, "cadence");
-        return Math.max(1, (int) Math.round(finalCadence));
-    }
-
-    /**
-     * Get the range of the tower depending on the active updates on this
-     * 
-     * @see Tower#getRange()
-     */
-    @Override
-    public int getRange() {
-        double totalRange = upgradeLogic.valuesUpgrader(baseRange, "range");
-        return (int)totalRange;
-    }
-
-
-    /**
-     * Get the base damage of the tower depending on the active updates on this
-     * 
-     * @see ProjectileTowerLogic#getDamage()
-     * @see UpgradeableLogic#valuesUpgrader(int, String)
-     */
-    @Override
-    public int getDamage() {
-        int baseDamage = (int) projectileLogic.getDamage();
-        double totalDamage = upgradeLogic.valuesUpgrader(baseDamage, "damage");
-        return (int) Math.round(totalDamage);
     }
 
     /**
