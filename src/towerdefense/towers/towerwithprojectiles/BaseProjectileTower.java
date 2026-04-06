@@ -5,6 +5,9 @@ import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.util.Position;
 
+/**
+ * An abstract class that serves as the foundation for all towers that utilize projectiles
+ */
 public abstract class BaseProjectileTower extends Tower implements ProjectileTower {
 
     protected final ProjectileTowerLogic projectileLogic;
