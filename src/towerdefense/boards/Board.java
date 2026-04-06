@@ -309,17 +309,21 @@ public abstract class Board {
      */
     public void display() {
         String dataOfALine = "";
-        String displayNumbersAbove = "";
         int maxSpace = Integer.toString(this.rows).length();
         String spaceBuffer;
+        String displayNumbersAbove = " ".repeat(maxSpace - 1);
+        String separator = " ".repeat(maxSpace) + " +---+" + "+---+".repeat(this.grid[0].length - 1);
 
         for (int k = 0; k < this.grid[0].length; k++) {
             displayNumbersAbove += "    " + k;
         }
         System.out.println(displayNumbersAbove);
         for (int i = 0; i < this.grid.length; i++) {
+
+            
+
             // Separator
-            System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
+            System.out.println(separator);
 
             // Display Ballons and Towers
             for (int j = 0; j < this.grid[i].length; j++) {
@@ -359,7 +363,7 @@ public abstract class Board {
             System.out.println((i) + " " + spaceBuffer + dataOfALine);
             dataOfALine = "";
         }
-        System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
+        System.out.println(separator);
     }
 
     /**
