@@ -1023,13 +1023,37 @@ On n'a pas eu de difficulté pour la conception, on était tous d’accord. Par 
 
 Décider/faire s’il faut créer une seule classe BuyUpgradeManager ou faire comme le prof a suggéré  -  **Helio** 
 
-Modifier le Makefile pour le livrable 5 - **Helio**  
+- Modifier le Makefile pour le livrable 5 - **Helio**  
 
-Modifier la classe SellTowerAction —  **Serigne** 
+- Modifier la classe SellTowerAction —  **Serigne** 
 
-Ajouter une nouvelle classe qui regroupe tout (créer la classe et faire tout le pseudo-code) —  **Serigne** et  **Boris**   
+- Ajouter une nouvelle classe qui regroupe tout (créer la classe et faire tout le pseudo-code) —  **Serigne** et  **Boris**   
 
-**OBJECTIF D'ACCOMPLISSEMENT (95%) : Dimanche avant 23:59 05/04/26** 
+**OBJECTIF D'ACCOMPLISSEMENT (95%) : Dimanche avant 23:59 05/04/26**
+
+
+**Nouvelles taches** :
+
+- Terminer les tâches déjà attribuées mais pas encore réalisées
+
+**OBJECTIF D'ACCOMPLISSEMENT (95%) : Lundi avant Midi 06/04/26** 
+
+
+
+**Nouvelles taches** :
+
+MAJ le readme —> **Mehdi**
+
+Faire les umls et les jouter dans le projet - **Helio**
+
+Modification du game pour que il marche bien avec le Livrable5 - **Serigne** 
+
+Modifier les livrables les livrables 5A et 5B - **Boris**
+
+Modification du menu principale — **Mehdi**
+
+**OBJECTIF D'ACCOMPLISSEMENT (100%) : Mardi avant 23:59 07/04/26** 
+
 
 
 
@@ -1059,7 +1083,32 @@ Ajouter une nouvelle classe qui regroupe tout (créer la classe et faire tout le
 
 - [X] Mise à jour des tests et de la documentation, avec une amélioration globale du projet pour le rendre plus propre et mieux structuré **Helio**
 
+- [X] Faire les filtres - **Mehdi** 
+
+- [X] Modifier la methode action de la classe BuyTowerAction - **Mehdi** 
+
+- [ ] Ajouter les tests manquants - **Boris** 
+
+- [X] Créer les livrables 5A et 5B (même s’ils sont pour l’instant identiques aux 4A et 4B) - **Boris** 
+
+- [ ] Ajouter la méthode action dans la classe BuyUpgradeAction - **Helio** 
+
+- [ ] Décider/faire s’il faut créer une seule classe BuyUpgradeManager ou faire comme le prof a suggéré  -  **Helio** 
+
+- [ ] Modifier le Makefile pour le livrable 5 - **Helio**  
+
+- [X] Modifier la classe SellTowerAction —  **Serigne** 
+
+- [X] Ajouter les tests manquants - **Serigne** 
+
+- [X] Ajouter une nouvelle classe qui regroupe tout (créer la classe et faire tout le pseudo-code) —  **Serigne** et  **Boris**
+
+
 ### Difficultés rencontrées
+
+Certaines fonctionnalités importantes pour l’avancement du projet n’ont pas encore été réalisées. Le problème principal est que plusieurs tâches n’ont pas été faites, ce qui a ralenti l’avancement global du projet, car il dépend directement de ces tâches.
+
+Cela a donc eu un impact sur la progression et sur l’organisation du travail.
 
 ## Semaine 12
 
