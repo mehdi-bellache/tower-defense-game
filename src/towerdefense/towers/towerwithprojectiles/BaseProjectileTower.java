@@ -13,30 +13,42 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
         super(cost, range, cadence, position, strategy);
         this.projectileLogic = new ProjectileTowerLogic(projectile);
     }
-
+    /**
+     * return the projectile of ProjecileTower
+     * 
+     * @return projectile the projectile of ProjectileTower
+     */
     @Override
     public Projectile getProjectile() {
         return projectileLogic.getProjectile();
     }
 
+    /**
+     * applies the damage on the target
+     */
     @Override
     public void applyDamage() {
         projectileLogic.applyDamage(this.getTargets());
     }
 
+    /**
+     * Apply damage to balloons if the tower can shoot
+     * @see ProjectileTowerLogic#act(List, boolean)
+     */
     @Override
     public void act(int currentTick) {
-        if (this.canShoot(currentTick)) {
-            this.applyDamage();
-            this.setLastShootTime(currentTick);
-        }
+        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
+        this.setLastShootTime(currentTick);
+
     }
-    
+    /**
+     * Override the Tower's method to check if the two objects have the same projectile.
+     * @see Tower#equals(Object)
+     * 
+     */
     @Override
     public boolean equals(Object o) {
-        if (!super.equals(o)) return false;
-        if (!(o instanceof ProjectileTower)) return false;
-        ProjectileTower other = (ProjectileTower) o;
-        return this.getProjectile().getClass().equals(other.getProjectile().getClass());
+        BombTower other = (BombTower) o;
+        return super.equals(o) && this.getProjectile().getClass().equals(other.getProjectile().getClass());
     }
 }
