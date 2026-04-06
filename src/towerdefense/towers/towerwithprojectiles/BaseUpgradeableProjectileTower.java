@@ -25,7 +25,7 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
 
     /**
      * Building a BaseUpgradeableProjectileTower object.
-     * * @param cost the cost for this tower
+     * @param cost the cost for this tower
      * @param range the initial range
      * @param cadence the initial cadence
      * @param position the position on the board
