@@ -1,11 +1,10 @@
 package towerdefense.player.actions;
 
 import java.util.List ;
-import java.util.ArrayList ;
 
 import towerdefense.boards.Board;
-import towerdefense.listchooser.util.Input;
 import towerdefense.player.Player;
+import towerdefense.util.listchooser.Input;
 
 
 /**

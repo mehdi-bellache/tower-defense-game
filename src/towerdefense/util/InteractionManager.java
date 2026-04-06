@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import towerdefense.boards.Board;
-import towerdefense.listchooser.ListChooser;
 import towerdefense.player.Player;
 import towerdefense.player.actions.BuyTowerAction;
 import towerdefense.player.actions.BuyUpgradeAction;
@@ -12,6 +11,7 @@ import towerdefense.player.actions.PlayerAction;
 import towerdefense.player.actions.QuitAction;
 import towerdefense.player.actions.SellTowerAction;
 import towerdefense.player.actions.SellUpgradeAction;
+import towerdefense.util.listchooser.ListChooser;
 
 public class InteractionManager {
     /* attribut for the list chooser with the actions */
