@@ -5,6 +5,7 @@ import java.util.Random;
 import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
 import towerdefense.towers.Tower;
+import towerdefense.towers.specs.TowerSpec;
 import towerdefense.util.Position;
 
 /**
@@ -27,7 +28,7 @@ public class RandomTowerGenerator extends TowerGenerator {
      * @param nbToCreate  the number of towers that will be built
      * @param allowOnPath allow the placement of towers on the path(s)
      */
-    private void placeTowersRandomly(TowerFactory factory, int nbToCreate, boolean allowOnPath) {
+    private void placeTowersRandomly(TowerSpec factory, int nbToCreate, boolean allowOnPath) {
         Random rand = new Random();
         int placed = 0;
 
@@ -40,7 +41,7 @@ public class RandomTowerGenerator extends TowerGenerator {
             boolean canPlace = allowOnPath || !(cell.isOnPath());
 
             if (canPlace) {
-                Tower tower = factory.create(position);
+                Tower tower = factory.create(position,this.board);
                 tower.addToBoard(board);
                 placed++;
             }
@@ -52,7 +53,7 @@ public class RandomTowerGenerator extends TowerGenerator {
      */
     public void towerGeneration() {
         boolean allowOnPath = this.board.getAllowTowersOnPath();
-        for (TowerFactory type : this.towersRecipes) {
+        for (TowerSpec type : this.towersRecipes) {
             placeTowersRandomly(type, 2, allowOnPath);
         }
     }

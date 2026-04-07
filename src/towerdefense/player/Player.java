@@ -3,9 +3,10 @@ package towerdefense.player;
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
+import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier ;
-import towerdefense.towers.tools.generator.*;
+import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.Position;
 /**
  * Represents a player in the Bloon Tower Defense game
@@ -138,7 +139,7 @@ public class Player {
     public boolean buyTower(double x, double y, int choice){
 
         TowerGenerator towerGenerator = new TowerGenerator(this.board) ; 
-        TowerFactory towerFactory = towerGenerator.getRecipe(choice) ;
+        TowerSpec towerFactory = towerGenerator.getRecipe(choice) ;
 
         if( towerFactory == null){
             System.out.println("Sorry, The index indicated is not part of the list of recipes.");
@@ -157,7 +158,7 @@ public class Player {
             return false ;
         }
 
-        Tower tower = towerFactory.create(position) ;
+        Tower tower = towerFactory.create(position,this.board) ;
 
         if(tower.getCost() > this.getMoney()){
             System.out.println("Sorry, You don't have enough money to buy the tower.");
