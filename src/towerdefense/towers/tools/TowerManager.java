@@ -11,14 +11,22 @@ import towerdefense.util.Position;
 
 /**
  * Manage the towers without building them, generic to all towers
- * 
  */
 public class TowerManager {
 
+    /** the tower generator used for this game (Contains all available tower types) */
     private TowerGenerator generator; 
+    /** the player for whom the towers are managed */
     private Player player;
+    /** the game board */
     private Board board;
 
+    /**
+     * Constructs a Tower Manager, is initialized only once per player in the Interaction Manager
+     * @param generator the tower generator used for this game 
+     * @param player the player for whom the towers are managed
+     * @param board the game board
+     */
     public TowerManager(TowerGenerator generator, Player player, Board board) {
         this.generator = generator;
         this.player = player;
