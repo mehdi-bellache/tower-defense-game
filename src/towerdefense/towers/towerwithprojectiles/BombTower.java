@@ -49,6 +49,10 @@ public class BombTower extends BaseUpgradeableProjectileTower{
         this.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()));
     }
 
+    /**
+     * Get upgrades that the tower doesn't yet have
+     * @return the list of upgrades that the tower does not yet have
+     */
     @Override
     public List<StatModifier> getPurchasableUpgrades() {
         return List.of(

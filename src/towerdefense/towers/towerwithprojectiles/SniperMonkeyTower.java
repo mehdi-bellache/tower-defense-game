@@ -41,6 +41,10 @@ public class SniperMonkeyTower extends BaseUpgradeableProjectileTower{
         upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
     }
 
+    /**
+     * Get upgrades that the tower doesn't yet have
+     * @return the list of upgrades that the tower does not yet have
+     */
     @Override
     public List<StatModifier> getPurchasableUpgrades() {
         return List.of(

@@ -44,6 +44,10 @@ public class MonkeyDartTower extends BaseUpgradeableProjectileTower{
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
     }
 
+    /**
+     * Get upgrades that the tower doesn't yet have
+     * @return the list of upgrades that the tower does not yet have
+     */
     @Override
     public List<StatModifier> getPurchasableUpgrades() {
         return List.of(
