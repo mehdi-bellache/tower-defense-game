@@ -1,5 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import java.util.List;
+
 import towerdefense.projectiles.Projectile;
 import towerdefense.projectiles.VerySharpDartProjectile ;
 import towerdefense.strategy.Strategy;
@@ -7,6 +9,7 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -37,6 +40,14 @@ public class SniperMonkeyTower extends BaseUpgradeableProjectileTower{
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
         upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
     }
+
+    @Override
+    public List<StatModifier> getPurchasableUpgrades() {
+        return List.of(
+            new CadenceStatModifier("cadence", 0.75, true, 200),
+            new PowerStatModifier("damage", 2.0, false, 300)
+        );
+}
 
     /**
      * @see Tower#getSymbol()

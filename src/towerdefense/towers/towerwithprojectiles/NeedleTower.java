@@ -1,5 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import java.util.List;
+
 import towerdefense.projectiles.NeedleProjectile;
 import towerdefense.projectiles.Projectile ;
 import towerdefense.strategy.Strategy;
@@ -7,6 +9,7 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -41,6 +44,13 @@ public class NeedleTower extends BaseUpgradeableProjectileTower {
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
     }
 
+    @Override
+    public List<StatModifier> getPurchasableUpgrades() {
+        return List.of(
+            new RangeStatModifier("range", 1.20, true, 150),
+            new CadenceStatModifier("cadence", 0.75, true, 200)
+        );
+    }
     /**
      * @see Tower#getSymbol()
      */

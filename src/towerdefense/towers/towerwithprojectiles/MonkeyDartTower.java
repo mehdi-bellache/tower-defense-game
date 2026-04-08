@@ -1,5 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import java.util.List;
+
 import towerdefense.projectiles.DartProjectile;
 import towerdefense.projectiles.Projectile ;
 import towerdefense.strategy.Strategy;
@@ -8,6 +10,7 @@ import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -39,6 +42,15 @@ public class MonkeyDartTower extends BaseUpgradeableProjectileTower{
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.25, true, 100));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 150));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));
+    }
+
+    @Override
+    public List<StatModifier> getPurchasableUpgrades() {
+        return List.of(
+            new RangeStatModifier("range", 1.25, true, 100),
+            new CadenceStatModifier("cadence", 0.75, true, 150),
+            new PowerStatModifier("damage", 1.0, false, 100)
+        );
     }
 
     /**

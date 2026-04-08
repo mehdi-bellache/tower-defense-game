@@ -1,5 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import java.util.List;
+
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.projectiles.Projectile;
@@ -10,6 +12,7 @@ import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.ProjectileStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 /**
@@ -44,6 +47,16 @@ public class BombTower extends BaseUpgradeableProjectileTower{
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 300));
         this.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()));
+    }
+
+    @Override
+    public List<StatModifier> getPurchasableUpgrades() {
+        return List.of(
+            new PowerStatModifier("damage", 1.0, false, 200),
+            new RangeStatModifier("range", 1.50, true, 250),
+            new CadenceStatModifier("cadence", 0.75, true, 300),
+            new ProjectileStatModifier("projectile", 400, new towerdefense.projectiles.ExtraBombProjectile())
+        );
     }
 
     /**
