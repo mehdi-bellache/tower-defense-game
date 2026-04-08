@@ -1112,7 +1112,35 @@ Cela a donc eu un impact sur la progression et sur l’organisation du travail.
 
 ## Semaine 12
 
+
 ### Objectifs pour la semaine et répartition du travail par membre
+**Objectif :** Livré le livrable 5 **fonctionnel** et dans les temps.
+
+<u>**Répartition des tâches :**</u>
+
+- [ ] Modifier les livrables 5 pour en garder qu'un seul nommé `Livrable5` et refaire la documentation - **Boris**
+- [ ] Ajouter l'implémentation des classes `BaseProjectileTower` et `BaseProjectileUpgradeTower` - **Serigne**
+- [ ] Mettre la méthode `sell` dans `UpgradeableLogic` - **Serigne**
+- [ ] Retirer les booleens des actions - **Boris**
+- [ ] Supprimer `QuitAction` - **Boris**
+- [ ] Faire des constructeurs pour les actions, prenant en paramètre les `ListChooser` - **Mehdi** 
+- [ ] Méthode `initRecipes` dans `TowerGenerator` - **Hélio**
+- [ ] Mettre à jour les filtres - **Hélio**
+- [ ] Mettre à jour `BuyUpgradeAction` avec les filtres - **Hélio**
+- [ ] Refaire `action` de `BuyTowerAction` avec la nouvelle implémentation - **Mehdi**
+- [ ] Mettre les méthodes de ventes dans le `TowerManager` au lieu du joueur - **Hélio**
+- [ ] Modifier Game pour fonctionner avec la nouvelle implémentation - **Serigne**
+- [ ] "Wrapper" Input pour gérer l'aléatoire - **Boris**
+- [ ] Dans Game, les améliorations dans une méthode - **Serigne** 
+
+**OBJECTIF D'ACCOMPLISSEMENT : Jeudi avant 23:59 09/04/26**
+
+- [ ] Vérifier que tout les tests fonctionnent - **Serigne**
+- [ ] Vérifier il ne manque pas de tests - **Serigne**
+- [ ] Faire les UML - **Hélio**
+- [ ] Faire le ReadMe final - **Mehdi**
+
+
 
 ### Ce qui a été réalisé
 
