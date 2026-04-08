@@ -4,6 +4,9 @@ import java.util.List ;
 
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
+import towerdefense.towers.Tower;
+import towerdefense.towers.tools.TowerManager;
+import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.Input;
 
 
@@ -15,24 +18,14 @@ import towerdefense.util.listchooser.Input;
 public class BuyTowerAction implements PlayerAction {
 
 
-    /** Stores the names of all towers that the player can buy. */
-    private List<String> allTowers ;
+    /** Stores the recipes of all towers that the player can buy. */
+    private TowerManager towerManager ;
 
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names. 
      */
-    public BuyTowerAction(){
-
-        this.allTowers = List.of(
-        "BombTower",
-        "GorrillaTower",
-        "MonkeyDartTower",
-        "NeedleTower",
-        "SniperMonkeyTower",
-        "FreezeTower",
-        "SlowTower"
-        ) ;
-
+    public BuyTowerAction(TowerManager towerManager){
+        this.towerManager = towerManager;
     };
 
 
@@ -95,7 +88,7 @@ public class BuyTowerAction implements PlayerAction {
                     System.out.println("you should enter an integer.");
                 }
             } 
-            if(player.buyTower(x, y, choice)){
+            if(towerManager.buyTower(x, y, choice)){
                 break ;
             }
         }

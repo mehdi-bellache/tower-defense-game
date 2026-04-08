@@ -11,6 +11,8 @@ import towerdefense.player.actions.PlayerAction;
 import towerdefense.player.actions.QuitAction;
 import towerdefense.player.actions.SellTowerAction;
 import towerdefense.player.actions.SellUpgradeAction;
+import towerdefense.towers.tools.TowerManager;
+import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.ListChooser;
 
 public class InteractionManager {
@@ -18,17 +20,28 @@ public class InteractionManager {
     private ListChooser<PlayerAction> chooser;
     /* attribut for the list to initialise player actions */
     private List<PlayerAction> availableActions;
+    /** Stores the recipes of all towers that the player can buy. */
+    private TowerManager towerManager ;
 
     /**
      * constructor with the actions
      * @param chooser the ListChooser we want to use to manager player choices
      */
 
-    public InteractionManager(ListChooser<PlayerAction> chooser){
+    /**
+     * constructor with the actions
+     * @param chooser the ListChooser we want to use to manager player choices
+     * @param board the game board
+     * @param player the player who is interacting
+     * @param generator the tower generator used for this game
+     */
+    public InteractionManager(ListChooser<PlayerAction> chooser,Board board, Player player, TowerGenerator generator){
         this.chooser = chooser;
+        this.towerManager = new TowerManager(generator, player, board);
+
         this.availableActions = new ArrayList<>();
-        this.availableActions.add(new BuyTowerAction());
-        this.availableActions.add(new BuyUpgradeAction());
+        this.availableActions.add(new BuyTowerAction(this.towerManager));
+        this.availableActions.add(new BuyUpgradeAction(board));
         this.availableActions.add(new SellTowerAction());
         this.availableActions.add(new SellUpgradeAction());
         this.availableActions.add(new QuitAction());
