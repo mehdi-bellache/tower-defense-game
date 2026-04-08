@@ -1,7 +1,9 @@
 package towerdefense.towers.tools;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
+import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.generator.TowerGenerator;
@@ -15,10 +17,12 @@ public class TowerManager {
 
     private TowerGenerator generator; 
     private Player player;
+    private Board board;
 
-    public TowerManager(TowerGenerator generator, Player player) {
+    public TowerManager(TowerGenerator generator, Player player, Board board) {
         this.generator = generator;
         this.player = player;
+        this.board = board;
     }
 
    
@@ -37,10 +41,49 @@ public class TowerManager {
     }
 
     /**
-     * Buy a tower if the conditions are met.
+     * Buys and places a tower on the board at the given position.
+     *
+     * Checks if the tower type exists, the position is valid, and the player
+     * has enough money. If all checks pass, the tower is created, the cost
+     * is deducted, and the tower is added to the board.
+     *
+     * @param x x coordinate for the tower
+     * @param y y coordinate for the tower
+     * @param choice the tower type to buy
+     * 
+     * @return <code>true</code> if the buying of tower went succesfully, <code>false</code> otherwise.
      */
-    public void buyTower(TowerSpec spec, Position pos) {
-        // Modify with buyTower of player
-    }
+    public boolean buyTower(double x, double y, TowerSpec choice){
+
+        if(!this.generator.containsRecipe(choice)){
+            System.out.println("Sorry, The choice indicated is not part of the list of recipes.");
+            return false ; 
+        }
+
+        if(!this.board.inBounds(x, y)){
+            System.out.println("the position entered is out the board bounds.");
+            return false ;
+        }
+
+        Position position = new Position(x, y);
+
+        if(!this.board.getAllowTowersOnPath() && this.board.getCell(position).isOnPath()){
+            System.out.println("the position entered is a path position.");
+            return false ;
+        }
+
+        if(choice.getCost() > this.player.getMoney()){
+            System.out.println("Sorry, You don't have enough money to buy the tower.");
+            return false ;
+        }
+
+        
+
+        this.player.spendMoney(choice.getCost());
+        choice.create(position, board); 
+        System.out.println("The buying of the tower went succesfully !");
+
+        return  true ;
+        }
     
 }

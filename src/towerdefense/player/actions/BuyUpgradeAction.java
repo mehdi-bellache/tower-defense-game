@@ -38,9 +38,6 @@ public class BuyUpgradeAction implements PlayerAction {
         StatModifier selectedUpgrade = null;
 
         List<Upgradeable> upgradeableTowers = upgreadableTowerFilter.filter(this.board.getActiveUpgradableTowers());
-        for(Upgradeable tower: upgradeableTowers){
-            
-        }
 
         while(selectedUpgrade == null){
 

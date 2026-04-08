@@ -3,11 +3,8 @@ package towerdefense.player;
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
-import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier ;
-import towerdefense.towers.tools.generator.TowerGenerator;
-import towerdefense.util.Position;
 /**
  * Represents a player in the Bloon Tower Defense game
  */
@@ -123,53 +120,6 @@ public class Player {
     }
 
 
-    /**
-     * Buys and places a tower on the board at the given position.
-     *
-     * Checks if the tower type exists, the position is valid, and the player
-     * has enough money. If all checks pass, the tower is created, the cost
-     * is deducted, and the tower is added to the board.
-     *
-     * @param x x coordinate for the tower
-     * @param y y coordinate for the tower
-     * @param choice index of the tower type to buy
-     * 
-     * @return <code>true</code> if the buying of tower went succesfully, <code>false</code> otherwise.
-     */
-    public boolean buyTower(double x, double y, int choice){
-
-        TowerGenerator towerGenerator = new TowerGenerator(this.board) ; 
-        TowerSpec towerFactory = towerGenerator.getRecipe(choice) ;
-
-        if( towerFactory == null){
-            System.out.println("Sorry, The index indicated is not part of the list of recipes.");
-            return false ; 
-        }
-
-        if( ! this.board.inBounds(x, y)){
-            System.out.println("the position entered is out the board bounds.");
-            return false ;
-        }
-
-        Position position = new Position(x, y);
-
-        if(!this.board.getAllowTowersOnPath() && this.board.getCell(position).isOnPath()){
-            System.out.println("the position entered is a path position.");
-            return false ;
-        }
-
-        Tower tower = towerFactory.create(position,this.board) ;
-
-        if(tower.getCost() > this.getMoney()){
-            System.out.println("Sorry, You don't have enough money to buy the tower.");
-            return false ;
-        }
-
-        System.out.println("The buying of the tower went succesfully !");
-        this.spendMoney(tower.getCost());
-        tower.addToBoard(this.board); 
-        return  true ;
-        }
 
     /**
     * Sells a tower, refunds the player and removes it from the board.
