@@ -11,7 +11,6 @@ import towerdefense.player.Player;
 import towerdefense.player.actions.BuyTowerAction;
 import towerdefense.player.actions.BuyUpgradeAction;
 import towerdefense.player.actions.PlayerAction;
-import towerdefense.player.actions.QuitAction;
 import towerdefense.player.actions.SellTowerAction;
 import towerdefense.player.actions.SellUpgradeAction;
 
@@ -52,16 +51,15 @@ public class InteractionManager {
      * @param board the current board being played on
      */
     public void managePreparationPhase(Player player, Board board) {
-        boolean inMenu = true;
-
+        //boolean inMenu = true;
+        /* 
         while (inMenu) {
             board.visualDisplay(); 
 
             List<PlayerAction> availableActions = new ArrayList<>(List.of(
                 new BuyUpgradeAction(),
                 new SellTowerAction(),
-                new SellUpgradeAction(),
-                new QuitAction() 
+                new SellUpgradeAction()
             ));
 
             // Should be uncommented after adding the classes(BuyFreezeTowerAction ...) 
@@ -73,7 +71,7 @@ public class InteractionManager {
             // }
 
             PlayerAction choice = chooser.choose("Action ?", availableActions);
-            inMenu = choice.action(player, board);
-        }
+            //inMenu = choice.action(player, board);
+        }*/
     }
 }
