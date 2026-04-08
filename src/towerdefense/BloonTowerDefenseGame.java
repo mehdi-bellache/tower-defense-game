@@ -1,7 +1,8 @@
 package towerdefense;
 
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
@@ -10,7 +11,11 @@ import towerdefense.player.Player;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.statmodifier.*;
+import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.ProjectileStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.towers.tools.generator.TowerGenerator;
 
 
@@ -96,7 +101,7 @@ public class BloonTowerDefenseGame {
             /* Buy/Sell tower */
             /* Upgrade tower */
             /* See path */
-
+        
             /* Start the round */
             this.currentRound += 1;
             /* Generate balloons */
@@ -121,7 +126,7 @@ public class BloonTowerDefenseGame {
                 this.clearUnusedBalloons();
                 
             }
-            
+    
             if(this.currentRound <= 5){
                 boolean upgraded = false;
                 for(Upgradeable tower : board.getActiveUpgradableTowers()){
@@ -149,7 +154,7 @@ public class BloonTowerDefenseGame {
                 }
             }
 
-
+        
             if(this.currentRound == 10){ /* To be consistent with deliverable 2-> 4 (will be modified later) */
                 player.dealDamage(player.getLife());
             }
@@ -234,4 +239,32 @@ public class BloonTowerDefenseGame {
         debugResult += "\n\n---------- END DEBUG ----------";
         return debugResult;
     }
+    
+    protected  void initUpgrades() {
+    this.upgradesAvailable = new ArrayList<>(List.of(
+        // Bomb Tower
+        new PowerStatModifier("damage", 1.0, false, 200),
+        new RangeStatModifier("range", 1.50, true, 250),
+        new CadenceStatModifier("cadence", 0.75, true, 300),
+        new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()),
+        
+        // Gorilla Tower
+        new RangeStatModifier("range", 1.50, true, 400),
+        new PowerStatModifier("damage", 2.0, false, 600),
+        new CadenceStatModifier("cadence", 0.33, true, 1000),
+        
+        // MonkeyDartTower
+        new RangeStatModifier("range", 1.25, true, 100),
+        new CadenceStatModifier("cadence", 0.75, true, 150),
+        new PowerStatModifier("damage", 1.0, false, 100),
+        
+        // NeedleTower
+        new RangeStatModifier("range", 1.20, true, 150),
+        new CadenceStatModifier("cadence", 0.75, true, 200), 
+        
+        // SniperMonkeyTower
+        new CadenceStatModifier("cadence", 0.75, true, 200),
+        new PowerStatModifier("damage", 2.0, false, 300)
+    ));
+}
 }
