@@ -25,24 +25,26 @@ public class TowerGenerator {
     public TowerGenerator(Board board) {
         this.board = board;
        
-        this.towersRecipes = new ArrayList<>(List.of(
-            // Single Target Towers
-            new BombSpec(),
+        this.towersRecipes = new ArrayList<>();
+        initRecipes();
+    }
 
-            new GorillaSpec(),
 
-            new MonkeyDartSpec(),
-
-            new NeedleSpec(),
-
-            new SniperMonkeySpec(),
-
-            // Multi-Target Tower
-
-            new FreezeSpec(),
-
-            new SlowSpec()
-        ));
+    /**
+     * Initialization recipes used by this TowerGenerator
+     * Usage: Can be overridden in a subclass of TowerGenerator to create another list
+     * (Developer methods are also available to manually modify the list)
+     */
+    protected void initRecipes(){
+        // Single Target Towers
+        this.towersRecipes.add(new BombSpec());
+        this.towersRecipes.add(new GorillaSpec());
+        this.towersRecipes.add(new MonkeyDartSpec());
+        this.towersRecipes.add(new NeedleSpec());
+        this.towersRecipes.add(new SniperMonkeySpec());
+        // Multi-Target Tower
+        this.towersRecipes.add(new FreezeSpec());
+        this.towersRecipes.add(new SlowSpec());
     }
 
     /**
