@@ -17,6 +17,10 @@ import towerdefense.util.listchooser.Input;
  */
 public class BuyTowerAction implements PlayerAction {
 
+    // Suppression de la liste de AllTowers
+    // je doit utiliser un attribut 
+    // je ne doit pas utiliser  le break
+
 
     /** Stores the recipes of all towers that the player can buy. */
     private TowerManager towerManager ;
@@ -35,10 +39,9 @@ public class BuyTowerAction implements PlayerAction {
      * 
      * @param player The player who spends money or gains money.
      * @param board  The board where we add or remove towers.
-     * @return boolean depending on the action to stay in the menu or not
      */
     @Override
-    public boolean action(Player player, Board board){
+    public void action(Player player, Board board){
         Input input = new Input() ;
         int choice ;
         double x, y ;
@@ -92,8 +95,6 @@ public class BuyTowerAction implements PlayerAction {
                 break ;
             }
         }
-
-        return true;
     
     }
 }

@@ -1,16 +1,10 @@
 package towerdefense.util;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
-import towerdefense.player.actions.BuyTowerAction;
-import towerdefense.player.actions.BuyUpgradeAction;
-import towerdefense.player.actions.PlayerAction;
-import towerdefense.player.actions.QuitAction;
-import towerdefense.player.actions.SellTowerAction;
-import towerdefense.player.actions.SellUpgradeAction;
+import towerdefense.player.actions.*;
 import towerdefense.towers.tools.TowerManager;
 import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.ListChooser;
@@ -53,12 +47,27 @@ public class InteractionManager {
      * @param board the current board being played on
      */
     public void managePreparationPhase(Player player, Board board) {
-        boolean inMenu = true;
-
+        //boolean inMenu = true;
+        /* 
         while (inMenu) {
             board.visualDisplay(); 
+
+            List<PlayerAction> availableActions = new ArrayList<>(List.of(
+                new BuyUpgradeAction(),
+                new SellTowerAction(),
+                new SellUpgradeAction()
+            ));
+
+            // Should be uncommented after adding the classes(BuyFreezeTowerAction ...) 
+
+            // List<PlayerAction> filteredBuyTowerActions  = this.buyTowerFilter.filter(player.getMoney(), buyTowerActionsPool  );
+
+            // if( filteredBuyTowerActions != null){
+            //     availableActions.addAll(filteredBuyTowerActions) ;
+            // }
+
             PlayerAction choice = chooser.choose("Action ?", availableActions);
-            inMenu = choice.action(player, board);
-        }
+            //inMenu = choice.action(player, board);
+        }*/
     }
 }

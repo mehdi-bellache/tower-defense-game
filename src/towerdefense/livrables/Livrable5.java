@@ -5,30 +5,30 @@ import towerdefense.boards.ClassicalBoard;
 import towerdefense.towers.tools.generator.RandomTowerGenerator;
 
 /**
- * Main class for the Livrable 4a demonstration.
- * This class executes the specific scenarios required for the 4a milestone.
+ * Main class for the Livrable 5 demonstration.
+ * This class executes the specific scenarios required for the 5 milestone.
  */
-public class Livrable5a {
+public class Livrable5 {
 
     /**
     * Private constructor to prevent instantiation of this utility class.
     */
-    private Livrable5a() {
+    private Livrable5() {
 
     }
 
     /**
-    * Entry point for the Livrable 4a execution.
+    * Entry point for the Livrable 5 execution.
     * @param args command line arguments
     */
     public static void main(String[] args) {
 
         if (args.length < 3) {
-            System.out.println("Usage: java Livrable4a <rows> <columns> <nbBalloons>");
+            System.out.println("Usage: java Livrable5 <rows> <columns> <nbBalloons>");
             return;
         }
 
-        int CURRENT_NB_TOWERS = 7 * 2; // For delivreable 3 and 4
+        int CURRENT_NB_TOWERS = 7 * 2; 
         int rows = Integer.parseInt(args[0]);
         int cols = Integer.parseInt(args[1]);
         int nb = Integer.parseInt(args[2]);
@@ -49,8 +49,8 @@ public class Livrable5a {
         RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator(board);
         randomTowerGenerator.towerGeneration();
 
-        System.out.println("--- Starting Livrable 4a Simulation ---");
+        System.out.println("--- Starting Livrable 5 Simulation ---");
         game.play();
-        System.out.println("\n --- Livrable 4a Simulation Finished ---");
+        System.out.println("\n --- Livrable 5 Simulation Finished ---");
     }
 }
