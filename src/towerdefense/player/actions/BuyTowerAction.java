@@ -5,6 +5,9 @@ import java.util.ArrayList ;
 
 import towerdefense.boards.Board;
 import towerdefense.listchooser.util.Input;
+import towerdefense.listchooser.InteractiveListChooser;
+import towerdefense.listchooser.ListChooser;
+import towerdefense.listchooser.RandomListChooser;
 import towerdefense.player.Player;
 
 
@@ -15,30 +18,25 @@ import towerdefense.player.Player;
  */
 public class BuyTowerAction implements PlayerAction {
 
-    // Suppression de la liste de AllTowers
-    // je doit utiliser un attribut 
-    // je ne doit pas utiliser  le break
+
+    private ListChooser<> LC ;
+
+    // Suppression de la liste de AllTowers.
+    // je doit utiliser un attribut listChooser.
+    // je ne doit pas utiliser le break.
 
 
     /** Stores the names of all towers that the player can buy. */
     private List<String> allTowers ;
-    
+
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names. 
+     * 
+     * @param 
      */
-    public BuyTowerAction(){
-
-        this.allTowers = List.of(
-        "BombTower",
-        "GorrillaTower",
-        "MonkeyDartTower",
-        "NeedleTower",
-        "SniperMonkeyTower",
-        "FreezeTower",
-        "SlowTower"
-        ) ;
-
-    };
+    public BuyTowerAction(ListChooser<> ){
+        this.
+    }
 
 
 
@@ -51,34 +49,34 @@ public class BuyTowerAction implements PlayerAction {
     @Override
     public void action(Player player, Board board){
         Input input = new Input() ;
-        int choice ;
-        double x, y ;
+        int x, y ;
+
         while(true){    
             System.out.println("enter the coordinates x-axis and y-axis.");
-
             System.out.println("x-axis = ");
-            while(true){
+
+            while(quelque chose est different de null ){
                 try{ 
-                    x = input.readDouble() ; 
+                    x = input.readInt() ; 
                     System.out.println();
                     break ; 
                 }
 
                 catch(java.io.IOException e){
-                    System.out.println("you should enter a double.");
+                    System.out.println("you should enter an Integer.");
                 }
             }
 
             System.out.println("y-axis = ");
             while(true){
                 try{ 
-                    y = input.readDouble() ; 
+                    y = input.readInt() ; 
                     System.out.println();
                     break ; 
                 }
 
                 catch(java.io.IOException e){
-                    System.out.println("you should enter a Double.");
+                    System.out.println("you should enter an Integer.");
                 }
             }
 
@@ -88,17 +86,6 @@ public class BuyTowerAction implements PlayerAction {
 
             System.out.println("choice =  ");
 
-            while(true){
-                try{ 
-                    choice = input.readInt() ; 
-                    System.out.println();
-                    break ; 
-                }
-
-                catch(java.io.IOException e){
-                    System.out.println("you should enter an integer.");
-                }
-            } 
             if(player.buyTower(x, y, choice)){
                 break ;
             }
