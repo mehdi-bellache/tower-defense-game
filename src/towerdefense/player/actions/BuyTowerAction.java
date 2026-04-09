@@ -15,10 +15,14 @@ import towerdefense.player.Player;
  */
 public class BuyTowerAction implements PlayerAction {
 
+    // Suppression de la liste de AllTowers
+    // je doit utiliser un attribut 
+    // je ne doit pas utiliser  le break
+
 
     /** Stores the names of all towers that the player can buy. */
     private List<String> allTowers ;
-
+    
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names. 
      */
