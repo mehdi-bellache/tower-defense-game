@@ -51,27 +51,7 @@ public class BloonTowerDefenseGame {
         this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
 
         // Initialization of all available upgrades
-        this.upgradesAvailable = new ArrayList<>(List.of(
-            // Bomb Tower
-            new PowerStatModifier("damage", 1.0, false, 200),
-            new RangeStatModifier("range", 1.50, true, 250),
-            new CadenceStatModifier("cadence", 0.75, true, 300),
-            new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()),
-            // Gorilla Tower
-            new RangeStatModifier("range", 1.50, true, 400),
-            new PowerStatModifier("damage", 2.0, false, 600),
-            new CadenceStatModifier("cadence", 0.33, true, 1000),
-            // MonketDartTower
-            new RangeStatModifier("range", 1.25, true, 100),
-            new CadenceStatModifier("cadence", 0.75, true, 150),
-            new PowerStatModifier("damage", 1.0, false, 100),
-            // NeedleTower
-            new RangeStatModifier("range", 1.20, true, 150),
-            new CadenceStatModifier("cadence", 0.75, true, 200), 
-            // SniperMonkeyTower
-            new CadenceStatModifier("cadence", 0.75, true, 200),
-            new PowerStatModifier("damage", 2.0, false, 300)
-        ));
+        this.initUpgrades();
     }
 
     /**
