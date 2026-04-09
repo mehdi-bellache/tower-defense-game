@@ -1,5 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
+import java.util.List;
+
 import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
@@ -64,7 +66,14 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
      */
     @Override
     public boolean equals(Object o) {
-        BombTower other = (BombTower) o;
-        return super.equals(o) && this.getProjectile().getClass().equals(other.getProjectile().getClass());
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        BaseProjectileTower other = (BaseProjectileTower) o;
+        if (this.getProjectile() == null || other.getProjectile() == null) {
+        return this.getProjectile() == other.getProjectile();
     }
+    
+    return this.getProjectile().getClass().equals(other.getProjectile().getClass());
+}
 }
