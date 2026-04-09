@@ -1,6 +1,7 @@
 package towerdefense.towers.tools.evolutions;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import towerdefense.player.Player;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
@@ -177,6 +178,14 @@ public class UpgradeableLogic {
 
         System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
         System.out.println("New balance: " + p.getMoney());
+    }
+
+    public int calculateSellPrice(int baseCost) {
+        int totalInvested = baseCost;
+        for (StatModifier mod : this.activeUpgrades) {
+            totalInvested += mod.getCost();
+        }
+        return (int) (totalInvested * 0.5);
     }
     
     
