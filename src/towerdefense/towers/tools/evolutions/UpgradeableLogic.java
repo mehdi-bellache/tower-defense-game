@@ -179,7 +179,11 @@ public class UpgradeableLogic {
         System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
         System.out.println("New balance: " + p.getMoney());
     }
-
+    /**
+     * Calculates the total refund amount for the tower (50% of base cost + upgrades).
+     * @param baseCost The initial purchase price of the tower
+     * @return the refund amount
+     */
     public int calculateSellPrice(int baseCost) {
         int totalInvested = baseCost;
         for (StatModifier mod : this.activeUpgrades) {
