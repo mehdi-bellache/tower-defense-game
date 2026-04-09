@@ -35,6 +35,11 @@ public class SellTowerAction implements PlayerAction {
         if (selected != null) {
             player.sellTower(board, selected);
         }
-}
+    }
+
+    @Override
+    public String toString(){
+        return "Tower Sold";
+    }
     
 }

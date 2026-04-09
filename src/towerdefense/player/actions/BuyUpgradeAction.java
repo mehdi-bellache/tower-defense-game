@@ -53,4 +53,8 @@ public class BuyUpgradeAction implements PlayerAction {
         };
     }
     
+    @Override
+    public String toString(){
+        return "Upgrade Bought";
+    }
 }

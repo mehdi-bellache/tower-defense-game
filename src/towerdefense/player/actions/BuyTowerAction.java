@@ -101,4 +101,9 @@ public class BuyTowerAction implements PlayerAction {
         }
     
     }
+
+    @Override
+    public String toString(){
+        return "Tower Bought";
+    }
 }

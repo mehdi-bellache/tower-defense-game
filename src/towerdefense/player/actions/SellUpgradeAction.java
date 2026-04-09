@@ -47,5 +47,10 @@ public class SellUpgradeAction implements PlayerAction {
             player.sellUpgrade(selectedTower, choice);
         }
     }
+
+    @Override
+    public String toString(){
+        return "Upgrade Sold";
+    }
     
 }
