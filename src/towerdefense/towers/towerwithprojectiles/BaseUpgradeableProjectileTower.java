@@ -1,6 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
+
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.projectiles.Projectile;
@@ -189,10 +190,6 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
      */
     @Override
     public int sell() {
-        int total = this.baseCost;
-        for (StatModifier mod : this.upgradeLogic.getActiveUpgrades()) {
-            total += mod.getCost();
-        }
-        return (int) (total * 0.5);
+        return this.upgradeLogic.calculateSellPrice(this.baseCost);
     }
 }

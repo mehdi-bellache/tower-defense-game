@@ -3,10 +3,8 @@ package towerdefense.towers.tools.generator;
 import java.util.*;
 
 import towerdefense.boards.Board;
-import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
-import towerdefense.towers.towerwitheffect.*;
-import towerdefense.towers.towerwithprojectiles.*;
+import towerdefense.towers.specs.*;
 import towerdefense.util.Position;
 
 /**
@@ -15,7 +13,7 @@ import towerdefense.util.Position;
 public class TowerGenerator {
 
     /** List of recipes for all towers, allowing the generation of Tower-type instances */
-    protected List<TowerFactory> towersRecipes;
+    protected List<TowerSpec> towersRecipes;
 
     /** The board on which the towers will be placed */
     protected Board board;
@@ -26,54 +24,27 @@ public class TowerGenerator {
      */
     public TowerGenerator(Board board) {
         this.board = board;
+       
+        this.towersRecipes = new ArrayList<>();
+        initRecipes();
+    }
 
-        // Associate a position to a tower (p -> Tower)
-        this.towersRecipes = new ArrayList<>(List.of(
-            // Single Target Towers
-            p -> {
-                Tower t = new BombTower(p, null);
-                t.setStrategy(new BombStrategy(t, board));
-                return t;
-            },
 
-            p -> {
-                Tower t = new GorrillaTower(p, null);
-                t.setStrategy(new FirstOutStrategy(t, board));
-                return t;
-            },
-
-            p -> {
-                Tower t = new MonkeyDartTower(p, null);
-                t.setStrategy(new FirstOutStrategy(t, board));
-                return t;
-            },
-
-            p -> {
-                Tower t = new NeedleTower(p, null);
-                t.setStrategy(new FirstOutStrategy(t, board));
-                return t;
-            },
-
-            p -> {
-                Tower t = new SniperMonkeyTower(p, null);
-                t.setStrategy(new FirstOutStrategy(t, board));
-                return t;
-            },
-
-            // Multi-Target Tower
-
-            p -> {
-                Tower t = new FreezeTower(p, null);
-                t.setStrategy(new FirstOutStrategy(t, board));
-                return t;
-            },
-
-            p -> {
-                Tower t = new SlowTower(p, null);
-                t.setStrategy(new FirstOutStrategy(t, board));
-                return t;
-            }
-        ));
+    /**
+     * Initialization recipes used by this TowerGenerator
+     * Usage: Can be overridden in a subclass of TowerGenerator to create another list
+     * (Developer methods are also available to manually modify the list)
+     */
+    protected void initRecipes(){
+        // Single Target Towers
+        this.towersRecipes.add(new BombSpec());
+        this.towersRecipes.add(new GorillaSpec());
+        this.towersRecipes.add(new MonkeyDartSpec());
+        this.towersRecipes.add(new NeedleSpec());
+        this.towersRecipes.add(new SniperMonkeySpec());
+        // Multi-Target Tower
+        this.towersRecipes.add(new FreezeSpec());
+        this.towersRecipes.add(new SlowSpec());
     }
 
     /**
@@ -88,7 +59,7 @@ public class TowerGenerator {
      * Get all the recipes for the towers 
      * @return all the recipes for the towers 
      */
-    public List<TowerFactory> getTowersRecipes() {
+    public List<TowerSpec> getTowersRecipes() {
         return towersRecipes;
     }
 
@@ -97,7 +68,7 @@ public class TowerGenerator {
      * @param index the desired TowerFactory instance index
      * @return the TowerFactory instance corresponding to the given index.
      */
-    public TowerFactory getRecipe(int index){
+    public TowerSpec getRecipe(int index){
         if(index < 0 || index >= this.towersRecipes.size()){
             return null;
         }
@@ -110,8 +81,8 @@ public class TowerGenerator {
      * Note: A list is already configured by default.
      * @param towersRecipes the list of recipes for the towers
      */
-    public void setTowersRecipes(List<TowerFactory> towersRecipes) {
-        this.towersRecipes = new ArrayList<TowerFactory>(towersRecipes); // Deep copy
+    public void setTowersRecipes(List<TowerSpec> towersRecipes) {
+        this.towersRecipes = new ArrayList<TowerSpec>(towersRecipes); // Deep copy
     }
 
     /**
@@ -119,7 +90,7 @@ public class TowerGenerator {
      * @param recipe The recipe to check
      * @return true if the recipe is in the list, false otherwise
      */
-    public boolean containsRecipe(TowerFactory recipe){
+    public boolean containsRecipe(TowerSpec recipe){
         return this.towersRecipes.contains(recipe);
     }
 
@@ -128,7 +99,7 @@ public class TowerGenerator {
      * Adds a recipe to the existing list
      * @param recipe the recipe to be added
      */
-    public void addRecipe(TowerFactory recipe){
+    public void addRecipe(TowerSpec recipe){
         this.towersRecipes.add(recipe);
     }
 
@@ -151,7 +122,7 @@ public class TowerGenerator {
      * @param recipe The recipe that will be transformed into a tower
      * @param coordinates The coordinates on which the tower will be placed
      */
-    public void placeTower(TowerFactory recipe,Position coordinates){
+    public void placeTower(TowerSpec recipe,Position coordinates){
 
         if (!this.containsRecipe(recipe)) {
             System.out.println("Sorry, either you don't have this recipe or it doesn't exist.");
@@ -165,7 +136,7 @@ public class TowerGenerator {
             return;
         }
 
-        Tower tower = recipe.create(coordinates);
+        Tower tower = recipe.create(coordinates,this.board);
         tower.addToBoard(this.board);  
 
     }

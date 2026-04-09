@@ -1,8 +1,6 @@
-package towerdefense.listchooser;
+package towerdefense.util.listchooser;
 
 import java.util.List;
-
-import towerdefense.listchooser.util.Input;
 
 public class InteractiveListChooser<T> implements ListChooser<T> {
 

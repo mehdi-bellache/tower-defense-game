@@ -1,48 +1,44 @@
 package towerdefense.util;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.boards.Board;
-import towerdefense.filters.BuyTowerFilter ;
-import towerdefense.filters.BuyUpgradeFilter ;
-import towerdefense.listchooser.ListChooser;
 import towerdefense.player.Player;
-import towerdefense.player.actions.BuyTowerAction;
-import towerdefense.player.actions.BuyUpgradeAction;
-import towerdefense.player.actions.PlayerAction;
-import towerdefense.player.actions.SellTowerAction;
-import towerdefense.player.actions.SellUpgradeAction;
+import towerdefense.player.actions.*;
+import towerdefense.towers.tools.TowerManager;
+import towerdefense.towers.tools.generator.TowerGenerator;
+import towerdefense.util.listchooser.ListChooser;
 
 
 public class InteractionManager {
     /* attribut for the list chooser with the actions */
     private ListChooser<PlayerAction> chooser;
-    /** All buy tower actions before filtering by player state. */ 
-    private List<PlayerAction> buyTowerActionsPool;
-    /** Filter used to keep only the tower actions the player can afford */
-    private BuyTowerFilter buyTowerFilter ;
+    /* attribut for the list to initialise player actions */
+    private List<PlayerAction> availableActions;
+    /** Stores the recipes of all towers that the player can buy. */
+    private TowerManager towerManager ;
 
     /**
      * constructor with the actions
      * @param chooser the ListChooser we want to use to manager player choices
      */
-    public InteractionManager(ListChooser<PlayerAction> chooser){
+
+    /**
+     * constructor with the actions
+     * @param chooser the ListChooser we want to use to manager player choices
+     * @param board the game board
+     * @param player the player who is interacting
+     * @param generator the tower generator used for this game
+     */
+    public InteractionManager(ListChooser<PlayerAction> chooser,Board board, Player player, TowerGenerator generator){
         this.chooser = chooser;
+        this.towerManager = new TowerManager(generator, player, board);
 
-        // Should be uncommented after adding the classes(BuyFreezeTowerAction ...) 
-
-        this.buyTowerActionsPool = new ArrayList<>() ;
-        // this.buyTowerActionsPool.add(new BuyFreezeTowerAction());
-        // this.buyTowerActionsPool.add(new BuySlowTowerAction());
-        // this.buyTowerActionsPool.add(new BuyBombTowerAction());
-        // this.buyTowerActionsPool.add(new BuyGorrillaTowerAction());
-        // this.buyTowerActionsPool.add(new BuyMonkeyDartTowerAction());
-        // this.buyTowerActionsPool.add(new BuyNeedleTowerAction());
-        // this.buyTowerActionsPool.add(new BuySniperMonkeyTowerAction());
-
-        this.buyTowerFilter = new BuyTowerFilter() ;
-
+        this.availableActions = new ArrayList<>();
+        this.availableActions.add(new BuyTowerAction(this.towerManager));
+        this.availableActions.add(new BuyUpgradeAction(board));
+        this.availableActions.add(new SellTowerAction());
+        this.availableActions.add(new SellUpgradeAction());
     }
 
     /**

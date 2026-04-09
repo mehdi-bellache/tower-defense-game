@@ -1,7 +1,6 @@
-package towerdefense.listchooser;
+package towerdefense.util.listchooser;
 
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public class RandomListChooser<T> implements ListChooser<T> {
 	
