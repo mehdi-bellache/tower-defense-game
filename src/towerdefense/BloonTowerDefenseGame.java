@@ -220,6 +220,11 @@ public class BloonTowerDefenseGame {
         return debugResult;
     }
     
+    /**
+     * Initializes the list of all upgrades available in the game.
+     * @implSpec This method is designed to be overridden by subclasses or specialized 
+     * game modes to define a custom set of available upgrades.
+     */
     protected  void initUpgrades() {
     this.upgradesAvailable = new ArrayList<>(List.of(
         // Bomb Tower
