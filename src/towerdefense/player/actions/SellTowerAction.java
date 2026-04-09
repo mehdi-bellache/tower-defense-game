@@ -18,16 +18,16 @@ public class SellTowerAction implements PlayerAction {
     /**
      * The ListChooser used to select a tower from a list. It can be interactive (user chooses) or  random  
      */
-    private ListChooser<Tower> towerListChooser ; 
+    private ListChooser<Tower> towerChooser ; 
 
 
     /***
      * Constructor to define which tower to sell.
      * 
-     * @param listChooser the ListChooser used to choose which tower to sell 
+     * @param towerChooser the ListChooser used to choose which tower to sell 
      */
-    public SellTowerAction(ListChooser<Tower> listChooser){
-        this.towerListChooser = listChooser ; 
+    public SellTowerAction(ListChooser<Tower> towerChooser){
+        this.towerChooser = towerChooser ; 
     }
 
     /**
@@ -38,9 +38,8 @@ public class SellTowerAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-
         List<Tower> towers = board.getAllActiveTowers();
-        Tower selected = this.towerListChooser.choose("Select a tower to sell:", towers);
+        Tower selected = this.towerChooser.choose("Select a tower to sell:", towers);
         if (selected != null) {
             player.sellTower(board, selected);
         }
