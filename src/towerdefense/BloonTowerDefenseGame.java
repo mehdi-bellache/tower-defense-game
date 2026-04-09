@@ -253,10 +253,20 @@ public class BloonTowerDefenseGame {
     ));
     }
 
+    /**
+     * Sets the list of available upgrades for the game.
+     * This allows developers to completely replace the default upgrade set.
+     * @param upgrades the new list of StatModifier to be available
+     */
     public void setUpgradesAvailable(List<StatModifier> upgrades) {
         this.upgradesAvailable = new ArrayList<>(upgrades);
     }
 
+    /**
+     * Adds a single upgrade to the existing list of available upgrades.
+     * Useful for developers who want to extend the default set without replacing it.
+     * @param upgrade the StatModifier to add to the game
+     */
     public void addUpgradeAvailable(StatModifier upgrade) {
         if (this.upgradesAvailable == null) {
             this.upgradesAvailable = new ArrayList<>();
