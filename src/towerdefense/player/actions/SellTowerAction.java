@@ -1,12 +1,11 @@
 package towerdefense.player.actions ;
 
 import java.util.List;
+
 import towerdefense.boards.Board;
-import towerdefense.listchooser.InteractiveListChooser;
-import towerdefense.listchooser.ListChooser;
-import towerdefense.listchooser.RandomListChooser;
 import towerdefense.player.Player ;
 import  towerdefense.towers.Tower;
+import towerdefense.util.listchooser.ListChooser;
 
 /** class for SellTowerAction that implements PlayerAction
  * 

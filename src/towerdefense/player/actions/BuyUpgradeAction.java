@@ -3,12 +3,10 @@ package towerdefense.player.actions;
 import java.util.List;
 
 import towerdefense.boards.Board;
-import towerdefense.listchooser.InteractiveListChooser;
-import towerdefense.listchooser.ListChooser;
-import towerdefense.listchooser.RandomListChooser;
 import towerdefense.player.Player;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
+import towerdefense.util.listchooser.ListChooser;
 
 /** class for BuyUpgradeAction that implements PlayerAction
  * 
@@ -50,14 +48,15 @@ public class BuyUpgradeAction implements PlayerAction {
         Upgradeable selectedTower = null;
         StatModifier selectedUpgrade = null;
 
+
         while(selectedUpgrade == null){
 
-        
             // Select a tower
             if(!board.getActiveUpgradableTowers().isEmpty()){
                 selectedTower = this.towerLC.choose("Choose a tower to upgrade:", board.getActiveUpgradableTowers()); // Need to select only towers who can still be upgrade
                 if(selectedTower == null){
                     // Back to main menu
+                    return ;
                 }
             }
             
@@ -71,7 +70,10 @@ public class BuyUpgradeAction implements PlayerAction {
                 System.out.println("This tower can't be upgrade, all the upgrades were purchased.");
             }
             
-        };
+        }
+        // return to main menu
+        return ;
     }
+    
     
 }
