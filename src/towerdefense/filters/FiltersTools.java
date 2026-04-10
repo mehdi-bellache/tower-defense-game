@@ -7,7 +7,7 @@ import towerdefense.player.Player;
 /**
  * The "tools" used by the filters have been defined; other methods could be implemented later.
  */
-public abstract class FiltersTools{
+public abstract class FiltersTools<T> implements Filter<T>{
     
 
     /** The player influencing the response of the filter used */
@@ -33,6 +33,14 @@ public abstract class FiltersTools{
         this.player = player;
     }
 
+    /**
+     * Returns <code>True</code> if the item meets the filter condition(s), returns <code>False</code> otherwise
+     * 
+     * @see Filter#matches(Object)
+     * 
+     */
+    public abstract boolean matches(T item);
+
 
     /**
      * Applying a filter to a list of objects
@@ -41,10 +49,10 @@ public abstract class FiltersTools{
      * @param filter the filter used to sort these elements
      * @return the list of items meeting the filter conditions
      */
-    public static <T> List<T> applyFilters(List<T> items, Filter<T> filter){
+    public List<T> applyFilter(List<T> items){
         List<T> acceptedItems = new ArrayList<>();
         for(T item: items){
-            if(filter.matches(item)){
+            if(this.matches(item)){
                 acceptedItems.add(item);
             }
         }

@@ -4,7 +4,7 @@ import towerdefense.player.Player;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 
 /** Filter used to keep only upgrades the player can afford. */
-public class AffordableUpgradeFilter extends FiltersTools implements Filter<StatModifier>{
+public class AffordableUpgradeFilter extends FiltersTools<StatModifier>{
 
     
 

@@ -4,7 +4,7 @@ import towerdefense.player.Player;
 import towerdefense.towers.Tower;
 
 /** Filter used to keep only towers that the player can afford. */
-public class AffordableTowerFilter extends FiltersTools implements Filter<Tower>{
+public class AffordableTowerFilter extends FiltersTools<Tower>{
 
     /** 
      * A constructor that Creates a new BuyTowerFilter Object. 
