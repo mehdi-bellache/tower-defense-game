@@ -92,7 +92,7 @@ public class BloonTowerDefenseGame {
             /* Start the round */
             this.currentRound += 1;
 
-            this.handleRoundActions(player);
+            this.handleRoundActions(player, towerManager);
             /* Generate balloons */
             balloonRandomGenerator.generateBalloons(this.balloonNumber, board); // <- In board.activeBalloonsList
 
@@ -268,7 +268,7 @@ public class BloonTowerDefenseGame {
      * </p>
      * * @param player The player whose resources and towers are affected by the actions.
      */
-    private void handleRoundActions(Player player) {
+    private void handleRoundActions(Player player, TowerManager towerManager) {
         if (this.currentRound <= 5) {
             System.out.println("Applying random evolution via BuyUpgradeAction...");
             BuyUpgradeAction upgradeAction = new BuyUpgradeAction(
@@ -280,7 +280,8 @@ public class BloonTowerDefenseGame {
             System.out.println("Removing random evolution via SellUpgradeAction...");
             SellUpgradeAction sellAction = new SellUpgradeAction(
                 new RandomListChooser<>(), 
-                new RandomListChooser<>()
+                new RandomListChooser<>(),
+                towerManager
             );
             sellAction.action(player, this.board);
         }
