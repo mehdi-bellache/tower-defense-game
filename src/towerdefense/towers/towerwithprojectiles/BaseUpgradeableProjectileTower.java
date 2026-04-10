@@ -7,8 +7,7 @@ import towerdefense.player.Player;
 import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.UpgradeableLogic;
+import towerdefense.towers.tools.evolutions.*;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 

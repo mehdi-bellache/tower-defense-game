@@ -2,15 +2,11 @@ package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
 
-import towerdefense.projectiles.DartProjectile;
-import towerdefense.projectiles.Projectile ;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**

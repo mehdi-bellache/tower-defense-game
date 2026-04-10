@@ -13,13 +13,11 @@ public class TowerGeneratorTest {
 
     private Board board1;
     private TowerGenerator tGenerator;
-    private TowerSpec recipe1;
 
     @BeforeEach
     public void before(){
         board1 = new DebugBoard();
         tGenerator = new TowerGenerator(board1);
-        recipe1 = new BombSpec();
     }
 
     @Test

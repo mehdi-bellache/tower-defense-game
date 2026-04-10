@@ -1,9 +1,5 @@
 package towerdefense.player;
 
-import towerdefense.boards.Board ;
-import towerdefense.towers.Tower ;
-import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.statmodifier.StatModifier ;
 /**
  * Represents a player in the Bloon Tower Defense game
  */

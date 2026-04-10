@@ -1,12 +1,11 @@
 package towerdefense.strategy;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.balloons.Balloon;
-import towerdefense.towers.*;
-import towerdefense.boards.*;
-import towerdefense.cell.*;
+import towerdefense.boards.Board;
+import towerdefense.cell.Cell;
+import towerdefense.towers.Tower;
 
 /**
  * A class strategy that chooses the ball closest to the exit; the strategy is

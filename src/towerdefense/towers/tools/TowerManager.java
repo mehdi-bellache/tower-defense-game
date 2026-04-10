@@ -1,7 +1,6 @@
 package towerdefense.towers.tools;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
