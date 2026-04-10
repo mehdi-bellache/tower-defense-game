@@ -75,6 +75,7 @@ public abstract class FiltersTools<T> implements Filter<T>{
             while(i < filters.size() && isMatching){
                 Filter<T> filter = filters.get(i);
                 isMatching = filter.matches(item);
+                i++;
             }
 
             if(isMatching){

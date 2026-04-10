@@ -44,7 +44,6 @@ public class BuyUpgradeAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        
         Upgradeable selectedTower = null;
         StatModifier selectedUpgrade = null;
 
@@ -57,7 +56,6 @@ public class BuyUpgradeAction implements PlayerAction {
 
 
         while(selectedUpgrade == null){
-
             // Select a tower
             if(!towerToDiplay.isEmpty()){
                 selectedTower = this.towerLC.choose("Choose a tower to upgrade:", board.getActiveUpgradableTowers()); // Need to select only towers who can still be upgrade
