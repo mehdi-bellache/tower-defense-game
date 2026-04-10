@@ -3,6 +3,7 @@ package towerdefense.player.actions ;
 import java.util.List;
 
 import towerdefense.boards.Board;
+import towerdefense.filters.SellableUpgradesFilter;
 import towerdefense.player.Player ;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
@@ -24,6 +25,8 @@ public class SellUpgradeAction implements PlayerAction {
      */
     private ListChooser<StatModifier> statModifierChooser ; 
 
+    /** Filter used to retrieve only towers with sellable upgrades */
+    private final SellableUpgradesFilter sellableUpgradesFilter = new SellableUpgradesFilter();
 
     /**
      * Constructor for selling an upgrade.
@@ -45,17 +48,26 @@ public class SellUpgradeAction implements PlayerAction {
     @Override
     public void action(Player player, Board board){
         List<Upgradeable> upgradableTowers = board.getActiveUpgradableTowers();
+
         if (upgradableTowers.isEmpty()) {
             System.out.println("No upgradable towers on the board!");
             return;
         }
+        List<Upgradeable> towersWithUpgradesToSell = sellableUpgradesFilter.applyFilter(upgradableTowers);
+        if(towersWithUpgradesToSell.isEmpty()){
+            System.out.println("No towers with upgrade to sell");
+        }
+
+
         Upgradeable selectedTower = this.upgradeableChooser.choose("From which tower do you want to sell an upgrade?", upgradableTowers);
         if (selectedTower == null) return;
         List<StatModifier> upgrades = selectedTower.getActiveUpgrades();
+        
         if (upgrades.isEmpty()) {
             System.out.println("This tower has no upgrades to sell!");
             return;
         }
+
         StatModifier choice = statModifierChooser.choose("Which upgrade to sell?", upgrades);
         if (choice != null) {
             player.sellUpgrade(selectedTower, choice);
