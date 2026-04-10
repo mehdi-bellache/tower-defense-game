@@ -20,6 +20,8 @@ public interface TowerSpec {
     /**
      * Create a tower of a certain type (equivalent to Tower t = new ....Tower(pos,strategy))
      * @param pos the position on which the tower should be placed
+     * @param board the board on which the tower should be placed
+     * 
      * @return the tower create
      */
     Tower create(Position pos,Board board);
