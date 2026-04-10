@@ -1,6 +1,5 @@
 package towerdefense.player;
 
-import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.Board ;
 import towerdefense.towers.Tower ;
 import towerdefense.towers.tools.evolutions.Upgradeable;
@@ -19,20 +18,15 @@ public class Player {
     private int life;
     /** Money of the player */
     private int money;
-    /** The game in which the player will evolve */
-    private BloonTowerDefenseGame game;
-    /** The board on which the game will be played */
-    private Board board;
 
     /**
      * Constructs a player without parameters, and therefore uses default values
-     * @param game the game in which the player will evolve
+     * @param life player's health points at initialization
+     * @param money player's money at initialization
      */
-    public Player(BloonTowerDefenseGame game){
+    public Player(){
         this.life = DEFAULT_LIFE;
         this.money = DEFAULT_MONEY;
-        this.game = game;
-        this.board = game.getBoard();
     }
 
 
@@ -40,13 +34,10 @@ public class Player {
      * Creates a player based on the given parameters.
      * @param life the desired life for the player
      * @param money the desired money available for the player
-     * @param game the game in which the player will evolve
      */
-    public Player(int life, int money,BloonTowerDefenseGame game){
+    public Player(int life, int money){
         this.life = life;
         this.money = money;
-        this.game = game;
-        this.board = game.getBoard();
     }
 
     /**
