@@ -110,38 +110,4 @@ public class Player {
         this.money += amount;
     }
 
-
-
-    /**
-    * Sells a tower, refunds the player and removes it from the board.
-    * @param board The board where the tower is located
-    * @param tower The tower to be sold
-    */
-    public void sellTower(Board board, Tower tower) {
-    if (tower == null || board == null) {
-        return;
-    }
-    int refund = (int) (tower.sell());
-    this.gainMoney(refund);
-    board.getAllActiveTowers().remove(tower);
-    System.out.println("Tower sold for " + refund + ". New balance: " + this.getMoney());
-}
-
-/**
- * Sells a specific upgrade from an upgradeable tower and refunds the player.
- * @param tower The tower owning the upgrade
- * @param upgrade The stat modifier to remove
- */
-public void sellUpgrade(Upgradeable tower, StatModifier upgrade) {
-    if (tower == null || upgrade == null) return;
-
-    int moneyBack = (int) (upgrade.getCost() * 0.5);
-    
-    tower.removeUpgrade(upgrade);
-    this.gainMoney(moneyBack);    
-    
-    System.out.println("Upgrade " + upgrade.getStatName() + " sold. Refund: " + moneyBack);
-}
-    
-
 }
