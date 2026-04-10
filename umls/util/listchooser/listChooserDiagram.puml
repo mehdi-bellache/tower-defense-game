@@ -1,0 +1,32 @@
+@startuml
+
+interface ListChooser<T> {
+    + choose(msg : String, list : List<? extends T>) : T
+}
+
+class InteractiveListChooser<T> {
+    + choose(msg : String, list : List<? extends T>) : T
+}
+
+class RandomListChooser<T> {
+    + choose(msg : String, list : List<? extends T>) : T
+}
+
+class Input {
+    - scanner : Scanner
+
+    + Input()
+    + {static} readString() : String
+    - localReadString() : String
+
+    + {static} readInt() : int throws IOException
+    - localReadInt() : int throws IOException
+
+    + {static} readDouble() : double throws IOException
+    - localReadDouble() : double throws IOException
+}
+
+InteractiveListChooser ..|> ListChooser
+RandomListChooser ..|> ListChooser
+
+@enduml

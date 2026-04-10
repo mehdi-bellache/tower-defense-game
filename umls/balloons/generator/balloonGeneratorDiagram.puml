@@ -1,0 +1,41 @@
+@startuml
+
+' =========================
+' INTERFACE
+' =========================
+interface BalloonGenerator {
+  + generateBalloons(nbBalloon : int, board : Board) : void
+}
+
+' =========================
+' IMPLEMENTATIONS
+' =========================
+class GenerateCumulus {
+  + GenerateCumulus()
+  + generateBalloons(nbBalloon : int, board : Board) : void
+}
+
+class GenerateStratus {
+  + GenerateStratus()
+  + generateBalloons(nbBalloon : int, board : Board) : void
+}
+
+class GenerateZephyr {
+  + GenerateZephyr()
+  + generateBalloons(nbBalloon : int, board : Board) : void
+}
+
+class RandomBalloonGenerator {
+  + RandomBalloonGenerator()
+  + generateBalloons(nbBalloon : int, board : Board) : void
+}
+
+' =========================
+' INHERITANCE (INTERFACE)
+' =========================
+BalloonGenerator <|.. GenerateCumulus
+BalloonGenerator <|.. GenerateStratus
+BalloonGenerator <|.. GenerateZephyr
+BalloonGenerator <|.. RandomBalloonGenerator
+
+@enduml

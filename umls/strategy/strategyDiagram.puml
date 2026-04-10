@@ -1,0 +1,39 @@
+@startuml
+
+' =========================
+' INTERFACE (TOP)
+' =========================
+interface Strategy {
+  + selectTarget() : List<Balloon>
+  + getFurtherBalloon() : Balloon
+}
+
+' =========================
+' CONCRETE STRATEGIES
+' =========================
+class BombStrategy {
+  - tower : Tower
+  - board : Board
+
+  + BombStrategy(tower : Tower, board : Board)
+  + selectTarget() : List<Balloon>
+  + getFurtherBalloon() : Balloon
+}
+
+class FirstOutStrategy {
+  - tower : Tower
+  - board : Board
+
+  + FirstOutStrategy(tower : Tower, board : Board)
+  + selectTarget() : List<Balloon>
+  + getFurtherBalloon() : Balloon
+  + getBoard() : Board
+}
+
+' =========================
+' RELATIONS
+' =========================
+Strategy <|.. BombStrategy
+Strategy <|.. FirstOutStrategy
+
+@enduml

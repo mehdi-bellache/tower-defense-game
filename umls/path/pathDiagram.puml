@@ -1,0 +1,21 @@
+@startuml
+
+class Path {
+  - cells : List<Cell>
+
+  + Path()
+  + Path(cells : List<Cell>)
+
+  + addCell(cell : Cell) : void
+  + removeCell(index : int) : void
+  + getCell(index : int) : Cell
+  + size() : int
+  + isEmpty() : boolean
+  + getStart() : Cell
+  + getEnd() : Cell
+  + contains(cell : Cell) : boolean
+  + clear() : void
+  + getCells() : List<Cell>
+}
+
+@enduml

@@ -1,0 +1,67 @@
+@startuml
+
+' =========================
+' INTERFACE
+' =========================
+interface PlayerAction {
+  + action(player : Player, board : Board) : void
+}
+
+' =========================
+' BUY ACTIONS
+' =========================
+class BuyTowerAction {
+  - towerManager : TowerManager
+  - towerSpecLC : ListChooser<TowerSpec>
+  - isRandomMode : boolean
+
+  + BuyTowerAction(towerManager : TowerManager,
+                   towerSpecLC : ListChooser<TowerSpec>,
+                   isRandomMode : boolean)
+
+  + action(player : Player, board : Board) : void
+  + toString() : String
+}
+
+class BuyUpgradeAction {
+  - towerLC : ListChooser<Upgradeable>
+  - upgradeLC : ListChooser<StatModifier>
+
+  + BuyUpgradeAction(towerLC : ListChooser<Upgradeable>,
+                     upgradeLC : ListChooser<StatModifier>)
+
+  + action(player : Player, board : Board) : void
+  + toString() : String
+}
+
+' =========================
+' SELL ACTIONS
+' =========================
+class SellTowerAction {
+  - towerChooser : ListChooser<Tower>
+
+  + SellTowerAction(towerChooser : ListChooser<Tower>)
+  + action(player : Player, board : Board) : void
+  + toString() : String
+}
+
+class SellUpgradeAction {
+  - upgradeableChooser : ListChooser<Upgradeable>
+  - statModifierChooser : ListChooser<StatModifier>
+
+  + SellUpgradeAction(upgradeableChooser : ListChooser<Upgradeable>,
+                      statModifierChooser : ListChooser<StatModifier>)
+
+  + action(player : Player, board : Board) : void
+  + toString() : String
+}
+
+' =========================
+' RELATIONS
+' =========================
+PlayerAction <|.. BuyTowerAction
+PlayerAction <|.. BuyUpgradeAction
+PlayerAction <|.. SellTowerAction
+PlayerAction <|.. SellUpgradeAction
+
+@enduml
