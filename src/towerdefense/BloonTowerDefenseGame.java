@@ -251,7 +251,7 @@ public class BloonTowerDefenseGame {
     public void addUpgradeAvailable(StatModifier upgrade) {
         if (this.upgradesAvailable == null) {
             this.upgradesAvailable = new ArrayList<>();
-        }
+           }
         this.upgradesAvailable.add(upgrade);
     }
 
