@@ -7,7 +7,7 @@ import towerdefense.towers.Tower;
 public class AffordableTowerFilter extends FiltersTools<Tower>{
 
     /** 
-     * A constructor that Creates a new BuyTowerFilter Object. 
+     * A constructor that creates a new AffordableTowerFilter Object. 
      * @param player the player whose information will affect the filter's response
     */
     public AffordableTowerFilter(Player player){

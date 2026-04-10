@@ -9,7 +9,7 @@ public class AffordableUpgradeFilter extends FiltersTools<StatModifier>{
     
 
     /** 
-     * A contructor that Creates a new BuyUpgradeFilter Object. 
+     * A contructor that creates a new AffordableUpgradeFilter Object. 
      * @param player the player whose information will affect the filter's response
     */
     public AffordableUpgradeFilter(Player player){
