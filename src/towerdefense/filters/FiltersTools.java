@@ -2,16 +2,37 @@ package towerdefense.filters;
 
 import java.util.*;
 
+import towerdefense.player.Player;
+
 /**
  * The "tools" used by the filters have been defined; other methods could be implemented later.
  */
-public abstract class FiltersTools {
+public abstract class FiltersTools{
     
+
+    /** The player influencing the response of the filter used */
+    protected Player player;
+
     /**
      * Filters inherit from this "toolbox". 
      * Therefore, it's not necessary to be able to create an instance of this class.
+     * 
+     * @param player the player whose information will affect the filter's response
      */
-    private FiltersTools(){};
+    public FiltersTools(Player player){
+        this.player = player;
+    };
+
+
+    /**
+     * Set a new player for this filter.
+     * Allows to change the player without having to create a new filter instance.
+     * @param player another player with whom we want to run the filter
+     */
+    public void changePlayer(Player player){
+        this.player = player;
+    }
+
 
     /**
      * Applying a filter to a list of objects
