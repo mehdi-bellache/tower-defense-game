@@ -42,13 +42,20 @@ public class InteractiveListChooser<T> implements ListChooser<T> {
 		}
 		return list.get(choice-1);
 	}
+
+	/**
+	 * Displays a prompt and waits for the user to enter an integer via the console.
+	 * @param message The prompt displayed to the user
+	 * @param bound The upper limit (not enforced by input, but used for context)
+	 * @return The integer entered by the user
+	 */
 	@Override
     public int chooseInt(String message, int bound) {
         System.out.println(message);
         try {
-            return input.readInt(); // Maintenant 'input' est reconnu
+            return input.readInt();
         } catch (Exception e) {
-            return 0; // Ou une gestion d'erreur plus poussée
+            return 0;
         }
     }
 

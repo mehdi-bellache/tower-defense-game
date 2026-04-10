@@ -33,7 +33,14 @@ public class RandomListChooser<T> implements ListChooser<T> {
 		System.out.println("]");
 		return list.get(random.nextInt(list.size()));
 	}
-
+	/**
+	 * Automatically generates a random integer without user intervention.
+	 * Useful for automated simulations (like Livrable 5).
+	 * @param message Ignored in this implementation
+	 * @param bound The upper bound for the random generation (exclusive)
+	 * @return A random integer between 0 and bound
+	 */
+	@Override
 	public int chooseInt(String message, int bound) {
     return Wrapper.getRandomInt(bound);
 }
