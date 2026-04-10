@@ -1,8 +1,9 @@
 package towerdefense.player.actions;
 
-import java.util.List;
+import java.util.*;
 
 import towerdefense.boards.Board;
+import towerdefense.filters.*;
 import towerdefense.player.Player;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
@@ -24,12 +25,11 @@ public class BuyUpgradeAction implements PlayerAction {
      */
     private ListChooser<StatModifier> upgradeLC ;
 
-
-    /***
-     * Constructor to define which tower to sell.
+    /**
+     * Constructor to define which upgrade to buy.
      * 
-     * @param towerLC the ListChooser used to choose which tower to sell 
-     * @param upgradeLC the ListChooser used to choose which tower to sell 
+     * @param towerLC the ListChooser used to choose in which tower an upgrade will be buy 
+     * @param upgradeLC the ListChooser used to choose which upgrade to buy
      */
     public BuyUpgradeAction(ListChooser<Upgradeable> towerLC, ListChooser<StatModifier> upgradeLC){
         this.towerLC = towerLC ;
@@ -37,10 +37,10 @@ public class BuyUpgradeAction implements PlayerAction {
     }
 
     /**
-     * This method starts the Interactive action.                // NOTE: We need to have mb 2 types of actions : interactiveAction and randomAction
+     * This method starts the buy upgrade action.                
      * 
-     * @param player The player who spends money or gains money.
-     * @param board  The board where we add or remove towers.
+     * @param player player who spends money
+     * @param board  board on which the active towers are located
      */
     @Override
     public void action(Player player, Board board){
@@ -48,29 +48,38 @@ public class BuyUpgradeAction implements PlayerAction {
         Upgradeable selectedTower = null;
         StatModifier selectedUpgrade = null;
 
+        List<Filter<Upgradeable>> conditions = new ArrayList<>(List.of(
+            new StillUpgreadableTowerFilter(),
+            new CanAffordAnyUpgradeFilter(player)
+        ));
+
+        List<Upgradeable> towerToDiplay = FiltersTools.applyFiltersList(board.getActiveUpgradableTowers(), conditions);
+
 
         while(selectedUpgrade == null){
 
             // Select a tower
-            if(!board.getActiveUpgradableTowers().isEmpty()){
+            if(!towerToDiplay.isEmpty()){
                 selectedTower = this.towerLC.choose("Choose a tower to upgrade:", board.getActiveUpgradableTowers()); // Need to select only towers who can still be upgrade
                 if(selectedTower == null){
                     // Back to main menu
                     return ;
                 }
             }
-            
-            List<StatModifier> purchasableUpgrade = selectedTower.getPurchasableUpgrades();
-
-            // Select an upgrade
-            if(!purchasableUpgrade.isEmpty()){
-                selectedUpgrade = this.upgradeLC.choose("Choose an upgrade for this tower :", purchasableUpgrade);
-            }
             else{ // Double security
                 System.out.println("This tower can't be upgrade, all the upgrades were purchased.");
             }
             
+            List<StatModifier> purchasableUpgrade = selectedTower.getPurchasableUpgrades();
+
+            // Select an upgrade
+            selectedUpgrade = this.upgradeLC.choose("Choose an upgrade for this tower :", purchasableUpgrade);   
         }
+
+
+        selectedTower.buyUpgrade(player, selectedUpgrade);
+
+
         return ;
     }
     
