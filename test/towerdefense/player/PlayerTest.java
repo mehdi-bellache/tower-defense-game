@@ -4,24 +4,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.*;
 
-import towerdefense.BloonTowerDefenseGame;
-import towerdefense.boards.DebugBoard;
-
 
 public class PlayerTest {
 
     private Player player;
-    private BloonTowerDefenseGame game;
 
     @BeforeEach
     public void before() {
-        game = new BloonTowerDefenseGame(new DebugBoard(), false, 0);
-        player = new Player(game);
+        player = new Player();
     }
     
     @Test
     public void initializationIsCorrect(){
-        Player p2 = new Player(10,100,game);
+        Player p2 = new Player(10,100);
         assertTrue(player.getLife() == 20);
         assertTrue(player.getMoney() == 2500);
         assertTrue(p2.getLife() == 10);

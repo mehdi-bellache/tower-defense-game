@@ -1,18 +1,11 @@
 package towerdefense.player.actions;
 
-import java.util.List ;
-
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
-import towerdefense.towers.Tower;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
-import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.Wrapper;
-import towerdefense.util.listchooser.Input;
-import towerdefense.util.listchooser.InteractiveListChooser;
-import towerdefense.util.listchooser.ListChooser;
-import towerdefense.util.listchooser.RandomListChooser;
+import towerdefense.util.listchooser.*;
 
 
 /**
@@ -60,7 +53,6 @@ public class BuyTowerAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        Input input = new Input() ;
         Integer x = null, y = null ; 
         boolean purchaseSuccessful = false ; 
 
@@ -76,7 +68,7 @@ public class BuyTowerAction implements PlayerAction {
                         x = Wrapper.getRandomInt(board.getRows()) ;
                     } 
                     else{
-                        x = input.readInt() ; 
+                        x = Input.readInt() ; 
                     }
                     System.out.println();
                 }
@@ -93,7 +85,7 @@ public class BuyTowerAction implements PlayerAction {
                         y = Wrapper.getRandomInt(board.getColumns()) ;
                     } 
                     else{
-                        y = input.readInt() ; 
+                        y = Input.readInt() ; 
                     } 
                     System.out.println();
                 }

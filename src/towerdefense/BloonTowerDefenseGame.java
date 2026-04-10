@@ -74,7 +74,7 @@ public class BloonTowerDefenseGame {
         /* Generation of components */
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
         TowerGenerator towerGenerator = new TowerGenerator(this.board);
-        Player player = new Player(100, 1000000,this); // Random values for delivrable, will be change
+        Player player = new Player(100, 1000000); // Random values for delivrable, will be change
         TowerManager towerManager = new TowerManager(towerGenerator, player, this.board);
         
         
