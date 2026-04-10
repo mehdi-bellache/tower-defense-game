@@ -1,0 +1,45 @@
+@startuml
+
+abstract class Tower {
+
+    # cost : int
+    # baseRange : int
+    # baseCadence : int
+    # lastShootTime : int
+    # position : Position
+    # strategy : Strategy
+
+    + Tower(cost : int, baseRange : int, cadence : int, position : Position, strategy : Strategy)
+
+    + getCost() : int
+    + getCadence() : int
+    + getRange() : int
+    + getLastShootTime() : int
+    + getPosition() : Position
+    + getStrategy() : Strategy
+
+    + getTargets() : List<Balloon>
+
+    + setLastShootTime(lastShootTime : int) : void
+    + setPosition(position : Position) : void
+    + setStrategy(strategy : Strategy) : void
+
+    + addToBoard(board : Board) : void
+
+    + hasInfiniteRange() : boolean
+    + getCellsInRange(board : Board) : List<Cell>
+    + isInRange(balloon : Balloon, board : Board) : boolean
+    + canShoot(currentTick : int) : boolean
+
+    + equals(o : Object) : boolean
+
+    + sell() : int
+
+    + act(tick : int) : void {abstract}
+
+    + getTextualRepresentation() : String
+    + toString() : String
+    + getSymbol() : String
+}
+
+@enduml
