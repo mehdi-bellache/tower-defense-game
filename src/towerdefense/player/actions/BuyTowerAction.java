@@ -22,22 +22,26 @@ import towerdefense.util.listchooser.RandomListChooser;
 public class BuyTowerAction implements PlayerAction {
 
 
+    /**
+     * The ListChooser used to select a towerSpec from a list. It can be interactive (user chooses) or  random  
+     */
     private ListChooser<TowerSpec> towerSpecLC ;
 
     /** Stores the recipes of all towers that the player can buy. */
     private TowerManager towerManager ;
 
+
+
     /** 
-     *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names. 
+     *  Constructor that builds a BuyTowerAction object and initializes the list of available the towerManager and towerSpecLC. 
      * 
-     * @param 
+     * @param towerManager that stores all the recipes that the player can afford
+     * @param towerSpecLC a listChooser that used to choose a towerSpec from a list
      */
     public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC){
         this.towerManager = towerManager;
         this.towerSpecLC = towerSpecLC ;
     }
-
-    // je doit afficher d'abbord toutes les tours apres il choisi ou il veut l mettre.
 
 
 
@@ -51,10 +55,11 @@ public class BuyTowerAction implements PlayerAction {
     public void action(Player player, Board board){
         Input input = new Input() ;
         Integer x, y = null ; 
+        boolean purchaseSuccessful = false ; 
 
         TowerSpec towerSpec = this.towerSpecLC.choose("Choose a tower to Buy:", this.towerManager.getAvailableSpecs());
 
-        while(towerSpec != null){
+        while(towerSpec != null && !purchaseSuccessful ){
             System.out.println("enter the coordinates x-axis and y-axis.");
             System.out.println("x-axis = ");
 
@@ -82,7 +87,7 @@ public class BuyTowerAction implements PlayerAction {
             }
 
             if(towerManager.buyTower(x, y, towerSpec)){
-                break ;
+                purchaseSuccessful = true ;
             }
         }
     
