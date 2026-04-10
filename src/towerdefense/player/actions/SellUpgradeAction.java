@@ -5,9 +5,12 @@ import java.util.List;
 import towerdefense.boards.Board;
 import towerdefense.filters.SellableUpgradesFilter;
 import towerdefense.player.Player ;
+import towerdefense.towers.tools.TowerManager;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.listchooser.ListChooser;
+
+
 
 /** class for SellUpgradeAction that implements PlayerAction
  * 
@@ -25,6 +28,10 @@ public class SellUpgradeAction implements PlayerAction {
      */
     private ListChooser<StatModifier> statModifierChooser ; 
 
+
+    /** Handles selling an upgrade from the board */    
+    private TowerManager towerManager ;
+
     /** Filter used to retrieve only towers with sellable upgrades */
     private final SellableUpgradesFilter sellableUpgradesFilter = new SellableUpgradesFilter();
 
@@ -34,9 +41,10 @@ public class SellUpgradeAction implements PlayerAction {
      * @param upgradeableChooser the ListChooser used to choose which tower that has an upgrade 
      * @param statModifierChooser the ListChooser used to choose which upgrade to sell 
      */
-    public SellUpgradeAction(ListChooser<Upgradeable> upgradeableChooser, ListChooser<StatModifier> statModifierChooser){
+    public SellUpgradeAction(ListChooser<Upgradeable> upgradeableChooser, ListChooser<StatModifier> statModifierChooser, TowerManager towerManager){
         this.upgradeableChooser = upgradeableChooser ; 
         this.statModifierChooser = statModifierChooser ; 
+        this.towerManager = towerManager ;
     };
 
     /**
@@ -70,7 +78,7 @@ public class SellUpgradeAction implements PlayerAction {
 
         StatModifier choice = statModifierChooser.choose("Which upgrade to sell?", upgrades);
         if (choice != null) {
-            player.sellUpgrade(selectedTower, choice);
+            this.towerManager.sellUpgrade(selectedTower, choice);
         }
     }
 

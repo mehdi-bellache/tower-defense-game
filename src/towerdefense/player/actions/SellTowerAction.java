@@ -15,14 +15,14 @@ import towerdefense.util.listchooser.ListChooser;
  */
 public class SellTowerAction implements PlayerAction {
 
-
-    /** Handles selling a tower from the board. */    
-    private TowerManager towerManager ;
-
     /**
      * The ListChooser used to select a tower from a list. It can be interactive (user chooses) or  random  
      */
-    private ListChooser<Tower> towerChooser ; 
+    private ListChooser<Tower> towerChooser ;
+
+
+    /** Handles selling a tower from the board */    
+    private TowerManager towerManager ;
 
 
     /***
