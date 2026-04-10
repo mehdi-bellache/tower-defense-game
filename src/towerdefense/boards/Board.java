@@ -1,14 +1,12 @@
 package towerdefense.boards;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.util.Position;
 
 /**
@@ -38,6 +36,8 @@ public abstract class Board {
     private List<Tower> allActiveTowersList;
     /* List of active upgradeable towers */
     private List<Upgradeable> activeUpgradeables;
+    /** check wether placing towers on the path is allowed. */
+    protected boolean allowTowersOnPath ;
 
     /**
      * Construct a board with the desired number of rows and columns
@@ -45,8 +45,9 @@ public abstract class Board {
      * @param rows    desired number of rows
      * @param columns desired number of columns
      * @param nbPath  desired number of paths
+     * @param allowTowersOnPath wether is allowed to place towers on the path on not.
      */
-    public Board(int rows, int columns, int nbPath) {
+    public Board(int rows, int columns, int nbPath, boolean allowTowersOnPath) {
         this.rows = rows;
         this.columns = columns;
         this.activeBalloonsList = new ArrayList<>();
@@ -55,6 +56,7 @@ public abstract class Board {
         this.allActiveTowersList = new ArrayList<>();
         this.activeUpgradeables = new ArrayList<>();
         this.grid = new Cell[rows][columns];
+        this.allowTowersOnPath = allowTowersOnPath ;
         this.generateGrid();
     }
 
@@ -157,9 +159,20 @@ public abstract class Board {
         int y = (int) position.getY();
         if (!inBounds(x, y)) {
         return null; 
-    }
+        }
         return this.grid[x][y];
     }
+
+    /**
+     * check if the board does allow placing towers on the path. 
+     * 
+     * @return <code>true</code> if the board does allow placing towers on the path, <code>false</code> otherwise.
+     */
+    public boolean getAllowTowersOnPath(){
+        return this.allowTowersOnPath ;
+    }
+
+
 
     // ### SETTERS ###
 
@@ -252,7 +265,6 @@ public abstract class Board {
 
         for (int i = -range; i <= range; i++) {
             for (int j = -range; j <= range; j++) {
-                // Optionnel : exclure la cellule de départ elle-même
                 if (i == 0 && j == 0) continue;
                 if (!isDiagonal && (i != 0 && j != 0)) {
                     continue;
@@ -297,14 +309,21 @@ public abstract class Board {
      */
     public void display() {
         String dataOfALine = "";
-        String displayLettersAbove = "";
+        int maxSpace = Integer.toString(this.rows).length();
+        String spaceBuffer;
+        String displayNumbersAbove = " ".repeat(maxSpace - 1);
+        String separator = " ".repeat(maxSpace) + " +---+" + "+---+".repeat(this.grid[0].length - 1);
+
         for (int k = 0; k < this.grid[0].length; k++) {
-            displayLettersAbove += "    " + (char) (65 + k);
+            displayNumbersAbove += "    " + k;
         }
-        System.out.println(displayLettersAbove);
+        System.out.println(displayNumbersAbove);
         for (int i = 0; i < this.grid.length; i++) {
+
+            
+
             // Separator
-            System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
+            System.out.println(separator);
 
             // Display Ballons and Towers
             for (int j = 0; j < this.grid[i].length; j++) {
@@ -339,10 +358,12 @@ public abstract class Board {
 
             
 
-            System.out.println((i + 1) + " " + dataOfALine);
+            spaceBuffer = " ".repeat(maxSpace - Integer.toString(i).length());
+
+            System.out.println((i) + " " + spaceBuffer + dataOfALine);
             dataOfALine = "";
         }
-        System.out.println("  +---+" + "+---+".repeat(this.grid[0].length - 1));
+        System.out.println(separator);
     }
 
     /**
@@ -350,19 +371,20 @@ public abstract class Board {
      */
     public void visualDisplay() {
         String dataOfALine = "";
-        String displayLettersAbove = "";
-        for (int k = 0; k < this.grid[0].length; k++) {
-            displayLettersAbove += " " + (char) (65 + k);
-        }
-        System.out.println(displayLettersAbove);
-        for (int i = 0; i < this.grid.length; i++) {
-            // Separator
-            System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
+        String displayNumbersAbove = "  ";
+        int maxSpace = Integer.toString(this.rows).length();
+        String spaceBuffer;
 
-            // Display Towers
+        for (int k = 0; k < this.grid[0].length; k++) {
+            displayNumbersAbove += " " + k;
+        }
+        System.out.println(displayNumbersAbove);
+        for (int i = 0; i < this.grid.length; i++) {
+            
+            // Display Ballons and Towers
             for (int j = 0; j < this.grid[i].length; j++) {
                 Position pos = new Position(i, j);
-                Object content = null;
+                String content = null;
 
 
 
@@ -380,17 +402,21 @@ public abstract class Board {
                 }
 
 
-
+                // Adding the content of the cell to the line
                 if (content != null) {
-                    dataOfALine += ("| " + content + " |");
+                    dataOfALine += content;
                 } else {
-                    dataOfALine += ("| " + this.grid[i][j] + " |");
+                    dataOfALine += this.grid[i][j].getSymbol();
                 }
+
+                
             }
-            System.out.println((i + 1) + " " + dataOfALine);
+
+            spaceBuffer = " ".repeat(maxSpace - Integer.toString(i).length());
+
+            System.out.println((i) + " " + spaceBuffer + dataOfALine);
             dataOfALine = "";
         }
-        System.out.println(" +---+" + "+---+".repeat(this.grid[0].length - 1));
     }
 
 
@@ -429,9 +455,9 @@ public abstract class Board {
             Balloon lastBalloon = this.activeBalloonsList.get(this.activeBalloonsList.size() - 1);
             for (Balloon balloon : this.activeBalloonsList) {
                 if (balloon.equals(lastBalloon)) {
-                    tab_rep += balloon.getStatus();
+                    tab_rep += " " + balloon.getStatus() + " ";
                 } else {
-                    tab_rep += balloon.getStatus() + "|";
+                    tab_rep += " " + balloon.getStatus() + " |";
                 }
                 // data += balloon.getTextualRepresentation() + "\n";
             }

@@ -19,8 +19,6 @@ public abstract class Tower {
     protected int cost;
     /** Attack range of the tower without any upgrades */
     protected int baseRange;
-    /** Damage from a tower attack without any upgrades */
-    protected int baseDamage;
     /** Number of ticks between two shots without any upgrades */
     protected int baseCadence;
     /** Last tick when the tower fired */
@@ -115,20 +113,20 @@ public abstract class Tower {
     }
 
     /**
-     * get the base damage of the tower
-     * 
-     * @return the base damage of the tower
-     */
-    public int getDamage() {
-        return this.baseDamage;
-    }
-
-    /**
      * Updates the timestamp of the last shot fired by this tower.
      * @param lastShootTime the tick at which the last shot occurred
      */
     public void setLastShootTime(int lastShootTime) {
         this.lastShootTime = lastShootTime;
+    }
+
+    /**
+     * set a new position for the Tower object
+     * 
+     * @param position the new position to set.
+     */
+    public void setPosition(Position position){
+        this.position = position ;
     }
 
     /**
@@ -170,7 +168,10 @@ public abstract class Tower {
      */
 
     public List<Cell> getCellsInRange(Board board) {
-        int cellRange = this.getRange() / 50;
+        double boardDimension = Math.max(board.getColumns(), board.getRows());
+        double rangeFactor = this.getRange()/100.0;
+        int cellRange = (int) Math.round(rangeFactor * (boardDimension * 0.15)); // on prend 15 car on assume que pour une tour de 100 porte il couvre 15 pourcent du grid.
+        cellRange = Math.max(1, cellRange);
         Cell myCell = board.getCell(this.position);
         return board.getAdjacentCells(myCell, cellRange, true);
     }
@@ -182,11 +183,17 @@ public abstract class Tower {
      * @return <code>true</code> if balloon is in range, <code>false</code>
      *         otherwise.
      */
-    protected boolean isInRange(Balloon balloon,Board board) {
+    protected boolean isInRange(Balloon balloon, Board board) {
+        if (this.hasInfiniteRange()) return true;
 
-       List<Cell> reachableCells = this.getCellsInRange(board);
-       Cell balloonCell = board.getCell(balloon.getPosition());
-       return reachableCells.contains(balloonCell);
+        double boardDimension = Math.max(board.getRows(), board.getColumns());
+        double maxDistanceInCells = (this.getRange() / 100.0) * (boardDimension * 0.15);
+        
+        double dx = this.position.getX() - balloon.getPosition().getX();
+        double dy = this.position.getY() - balloon.getPosition().getY();
+        double currentDistance = Math.sqrt(dx * dx + dy * dy);
+
+        return currentDistance <= maxDistanceInCells;
     }
 
     /**
@@ -198,6 +205,18 @@ public abstract class Tower {
     public boolean canShoot(int currentTick) {
         return (currentTick - lastShootTime) >= getCadence();
     }
+
+
+    public boolean equals(Object o){
+        if (this == o) {return true;};
+        if(o == null || this.getClass() != o.getClass()) {return false;};
+        Tower other = (Tower) o;
+        return (this.position.equals(other.getPosition())) && 
+               (this.baseCadence == other.getCadence()) &&
+               (this.baseRange == other.getRange());
+
+    }
+
 
     // << Upgrade Managment >> //
 

@@ -78,12 +78,12 @@ public class  BalloonTest{
     @Test
     public void testCorrectStatus(){
         Balloon balloon2 = new CumulusBalloon(trajectory);
-        assertEquals(" 🎈 ", balloon.getStatus());
+        assertEquals("🎈", balloon.getStatus());
         balloon.update();
         balloon.update();
-        assertEquals(" 🏁 ", balloon.getStatus());
+        assertEquals("🏁", balloon.getStatus());
         balloon2.shoot(1);
-        assertEquals(" 💥 ", balloon2.getStatus());
+        assertEquals("💥", balloon2.getStatus());
     }
 
 

@@ -9,13 +9,15 @@ import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.towerwitheffect.FreezeTower;
 import towerdefense.towers.towerwitheffect.SlowTower;
+import towerdefense.towers.towerwithprojectiles.*;
 import towerdefense.util.Position;
 
 /**
- * Classe de test pour vérifier le fonctionnement de TOUTES les tours.
+ * Test class to verify the game's functionality.
  */
 public class debugTowerDefenseMain {
 
+    /** Create a Tower Defense game to test the features */
     public debugTowerDefenseMain(){
         
     }
@@ -25,8 +27,8 @@ public class debugTowerDefenseMain {
     * @param args command line arguments
     */
     public static void main(String[] args) {
-        int rows = 15;
-        int cols = 15;
+        int rows = 10;
+        int cols = 10;
         int nbBalloons = 3;
         Board board = new ClassicalBoard(rows, cols);
         BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons);
@@ -40,9 +42,9 @@ public class debugTowerDefenseMain {
         // Projectiles towers
 
         //allTowers.add(new MonkeyDartTower(positions[0], null));
-        //allTowers.add(new BombTower(positions[1], null));
-        //allTowers.add(new GorrillaTower(positions[2], null));
-        //allTowers.add(new NeedleTower(positions[3], null));
+        allTowers.add(new BombTower(positions[1], null));
+        allTowers.add(new GorrillaTower(positions[2], null));
+        allTowers.add(new NeedleTower(positions[3], null));
         //allTowers.add(new SniperMonkeyTower(positions[4], null));
         
         // Effect Towers
@@ -69,13 +71,14 @@ public class debugTowerDefenseMain {
         allTowers.add(freeze);
         allTowers.add(slow);
 
-        System.out.println("--- Report of evolutions ---");
+        /*System.out.println("--- Report of evolutions ---");
         for (towerdefense.towers.Tower t : allTowers) {
             System.out.println("Tower : " + t.getClass().getSimpleName());
             System.out.println(" > Real Range  : " + t.getRange());
             System.out.println(" > Real Damage  : " + t.getDamage());
             System.out.println(" > Real Cadence  : " + t.getCadence());
         }
+        */
         System.out.println("--- Initialisation des Tours ---");
         for (towerdefense.towers.Tower t : allTowers) {
             Strategy strat = new FirstOutStrategy(t, board);

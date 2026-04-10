@@ -2,7 +2,7 @@ package towerdefense.livrables;
 
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.ClassicalBoard;
-import towerdefense.towers.generator.RandomTowerGenerator;
+import towerdefense.towers.tools.generator.RandomTowerGenerator;
 
 /**
  * Main class for the Livrable 4a demonstration.
@@ -29,8 +29,8 @@ public class Livrable4a {
         }
 
         int CURRENT_NB_TOWERS = 7 * 2; // For delivreable 3 and 4
-        int rows = Integer.parseInt(args[0]);
-        int cols = Integer.parseInt(args[1]);
+        int cols = Integer.parseInt(args[0]);
+        int rows = Integer.parseInt(args[1]);
         int nb = Integer.parseInt(args[2]);
 
         // Generate the board
@@ -46,8 +46,8 @@ public class Livrable4a {
         BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nb);
 
         // Generate all towers, two times
-        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator();
-        randomTowerGenerator.towerGeneration(board, false);
+        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator(board);
+        randomTowerGenerator.towerGeneration();
 
         System.out.println("--- Starting Livrable 4a Simulation ---");
         game.play();

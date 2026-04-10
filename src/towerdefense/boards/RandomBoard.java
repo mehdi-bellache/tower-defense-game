@@ -8,6 +8,7 @@ import towerdefense.path.generators.*;
  */
 public class RandomBoard extends Board {
 
+
     /**
      * Create a random board and initialize its grid
      * 
@@ -16,9 +17,12 @@ public class RandomBoard extends Board {
      * @param nbPath  the number of path which will be generated
      */
     public RandomBoard(int rows, int columns, int nbPath) {
-        super(rows, columns, nbPath);
+        super(rows, columns, nbPath, true);
+        this.allowTowersOnPath = true ;
         this.generatePath();
     }
+
+
 
     /**
      * Generates random horizontal, vertical paths on the board.

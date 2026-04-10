@@ -1,9 +1,12 @@
 package towerdefense.strategy;
+
+import java.util.*;
+
 import towerdefense.balloons.Balloon;
 import towerdefense.boards.Board;
 import towerdefense.towers.*;
 import towerdefense.cell.Cell;
-import java.util.*;
+
 
 /**
  * This class offers a bomb strategy; in other words, it's the algorithm that allows attacking multiple balloons in a single attack.
@@ -35,7 +38,8 @@ public class BombStrategy implements Strategy{
         if (furthBalloon != null){
             // voir ou le damage Zone, Faut-il que la strategie comme le projectile voir une maniere plus efficace de gerer ca
             Cell furthBalloonCell = furthBalloon.getCurrentCell();
-            List<Cell> inDamageZoneCells = this.board.getAdjacentCells(furthBalloonCell, 1,true);
+            List<Cell> inDamageZoneCells = this.board.getAdjacentCells(furthBalloonCell,tower.getRange(),true);
+            inDamageZoneCells.add(furthBalloonCell); // Miss the current cell of the balloon otherwise
             for (Balloon b : board.getActiveBalloons()){
                 if(inDamageZoneCells.contains(b.getCurrentCell())){
                     targets.add(b);

@@ -77,4 +77,18 @@ public class Cell {
     return " ";
   }
 
+  /**
+   * A visual representation of this (Path or not)
+   * 
+   * @return a representation of this
+   */
+  public String getSymbol() {
+    if (this.isOnPath()) {
+      return "🟩";
+    }
+    return "🟫";
+  }
+
+
+
 }

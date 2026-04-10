@@ -1,31 +1,30 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import towerdefense.Player;
-import towerdefense.boards.Board ;
-import towerdefense.projectiles.VerySharpDartProjectile ;
+import towerdefense.projectiles.*;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.evolutions.Upgradeable;
-import towerdefense.towers.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.evolutions.statmodifier.StatModifier;
+import towerdefense.towers.tools.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**
  * class for SniperMonkeyTower that extends from ProjectileTower and implements Upgradeable
  * 
- * @see ProjectileTower
+ * @see ProjectileTowerLogic
  * @see Upgradeable
  */
-public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
+public class SniperMonkeyTower extends BaseUpgradeableProjectileTower{
 
-    /** The upgrades the tower currently has */
-    protected List<StatModifier> activeUpgrades;
-    /** A list of upgrades this tower is allowed to buy */
-    protected List<StatModifier> allowedUpgrades;
+    /** The cost for this type of tower */
+    private static final int COST = 500;
+    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_RANGE = -1;
+    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final int BASE_CADANCE = 10;
+    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature */
+    private static final Projectile BASE_PROJECTILE = new VerySharpDartProjectile();
 
     /**
      * building a SniperMonkeyTower object with cost, range, cadence, position and strategy
@@ -34,211 +33,22 @@ public class SniperMonkeyTower extends ProjectileTower implements Upgradeable {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public SniperMonkeyTower(Position position, Strategy strategy) {
-        super(500, -1, 10, position, strategy, new VerySharpDartProjectile());
-        this.activeUpgrades = new ArrayList<>();
-        this.allowedUpgrades = new ArrayList<>();
-        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
-        this.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
+        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
+        upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
+        upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
     }
 
-
     /**
-     * Get the cadence of the tower depending on the active updates on this
-     * 
-     * @see Tower#getCadence()
+     * Get upgrades that the tower doesn't yet have
+     * @return the list of upgrades that the tower does not yet have
      */
     @Override
-    public int getCadence() {
-        double finalCadence = this.baseCadence;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("cadence")) {
-            if (mod.isMultiplier()) {
-                finalCadence *= mod.getValue();
-            } else {
-                finalCadence += mod.getValue();
-            }
-        }
-    }
-        return Math.max(1, (int) Math.round(finalCadence));
-    }
-
-    /**
-     * Get the range of the tower depending on the active updates on this
-     * 
-     * @see Tower#getRange()
-     */
-    @Override
-    public int getRange() {
-        double totalRange = this.baseRange;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("range")) {
-            if (mod.isMultiplier()) {
-                totalRange *= mod.getValue();
-            } else {
-                totalRange += mod.getValue();
-            }
-        }
-    }
-        return (int)totalRange;
-    }
-
-
-    /**
-     * get the base damage of the tower depending on the active updates on this
-     * 
-     * @see Tower#getDamage()
-     */
-    @Override
-    public int getDamage() {
-        double totalDamage = this.baseDamage;
-        for (StatModifier mod : activeUpgrades) {
-        if (mod.getStatName().equalsIgnoreCase("damage")) {
-            if (mod.isMultiplier()) {
-                totalDamage *= mod.getValue();
-            } else {
-                totalDamage += mod.getValue();
-            }
-        }
-    }
-        return (int) Math.round(totalDamage);
-    }
-
-
-    /**
-     * Add to the complete list and the list of upgradeable towers
-     * @see Tower#addToBoard(Board)
-     */
-    @Override
-    public void addToBoard(Board board) {
-        super.addToBoard(board);
-        board.addUpgradableTower(this);
-    }
-
-    
-
-    /**
-     * Get active upgrades on this
-     * @return active upgrades of this
-     */
-    public List<StatModifier> getActiveUpgrades() {
-        return this.activeUpgrades;
-    }
-
-    /**
-     * Get allowed upgrades of this
-     * @return allowed upgrades of this
-     */
-    public List<StatModifier> getAllowedUpgrades() {
-        return this.allowedUpgrades;
-    }
-
-    /**
-     * Adds the upgrade from the active list.
-     * 
-     * @param upgrade The stat modifier to add.
-     */
-    @Override
-    public void addUpgrade(StatModifier upgrade) {
-        this.activeUpgrades.add(upgrade);
-    }
-
-    /**
-     * Remove the upgrade from the active list.
-     * 
-     * @param upgrade The stat modifier to remove.
-     */
-    @Override
-    public void removeUpgrade(StatModifier upgrade) {
-        if (!this.activeUpgrades.contains(upgrade)) {
-            System.out.println(upgrade + " doesn't exits on this tower");
-        }
-        this.activeUpgrades.remove(upgrade);
-    }
-
-    /**
-     * Checks if the SniperMonkeyTower already has a specific upgrade.
-     * 
-     * @param upgrade The stat modifier to check.
-     * 
-     * @return <code>true</code> if the SniperMonkeyTower Object has already the upgrade, <code>false</code> otherwise.
-     */
-    @Override
-    public boolean hasUpgrade(StatModifier upgrade) {
-        return this.activeUpgrades.contains(upgrade);
-    }
-
-    /**
-     * Checks if the tower is allowed to have this upgrade and doesn't already own
-     * it
-     * 
-     * @param upgrade the State modifier to evaluate
-     * @return <code>true</code> if the upgrade can be applied, <code>false</code> otherwise
-     */
-    @Override
-    public boolean canAcceptUpgrade(StatModifier upgrade) {
-        return this.allowedUpgrades.contains(upgrade) && (!(this.hasUpgrade(upgrade)));
-
-    }
-    /**
-     * Adds an upgrade to the list of available evolutions for this tower.
-     * * @param upgrade the modifier to be made available for purchase
-     */
-    @Override
-    public void addAllowedUpgrade(StatModifier upgrade) {
-        if (upgrade != null && !this.allowedUpgrades.contains(upgrade)) {
-            this.allowedUpgrades.add(upgrade);
-        }
-    }
-
-    /**
-     * @see Upgradeable#buyUpgrade(Player, StatModifier)
-     */
-    public void buyUpgrade(Player p, StatModifier upgrade){
-        int price = upgrade.getCost();
-
-        if(!this.canAcceptUpgrade(upgrade)){
-            System.out.println("The tower " + this + " cannot have the upgrade \n" + upgrade);
-        }
-
-        if(this.hasUpgrade(upgrade)){
-            System.out.println("The upgrade " + this + " -> " + upgrade + "is already acquired\n");
-        }
-
-        if(p.getMoney() >= price){
-            p.setMoney(p.getMoney() - price);
-            this.addUpgrade(upgrade);
-            System.out.println("The upgrade " + upgrade + " was added to the tower \n" + this);
-        }   
-        else{
-            System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
-        }
-    }
-
-    /**
-     * @see Upgradeable#sellUpgrade(Player, StatModifier)
-     */
-    public void sellUpgrade(Player p, StatModifier upgrade){
-        if (!this.hasUpgrade(upgrade)) {
-            System.out.println("Error: The tower does not have the upgrade: " + upgrade.getStatName());
-            return; 
-        }
-
-        int sellPrice = (int) (upgrade.getCost() * 0.5);
-        this.removeUpgrade(upgrade);
-        p.setMoney(p.getMoney() + sellPrice);
-
-        System.out.println("Success! Sold " + upgrade.getStatName() + " for " + sellPrice + "$.");
-        System.out.println("New balance: " + p.getMoney());
-    }
-
-    /**
-     * @see Tower#getTextualRepresentation()
-     */
-    @Override
-    public String getTextualRepresentation(){
-        String upgrades = this.activeUpgrades.isEmpty() ? "None" : this.activeUpgrades.toString();
-        return super.getTextualRepresentation() + " / Upgrade(s) " + this.activeUpgrades.size() + " : " + upgrades;
-    }
+    public List<StatModifier> getPurchasableUpgrades() {
+        return List.of(
+            new CadenceStatModifier("cadence", 0.75, true, 200),
+            new PowerStatModifier("damage", 2.0, false, 300)
+        );
+}
 
     /**
      * @see Tower#getSymbol()

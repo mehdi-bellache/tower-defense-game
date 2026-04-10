@@ -1,0 +1,120 @@
+@startuml
+
+' =====================================================
+' ROOT (simple)
+' =====================================================
+abstract class Tower {
+}
+
+' =====================================================
+' INTERFACES (SIMPLIFIÉES - déjà dessinées ailleurs)
+' =====================================================
+
+interface ProjectileTower {
+}
+
+interface Upgradeable {
+}
+
+' =====================================================
+' BASE PROJECTILE TOWER
+' =====================================================
+
+abstract class BaseProjectileTower {
+    - projectileLogic : ProjectileTowerLogic
+
+    + BaseProjectileTower(cost : int, range : int, cadence : int, position : Position, strategy : Strategy, projectile : Projectile)
+
+    + getProjectile() : Projectile
+    + applyDamage() : void
+    + act(currentTick : int) : void
+    + equals(o : Object) : boolean
+}
+
+Tower <|-- BaseProjectileTower
+ProjectileTower <|.. BaseProjectileTower
+
+' NOTE : ProjectileTowerLogic n'est PAS une classe UML visible
+' -> juste un attribut
+
+
+' =====================================================
+' UPGRADEABLE + PROJECTILE COMBINED BASE
+' =====================================================
+
+abstract class BaseUpgradeableProjectileTower {
+    - upgradeLogic : UpgradeableLogic
+    - baseCost : int
+
+    + BaseUpgradeableProjectileTower(cost : int, range : int, cadence : int, position : Position, strategy : Strategy, projectile : Projectile)
+
+    + getCadence() : int
+    + getRange() : int
+    + getDamage() : int
+
+    + getActiveUpgrades() : List<StatModifier>
+    + getAllowedUpgrades() : List<StatModifier>
+    + getPurchasableUpgrades() : List<StatModifier>
+
+    + addToBoard(board : Board) : void
+    + addUpgrade(upgrade : StatModifier) : void
+    + removeUpgrade(upgrade : StatModifier) : void
+    + hasUpgrade(upgrade : StatModifier) : boolean
+    + canAcceptUpgrade(upgrade : StatModifier) : boolean
+    + addAllowedUpgrade(upgrade : StatModifier) : void
+    + buyUpgrade(p : Player, upgrade : StatModifier) : void
+    + sellUpgrade(p : Player, upgrade : StatModifier) : void
+
+    + getTextualRepresentation() : String
+    + sell() : int
+}
+
+Tower <|-- BaseUpgradeableProjectileTower
+BaseProjectileTower <|-- BaseUpgradeableProjectileTower
+Upgradeable <|.. BaseUpgradeableProjectileTower
+
+' UpgradeableLogic = déjà dessiné ailleurs -> PAS détaillé
+' ProjectileTowerLogic = attribut uniquement
+
+
+' =====================================================
+' CONCRETE TOWERS (EN BAS)
+' =====================================================
+
+class BombTower {
+    + BombTower(position : Position, strategy : Strategy)
+    + getPurchasableUpgrades() : List<StatModifier>
+    + getSymbol() : String
+}
+
+class GorrillaTower {
+    + GorrillaTower(position : Position, strategy : Strategy)
+    + getPurchasableUpgrades() : List<StatModifier>
+    + getSymbol() : String
+}
+
+class MonkeyDartTower {
+    + MonkeyDartTower(position : Position, strategy : Strategy)
+    + getPurchasableUpgrades() : List<StatModifier>
+    + getSymbol() : String
+}
+
+class NeedleTower {
+    + NeedleTower(position : Position, strategy : Strategy)
+    + getPurchasableUpgrades() : List<StatModifier>
+    + getSymbol() : String
+}
+
+class SniperMonkeyTower {
+    + SniperMonkeyTower(position : Position, strategy : Strategy)
+    + getPurchasableUpgrades() : List<StatModifier>
+    + getSymbol() : String
+}
+
+BaseUpgradeableProjectileTower <|-- BombTower
+BaseUpgradeableProjectileTower <|-- GorrillaTower
+BaseUpgradeableProjectileTower <|-- MonkeyDartTower
+BaseUpgradeableProjectileTower <|-- NeedleTower
+BaseUpgradeableProjectileTower <|-- SniperMonkeyTower
+
+@enduml

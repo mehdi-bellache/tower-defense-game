@@ -2,7 +2,7 @@ package towerdefense.livrables;
 
 import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.RandomBoard;
-import towerdefense.towers.generator.RandomTowerGenerator;
+import towerdefense.towers.tools.generator.RandomTowerGenerator;
 
 public class Livrable4b {
     
@@ -23,8 +23,8 @@ public class Livrable4b {
         }
 
         int CURRENT_NB_TOWERS = 7 * 2; // For delivreable 3 and 4
-        int rows = Integer.parseInt(args[0]);
-        int cols = Integer.parseInt(args[1]);
+        int cols = Integer.parseInt(args[0]);
+        int rows = Integer.parseInt(args[1]);
         int nbPaths = Integer.parseInt(args[2]);
 
         // Generate the board
@@ -40,8 +40,8 @@ public class Livrable4b {
         BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbPaths); // As many paths as balloons
 
         // Generate all towers, two times
-        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator();
-        randomTowerGenerator.towerGeneration(board, true);
+        RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator(board);
+        randomTowerGenerator.towerGeneration();
 
         System.out.println("--- Starting Livrable 4b (Multi-Path) ---");
         game.play();

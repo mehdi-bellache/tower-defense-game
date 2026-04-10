@@ -1,4 +1,4 @@
-### Makefile Optimized for Livrable4 ###
+### Makefile Optimized for Livrable5 ###
 
 # --------- VARIABLES ---------
 
@@ -15,8 +15,7 @@ JAVADOC = javadoc
 
 JUNIT = junit-console.jar
 
-DELIVRABLE_4A = towerdefense.livrables.Livrable4a
-DELIVRABLE_4B = towerdefense.livrables.Livrable4b
+DELIVRABLE_5 = towerdefense.livrables.Livrable5
 ARGS =
 
 # Fichiers témoins pour suivre l'état de la compilation
@@ -28,7 +27,7 @@ TEST_SOURCES = $(shell find $(TEST_DIR) -name "*.java")
 
 # --------- TARGETS ---------
 
-.PHONY: all clean runtests runA4 runB4 directories classes jar docs tests
+.PHONY: all clean runtests run5 directories classes jar docs tests
 
 all: jar docs
 
@@ -51,13 +50,10 @@ $(DOCS_DIR)/index.html: $(SOURCES) | directories
 docs: $(DOCS_DIR)/index.html
 
 
-$(JAR_DIR)/Livrable4a.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/Livrable4a.jar $(DELIVRABLE_4A) -C $(CLASS_DIR) .
+$(JAR_DIR)/Livrable5.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/Livrable5.jar $(DELIVRABLE_5) -C $(CLASS_DIR) .
 
-$(JAR_DIR)/Livrable4b.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/Livrable4b.jar $(DELIVRABLE_4B) -C $(CLASS_DIR) .
-
-jar: $(JAR_DIR)/Livrable4a.jar $(JAR_DIR)/Livrable4b.jar
+jar: $(JAR_DIR)/Livrable5.jar 
 
 
 $(TEST_SENTINEL): $(BUILD_SENTINEL) $(TEST_SOURCES)
@@ -69,11 +65,8 @@ tests: $(TEST_SENTINEL)
 runtests: tests
 	$(JAVA) -jar $(JUNIT) -classpath $(CLASS_DIR) -scan-classpath
 
-runA4 : $(JAR_DIR)/Livrable4a.jar
-	$(JAVA) -jar $(JAR_DIR)/Livrable4a.jar $(ARGS)
-
-runB4 : $(JAR_DIR)/Livrable4b.jar
-	$(JAVA) -jar $(JAR_DIR)/Livrable4b.jar $(ARGS)
+run5 : $(JAR_DIR)/Livrable5.jar
+	$(JAVA) -jar $(JAR_DIR)/Livrable5.jar $(ARGS)
 
 clean:
 	rm -rf $(CLASS_DIR) $(DOCS_DIR) $(JAR_DIR)
