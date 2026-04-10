@@ -1,19 +1,30 @@
 package towerdefense.filters;
 
-import java.util.*;
-
 import towerdefense.towers.tools.evolutions.Upgradeable;
 
-public class StillUpgreadableTowerFilter {
+public class StillUpgreadableTowerFilter extends FiltersTools<Upgradeable>{
+
     
-    public List<Upgradeable> filter(List<Upgradeable> activeUpgradableTowers){
-        List<Upgradeable> upgradeableTowers = new ArrayList<>();
-        for(Upgradeable tower: activeUpgradableTowers){
-            if(tower.getPurchasableUpgrades() != null){
-                upgradeableTowers.add(tower);
-            }
-        }
-        return upgradeableTowers;
+
+    /** 
+     * A contructor that creates a new StillUpgreadableTowerFilter Object. 
+    */
+    public StillUpgreadableTowerFilter(){
+        super(null);
+    };
+
+    
+
+    /**
+     * Returns <code>True</code> only if the given tower still has upgrades available for purchase
+     *
+     * @param tower the given tower to check if it still has purchasable upgrades
+     * 
+     * @return True only if the given tower still has upgrades available for purchase
+     */
+    @Override
+    public boolean matches(Upgradeable tower){
+        return !tower.getPurchasableUpgrades().isEmpty();
     }
 
 }
