@@ -78,7 +78,7 @@ public class BloonTowerDefenseGame {
         TowerManager towerManager = new TowerManager(towerGenerator, player, this.board);
         
         
-        this.executeInitialPlacement(player, towerManager);
+        this.executeInitialPlacement(player, towerManager, false);
         if(this.debug){
             System.out.println(board.getTextualRepresentation());
         }
@@ -295,10 +295,11 @@ public class BloonTowerDefenseGame {
      * </p>
      * * @param player  The player performing the purchase (money will be deducted).
      * @param manager The TowerManager responsible for validating and executing the placement.
+     * @param isRandomMode indicates how the BuyTowerAction is performed(bot Mode - User Mode)
      */
-    private void executeInitialPlacement(Player player, TowerManager manager) {
+    private void executeInitialPlacement(Player player, TowerManager manager, boolean isRandomMode) {
         RandomListChooser<TowerSpec> randomChooser = new RandomListChooser<>();
-        BuyTowerAction buyAction = new BuyTowerAction(manager, randomChooser);
+        BuyTowerAction buyAction = new BuyTowerAction(manager, randomChooser, isRandomMode);
 
         int nbTypes = manager.getAvailableSpecs().size();
         for (int i = 0; i < nbTypes * 2; i++) {
