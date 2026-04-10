@@ -255,6 +255,19 @@ public class BloonTowerDefenseGame {
         this.upgradesAvailable.add(upgrade);
     }
 
+    /**
+     * Manages tower evolutions at the start of each round using automated actions.
+     * <p>
+     * According to the game scenario:
+     * <ul>
+     * <li>Rounds 1 to 5: A random upgrade is applied to a random tower via {@link BuyUpgradeAction}.</li>
+     * <li>Rounds 6 to 10: A random upgrade is removed from a random tower via {@link SellUpgradeAction}.</li>
+     * </ul>
+     * This method ensures that all state changes are performed through the 
+     * action-based architecture.
+     * </p>
+     * * @param player The player whose resources and towers are affected by the actions.
+     */
     private void handleRoundActions(Player player) {
         if (this.currentRound <= 5) {
             System.out.println("Applying random evolution via BuyUpgradeAction...");
