@@ -1,29 +1,22 @@
 package towerdefense.player.actions;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
-import towerdefense.BloonTowerDefenseGame;
-import towerdefense.boards.Board;
-import towerdefense.boards.ClassicalBoard;
+import org.junit.jupiter.api.*;
+
 import towerdefense.player.Player;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.towers.towerwithprojectiles.MonkeyDartTower;
-import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.util.Position;
 
 public class SellUpgradeActionTest {
 
     private Player player;
-    private Board board;
     private MonkeyDartTower tower;
 
     @BeforeEach
     public void before() {
-        this.board = new ClassicalBoard(10, 10);
-        BloonTowerDefenseGame game = new BloonTowerDefenseGame(this.board, false, 0);
-        this.player = new Player(20, 1000, game);
+        this.player = new Player(20, 1000);
         this.tower = new MonkeyDartTower(new Position(0, 0), null);
     }
 

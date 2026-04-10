@@ -7,11 +7,7 @@ import java.util.*;
 import org.junit.jupiter.api.*;
 
 import towerdefense.boards.*;
-import towerdefense.strategy.*;
-import towerdefense.towers.Tower;
 import towerdefense.towers.specs.*;
-import towerdefense.towers.towerwithprojectiles.BombTower;
-import towerdefense.util.Position;
 
 public class TowerGeneratorTest {
 
