@@ -47,16 +47,19 @@ public class InteractionManager {
     protected void initAvailableActions(boolean isRandom){
         // BuyTowerAction ListChooser
         ListChooser<TowerSpec> towerSpecLC ;
+        boolean isRandomMode ;
         // BuyUpgrade / SellUpgrade ListChooser
         ListChooser<Upgradeable> upgradeableTowerLC;
         ListChooser<StatModifier> upgradeLC;
         //SellTower ListChooser
         ListChooser<Tower> towerLC; 
+
         if(isRandom){
             towerSpecLC = new RandomListChooser<>();
             upgradeableTowerLC = new RandomListChooser<>();
             upgradeLC = new RandomListChooser<>();
             towerLC = new RandomListChooser<>();
+            isRandomMode = true ; 
 
         }
         else{
@@ -64,9 +67,10 @@ public class InteractionManager {
             upgradeableTowerLC = new InteractiveListChooser<>();
             upgradeLC = new InteractiveListChooser<>();
             towerLC = new InteractiveListChooser<>();
+            isRandomMode = false ; 
         }
 
-        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC));
+        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC, isRandomMode));
         this.availableActions.add(new BuyUpgradeAction(upgradeableTowerLC,upgradeLC));
         this.availableActions.add(new SellTowerAction(towerLC));
         this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC));

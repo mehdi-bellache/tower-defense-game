@@ -8,6 +8,7 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
 import towerdefense.towers.tools.generator.TowerGenerator;
+import towerdefense.util.Wrapper;
 import towerdefense.util.listchooser.Input;
 import towerdefense.util.listchooser.InteractiveListChooser;
 import towerdefense.util.listchooser.ListChooser;
@@ -21,14 +22,16 @@ import towerdefense.util.listchooser.RandomListChooser;
  */
 public class BuyTowerAction implements PlayerAction {
 
+    /** Stores the recipes of all towers that the player can buy. */
+    private TowerManager towerManager ;
 
     /**
      * The ListChooser used to select a towerSpec from a list. It can be interactive (user chooses) or  random  
      */
     private ListChooser<TowerSpec> towerSpecLC ;
 
-    /** Stores the recipes of all towers that the player can buy. */
-    private TowerManager towerManager ;
+    /** isRandomMode indicates how the BuyTowerAction is performed(bot Mode - User Mode) */
+    private boolean isRandomMode ;
 
 
 
@@ -37,10 +40,14 @@ public class BuyTowerAction implements PlayerAction {
      * 
      * @param towerManager that stores all the recipes that the player can afford
      * @param towerSpecLC a listChooser that used to choose a towerSpec from a list
+     * @param isRandomMode indicates how the action is performed:
+     *        - true: the action is executed automatically (bot mode), using random choices
+     *        - false: the action is interactive, requiring user input
      */
-    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC){
+    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC, boolean isRandomMode){
         this.towerManager = towerManager;
         this.towerSpecLC = towerSpecLC ;
+        this.isRandomMode = isRandomMode ;
     }
 
 
@@ -64,8 +71,13 @@ public class BuyTowerAction implements PlayerAction {
             System.out.println("x-axis = ");
 
             while(x == null ){
-                try{ 
-                    x = input.readInt() ; 
+                try{
+                    if(isRandomMode){
+                        x = Wrapper.getRandomInt(board.getRows()) ;
+                    } 
+                    else{
+                        x = input.readInt() ; 
+                    }
                     System.out.println();
                 }
 
@@ -76,8 +88,13 @@ public class BuyTowerAction implements PlayerAction {
 
             System.out.println("y-axis = ");
             while(y == null){
-                try{ 
-                    y = input.readInt() ; 
+                try{
+                    if(isRandomMode){
+                        y = Wrapper.getRandomInt(board.getColumns()) ;
+                    } 
+                    else{
+                        y = input.readInt() ; 
+                    } 
                     System.out.println();
                 }
 
@@ -90,7 +107,7 @@ public class BuyTowerAction implements PlayerAction {
                 purchaseSuccessful = true ;
             }
         }
-    
+        return ;
     }
 
     @Override
