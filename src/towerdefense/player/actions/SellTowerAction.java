@@ -38,6 +38,11 @@ public class SellTowerAction implements PlayerAction {
     @Override
     public void action(Player player, Board board){
         List<Tower> towers = board.getAllActiveTowers();
+        if(towers.isEmpty()){
+            System.out.println("No towers to sell"); // Double security
+            return;
+        }
+        
         Tower selected = this.towerChooser.choose("Select a tower to sell:", towers);
         if (selected != null) {
             player.sellTower(board, selected);
