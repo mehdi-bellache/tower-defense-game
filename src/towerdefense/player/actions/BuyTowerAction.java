@@ -53,7 +53,6 @@ public class BuyTowerAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        Input input = new Input() ;
         Integer x = null, y = null ; 
         boolean purchaseSuccessful = false ; 
 
@@ -69,7 +68,7 @@ public class BuyTowerAction implements PlayerAction {
                         x = Wrapper.getRandomInt(board.getRows()) ;
                     } 
                     else{
-                        x = input.readInt() ; 
+                        x = Input.readInt() ; 
                     }
                     System.out.println();
                 }
@@ -86,7 +85,7 @@ public class BuyTowerAction implements PlayerAction {
                         y = Wrapper.getRandomInt(board.getColumns()) ;
                     } 
                     else{
-                        y = input.readInt() ; 
+                        y = Input.readInt() ; 
                     } 
                     System.out.println();
                 }
