@@ -1,0 +1,19 @@
+@startuml
+
+class Cell {
+    - position : Position
+    - isPath : boolean
+
+    + Cell(position : Position)
+
+    + getPosition() : Position
+    + isOnPath() : boolean
+    + setPath() : void
+    + unsetPath() : void
+
+    + equals(o : Object) : boolean
+    + toString() : String
+    + getSymbol() : String
+}
+
+@enduml

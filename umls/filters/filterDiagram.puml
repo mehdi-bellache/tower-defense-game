@@ -1,0 +1,18 @@
+@startuml
+
+class BuyTowerFilter {
+    + BuyTowerFilter()
+    + filter(availableMoney : double, availableTowerActions : List<BuyTowerAction>) : List<BuyTowerAction>
+}
+
+class BuyUpgradeFilter {
+    + BuyUpgradeFilter()
+    + filter(availableMoney : double, availableUpgrades : List<StatModifier>) : List<StatModifier>
+}
+
+class StillUpgreadableTowerFilter {
+    + StillUpgreadableTowerFilter()
+    + filter(activeUpgradableTowers : List<Upgradeable>) : List<Upgradeable>
+}
+
+@enduml

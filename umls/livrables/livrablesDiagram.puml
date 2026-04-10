@@ -1,0 +1,48 @@
+@startuml
+
+class Livrable1a {
+    - Livrable1a()
+    + main(args : String[]) : void
+}
+
+class Livrable1b {
+    - Livrable1b()
+    + main(args : String[]) : void
+}
+
+class Livrable2a {
+    - Livrable2a()
+    + main(args : String[]) : void
+}
+
+class Livrable2b {
+    - Livrable2b()
+    + main(args : String[]) : void
+}
+
+class Livrable3a {
+    - Livrable3a()
+    + main(args : String[]) : void
+}
+
+class Livrable3b {
+    - Livrable3b()
+    + main(args : String[]) : void
+}
+
+class Livrable4a {
+    - Livrable4a()
+    + main(args : String[]) : void
+}
+
+class Livrable4b {
+    - Livrable4b()
+    + main(args : String[]) : void
+}
+
+class Livrable5 {
+    - Livrable5()
+    + main(args : String[]) : void
+}
+
+@enduml
