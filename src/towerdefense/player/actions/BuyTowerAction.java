@@ -1,14 +1,17 @@
 package towerdefense.player.actions;
 
 import java.util.List ;
-import java.util.ArrayList ;
 
 import towerdefense.boards.Board;
-import towerdefense.listchooser.util.Input;
-import towerdefense.listchooser.InteractiveListChooser;
-import towerdefense.listchooser.ListChooser;
-import towerdefense.listchooser.RandomListChooser;
 import towerdefense.player.Player;
+import towerdefense.towers.Tower;
+import towerdefense.towers.specs.TowerSpec;
+import towerdefense.towers.tools.TowerManager;
+import towerdefense.towers.tools.generator.TowerGenerator;
+import towerdefense.util.listchooser.Input;
+import towerdefense.util.listchooser.InteractiveListChooser;
+import towerdefense.util.listchooser.ListChooser;
+import towerdefense.util.listchooser.RandomListChooser;
 
 
 /**
@@ -19,24 +22,22 @@ import towerdefense.player.Player;
 public class BuyTowerAction implements PlayerAction {
 
 
-    private ListChooser<> LC ;
+    private ListChooser<TowerSpec> towerSpecLC ;
 
-    // Suppression de la liste de AllTowers.
-    // je doit utiliser un attribut listChooser.
-    // je ne doit pas utiliser le break.
-
-
-    /** Stores the names of all towers that the player can buy. */
-    private List<String> allTowers ;
+    /** Stores the recipes of all towers that the player can buy. */
+    private TowerManager towerManager ;
 
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names. 
      * 
      * @param 
      */
-    public BuyTowerAction(ListChooser<> ){
-        this.
+    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC){
+        this.towerManager = towerManager;
+        this.towerSpecLC = towerSpecLC ;
     }
+
+    // je doit afficher d'abbord toutes les tours apres il choisi ou il veut l mettre.
 
 
 
@@ -44,22 +45,23 @@ public class BuyTowerAction implements PlayerAction {
      * Action that allows a player to buy and place a tower on the board, The player selects coordinates and chooses a tower type by index.
      * 
      * @param player The player who spends money or gains money.
-     * @param board  The board where we add or remove towers.
+     * @param board The board where we add or remove towers.
      */
     @Override
     public void action(Player player, Board board){
         Input input = new Input() ;
-        int x, y ;
+        Integer x, y = null ; 
 
-        while(true){    
+        TowerSpec towerSpec = this.towerSpecLC.choose("Choose a tower to Buy:", this.towerManager.getAvailableSpecs());
+
+        while(towerSpec != null){
             System.out.println("enter the coordinates x-axis and y-axis.");
             System.out.println("x-axis = ");
 
-            while(quelque chose est different de null ){
+            while(x == null ){
                 try{ 
                     x = input.readInt() ; 
                     System.out.println();
-                    break ; 
                 }
 
                 catch(java.io.IOException e){
@@ -68,11 +70,10 @@ public class BuyTowerAction implements PlayerAction {
             }
 
             System.out.println("y-axis = ");
-            while(true){
+            while(y == null){
                 try{ 
                     y = input.readInt() ; 
                     System.out.println();
-                    break ; 
                 }
 
                 catch(java.io.IOException e){
@@ -80,13 +81,7 @@ public class BuyTowerAction implements PlayerAction {
                 }
             }
 
-            System.out.println("here is the list of all towers : " + this.allTowers);
-
-            System.out.println("enter the index of the tower you want to buy(start from 0):");
-
-            System.out.println("choice =  ");
-
-            if(player.buyTower(x, y, choice)){
+            if(towerManager.buyTower(x, y, towerSpec)){
                 break ;
             }
         }

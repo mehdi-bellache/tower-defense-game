@@ -222,8 +222,8 @@ public class BloonTowerDefenseGame {
     
     /**
      * Initializes the list of all upgrades available in the game.
-     * @implSpec This method is designed to be overridden by subclasses or specialized 
-     * game modes to define a custom set of available upgrades.
+     * <p> This method is designed to be overridden by subclasses or specialized 
+     * game modes to define a custom set of available upgrades.</p>
      */
     protected  void initUpgrades() {
     this.upgradesAvailable = new ArrayList<>(List.of(
@@ -251,5 +251,26 @@ public class BloonTowerDefenseGame {
         new CadenceStatModifier("cadence", 0.75, true, 200),
         new PowerStatModifier("damage", 2.0, false, 300)
     ));
-}
+    }
+
+    /**
+     * Sets the list of available upgrades for the game.
+     * This allows developers to completely replace the default upgrade set.
+     * @param upgrades the new list of StatModifier to be available
+     */
+    public void setUpgradesAvailable(List<StatModifier> upgrades) {
+        this.upgradesAvailable = new ArrayList<>(upgrades);
+    }
+
+    /**
+     * Adds a single upgrade to the existing list of available upgrades.
+     * Useful for developers who want to extend the default set without replacing it.
+     * @param upgrade the StatModifier to add to the game
+     */
+    public void addUpgradeAvailable(StatModifier upgrade) {
+        if (this.upgradesAvailable == null) {
+            this.upgradesAvailable = new ArrayList<>();
+        }
+        this.upgradesAvailable.add(upgrade);
+    }
 }
