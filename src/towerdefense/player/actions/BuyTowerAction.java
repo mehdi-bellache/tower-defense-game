@@ -30,11 +30,8 @@ public class BuyTowerAction implements PlayerAction {
     /** Stores the recipes of all towers that the player can buy. */
     private TowerManager towerManager ;
 
-<<<<<<< HEAD
 
 
-=======
->>>>>>> origin/dev
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available the towerManager and towerSpecLC. 
      * 
@@ -57,7 +54,7 @@ public class BuyTowerAction implements PlayerAction {
     @Override
     public void action(Player player, Board board){
         Input input = new Input() ;
-        Integer x, y = null ; 
+        Integer x = null, y = null ; 
         boolean purchaseSuccessful = false ; 
 
         TowerSpec towerSpec = this.towerSpecLC.choose("Choose a tower to Buy:", this.towerManager.getAvailableSpecs());
