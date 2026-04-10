@@ -5,9 +5,13 @@ import java.util.List ;
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.towers.Tower;
+import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
 import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.Input;
+import towerdefense.util.listchooser.InteractiveListChooser;
+import towerdefense.util.listchooser.ListChooser;
+import towerdefense.util.listchooser.RandomListChooser;
 
 
 /**
@@ -17,20 +21,27 @@ import towerdefense.util.listchooser.Input;
  */
 public class BuyTowerAction implements PlayerAction {
 
-    // Suppression de la liste de AllTowers
-    // je doit utiliser un attribut 
-    // je ne doit pas utiliser  le break
 
+    /**
+     * The ListChooser used to select a towerSpec from a list. It can be interactive (user chooses) or  random  
+     */
+    private ListChooser<TowerSpec> towerSpecLC ;
 
     /** Stores the recipes of all towers that the player can buy. */
     private TowerManager towerManager ;
 
+
+
     /** 
-     *  Constructor that builds a BuyTowerAction object and initializes the list of available tower names. 
+     *  Constructor that builds a BuyTowerAction object and initializes the list of available the towerManager and towerSpecLC. 
+     * 
+     * @param towerManager that stores all the recipes that the player can afford
+     * @param towerSpecLC a listChooser that used to choose a towerSpec from a list
      */
-    public BuyTowerAction(TowerManager towerManager){
+    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC){
         this.towerManager = towerManager;
-    };
+        this.towerSpecLC = towerSpecLC ;
+    }
 
 
 
@@ -38,61 +49,45 @@ public class BuyTowerAction implements PlayerAction {
      * Action that allows a player to buy and place a tower on the board, The player selects coordinates and chooses a tower type by index.
      * 
      * @param player The player who spends money or gains money.
-     * @param board  The board where we add or remove towers.
+     * @param board The board where we add or remove towers.
      */
     @Override
     public void action(Player player, Board board){
         Input input = new Input() ;
-        int choice ;
-        double x, y ;
-        while(true){    
-            System.out.println("enter the coordinates x-axis and y-axis.");
+        Integer x = null, y = null ; 
+        boolean purchaseSuccessful = false ; 
 
+        TowerSpec towerSpec = this.towerSpecLC.choose("Choose a tower to Buy:", this.towerManager.getAvailableSpecs());
+
+        while(towerSpec != null && !purchaseSuccessful ){
+            System.out.println("enter the coordinates x-axis and y-axis.");
             System.out.println("x-axis = ");
-            while(true){
+
+            while(x == null ){
                 try{ 
-                    x = input.readDouble() ; 
+                    x = input.readInt() ; 
                     System.out.println();
-                    break ; 
                 }
 
                 catch(java.io.IOException e){
-                    System.out.println("you should enter a double.");
+                    System.out.println("you should enter an Integer.");
                 }
             }
 
             System.out.println("y-axis = ");
-            while(true){
+            while(y == null){
                 try{ 
-                    y = input.readDouble() ; 
+                    y = input.readInt() ; 
                     System.out.println();
-                    break ; 
                 }
 
                 catch(java.io.IOException e){
-                    System.out.println("you should enter a Double.");
+                    System.out.println("you should enter an Integer.");
                 }
             }
 
-            System.out.println("here is the list of all towers : " + this.allTowers);
-
-            System.out.println("enter the index of the tower you want to buy(start from 0):");
-
-            System.out.println("choice =  ");
-
-            while(true){
-                try{ 
-                    choice = input.readInt() ; 
-                    System.out.println();
-                    break ; 
-                }
-
-                catch(java.io.IOException e){
-                    System.out.println("you should enter an integer.");
-                }
-            } 
-            if(towerManager.buyTower(x, y, choice)){
-                break ;
+            if(towerManager.buyTower(x, y, towerSpec)){
+                purchaseSuccessful = true ;
             }
         }
     

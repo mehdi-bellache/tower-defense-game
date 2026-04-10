@@ -1,12 +1,12 @@
 package towerdefense.filters ;
 
-import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import towerdefense.towers.tools.evolutions.statmodifier.* ;
-
 import java.util.List;
-import java.util.ArrayList;
+
+import org.junit.jupiter.api.*;
+
+import towerdefense.towers.tools.evolutions.statmodifier.* ;
 
 public class BuyUpgradeFilterTest {
 
