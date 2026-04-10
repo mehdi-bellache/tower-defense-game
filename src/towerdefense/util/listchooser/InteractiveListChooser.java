@@ -1,8 +1,8 @@
 package towerdefense.util.listchooser;
-
 import java.util.List;
 
 public class InteractiveListChooser<T> implements ListChooser<T> {
+	private Input input;
 
 	/**
 	 * Allows one to choose an item from a list of items of type T.
@@ -42,4 +42,14 @@ public class InteractiveListChooser<T> implements ListChooser<T> {
 		}
 		return list.get(choice-1);
 	}
+	@Override
+    public int chooseInt(String message, int bound) {
+        System.out.println(message);
+        try {
+            return input.readInt(); // Maintenant 'input' est reconnu
+        } catch (Exception e) {
+            return 0; // Ou une gestion d'erreur plus poussée
+        }
+    }
+
 }

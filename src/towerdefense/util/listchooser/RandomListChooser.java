@@ -1,6 +1,8 @@
 package towerdefense.util.listchooser;
+import java.util.List;
+import java.util.Random;
 
-import java.util.*;
+import towerdefense.util.Wrapper;
 
 public class RandomListChooser<T> implements ListChooser<T> {
 	
@@ -31,5 +33,9 @@ public class RandomListChooser<T> implements ListChooser<T> {
 		System.out.println("]");
 		return list.get(random.nextInt(list.size()));
 	}
+
+	public int chooseInt(String message, int bound) {
+    return Wrapper.getRandomInt(bound);
+}
 
 }

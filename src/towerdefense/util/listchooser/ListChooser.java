@@ -12,4 +12,5 @@ public interface ListChooser<T> {
 	 * @return The chosen item.
 	 */
 	public T choose(String msg, List<? extends T> list);
+	int chooseInt(String message, int bound);
 } 
