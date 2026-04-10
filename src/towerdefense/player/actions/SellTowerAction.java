@@ -45,7 +45,7 @@ public class SellTowerAction implements PlayerAction {
         
         Tower selected = this.towerChooser.choose("Select a tower to sell:", towers);
         if (selected != null) {
-            player.sellTower(board, selected);
+            player.sellTower(board, selected); // not player but towerManager
         }
     }
 

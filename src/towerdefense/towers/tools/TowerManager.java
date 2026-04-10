@@ -5,9 +5,15 @@ import java.util.List;
 
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
+import towerdefense.towers.Tower;
 import towerdefense.towers.specs.TowerSpec;
+import towerdefense.towers.tools.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.Position;
+
+
+
 
 /**
  * Manage the towers without building them, generic to all towers
@@ -95,35 +101,35 @@ public class TowerManager {
         }
 
 
-        /**
-        * Sells a tower, refunds the player and removes it from the board.
-        * @param board The board where the tower is located
-        * @param tower The tower to be sold
-         */
-        public void sellTower(Board board, Tower tower) {
-            if (tower == null || board == null) {
-                return;
-            }
-            int refund = (int) (tower.sell());
-            this.gainMoney(refund);
-            board.getAllActiveTowers().remove(tower);
-            System.out.println("Tower sold for " + refund + ". New balance: " + this.getMoney());
+    /**
+    * Sells a tower, refunds the player and removes it from the board.
+    * @param board The board where the tower is located
+    * @param tower The tower to be sold
+        */
+    public void sellTower(Board board, Tower tower) {
+        if (tower == null || board == null) {
+            return;
         }
+        int refund = (int) (tower.sell());
+        this.player.gainMoney(refund);
+        board.getAllActiveTowers().remove(tower);
+        System.out.println("Tower sold for " + refund + ". New balance: " + this.player.getMoney());
+    }
 
-        /**
-         * Sells a specific upgrade from an upgradeable tower and refunds the player.
-         * @param tower The tower owning the upgrade
-         * @param upgrade The stat modifier to remove
-         */
-        public void sellUpgrade(Upgradeable tower, StatModifier upgrade) {
-            if (tower == null || upgrade == null) return;
+    /**
+     * Sells a specific upgrade from an upgradeable tower and refunds the player.
+     * @param tower The tower owning the upgrade
+     * @param upgrade The stat modifier to remove
+     */
+    public void sellUpgrade(Upgradeable tower, StatModifier upgrade) {
+        if (tower == null || upgrade == null) return;
 
-            int moneyBack = (int) (upgrade.getCost() * 0.5);
+        int moneyBack = (int) (upgrade.getCost() * 0.5);
+        
+        tower.removeUpgrade(upgrade);
+        this.player.gainMoney(moneyBack);    
+        
+        System.out.println("Upgrade " + upgrade.getStatName() + " sold. Refund: " + moneyBack);
+    }
             
-            tower.removeUpgrade(upgrade);
-            this.gainMoney(moneyBack);    
-            
-            System.out.println("Upgrade " + upgrade.getStatName() + " sold. Refund: " + moneyBack);
-        }
-            
-        }
+}
