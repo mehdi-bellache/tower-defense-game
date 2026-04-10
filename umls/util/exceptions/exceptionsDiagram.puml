@@ -1,0 +1,34 @@
+@startuml
+top to bottom direction
+
+' =======================
+' PARENTS (FORCÉS EN HAUT)
+' =======================
+
+class Exception
+class RuntimeException
+
+' on force leur position haute
+Exception -[hidden]-> RuntimeException
+
+' =======================
+' CLASSES DU PROJET
+' =======================
+
+class UnknownCellException {
+    + UnknownCellException()
+    + UnknownCellException(message : String)
+}
+
+class MaxIterationReachedException {
+    + MaxIterationReachedException(message : String)
+}
+
+' =======================
+' HERITAGE
+' =======================
+
+UnknownCellException --|> Exception
+MaxIterationReachedException --|> RuntimeException
+
+@enduml

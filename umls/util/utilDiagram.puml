@@ -1,0 +1,73 @@
+@startuml
+
+' =======================
+' ENUMS
+' =======================
+
+enum Direction {
+    UP
+    DOWN
+    LEFT
+    RIGHT
+
+    - dx : int
+    - dy : int
+
+    + getDx() : int
+    + getDy() : int
+}
+
+enum Effect {
+    SLOWED
+    FREEZE
+    NONE
+
+    - duration : int
+    - speedEffect : double
+
+    + getDuration() : int
+    + getSpeedEffect() : double
+}
+
+' =======================
+' CLASSES SIMPLES
+' =======================
+
+class Position {
+
+    - x : double
+    - y : double
+
+    + Position(x : double, y : double)
+
+    + getX() : double
+    + getY() : double
+
+    + toString() : String
+    + equals(o : Object) : boolean
+}
+
+class Wrapper {
+
+    - {static} random : Random
+
+    + {static} getRandomInt(bound : int) : int
+    + {static} getRandomDouble(bound : double) : double
+}
+
+' =======================
+' MANAGER
+' =======================
+
+class InteractionManager {
+
+    - availableActions : List<PlayerAction>
+    - towerManager : TowerManager
+
+    + InteractionManager(board : Board, player : Player, generator : TowerGenerator, isRandom : Boolean)
+
+    # initAvailableActions(isRandom : boolean) : void
+    + managePreparationPhase(player : Player, board : Board) : void
+}
+
+@enduml
