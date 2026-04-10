@@ -1,18 +1,27 @@
 package towerdefense;
 
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
+import towerdefense.player.actions.BuyTowerAction;
+import towerdefense.player.actions.BuyUpgradeAction;
+import towerdefense.player.actions.SellUpgradeAction;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
-import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.statmodifier.*;
+import towerdefense.towers.specs.TowerSpec;
+import towerdefense.towers.tools.TowerManager;
+import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.ProjectileStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.towers.tools.generator.TowerGenerator;
-
+import towerdefense.util.listchooser.RandomListChooser;
 
 /**
  * Representate the Bloon Tower Defense Game
@@ -66,11 +75,14 @@ public class BloonTowerDefenseGame {
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
         TowerGenerator towerGenerator = new TowerGenerator(this.board);
         Player player = new Player(100, 1000000,this); // Random values for delivrable, will be change
-
+        TowerManager towerManager = new TowerManager(towerGenerator, player, this.board);
+        
+        
+        this.executeInitialPlacement(player, towerManager);
         if(this.debug){
             System.out.println(board.getTextualRepresentation());
         }
-        while (player.getLife() > 0) {
+        while (player.getLife() > 0 && this.currentRound < 10) {
             /* Player choice : */
             /* Choose tower */
             /* Buy/Sell tower */
@@ -79,6 +91,8 @@ public class BloonTowerDefenseGame {
         
             /* Start the round */
             this.currentRound += 1;
+
+            this.handleRoundActions(player);
             /* Generate balloons */
             balloonRandomGenerator.generateBalloons(this.balloonNumber, board); // <- In board.activeBalloonsList
 
@@ -101,34 +115,6 @@ public class BloonTowerDefenseGame {
                 this.clearUnusedBalloons();
                 
             }
-    
-            if(this.currentRound <= 5){
-                boolean upgraded = false;
-                for(Upgradeable tower : board.getActiveUpgradableTowers()){
-                    int i = 0;
-                    while(i < this.upgradesAvailable.size() && !upgraded){
-                        StatModifier upgrade = this.upgradesAvailable.get(i);
-                        if(tower.canAcceptUpgrade(upgrade)){
-                            System.out.println("DEBUG : " + upgrade.getStatName() + " added to " + tower.getClass().getSimpleName());
-                            tower.addUpgrade(upgrade);
-                            upgraded = true;
-                        }
-                        i++;
-                    }
-                    upgraded = false;  
-                }
-            }
-            else{
-                for(Upgradeable tower: board.getActiveUpgradableTowers()){
-                    List<StatModifier> active = tower.getActiveUpgrades();
-                    if(!active.isEmpty()){
-                        StatModifier lastUpgrade = active.get(active.size() - 1);
-                        tower.removeUpgrade(lastUpgrade);
-                        System.out.println("DEBUG : " + lastUpgrade.getStatName() + " removed from " +  tower.getClass().getSimpleName());
-                    }
-                }
-            }
-
         
             if(this.currentRound == 10){ /* To be consistent with deliverable 2-> 4 (will be modified later) */
                 player.dealDamage(player.getLife());
@@ -267,5 +253,56 @@ public class BloonTowerDefenseGame {
             this.upgradesAvailable = new ArrayList<>();
         }
         this.upgradesAvailable.add(upgrade);
+    }
+
+    /**
+     * Manages tower evolutions at the start of each round using automated actions.
+     * <p>
+     * According to the game scenario:
+     * <ul>
+     * <li>Rounds 1 to 5: A random upgrade is applied to a random tower via {@link BuyUpgradeAction}.</li>
+     * <li>Rounds 6 to 10: A random upgrade is removed from a random tower via {@link SellUpgradeAction}.</li>
+     * </ul>
+     * This method ensures that all state changes are performed through the 
+     * action-based architecture.
+     * </p>
+     * * @param player The player whose resources and towers are affected by the actions.
+     */
+    private void handleRoundActions(Player player) {
+        if (this.currentRound <= 5) {
+            System.out.println("Applying random evolution via BuyUpgradeAction...");
+            BuyUpgradeAction upgradeAction = new BuyUpgradeAction(
+                new RandomListChooser<>(), 
+                new RandomListChooser<>()
+            );
+            upgradeAction.action(player, this.board);
+        } else {
+            System.out.println("Removing random evolution via SellUpgradeAction...");
+            SellUpgradeAction sellAction = new SellUpgradeAction(
+                new RandomListChooser<>(), 
+                new RandomListChooser<>()
+            );
+            sellAction.action(player, this.board);
+        }
+    }
+
+    /**
+     * Executes the initial tower placement phase as required by the Livrable 5 scenario.
+     * <p>
+     * This method uses a {@link BuyTowerAction} coupled with a {@link RandomListChooser}
+     * to place two towers of each available type at random valid positions on the board.
+     * This demonstrates the ability to trigger game actions programmatically.
+     * </p>
+     * * @param player  The player performing the purchase (money will be deducted).
+     * @param manager The TowerManager responsible for validating and executing the placement.
+     */
+    private void executeInitialPlacement(Player player, TowerManager manager) {
+        RandomListChooser<TowerSpec> randomChooser = new RandomListChooser<>();
+        BuyTowerAction buyAction = new BuyTowerAction(manager, randomChooser);
+
+        int nbTypes = manager.getAvailableSpecs().size();
+        for (int i = 0; i < nbTypes * 2; i++) {
+            buyAction.action(player, this.board);
+        }
     }
 }
