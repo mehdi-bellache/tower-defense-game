@@ -12,6 +12,7 @@ import towerdefense.player.actions.BuyUpgradeAction;
 import towerdefense.player.actions.SellUpgradeAction;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
+import towerdefense.towers.tools.TowerManager;
 import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.ProjectileStatModifier;
@@ -19,6 +20,7 @@ import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.RandomListChooser;
+import towerdefense.towers.tools.generator.TowerManager;
 
 
 /**
@@ -71,8 +73,8 @@ public class BloonTowerDefenseGame {
 
         /* Generation of components */
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
-        TowerGenerator towerGenerator = new TowerGenerator(this.board);
         Player player = new Player(100, 1000000,this); // Random values for delivrable, will be change
+        TowerManager towerManager = new TowerManager(this.board, player);
         
 
         if(this.debug){
