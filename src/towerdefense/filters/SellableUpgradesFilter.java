@@ -24,6 +24,7 @@ public class SellableUpgradesFilter extends FiltersTools<Upgradeable>{
      * 
      * @return True only if the given tower has purchased upgrades.
      */
+    @Override
     public boolean matches(Upgradeable tower){
         return tower.getActiveUpgrades().isEmpty();
     }

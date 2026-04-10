@@ -25,6 +25,7 @@ public class AffordableUpgradeFilter extends FiltersTools<StatModifier>{
      * 
      * @return True only if the given upgrade costs less or equal to the player's money.
      */
+    @Override
     public boolean matches(StatModifier upgrade){
         return upgrade.getCost() <= this.player.getMoney();
     }
