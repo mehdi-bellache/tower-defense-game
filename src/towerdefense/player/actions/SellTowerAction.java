@@ -5,7 +5,9 @@ import java.util.List;
 import towerdefense.boards.Board;
 import towerdefense.player.Player ;
 import  towerdefense.towers.Tower;
+import towerdefense.towers.tools.TowerManager;
 import towerdefense.util.listchooser.ListChooser;
+
 
 /** class for SellTowerAction that implements PlayerAction
  * 
@@ -13,6 +15,9 @@ import towerdefense.util.listchooser.ListChooser;
  */
 public class SellTowerAction implements PlayerAction {
 
+
+    /** Handles selling a tower from the board. */    
+    private TowerManager towerManager ;
 
     /**
      * The ListChooser used to select a tower from a list. It can be interactive (user chooses) or  random  
@@ -25,8 +30,9 @@ public class SellTowerAction implements PlayerAction {
      * 
      * @param towerChooser the ListChooser used to choose which tower to sell 
      */
-    public SellTowerAction(ListChooser<Tower> towerChooser){
+    public SellTowerAction(ListChooser<Tower> towerChooser, TowerManager towerManager){
         this.towerChooser = towerChooser ; 
+        this.towerManager = towerManager ;
     }
 
     /**
@@ -45,7 +51,7 @@ public class SellTowerAction implements PlayerAction {
         
         Tower selected = this.towerChooser.choose("Select a tower to sell:", towers);
         if (selected != null) {
-            player.sellTower(board, selected); // not player but towerManager
+            this.towerManager.sellTower(board, selected);
         }
     }
 
