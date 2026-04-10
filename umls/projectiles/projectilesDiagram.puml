@@ -1,0 +1,58 @@
+@startuml
+
+' =========================
+' ABSTRACT CLASS (TOP)
+' =========================
+abstract class Projectile {
+  # damage : double
+  # active : boolean
+
+  + Projectile(damage : double)
+
+  + getDamage() : double
+  + activate() : void
+  + increaseDamage(increase : double) : void
+  + hit(target : Balloon) : void
+}
+
+' =========================
+' CHILD CLASSES (BOTTOM)
+' =========================
+class DartProjectile {
+  + DartProjectile()
+}
+
+class NeedleProjectile {
+  + NeedleProjectile()
+}
+
+class SharpDartProjectile {
+  + SharpDartProjectile()
+}
+
+class VerySharpDartProjectile {
+  + VerySharpDartProjectile()
+}
+
+class BombProjectile {
+  - damageZone : int
+
+  + BombProjectile()
+  + damageZone() : int
+}
+
+class ExtraBombProjectile {
+  + ExtraBombProjectile()
+}
+
+' =========================
+' INHERITANCE
+' =========================
+Projectile <|-- DartProjectile
+Projectile <|-- NeedleProjectile
+Projectile <|-- SharpDartProjectile
+Projectile <|-- VerySharpDartProjectile
+Projectile <|-- BombProjectile
+Projectile <|-- ExtraBombProjectile
+
+@enduml
