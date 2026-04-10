@@ -2,8 +2,6 @@ package towerdefense.util.listchooser;
 import java.util.List;
 
 public class InteractiveListChooser<T> implements ListChooser<T> {
-	private Input input;
-
 	/**
 	 * Allows one to choose an item from a list of items of type T.
 	 * If the list of items is empty, null is returned.
@@ -53,7 +51,7 @@ public class InteractiveListChooser<T> implements ListChooser<T> {
     public int chooseInt(String message, int bound) {
         System.out.println(message);
         try {
-            return input.readInt();
+            return Input.readInt();
         } catch (Exception e) {
             return 0;
         }
