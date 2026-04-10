@@ -1,0 +1,59 @@
+@startuml
+
+' =========================
+' ABSTRACT CLASS (TOP)
+' =========================
+abstract class Balloon {
+  # trajectory : Path
+  # speed : double
+  # life : double
+  # currentIndex : int
+  # currentWaitingTime : double
+
+  + Balloon(trajectory : Path)
+
+  + getCurrentCell() : Cell
+  + getLife() : double
+  + getSpeed() : double
+  + isDead() : boolean
+  + isFinishedPath() : boolean
+
+  + setLife(life : double) : void
+  + applyEffect(effect : Effect) : void
+  + update() : void
+  + shoot(points : double) : void
+  + getStatus() : String
+
+  {abstract} + getDefaultLife() : double
+  {abstract} + getDefaultSpeed() : double
+}
+
+' =========================
+' CONCRETE CLASSES (BOTTOM)
+' =========================
+class CumulusBalloon {
+  + CumulusBalloon(trajectory : Path)
+  + getDefaultLife() : double
+  + getDefaultSpeed() : double
+}
+
+class StratusBalloon {
+  + StratusBalloon(trajectory : Path)
+  + getDefaultLife() : double
+  + getDefaultSpeed() : double
+}
+
+class ZephyrBalloon {
+  + ZephyrBalloon(trajectory : Path)
+  + getDefaultLife() : double
+  + getDefaultSpeed() : double
+}
+
+' =========================
+' INHERITANCE
+' =========================
+Balloon <|-- CumulusBalloon
+Balloon <|-- StratusBalloon
+Balloon <|-- ZephyrBalloon
+
+@enduml
