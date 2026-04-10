@@ -898,28 +898,249 @@ Répartition **abstraite** :
 
 ### Ce qui a été réalisé
 
+*Les tâches pour la finalisation du Livrable 4 ont étaient réalisées dans les temps.*
+
+Voici la check-list réalisé par **Mehdi :**
+
+- [X] Faire la méthode `sellTower()` → **Sergine** 
+- [X] Trouver une solution pour le range → **Boris & Hélio** 
+- [X] Corriger le board pour afficher des nombres au lieu de caractères → **Hélio** 
+- [X] Faire la méthode `buyTower()` → **Mehdi** 
+- [X] Faire l’enum des choix → **Mehdi** 
+- [ ] Commencer le code de gestion des actions du joueur → **Boris & Serigne** 
+
+**OBJECTIF D'ACCOMPLISSEMENT : Dimanche 22/03/26** 
+
 ### Difficultés rencontrées
 
+Aucune difficulté rencontrées. 
 
 ## Semaine 10
 
+
 ### Objectifs pour la semaine et répartition du travail par membre
+
+**Objectif :** Avancer sur le Livrable 5 et corriger les erreurs restantes.
+
+Répartition **temporaire et non exhaustive** :
+- Génération des tours via la Factory - **Hélio**
+- Faire différentes améliorations dont nous avons discuter précèdemment - **Hélio**
+- Implémentation / vérification du bon fonctionnement du ***range proportionnel*** - **Boris**
+- Corriger les nouvelles implémentations - **Mehdi**
+- Interface ou classe abstraite de `PlayerAction` - **Serigne** 
+- Sous-classes de `PlayerAction` - **Serigne** & **Mehdi**
+- Changer le game pour correspondre à l'utilisation de `listchooser` - **Boris** 
+
+
+**OBJECTIF D'ACCOMPLISSEMENT (50%) : Jeudi 26/03/26** 
+
+<u>Reunion du 26/03/2026</u>
+
+> Discussion autour de la conception à partir du mail envoyé par le professeur, notamment sur l’implémentation de la ListChooser dans notre jeu
+
+> aussi sur la manière de définir la méthode action pour les sous-classes d’actions.
+
+**Nouvelles taches** :
+
+- Compléter la SellTowerAction - **Serigne** 
+- Completer la SellUpgradeAction  - **Serigne**
+- Compléter la classe BuyUpgradeAction - **Helio** 
+- Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- Créer un package listchooser et mettre ça dedans - **Boris**
+- Copier la classe Input et la mettre dans  le package util - **Boris**
+- Faire la QuitAction - **Boris**
+- Completer la methode BuyTower - **Mehdi**
+- Compléter la  classeBuyTowerAction - **Mehdi**
+
+**OBJECTIF D'ACCOMPLISSEMENT (75%) : Lundi 30/03/26** 
+
+
 
 ### Ce qui a été réalisé
 
+
+
+- [X] Génération des tours via la Factory - **Hélio**
+- [ ] Faire différentes améliorations dont nous avons discuter précèdemment - **Hélio**
+- [X] Implémentation / vérification du bon fonctionnement du ***range proportionnel*** - **Boris**
+- [X] Corriger les nouvelles implémentations - **Mehdi**
+- [X] Interface ou classe abstraite de `PlayerAction` - **Serigne** 
+- [X] Sous-classes de `PlayerAction` - **Serigne** et **Mehdi**
+- [ ] Compléter la SellTowerAction - **Serigne** 
+- [ ] Completer la SellUpgradeAction  - **Serigne**
+- [ ] Compléter la classe BuyUpgradeAction - **Helio** 
+- [ ] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- [ ] Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- [ ] Créer un package listchooser et mettre ça dedans - **Boris**
+- [ ] Copier la classe Input et la mettre dans  le package util - **Boris**
+- [ ] Faire la QuitAction - **Boris**
+- [X] Completer la methode BuyTower - **Mehdi**
+- [X] Compléter la  classeBuyTowerAction - **Mehdi**
+
+
 ### Difficultés rencontrées
+
+On n'a pas eu de difficulté pour la conception, on était tous d’accord. Par contre, il y a eu des problèmes dans les tâches : certaines ne sont pas encore faites, ce qui cumule  le travail sur les membres du projet.
 
 ## Semaine 11
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
+**Objectif :** Completer les choses qui n'etait pas faites la semaine derniere et finaliser entierement le livrable5.
+
+**Taches a realise le plus vite possible** :
+
+- Compléter la SellTowerAction - **Serigne** 
+- Completer la SellUpgradeAction  - **Serigne**
+- Compléter la classe BuyUpgradeAction - **Helio** 
+- Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- Créer un package listchooser et mettre ça dedans - **Boris**
+- Copier la classe Input et la mettre dans  le package util - **Boris**
+-  Faire la QuitAction - **Boris**
+
+**OBJECTIF D'ACCOMPLISSEMENT (80%) : Mardi matin 31/03/26** 
+
+
+<u>Reunion du 02/04/2026</u>
+
+> Discussion autour de la conception à partir de notre derniere discussion avec le prof qui nous a donnee plusieurs idees 
+
+> attribution des taches.
+
+**Nouvelles taches** :
+
+- Faire les filtres - **Mehdi** 
+
+- Modifier la methode action de la classe BuyTowerAction - **Mehdi** 
+
+- Ajouter les tests manquants - **Boris** 
+
+- Créer les livrables 5A et 5B (même s’ils sont pour l’instant identiques aux 4A et 4B) - **Boris** 
+
+- Ajouter la méthode action dans la classe BuyUpgradeAction - **Helio** 
+
+Décider/faire s’il faut créer une seule classe BuyUpgradeManager ou faire comme le prof a suggéré  -  **Helio** 
+
+- Modifier le Makefile pour le livrable 5 - **Helio**  
+
+- Modifier la classe SellTowerAction —  **Serigne** 
+
+- Ajouter une nouvelle classe qui regroupe tout (créer la classe et faire tout le pseudo-code) —  **Serigne** et  **Boris**   
+
+**OBJECTIF D'ACCOMPLISSEMENT (95%) : Dimanche avant 23:59 05/04/26**
+
+
+**Nouvelles taches** :
+
+- Terminer les tâches déjà attribuées mais pas encore réalisées
+
+**OBJECTIF D'ACCOMPLISSEMENT (95%) : Lundi avant Midi 06/04/26** 
+
+
+
+**Nouvelles taches** :
+
+MAJ le readme —> **Mehdi**
+
+Faire les umls et les jouter dans le projet - **Helio**
+
+Modification du game pour que il marche bien avec le Livrable5 - **Serigne** 
+
+Modifier les livrables les livrables 5A et 5B - **Boris**
+
+Modification du menu principale — **Mehdi**
+
+**OBJECTIF D'ACCOMPLISSEMENT (100%) : Mardi avant 23:59 07/04/26** 
+
+
+
+
+
 ### Ce qui a été réalisé
+
+- [X] Compléter la SellTowerAction - **Serigne** 
+
+- [X] Completer la SellUpgradeAction  - **Serigne**
+
+- [ ] Compléter la classe BuyUpgradeAction - **Helio** 
+
+- [ ] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+
+- [X] Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+
+- [X] Créer un package listchooser et mettre ça dedans - **Boris**
+
+- [X] Copier la classe Input et la mettre dans  le package util - **Boris**
+
+- [X] Faire la QuitAction - **Boris**
+
+- [X] Mise à jour des tours en utilisant la nouvelle logique “Upgradeable” (upgradeable logic) **Helio**
+
+- [X] Création d’un package “tools” et ajout de la logique des EffectTowers et des ProjectileTowers
+**Helio**
+
+- [X] Mise à jour des tests et de la documentation, avec une amélioration globale du projet pour le rendre plus propre et mieux structuré **Helio**
+
+- [X] Faire les filtres - **Mehdi** 
+
+- [X] Modifier la methode action de la classe BuyTowerAction - **Mehdi** 
+
+- [ ] Ajouter les tests manquants - **Boris** 
+
+- [X] Créer les livrables 5A et 5B (même s’ils sont pour l’instant identiques aux 4A et 4B) - **Boris** 
+
+- [ ] Ajouter la méthode action dans la classe BuyUpgradeAction - **Helio** 
+
+- [ ] Décider/faire s’il faut créer une seule classe BuyUpgradeManager ou faire comme le prof a suggéré  -  **Helio** 
+
+- [ ] Modifier le Makefile pour le livrable 5 - **Helio**  
+
+- [X] Modifier la classe SellTowerAction —  **Serigne** 
+
+- [X] Ajouter les tests manquants - **Serigne** 
+
+- [X] Ajouter une nouvelle classe qui regroupe tout (créer la classe et faire tout le pseudo-code) —  **Serigne** et  **Boris**
+
 
 ### Difficultés rencontrées
 
+Certaines fonctionnalités importantes pour l’avancement du projet n’ont pas encore été réalisées. Le problème principal est que plusieurs tâches n’ont pas été faites, ce qui a ralenti l’avancement global du projet, car il dépend directement de ces tâches.
+
+Cela a donc eu un impact sur la progression et sur l’organisation du travail.
+
 ## Semaine 12
 
+
 ### Objectifs pour la semaine et répartition du travail par membre
+**Objectif :** Livré le livrable 5 **fonctionnel** et dans les temps.
+
+<u>**Répartition des tâches :**</u>
+
+- [ ] Modifier les livrables 5 pour en garder qu'un seul nommé `Livrable5` et refaire la documentation - **Boris**
+- [ ] Ajouter l'implémentation des classes `BaseProjectileTower` et `BaseProjectileUpgradeTower` - **Serigne**
+- [ ] Mettre la méthode `sell` dans `UpgradeableLogic` - **Serigne**
+- [ ] Retirer les booleens des actions - **Boris**
+- [ ] Supprimer `QuitAction` - **Boris**
+- [ ] Faire des constructeurs pour les actions, prenant en paramètre les `ListChooser` - **Mehdi** 
+- [ ] Méthode `initRecipes` dans `TowerGenerator` - **Hélio**
+- [ ] Mettre à jour les filtres - **Hélio**
+- [ ] Mettre à jour `BuyUpgradeAction` avec les filtres - **Hélio**
+- [ ] Refaire `action` de `BuyTowerAction` avec la nouvelle implémentation - **Mehdi**
+- [ ] Mettre les méthodes de ventes dans le `TowerManager` au lieu du joueur - **Hélio**
+- [ ] Modifier Game pour fonctionner avec la nouvelle implémentation - **Serigne**
+- [ ] "Wrapper" Input pour gérer l'aléatoire - **Boris**
+- [ ] Dans Game, les améliorations dans une méthode - **Serigne** 
+
+**OBJECTIF D'ACCOMPLISSEMENT : Jeudi avant 23:59 09/04/26**
+
+- [ ] Vérifier que tout les tests fonctionnent - **Serigne**
+- [ ] Vérifier il ne manque pas de tests - **Serigne**
+- [ ] Faire les UML - **Hélio**
+- [ ] Faire le ReadMe final - **Mehdi**
+
+
 
 ### Ce qui a été réalisé
 

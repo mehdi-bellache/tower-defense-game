@@ -12,4 +12,15 @@ public interface ListChooser<T> {
 	 * @return The chosen item.
 	 */
 	public T choose(String msg, List<? extends T> list);
+
+	/**
+	 * Asks for or generates an integer within a specified range.
+	 * This method abstracts the input process, allowing for both 
+	 * interactive user input and automated random generation.
+	 *
+	 * @param message The prompt to display (in interactive mode)
+	 * @param bound The upper limit for the integer (exclusive)
+	 * @return An integer between 0 (inclusive) and bound (exclusive)
+	 */
+	int chooseInt(String message, int bound);
 } 

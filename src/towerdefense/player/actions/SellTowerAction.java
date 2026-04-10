@@ -55,6 +55,18 @@ public class SellTowerAction implements PlayerAction {
         }
     }
 
+    /**
+     * Verify that the action of selling a tower is feasible at least once
+     * 
+     * @see PlayerAction#isFeasible()
+     * 
+     * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
+     */
+    @Override
+    public boolean isFeasible(Player player, Board board){
+        return !board.getAllActiveTowers().isEmpty();
+    }
+
     @Override
     public String toString(){
         return "Tower Sold";

@@ -1,10 +1,10 @@
-package towerdefense.util;
+package towerdefense.player.actions;
 
 import java.util.*;
 
 import towerdefense.boards.Board;
+import towerdefense.filters.*;
 import towerdefense.player.Player;
-import towerdefense.player.actions.*;
 import towerdefense.towers.Tower;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
@@ -21,20 +21,37 @@ public class InteractionManager {
     private List<PlayerAction> availableActions;
     /** Stores the recipes of all towers that the player can buy. */
     private TowerManager towerManager ;
+    /** List chooser from the main menu can be interactive or random (not recommended) */
+    private ListChooser<PlayerAction> mainLC;
+
+    /** The action filter used to launch the main menu and only display actions that the player can perform */
+    private ActionsFilter actionsFilter;
 
 
     /**
-     * constructor with the actions
+     * Create the interaction menu for a player, with their "set" of towers purchasable on a certain board.
+     * 
+     * Note : For optimal gameplay, it's recommended to use an interactive ListChooser parameter to gain some control. 
+     *        Submenus can be automated using the `isRandom` attribute,
+     *        this option is useful for testing the game's behavior or simply letting the computer play for you.
      * 
      * @param board the game board
      * @param player the player who is interacting
-     * @param generator the tower generator used for this game
-     * @param isRandom wether a bot who going to play or with user interactions. 
+     * @param generator the tower generator used for this game 
+     * @param mainLC the desired listchooser to execute the main menu
+     * @param isRandom wether a bot who going to play or with user interactions.
+     * @param isVisualDisplay the board will be displayed in the main menu either visually or in text.
      */
-    public InteractionManager(Board board, Player player, TowerGenerator generator, Boolean isRandom){
+    public InteractionManager(Board board, Player player, TowerGenerator generator, ListChooser<PlayerAction> mainLC, Boolean isRandom, Boolean isVisualDisplay){
         this.towerManager = new TowerManager(generator, player, board);
+        this.mainLC = mainLC;
+        this.actionsFilter = new ActionsFilter(player, board);
+
 
         this.availableActions = new ArrayList<>();   
+        this.availableActions.add(new DisplayBoardAction(isVisualDisplay));
+        initAvailableActions(isRandom);
+
     }
 
     /**
@@ -47,7 +64,6 @@ public class InteractionManager {
     protected void initAvailableActions(boolean isRandom){
         // BuyTowerAction ListChooser
         ListChooser<TowerSpec> towerSpecLC ;
-        boolean isRandomMode ;
         // BuyUpgrade / SellUpgrade ListChooser
         ListChooser<Upgradeable> upgradeableTowerLC;
         ListChooser<StatModifier> upgradeLC;
@@ -59,7 +75,6 @@ public class InteractionManager {
             upgradeableTowerLC = new RandomListChooser<>();
             upgradeLC = new RandomListChooser<>();
             towerLC = new RandomListChooser<>();
-            isRandomMode = true ; 
 
         }
         else{
@@ -67,42 +82,32 @@ public class InteractionManager {
             upgradeableTowerLC = new InteractiveListChooser<>();
             upgradeLC = new InteractiveListChooser<>();
             towerLC = new InteractiveListChooser<>();
-            isRandomMode = false ; 
         }
 
-        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC, isRandomMode));
+        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC));
         this.availableActions.add(new BuyUpgradeAction(upgradeableTowerLC,upgradeLC));
         this.availableActions.add(new SellTowerAction(towerLC, this.towerManager));
         this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC, this.towerManager));
     }
 
     /**
-     * manages the phase of interaction before each round
+     * This brings up the game's main menu.
+     * Choices will be made randomly or interactively depending on the game's implementation.
      * @param player the current player
      * @param board the current board being played on
      */
-    public void managePreparationPhase(Player player, Board board) {
-        //boolean inMenu = true;
-        /* 
-        while (inMenu) {
-            board.visualDisplay(); 
+    public void runMainMenu(Player player, Board board) {
 
-            List<PlayerAction> availableActions = new ArrayList<>(List.of(
-                new BuyUpgradeAction(),
-                new SellTowerAction(),
-                new SellUpgradeAction()
-            ));
+        List<PlayerAction> currentlyAvailableActions = actionsFilter.applyFilter(this.availableActions);
 
-            // Should be uncommented after adding the classes(BuyFreezeTowerAction ...) 
 
-            // List<PlayerAction> filteredBuyTowerActions  = this.buyTowerFilter.filter(player.getMoney(), buyTowerActionsPool  );
+        this.mainLC.choose("/**********************************/\n" + 
+                           "/*                                */\n" + 
+                           "/*           MAIN MENU            */\n" +
+                           "/*                                */\n" +
+                           "/**********************************/\n"        
+        , currentlyAvailableActions);
 
-            // if( filteredBuyTowerActions != null){
-            //     availableActions.addAll(filteredBuyTowerActions) ;
-            // }
-
-            PlayerAction choice = chooser.choose("Action ?", availableActions);
-            //inMenu = choice.action(player, board);
-        }*/
+ 
     }
 }

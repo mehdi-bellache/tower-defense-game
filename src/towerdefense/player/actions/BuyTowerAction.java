@@ -4,8 +4,7 @@ import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
-import towerdefense.util.Wrapper;
-import towerdefense.util.listchooser.*;
+import towerdefense.util.listchooser.ListChooser;
 
 
 /**
@@ -23,24 +22,15 @@ public class BuyTowerAction implements PlayerAction {
      */
     private ListChooser<TowerSpec> towerSpecLC ;
 
-    /** isRandomMode indicates how the BuyTowerAction is performed(bot Mode - User Mode) */
-    private boolean isRandomMode ;
-
-
-
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available the towerManager and towerSpecLC. 
      * 
      * @param towerManager that stores all the recipes that the player can afford
      * @param towerSpecLC a listChooser that used to choose a towerSpec from a list
-     * @param isRandomMode indicates how the action is performed:
-     *        - true: the action is executed automatically (bot mode), using random choices
-     *        - false: the action is interactive, requiring user input
      */
-    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC, boolean isRandomMode){
+    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC){
         this.towerManager = towerManager;
         this.towerSpecLC = towerSpecLC ;
-        this.isRandomMode = isRandomMode ;
     }
 
 
@@ -53,53 +43,36 @@ public class BuyTowerAction implements PlayerAction {
      */
     @Override
     public void action(Player player, Board board){
-        Integer x = null, y = null ; 
         boolean purchaseSuccessful = false ; 
+        int attempts = 0;
 
         TowerSpec towerSpec = this.towerSpecLC.choose("Choose a tower to Buy:", this.towerManager.getAvailableSpecs());
 
-        while(towerSpec != null && !purchaseSuccessful ){
-            System.out.println("enter the coordinates x-axis and y-axis.");
-            System.out.println("x-axis = ");
+        while(towerSpec != null && !purchaseSuccessful && attempts < 100){
 
-            while(x == null ){
-                try{
-                    if(isRandomMode){
-                        x = Wrapper.getRandomInt(board.getRows()) ;
-                    } 
-                    else{
-                        x = Input.readInt() ; 
-                    }
-                    System.out.println();
-                }
-
-                catch(java.io.IOException e){
-                    System.out.println("you should enter an Integer.");
-                }
-            }
-
-            System.out.println("y-axis = ");
-            while(y == null){
-                try{
-                    if(isRandomMode){
-                        y = Wrapper.getRandomInt(board.getColumns()) ;
-                    } 
-                    else{
-                        y = Input.readInt() ; 
-                    } 
-                    System.out.println();
-                }
-
-                catch(java.io.IOException e){
-                    System.out.println("you should enter an Integer.");
-                }
-            }
+            int x = this.towerSpecLC.chooseInt("enter the coordinates x-axis:", board.getColumns());
+            int y = this.towerSpecLC.chooseInt("enter the coordinates y-axis:", board.getRows());
 
             if(towerManager.buyTower(x, y, towerSpec)){
                 purchaseSuccessful = true ;
+                System.out.println("Success: Tower placed at (" + x + "," + y + ")");
+            } else {
+                attempts++;
             }
+    
         }
-        return ;
+    }
+
+    /**
+     * Check whether purchasing at least one tower is feasible or not.
+     * 
+     * @see PlayerAction#isFeasible()
+     * 
+     * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
+     */
+    @Override
+    public boolean isFeasible(Player player, Board board){
+        return !this.towerManager.getAvailableSpecs().isEmpty();
     }
 
     @Override
