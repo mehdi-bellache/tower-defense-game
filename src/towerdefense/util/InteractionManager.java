@@ -25,16 +25,16 @@ public class InteractionManager {
 
     /**
      * constructor with the actions
-     * @param chooser the ListChooser we want to use to manager player choices
+     * 
      * @param board the game board
      * @param player the player who is interacting
      * @param generator the tower generator used for this game
+     * @param isRandom wether a bot who going to play or with user interactions. 
      */
     public InteractionManager(Board board, Player player, TowerGenerator generator, Boolean isRandom){
         this.towerManager = new TowerManager(generator, player, board);
 
-        this.availableActions = new ArrayList<>();
-        
+        this.availableActions = new ArrayList<>();   
     }
 
     /**
