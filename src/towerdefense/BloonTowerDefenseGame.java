@@ -1,17 +1,24 @@
 package towerdefense;
 
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
+import towerdefense.player.actions.BuyUpgradeAction;
+import towerdefense.player.actions.SellUpgradeAction;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
-import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.statmodifier.*;
+import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.ProjectileStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
+import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 import towerdefense.towers.tools.generator.TowerGenerator;
+import towerdefense.util.listchooser.RandomListChooser;
 
 
 /**
@@ -66,6 +73,7 @@ public class BloonTowerDefenseGame {
         RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
         TowerGenerator towerGenerator = new TowerGenerator(this.board);
         Player player = new Player(100, 1000000,this); // Random values for delivrable, will be change
+        
 
         if(this.debug){
             System.out.println(board.getTextualRepresentation());
@@ -79,6 +87,8 @@ public class BloonTowerDefenseGame {
         
             /* Start the round */
             this.currentRound += 1;
+
+            this.handleRoundActions(player);
             /* Generate balloons */
             balloonRandomGenerator.generateBalloons(this.balloonNumber, board); // <- In board.activeBalloonsList
 
@@ -102,7 +112,7 @@ public class BloonTowerDefenseGame {
                 
             }
     
-            if(this.currentRound <= 5){
+            /**if(this.currentRound <= 5){
                 boolean upgraded = false;
                 for(Upgradeable tower : board.getActiveUpgradableTowers()){
                     int i = 0;
@@ -128,7 +138,7 @@ public class BloonTowerDefenseGame {
                     }
                 }
             }
-
+*/
         
             if(this.currentRound == 10){ /* To be consistent with deliverable 2-> 4 (will be modified later) */
                 player.dealDamage(player.getLife());
@@ -267,5 +277,23 @@ public class BloonTowerDefenseGame {
             this.upgradesAvailable = new ArrayList<>();
         }
         this.upgradesAvailable.add(upgrade);
+    }
+
+    private void handleRoundActions(Player player) {
+        if (this.currentRound <= 5) {
+            System.out.println("Applying random evolution via BuyUpgradeAction...");
+            BuyUpgradeAction upgradeAction = new BuyUpgradeAction(
+                new RandomListChooser<>(), 
+                new RandomListChooser<>()
+            );
+            upgradeAction.action(player, this.board);
+        } else {
+            System.out.println("Removing random evolution via SellUpgradeAction...");
+            SellUpgradeAction sellAction = new SellUpgradeAction(
+                new RandomListChooser<>(), 
+                new RandomListChooser<>()
+            );
+            sellAction.action(player, this.board);
+        }
     }
 }
