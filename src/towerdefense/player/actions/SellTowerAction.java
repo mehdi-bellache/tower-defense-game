@@ -29,6 +29,7 @@ public class SellTowerAction implements PlayerAction {
      * Constructor to define which tower to sell.
      * 
      * @param towerChooser the ListChooser used to choose which tower to sell 
+     * @param towerManager the towerManage used for selling towers
      */
     public SellTowerAction(ListChooser<Tower> towerChooser, TowerManager towerManager){
         this.towerChooser = towerChooser ; 
@@ -58,7 +59,7 @@ public class SellTowerAction implements PlayerAction {
     /**
      * Verify that the action of selling a tower is feasible at least once
      * 
-     * @see PlayerAction#isFeasible()
+     * @see PlayerAction#isFeasible(Player, Board)
      * 
      * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
      */

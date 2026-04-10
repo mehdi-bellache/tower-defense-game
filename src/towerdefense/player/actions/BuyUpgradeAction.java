@@ -86,7 +86,7 @@ public class BuyUpgradeAction implements PlayerAction {
     /**
      * Check whether purchasing at least one upgrade is feasible or not.
      * 
-     * @see PlayerAction#isFeasible()
+     * @see PlayerAction#isFeasible(Player, Board)
      * 
      * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
      */

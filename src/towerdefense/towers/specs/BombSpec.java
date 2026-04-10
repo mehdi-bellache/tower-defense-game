@@ -6,7 +6,15 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.*;
 import towerdefense.util.Position;
 
+/**
+ * Define the specific characteristics of a Bomb tower
+ */
 public class BombSpec implements TowerSpec {
+
+    /**
+     * Built the specific details of a bomb tower, it is used by the tower factory.
+     */
+    public BombSpec(){}
 
     /**
      * Get cost of a Bomb Tower

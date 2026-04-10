@@ -21,8 +21,6 @@ public class Player {
 
     /**
      * Constructs a player without parameters, and therefore uses default values
-     * @param life player's health points at initialization
-     * @param money player's money at initialization
      */
     public Player(){
         this.life = DEFAULT_LIFE;

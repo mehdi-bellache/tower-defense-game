@@ -6,7 +6,15 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.SniperMonkeyTower;
 import towerdefense.util.Position;
 
+/**
+ * Define the specific characteristics of a Sniper Monkey tower
+ */
 public class SniperMonkeySpec implements TowerSpec {
+
+    /**
+     * Built the specific details of a Sniper Monkey tower, it is used by the tower factory.
+     */
+    public SniperMonkeySpec(){}
 
     /**
      * Get cost of a SniperMonkey Tower

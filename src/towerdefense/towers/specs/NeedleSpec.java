@@ -6,7 +6,15 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.NeedleTower;
 import towerdefense.util.Position;
 
+/**
+ * Define the specific characteristics of a Needle tower
+ */
 public class NeedleSpec implements TowerSpec {
+
+    /**
+     * Built the specific details of a Needle tower, it is used by the tower factory.
+     */
+    public NeedleSpec(){}
 
     /**
      * Get cost of a Needle Tower

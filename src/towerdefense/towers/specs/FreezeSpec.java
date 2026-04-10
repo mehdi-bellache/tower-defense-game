@@ -6,7 +6,15 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.towerwitheffect.FreezeTower;
 import towerdefense.util.Position;
 
+/**
+ * Define the specific characteristics of a Freeze tower
+ */
 public class FreezeSpec implements TowerSpec {
+
+    /**
+     * Built the specific details of a Freeze tower, it is used by the tower factory.
+     */
+    public FreezeSpec(){}
 
     /**
      * Get cost of a Freeze Tower

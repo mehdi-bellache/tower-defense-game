@@ -40,6 +40,7 @@ public class SellUpgradeAction implements PlayerAction {
      * 
      * @param upgradeableChooser the ListChooser used to choose which tower that has an upgrade 
      * @param statModifierChooser the ListChooser used to choose which upgrade to sell 
+     * @param towerManager the towerManage used for selling upgrades
      */
     public SellUpgradeAction(ListChooser<Upgradeable> upgradeableChooser, ListChooser<StatModifier> statModifierChooser, TowerManager towerManager){
         this.upgradeableChooser = upgradeableChooser ; 
@@ -85,7 +86,7 @@ public class SellUpgradeAction implements PlayerAction {
     /**
      * Verify that the action of selling an upgrade is feasible at least once
      * 
-     * @see PlayerAction#isFeasible()
+     * @see PlayerAction#isFeasible(Player, Board)
      * 
      * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
      */

@@ -6,7 +6,16 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.GorrillaTower;
 import towerdefense.util.Position;
 
+/**
+ * Define the specific characteristics of a Gorilla tower
+ */
 public class GorillaSpec implements TowerSpec {
+
+
+    /**
+     * Built the specific details of a Gorilla tower, it is used by the tower factory.
+     */
+    public GorillaSpec(){}
 
     /**
      * Get cost of a Gorilla Tower

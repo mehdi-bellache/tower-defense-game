@@ -2,6 +2,10 @@ package towerdefense.util.listchooser;
 
 import java.util.List;
 
+/**
+ * Defines the methods used by a ListChooser
+ * @param <T> A generic type defining the type of of the list that the list chooser will process
+ */
 public interface ListChooser<T> {
 
 	/**

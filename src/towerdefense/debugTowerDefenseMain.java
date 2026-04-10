@@ -13,10 +13,11 @@ import towerdefense.towers.towerwithprojectiles.*;
 import towerdefense.util.Position;
 
 /**
- * Classe de test pour vérifier le fonctionnement de TOUTES les tours.
+ * Test class to verify the game's functionality.
  */
 public class debugTowerDefenseMain {
 
+    /** Create a Tower Defense game to test the features */
     public debugTowerDefenseMain(){
         
     }
