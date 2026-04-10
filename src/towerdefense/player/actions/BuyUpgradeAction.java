@@ -82,6 +82,19 @@ public class BuyUpgradeAction implements PlayerAction {
 
         return ;
     }
+
+    /**
+     * Check whether purchasing at least one upgrade is feasible or not.
+     * 
+     * @see PlayerAction#isFeasible()
+     * 
+     * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
+     */
+    @Override
+    public boolean isFeasible(Player player, Board board){
+        CanAffordAnyUpgradeFilter canAffordAnyUpgradeFilter = new CanAffordAnyUpgradeFilter(player);
+        return !canAffordAnyUpgradeFilter.applyFilter(board.getActiveUpgradableTowers()).isEmpty();
+    }
     
     @Override
     public String toString(){

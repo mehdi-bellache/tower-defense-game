@@ -60,8 +60,20 @@ public class BuyTowerAction implements PlayerAction {
                 attempts++;
             }
     
+        }
     }
-}
+
+    /**
+     * Check whether purchasing at least one tower is feasible or not.
+     * 
+     * @see PlayerAction#isFeasible()
+     * 
+     * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
+     */
+    @Override
+    public boolean isFeasible(Player player, Board board){
+        return !this.towerManager.getAvailableSpecs().isEmpty();
+    }
 
     @Override
     public String toString(){

@@ -35,4 +35,16 @@ public class DisplayBoardAction implements PlayerAction {
             board.display();
         }        
     }
+
+    /**
+     * Verify that the action of displaying the table is possible or not
+     * 
+     * @see PlayerAction#isFeasible()
+     * 
+     * @return Always <code>True</code>
+     */
+    @Override
+    public boolean isFeasible(Player player, Board board){
+        return true;
+    }
 }

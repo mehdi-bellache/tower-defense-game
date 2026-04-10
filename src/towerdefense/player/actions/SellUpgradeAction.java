@@ -74,6 +74,24 @@ public class SellUpgradeAction implements PlayerAction {
         }
     }
 
+    /**
+     * Verify that the action of selling an upgrade is feasible at least once
+     * 
+     * @see PlayerAction#isFeasible()
+     * 
+     * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
+     */
+    @Override
+    public boolean isFeasible(Player player, Board board){
+        for(Upgradeable tower : board.getActiveUpgradableTowers()){
+            if(!tower.getActiveUpgrades().isEmpty()){
+                return true;
+            }
+        }
+        return false;
+
+    }
+
     @Override
     public String toString(){
         return "Upgrade Sold";
