@@ -71,7 +71,10 @@ public class BuyUpgradeAction implements PlayerAction {
             }
             
         }
+<<<<<<< HEAD
         // return to main menu
+=======
+>>>>>>> origin/dev
         return ;
     }
     

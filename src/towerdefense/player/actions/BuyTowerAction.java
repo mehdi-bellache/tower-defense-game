@@ -30,8 +30,11 @@ public class BuyTowerAction implements PlayerAction {
     /** Stores the recipes of all towers that the player can buy. */
     private TowerManager towerManager ;
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> origin/dev
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available the towerManager and towerSpecLC. 
      * 
