@@ -84,7 +84,7 @@ public class InteractionManager {
             towerLC = new InteractiveListChooser<>();
         }
 
-        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC, isRandomMode));
+        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC));
         this.availableActions.add(new BuyUpgradeAction(upgradeableTowerLC,upgradeLC));
         this.availableActions.add(new SellTowerAction(towerLC, this.towerManager));
         this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC, this.towerManager));
