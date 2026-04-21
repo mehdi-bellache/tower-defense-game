@@ -1,9 +1,9 @@
 package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
-import towerdefense.strategy.*;
+import towerdefense.strategy.BombStrategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.towerwithprojectiles.*;
+import towerdefense.towers.towerwithprojectiles.BombTower;
 import towerdefense.util.Position;
 
 /**
@@ -36,6 +36,10 @@ public class BombSpec implements TowerSpec {
         Tower t = new BombTower(pos, null);
         t.setStrategy(new BombStrategy(t, board));
         return t;
+    }
+    @Override
+    public String toString() {
+        return "BombTower (Price: " + getCost() + ")";
     }
     
 }
