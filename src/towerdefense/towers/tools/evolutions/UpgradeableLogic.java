@@ -143,10 +143,12 @@ public class UpgradeableLogic {
 
         if(!this.canAcceptUpgrade(upgrade)){
             System.out.println("The tower " + this + " cannot have the upgrade \n" + upgrade);
+            return;
         }
 
         if(this.hasUpgrade(upgrade)){
             System.out.println("The upgrade " + this + " -> " + upgrade + "is already acquired\n");
+            return;
         }
 
         if(p.getMoney() >= price){
