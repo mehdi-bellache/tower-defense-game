@@ -37,6 +37,11 @@ public class BombSpec implements TowerSpec {
         t.setStrategy(new BombStrategy(t, board));
         return t;
     }
+
+    /**
+     * Returns the name of the tower for display in menus.
+     * @return the name of the tower
+     */
     @Override
     public String toString() {
         return "BombTower (Price: " + getCost() + ")";
