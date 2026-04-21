@@ -38,5 +38,10 @@ public class GorillaSpec implements TowerSpec {
         t.setStrategy(new FirstOutStrategy(t, board));
         return t;
     }
+
+    @Override
+    public String toString() {
+        return "GorillaTower (Price: " + getCost() + ")";
+    }
     
 }
