@@ -17,4 +17,9 @@ public class ExtraBombProjectile extends Projectile {
         super(DEFAULT_DAMAGE);
     }
 
+    @Override
+    public String toString() {
+        return this.getClass().getName();
+    }
+
 }
