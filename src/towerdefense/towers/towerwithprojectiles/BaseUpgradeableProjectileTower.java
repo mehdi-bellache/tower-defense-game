@@ -180,9 +180,25 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
     @Override
     public String getTextualRepresentation(){
         List<StatModifier> activeUpgrades = upgradeLogic.getActiveUpgrades();
-        String upgrades = activeUpgrades.isEmpty() ? "None" : activeUpgrades.toString();
-        return super.getTextualRepresentation() + " / Upgrade(s) " + activeUpgrades.size() + " : " + upgrades;
+        String baseInfo = this.toString();
+        if (activeUpgrades.isEmpty()) {
+        return baseInfo + " [No upgrades]";
     }
+        return baseInfo + " " + activeUpgrades.toString();
+    }
+
+    @Override
+    public String toString() {
+        String name = this.getClass().getSimpleName();
+        int count = upgradeLogic.getActiveUpgrades().size();
+        
+        if (count > 0) {
+            return name + " (Upgrades: " + count + ")";
+        }
+        return name;
+    }
+
+    
 
     /**
      * Returns 50% of the total gold invested (base cost + all active upgrades).
