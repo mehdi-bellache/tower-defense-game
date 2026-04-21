@@ -191,11 +191,12 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
     public String toString() {
         String name = this.getClass().getSimpleName();
         int count = upgradeLogic.getActiveUpgrades().size();
+        String posInfo = "@(" + (int)this.getPosition().getX() + "," + (int)this.getPosition().getY() + ")";
         
         if (count > 0) {
-            return name + " (Upgrades: " + count + ")";
+            return name +" " + posInfo + " (Upgrades: " + count + ")";
         }
-        return name;
+        return name + " "+ posInfo;
     }
 
     

@@ -1,6 +1,7 @@
 package towerdefense.towers.tools.evolutions;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import towerdefense.player.Player;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
@@ -151,7 +152,7 @@ public class UpgradeableLogic {
         if(p.getMoney() >= price){
             p.setMoney(p.getMoney() - price);
             this.addUpgrade(upgrade);
-            System.out.println("The upgrade " + upgrade + " was added to the tower \n" + this);
+            System.out.println("The upgrade " + upgrade.getStatName() + " was added to the tower \n" + this);
         }   
         else{
             System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
