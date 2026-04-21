@@ -152,7 +152,7 @@ public class UpgradeableLogic {
         if(p.getMoney() >= price){
             p.setMoney(p.getMoney() - price);
             this.addUpgrade(upgrade);
-            System.out.println("The upgrade " + upgrade.getStatName() + " was added to the tower \n" + this);
+            System.out.println("The upgrade " + upgrade.getStatName() + " was added to the tower \n");
         }   
         else{
             System.out.println("Sorry, you don't have the funds to buy the upgrade \n" + upgrade);
