@@ -37,5 +37,10 @@ public class NeedleSpec implements TowerSpec {
         t.setStrategy(new FirstOutStrategy(t, board));
         return t;
     }
+
+    @Override
+    public String toString() {
+        return "NeedleTower (Price: " + getCost() + ")";
+    }
     
 }
