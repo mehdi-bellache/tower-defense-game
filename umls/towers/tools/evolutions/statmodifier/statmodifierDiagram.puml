@@ -1,49 +1,46 @@
 @startuml
 
 abstract class StatModifier {
-    - String statName
-    - double value
-    - boolean isMultiplier
-    - int cost
-
-    + StatModifier(String statName, double value, boolean isMultiplier, int cost)
-
-    + String getStatName()
-    + double getValue()
-    + boolean isMultiplier()
-    + int getCost()
-
-    + boolean equals(Object o)
-
-    # String getType()
-    + String toString()
+   - statName : String
+    - value : double
+    - isMultiplier : boolean
+    - cost : int
+    --
+    + StatModifier(statName : String, value : double, isMultiplier : boolean, cost : int)
+    + getStatName() : String
+    + getValue() : double
+    + isMultiplier() : boolean
+    + getCost() : int
+    + equals(o : Object) : boolean <<override>>
+    # {abstract} getType() : String
+    + {abstract} toString() : String <<override>>
 }
 
 class RangeStatModifier {
-    + RangeStatModifier(String statName, double value, boolean isMultiplier, int cost)
-    + String getType()
-    + String toString()
+   + RangeStatModifier(statName : String, value : double, isMultiplier : boolean, cost : int)
+    # getType() : String <<override>>
+    + toString() : String <<override>>
 }
 
 class PowerStatModifier {
-    + PowerStatModifier(String statName, double value, boolean isMultiplier, int cost)
-    + String getType()
-    + String toString()
+    + PowerStatModifier(statName : String, value : double, isMultiplier : boolean, cost : int)
+    # getType() : String <<override>>
+    + toString() : String <<override>>
 }
 
 class CadenceStatModifier {
-    + CadenceStatModifier(String statName, double value, boolean isMultiplier, int cost)
-    + String getType()
-    + String toString()
+    + CadenceStatModifier(statName : String, value : double, isMultiplier : boolean, cost : int)
+    # getType() : String <<override>>
+    + toString() : String <<override>>
 }
 
 class ProjectileStatModifier {
-    - Projectile projectile
-
-    + ProjectileStatModifier(String statName, int cost, Projectile projectile)
-    + Projectile getProjectile()
-    + String getType()
-    + String toString()
+   - projectile : Projectile
+    --
+    + ProjectileStatModifier(statName : String, cost : int, projectile : Projectile)
+    + getProjectile() : Projectile
+    # getType() : String <<override>>
+    + toString() : String <<override>>
 }
 
 StatModifier <|-- RangeStatModifier
