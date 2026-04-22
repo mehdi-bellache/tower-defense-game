@@ -3,7 +3,7 @@
 ' =========================
 ' INTERFACE
 ' =========================
-interface TowerSpec {
+interface TowerSpec <<interface>>{
   + getCost() : int
   + create(pos : Position, board : Board) : Tower
 }
@@ -12,38 +12,52 @@ interface TowerSpec {
 ' CONCRETE SPECS
 ' =========================
 class SniperMonkeySpec {
-  + getCost() : int
-  + create(pos : Position, board : Board) : Tower
+  + SniperMonkeySpec()
+  + getCost() : int<<override>>
+  + create(pos : Position, board : Board) : Tower <<override>>
+  + toString() : String <<override>>
 }
 
 class SlowSpec {
-  + getCost() : int
-  + create(pos : Position, board : Board) : Tower
+  + SlowSpec()
+  + getCost() : int<<override>>
+  + create(pos : Position, board : Board) : Tower<<override>>
+  + toString() : String <<override>>
 }
 
 class NeedleSpec {
-  + getCost() : int
-  + create(pos : Position, board : Board) : Tower
+  + NeedleSpec()
+  + getCost() : int<<override>>
+  + create(pos : Position, board : Board) : Tower<<override>>
+  + toString() : String <<override>>
 }
 
 class MonkeyDartSpec {
-  + getCost() : int
-  + create(pos : Position, board : Board) : Tower
+  + MonkeyDartSpec()
+  + getCost() : int <<override>>
+  + create(pos : Position, board : Board) : Tower <<override>>
+  + toString() : String <<override>>
 }
 
 class GorillaSpec {
-  + getCost() : int
-  + create(pos : Position, board : Board) : Tower
+  + GorillaSpec()
+  + getCost() : int <<override>>
+  + create(pos : Position, board : Board) : Tower <<override>>
+  + toString() : String <<override>>
 }
 
 class FreezeSpec {
-  + getCost() : int
-  + create(pos : Position, board : Board) : Tower
+  + FreezeSpec()
+  + getCost() : int <<override>>
+  + create(pos : Position, board : Board) : Tower <<override>>
+  + toString() : String <<override>>
 }
 
 class BombSpec {
-  + getCost() : int
-  + create(pos : Position, board : Board) : Tower
+  + BombSpec()
+  + getCost() : int <<override>>
+  + create(pos : Position, board : Board) : Tower <<override>>
+  + toString() : String <<override>>
 }
 
 ' =========================
