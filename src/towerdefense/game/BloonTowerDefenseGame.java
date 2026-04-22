@@ -73,13 +73,7 @@ public abstract class BloonTowerDefenseGame {
         }
         while (this.player.getLife() > 0 && this.currentRound < 10) {
             
-            
-            /* Player choice :  <- Interactive game*/ 
-            /* Choose tower */
-            /* Buy/Sell tower */
-            /* Upgrade tower */
-            /* See path */
-
+            /* Actions before starting the round */
             preRoundActions();
         
             /* Start the round */
@@ -95,7 +89,7 @@ public abstract class BloonTowerDefenseGame {
             board.visualDisplay();
 
             /* Balloons travels the path */
-            while (!board.getActiveBalloons().isEmpty()){
+            while (!(board.getActiveBalloons().isEmpty()) && this.player.getLife() > 0) {
 
                 /* Balloons moving and towers shooting on balloons */
                 tick();
@@ -104,19 +98,9 @@ public abstract class BloonTowerDefenseGame {
                     System.out.println(allInformationsDebug());
                 }
                 board.visualDisplay();
-                this.clearUnusedBalloons();
+                this.removeInactiveBalloons();
                 
             }
-
-            if (this.currentRound == 10) {
-                player.dealDamage(player.getLife());
-            }
-            
-
-            /*
-             * If a the end there is still balloon alive remove life and reset
-             * ListActiveBalloon
-             */
         }
 
         System.out.println("The game is finished ! You have reached round n°" + this.getCurrentRound());
@@ -141,12 +125,34 @@ public abstract class BloonTowerDefenseGame {
         this.currentTick +=1;
     }
 
+
     /**
-     * - Removes dead balloons
-     * - Removes balloons that reached the end of their path
+     * Remove balloons that are no longer active : 
+     * - shut-down balloons
+     * - balloons that have reached the finish line
      */
-    public void clearUnusedBalloons() {
-        board.getActiveBalloons().removeIf(balloon -> balloon.isDead() || balloon.isFinishedPath());
+    public void removeInactiveBalloons(){
+        clearDeadBalloons();
+        clearArrivedBalloons();
+    }
+
+    /**
+     * Remove the balloons that have been shot down and give money to the player
+     */
+    private void clearDeadBalloons() {
+        int nbBalloonsBefore = board.getActiveBalloons().size();
+        board.getActiveBalloons().removeIf(balloon -> balloon.isDead());
+        this.player.gainMoney((nbBalloonsBefore - board.getActiveBalloons().size()) * 100); // Constant for the moment
+    }
+
+    /**
+     * Remove the balloons that have completed the path and remove some of the player's health.
+     */
+    private void clearArrivedBalloons(){
+        int nbBalloonsBefore = board.getActiveBalloons().size();
+        board.getActiveBalloons().removeIf(balloon -> balloon.isFinishedPath());
+        this.player.dealDamage((nbBalloonsBefore - board.getActiveBalloons().size()) * 1); // Constant for the moment
+
     }
 
     
