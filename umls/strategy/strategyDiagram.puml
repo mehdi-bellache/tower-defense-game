@@ -3,7 +3,7 @@
 ' =========================
 ' INTERFACE (TOP)
 ' =========================
-interface Strategy {
+interface Strategy <<interface>>{
   + selectTarget() : List<Balloon>
   + getFurtherBalloon() : Balloon
 }
@@ -14,20 +14,19 @@ interface Strategy {
 class BombStrategy {
   - tower : Tower
   - board : Board
-
   + BombStrategy(tower : Tower, board : Board)
-  + selectTarget() : List<Balloon>
-  + getFurtherBalloon() : Balloon
+  + selectTarget() : List<Balloon> <<override>>
+  + getFurtherBalloon() : Balloon <<override>>
 }
 
 class FirstOutStrategy {
   - tower : Tower
   - board : Board
-
   + FirstOutStrategy(tower : Tower, board : Board)
-  + selectTarget() : List<Balloon>
-  + getFurtherBalloon() : Balloon
   + getBoard() : Board
+  + selectTarget() : List<Balloon> <<override>>
+  + getFurtherBalloon() : Balloon <<override>>
+  
 }
 
 ' =========================
