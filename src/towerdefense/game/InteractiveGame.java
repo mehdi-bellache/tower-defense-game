@@ -17,7 +17,11 @@ import towerdefense.util.listchooser.InteractiveListChooser;
 public class InteractiveGame extends BloonTowerDefenseGame {
 
 
-    /** Creates An interactive game with a board, debug mode, and number of balloons. */    
+    /** Creates An interactive game with a board, debug mode, and number of balloons.
+     * @param board the board used to play the game
+     * @param debug <code>true</code> debug mode activated, <code>false</code>otherwise
+     * @param balloonNumber the number of balloons in the game
+     */    
     public  InteractiveGame(Board board, boolean debug, int balloonNumber) {
         super(board, debug, balloonNumber);
     }

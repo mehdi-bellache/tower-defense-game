@@ -16,7 +16,12 @@ import towerdefense.util.listchooser.RandomListChooser;
  */
 public class RandomGame extends BloonTowerDefenseGame {
 
-    /** Creates A random game with a board, debug mode, and number of balloons. */
+    /** Creates A random game with a board, debug mode, and number of balloons.
+     * 
+     * @param board the board used to play the game
+     * @param debug <code>true</code> debug mode activated, <code>false</code>otherwise
+     * @param balloonNumber the number of balloons in the game
+     */
     public RandomGame(Board board, boolean debug, int balloonNumber) {
         super(board, debug, balloonNumber);
     }

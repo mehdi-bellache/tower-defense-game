@@ -25,7 +25,7 @@ public abstract class BloonTowerDefenseGame {
     protected int currentRound;
     /** Current time / "tick" of the game */
     protected int currentTick;
-    /** TEMPORARY: Number of balloons required (Deliverable2->5) */
+    /** balloonNumber the Number of balloons required (temporary used for Deliverable 2 to 5) */
     protected int balloonNumber;
     /* List of all upgrades available */
     protected List<StatModifier> upgradesAvailable;
