@@ -31,7 +31,7 @@ public class TowerManagerTest {
 
         TowerSpec spec = manager.getAvailableSpecs().get(0);
 
-        boolean result = manager.buyTower(1, 1, spec);
+        boolean result = manager.buyTower(0, 4, spec);
 
         assertTrue(result);
     }
@@ -44,7 +44,7 @@ public class TowerManagerTest {
 
         double before = player.getMoney();
 
-        manager.buyTower(1, 1, spec);
+        manager.buyTower(4, 4, spec);
 
         assertTrue(player.getMoney() < before);
     }
@@ -55,7 +55,7 @@ public class TowerManagerTest {
 
         TowerSpec spec = manager.getAvailableSpecs().get(0);
 
-        manager.buyTower(1, 1, spec);
+        manager.buyTower(0, 4, spec);
 
         assertFalse(board.getAllActiveTowers().isEmpty());
 
