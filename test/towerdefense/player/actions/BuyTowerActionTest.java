@@ -35,15 +35,13 @@ public class BuyTowerActionTest {
     
     @Test
     void testIsFeasibleWithMoney() {
-        assertTrue(buyAction.isFeasible(player, board), 
-            "L'action devrait être faisable car le joueur a de l'argent.");
+        assertTrue(buyAction.isFeasible(player, board));
     }
 
     @Test
     void testIsFeasibleWithoutMoney() {
         player.spendMoney(1000); 
-        assertFalse(buyAction.isFeasible(player, board), 
-            "L'action ne devrait pas être faisable si le joueur n'a plus d'argent.");
+        assertFalse(buyAction.isFeasible(player, board));
     }
 
     
@@ -51,8 +49,7 @@ public class BuyTowerActionTest {
     void testActionPlacement() {
         int initialTowers = board.getAllActiveTowers().size();
         buyAction.action(player, board);
-        assertTrue(player.getMoney() < 1000 || board.getAllActiveTowers().size() > initialTowers, 
-            "Une tour aurait dû être achetée et placée sur le plateau.");
+        assertTrue(player.getMoney() < 1000 || board.getAllActiveTowers().size() > initialTowers);
     }
 
     @Test
