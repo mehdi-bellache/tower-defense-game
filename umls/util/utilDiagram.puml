@@ -4,27 +4,27 @@
 ' ENUMS
 ' =======================
 
-enum Direction {
+enum Direction <<enum>> {
     UP
     DOWN
     LEFT
     RIGHT
-
     - dx : int
     - dy : int
-
+    --
+    Direction(dx : int, dy : int)
     + getDx() : int
     + getDy() : int
 }
 
-enum Effect {
+enum Effect <<enum>> {
     SLOWED
     FREEZE
     NONE
-
     - duration : int
     - speedEffect : double
-
+    --
+    Effect(duration : int, speedEffect : double)
     + getDuration() : int
     + getSpeedEffect() : double
 }
@@ -37,37 +37,22 @@ class Position {
 
     - x : double
     - y : double
-
+    --
     + Position(x : double, y : double)
-
     + getX() : double
     + getY() : double
-
     + toString() : String
     + equals(o : Object) : boolean
 }
 
 class Wrapper {
-
     - {static} random : Random
-
+    --
+    + Wrapper()
     + {static} getRandomInt(bound : int) : int
     + {static} getRandomDouble(bound : double) : double
 }
 
-' =======================
-' MANAGER
-' =======================
 
-class InteractionManager {
-
-    - availableActions : List<PlayerAction>
-    - towerManager : TowerManager
-
-    + InteractionManager(board : Board, player : Player, generator : TowerGenerator, isRandom : Boolean)
-
-    # initAvailableActions(isRandom : boolean) : void
-    + managePreparationPhase(player : Player, board : Board) : void
-}
 
 @enduml
