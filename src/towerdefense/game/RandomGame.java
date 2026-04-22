@@ -36,28 +36,54 @@ public class RandomGame extends BloonTowerDefenseGame {
         System.out.println("Round Started ! You have " + player.getMoney() + " Gold.");
     }
 
-
     /**
      * Happens before each round: shows bot info, lets the bot manage towers and starts the wave
      */
     @Override
     protected void preRoundActions() {
-        System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");
+        System.out.println("\n=== PRÉPARATION - ROUND " + (this.currentRound + 1) + " ===");
         
         RandomListChooser<PlayerAction> mainLC = new RandomListChooser<>();
         InteractionManager interactionManager = new InteractionManager(
             this.board, this.player, this.towerManager.getGenerator(), mainLC, true, true
         );
 
-        System.out.println("Manage your Towers. Choose '0 - back' in the menu.");
+        // On définit un nombre d'actions (par exemple 3)
+        // Cela remplace le "while(inMenu)" qui ne s'arrête jamais
+        int actionsToPerform = 3; 
         
-        boolean inMenu = true;
-        while (inMenu) {
-            System.out.println("\nArgent : " + player.getMoney() + " | Vies : " + player.getLife());
-            inMenu = interactionManager.runMainMenu(this.player, this.board);
+        for (int i = 0; i < actionsToPerform; i++) {
+            System.out.println("Action aléatoire n°" + (i+1));
+            // On exécute l'action choisie au hasard par le ListChooser
+            interactionManager.runMainMenu(this.player, this.board);
         }
-        
-        System.out.println("Lancement de la vague de ballons ! Préparez-vous !");
+
+        System.out.println("Fin de la phase de préparation automatique.");
     }
 
+
+    
+
+    /**
+     * Happens before each round: shows bot info, lets the bot manage towers and starts the wave
+     */
+    // @Override
+    // protected void preRoundActions() {
+    //     System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");
+        
+    //     RandomListChooser<PlayerAction> mainLC = new RandomListChooser<>();
+    //     InteractionManager interactionManager = new InteractionManager(
+    //         this.board, this.player, this.towerManager.getGenerator(), mainLC, true, true
+    //     );
+
+    //     System.out.println("Manage your Towers. Choose '0 - back' in the menu.");
+        
+    //     boolean inMenu = true;
+    //     while (inMenu) {
+    //         System.out.println("\nArgent : " + player.getMoney() + " | Vies : " + player.getLife());
+    //         inMenu = interactionManager.runMainMenu(this.player, this.board);
+    //     }
+        
+    //     System.out.println("Lancement de la vague de ballons ! Préparez-vous !");
+    // }
 }

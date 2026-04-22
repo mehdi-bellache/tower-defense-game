@@ -42,22 +42,47 @@ public class InteractiveGame extends BloonTowerDefenseGame {
      */
     @Override
     protected void preRoundActions() {
-        System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");
+        System.out.println("\n=== PRÉPARATION - ROUND " + (this.currentRound + 1) + " ===");
         
         InteractiveListChooser<PlayerAction> mainLC = new InteractiveListChooser<>();
         InteractionManager interactionManager = new InteractionManager(
             this.board, this.player, this.towerManager.getGenerator(), mainLC, false, true
         );
 
-        System.out.println("Manage your Towers. Choose '0 - back' in the menu.");
+        // On définit un nombre d'actions (par exemple 3)
+        // Cela remplace le "while(inMenu)" qui ne s'arrête jamais
+        int actionsToPerform = 3; 
         
-        boolean inMenu = true;
-        while (inMenu) {
-            System.out.println("\nArgent : " + player.getMoney() + " | Vies : " + player.getLife());
-            inMenu = interactionManager.runMainMenu(this.player, this.board);
+        for (int i = 0; i < actionsToPerform; i++) {
+            System.out.println("Action aléatoire n°" + (i+1));
+            // On exécute l'action choisie au hasard par le ListChooser
+            interactionManager.runMainMenu(this.player, this.board);
         }
-        
-        System.out.println("Lancement de la vague de ballons ! Préparez-vous !");
+
+        System.out.println("Fin de la phase de préparation automatique.");
     }
 
+
+
+
+
+    // @Override
+    // protected void preRoundActions() {
+    //     System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");
+        
+    //     InteractiveListChooser<PlayerAction> mainLC = new InteractiveListChooser<>();
+    //     InteractionManager interactionManager = new InteractionManager(
+    //         this.board, this.player, this.towerManager.getGenerator(), mainLC, false, true
+    //     );
+
+    //     System.out.println("Manage your Towers. Choose '0 - back' in the menu.");
+        
+    //     boolean inMenu = true;
+    //     while (inMenu) {
+    //         System.out.println("\nArgent : " + player.getMoney() + " | Vies : " + player.getLife());
+    //         inMenu = interactionManager.runMainMenu(this.player, this.board);
+    //     }
+        
+    //     System.out.println("Lancement de la vague de ballons ! Préparez-vous !");
+    // }
 }
