@@ -93,7 +93,8 @@ public class TowerManager {
         
 
         this.player.spendMoney(choice.getCost());
-        choice.create(position, board); 
+        Tower BoughtTower = choice.create(position, board); 
+        BoughtTower.addToBoard(board);
         System.out.println("The buying of the tower went succesfully !");
 
         return  true ;
@@ -129,6 +130,15 @@ public class TowerManager {
         this.player.gainMoney(moneyBack);    
         
         System.out.println("Upgrade " + upgrade.getStatName() + " sold. Refund: " + moneyBack);
+    }
+
+    /**
+     * getter for the tower Generator
+     * @return the tower generator
+     */
+
+    public TowerGenerator getGenerator(){
+        return this.generator;
     }
             
 }
