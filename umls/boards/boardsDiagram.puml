@@ -4,6 +4,7 @@
 ' ABSTRACT CLASS (TOP)
 ' =========================
 abstract class Board {
+  
   - grid : Cell[][]
   - rows : int
   - columns : int
@@ -12,6 +13,9 @@ abstract class Board {
   - activeUpgradeables : List<Upgradeable>
   - nbPath : int
   - pathsList : Map<Integer, Path>
+
+ 
+  # path : Path
   # allowTowersOnPath : boolean
 
   + Board(rows : int, columns : int, nbPath : int, allowTowersOnPath : boolean)
@@ -24,21 +28,29 @@ abstract class Board {
   + getActiveUpgradableTowers() : List<Upgradeable>
   + getNbPath() : int
   + getPathOfIndex(index : int) : Path
+  + getNumberOfPathsCells() : int
   + getCell(position : Position) : Cell
   + getAllowTowersOnPath() : boolean
 
   + addBalloon(balloon : Balloon) : void
   + addTower(tower : Tower) : void
+  + addUpgradableTower(tower : Upgradeable) : void
+  + setPath(index : int, path : Path) : void
   + removeBalloon(balloon : Balloon) : void
 
   + inBounds(x : double, y : double) : boolean
   + isOnBorder(cell : Cell) : boolean
   + getAdjacentCells(cell : Cell, range : int, isDiagonal : boolean) : List<Cell>
+  + generateGrid() : void
 
   + display() : void
   + visualDisplay() : void
 
-  # generatePath() : void
+  + getTextualRepresentation() : String
+  + getBalloonsStillAlive() : String
+  + getTowersInformation() : String
+
+   {abstract} # generatePath() : void
 }
 
 ' =========================
@@ -46,17 +58,17 @@ abstract class Board {
 ' =========================
 class ClassicalBoard {
   + ClassicalBoard(rows : int, columns : int)
-  + generatePath() : void
+  + generatePath() : void <<override>>
 }
 
 class DebugBoard {
   + DebugBoard()
-  + generatePath() : void
+  + generatePath() : void <<override>>
 }
 
 class RandomBoard {
   + RandomBoard(rows : int, columns : int, nbPath : int)
-  + generatePath() : void
+  + generatePath() : void <<override>>
 }
 
 ' =========================
