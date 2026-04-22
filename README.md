@@ -32,7 +32,7 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 - [Livrable 2](#livrable-2)
 - [Livrable 3](#livrable-3)
 - [Livrable 4](#livrable-4)
-
+- [Livrable 5](#livrable-5)
 
 ### Utilisation du MakeFile
 
@@ -61,7 +61,16 @@ make runtests
 ```bash
 make run<A|B><N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
 ```
-**Exemple : `make runA4 ARGS="10 10 5"`**
+**Exemples :** 
+- **Pour le livrable 4**
+
+```bash
+make runA4 ARGS="10 10 5"
+```
+- **Pour le livrable5**
+```bash
+make run5 ARGS="10 10 5"
+```
 
 <br>
 
@@ -504,9 +513,33 @@ Bonne soirée :) !
 
 ## Livrable 5
 
+### Instructions
+
+**Voir [utilisation du MakeFile](#utilisation-du-makefile)**
+
+
 ### Atteinte des objectifs
 
+Pour ce livrable, nous avons réussi à stabiliser le moteur de jeu et à répondre aux exigences de scénarisation des 10 manches. Bien que le développement ait été intense et finalisé dans un sprint serré, le livrable est désormais pleinement fonctionnel.
+
+* **Programme Unique :** Nous avons centralisé toute la logique dans `Livrable5.java`. Ce programme gère le cycle de vie complet : création du plateau, placement initial des tours, et déroulement des 10 manches avec évolution/dévolution aléatoire.
+* **Système d'Actions :** L'utilisation des classes d'actions est maintenant systématique pour toute modification du plateau ou des tours.
+* **Affichage Événementiel :** Le jeu ne pollue plus la console. Il affiche uniquement les événements clés (ballon touché, détruit, ralenti) avec un horodatage précis.
+
+### Choix de modélisation
+
+Nous avons procédé à une restructuration importante pour gagner en clarté et en robustesse :
+
+1. **Hiérarchie des Tours :** L'ajout de `BaseProjectileTower` et `BaseUpgradeableProjectileTower` permet de mutualiser le code. Chaque tour possède désormais ses propres "recettes" d'amélioration via la méthode `initRecipes`.
+2. **Centralisation de la Gestion (TowerManager) :** Au lieu de laisser le `Player` ou le `Game` manipuler directement les tours, nous utilisons une logique de gestion centralisée. Cela facilite la vente (`sell`) et l'application des filtres pour les améliorations.
+3. **Abstraction des Entrées (Input Wrapper) :** Pour répondre à la consigne de simulation aléatoire, nous avons "enveloppé" le système de saisie. Cela permet de simuler des choix du `ListChooser` de manière automatique sans changer le code des Actions.
+
+
 ### Difficultés restant à résoudre
+
+La principale difficulté a été la **synchronisation**. Comme nous avons modifié la structure même des tours (héritage), cela a impacté simultanément les actions d'achat, de vente et d'amélioration. Ce travail de groupe a nécessité une communication constante pour éviter les régressions, surtout durant le sprint final pour respecter l'échéance.
+
+ 
 
 ## Livrable 6
 
@@ -765,7 +798,7 @@ Aucune difficultés n'a était remontées
 - [X] DebugBoard
 - [X] Test de `Path`
 - [X] MAJ du ReadMe 
-- [ ] MAJ UML 
+- [X] MAJ UML 
 
 
 ### Ce qui a été réalisé
@@ -802,10 +835,10 @@ Voici une To-Do List temporaire en attendant la réunion interne :
 
 To Do List **partielle**
 
-- [ ] Vérifier le bon fonctionnement des tours - **Boris** 
-- [ ] Modifier les packages pour les SingleTarget et MultiTarget Tower - **Mehdi**
+- [X] Vérifier le bon fonctionnement des tours - **Boris** 
+- [X] Modifier les packages pour les SingleTarget et MultiTarget Tower - **Mehdi**
 - [X] Vérifier le MakeFile et l'optimiser si possible - **Hélio**
-- [ ] Faire la charte du leader - **Hélio** 
+- [X] Faire la charte du leader - **Hélio** 
 
 Objectif d'accomplissement : **05/03/26** (*Avant la réunion prévue à cette date*)
 
@@ -827,7 +860,7 @@ Avoir finis les tâches du 05/03 et avoir commencé les tâches ci-dessus, chacu
 
 ### Ce qui a été réalisé
 
-- [ ]  Mettre au clair via l'UML et notre discussion la décision prise pour l'implémentation des améliorations
+- [X]  Mettre au clair via l'UML et notre discussion la décision prise pour l'implémentation des améliorations
 - [X]  Implémentation de `StatModifier` - **Mehdi**
 - [X]  Implémentation de `UpdateRegistery` - **Mehdi et Boris**
 - [X]  Modification de `Tower` afin d'implémenter les améliorations - **Boris et Serigne**
@@ -860,7 +893,7 @@ Voici l'état de la Check-List à la fin de la semaine :
 
 - [X] Faire la méthode de vente dans `UpgradeManager` - **Serigne**  
 
-- [ ] Modifier le game pour mettre la liste de toutes les améliorations - **Hélio** 
+- [X] Modifier le game pour mettre la liste de toutes les améliorations - **Hélio** 
 
 - [X] Implémenter l'interface upgradable ou nom similaire -  **Mehdi**
 
@@ -907,7 +940,7 @@ Voici la check-list réalisé par **Mehdi :**
 - [X] Corriger le board pour afficher des nombres au lieu de caractères → **Hélio** 
 - [X] Faire la méthode `buyTower()` → **Mehdi** 
 - [X] Faire l’enum des choix → **Mehdi** 
-- [ ] Commencer le code de gestion des actions du joueur → **Boris & Serigne** 
+- [X] Commencer le code de gestion des actions du joueur → **Boris & Serigne** 
 
 **OBJECTIF D'ACCOMPLISSEMENT : Dimanche 22/03/26** 
 
@@ -962,19 +995,19 @@ Répartition **temporaire et non exhaustive** :
 
 
 - [X] Génération des tours via la Factory - **Hélio**
-- [ ] Faire différentes améliorations dont nous avons discuter précèdemment - **Hélio**
+- [X] Faire différentes améliorations dont nous avons discuter précèdemment - **Hélio**
 - [X] Implémentation / vérification du bon fonctionnement du ***range proportionnel*** - **Boris**
 - [X] Corriger les nouvelles implémentations - **Mehdi**
 - [X] Interface ou classe abstraite de `PlayerAction` - **Serigne** 
 - [X] Sous-classes de `PlayerAction` - **Serigne** et **Mehdi**
-- [ ] Compléter la SellTowerAction - **Serigne** 
-- [ ] Completer la SellUpgradeAction  - **Serigne**
-- [ ] Compléter la classe BuyUpgradeAction - **Helio** 
-- [ ] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
-- [ ] Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
-- [ ] Créer un package listchooser et mettre ça dedans - **Boris**
-- [ ] Copier la classe Input et la mettre dans  le package util - **Boris**
-- [ ] Faire la QuitAction - **Boris**
+- [X] Compléter la SellTowerAction - **Serigne** 
+- [X] Completer la SellUpgradeAction  - **Serigne**
+- [X] Compléter la classe BuyUpgradeAction - **Helio** 
+- [X] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- [X] Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
+- [X] Créer un package listchooser et mettre ça dedans - **Boris**
+- [X] Copier la classe Input et la mettre dans  le package util - **Boris**
+- [X] Faire la QuitAction - **Boris**
 - [X] Completer la methode BuyTower - **Mehdi**
 - [X] Compléter la  classeBuyTowerAction - **Mehdi**
 
@@ -1064,9 +1097,9 @@ Modification du menu principale — **Mehdi**
 
 - [X] Completer la SellUpgradeAction  - **Serigne**
 
-- [ ] Compléter la classe BuyUpgradeAction - **Helio** 
+- [X] Compléter la classe BuyUpgradeAction - **Helio** 
 
-- [ ] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
+- [X] Vérifier/corriger le Makefile (ordre colonnes/lignes) - **Helio**
 
 - [X] Copier la ListChooser (interface + classe qui l’implémente) - **Boris**
 
@@ -1087,15 +1120,15 @@ Modification du menu principale — **Mehdi**
 
 - [X] Modifier la methode action de la classe BuyTowerAction - **Mehdi** 
 
-- [ ] Ajouter les tests manquants - **Boris** 
+- [X] Ajouter les tests manquants - **Boris** 
 
 - [X] Créer les livrables 5A et 5B (même s’ils sont pour l’instant identiques aux 4A et 4B) - **Boris** 
 
-- [ ] Ajouter la méthode action dans la classe BuyUpgradeAction - **Helio** 
+- [X] Ajouter la méthode action dans la classe BuyUpgradeAction - **Helio** 
 
-- [ ] Décider/faire s’il faut créer une seule classe BuyUpgradeManager ou faire comme le prof a suggéré  -  **Helio** 
+- [X] Décider/faire s’il faut créer une seule classe BuyUpgradeManager ou faire comme le prof a suggéré  -  **Helio** 
 
-- [ ] Modifier le Makefile pour le livrable 5 - **Helio**  
+- [X] Modifier le Makefile pour le livrable 5 - **Helio**  
 
 - [X] Modifier la classe SellTowerAction —  **Serigne** 
 
@@ -1144,4 +1177,26 @@ Cela a donc eu un impact sur la progression et sur l’organisation du travail.
 
 ### Ce qui a été réalisé
 
+- [X] Modifier les livrables 5 pour en garder qu'un seul nommé `Livrable5` et refaire la documentation - **Boris**
+- [X] Ajouter l'implémentation des classes `BaseProjectileTower` et `BaseProjectileUpgradeTower` - **Serigne**
+- [X] Mettre la méthode `sell` dans `UpgradeableLogic` - **Serigne**
+- [X] Retirer les booleens des actions - **Boris**
+- [X] Supprimer `QuitAction` - **Boris**
+- [X] Faire des constructeurs pour les actions, prenant en paramètre les `ListChooser` - **Mehdi** 
+- [X] Méthode `initRecipes` dans `TowerGenerator` - **Hélio**
+- [X] Mettre à jour les filtres - **Hélio**
+- [X] Mettre à jour `BuyUpgradeAction` avec les filtres - **Hélio**
+- [X] Refaire `action` de `BuyTowerAction` avec la nouvelle implémentation - **Mehdi**
+- [X] Mettre les méthodes de ventes dans le `TowerManager` au lieu du joueur - **Hélio**
+- [X] Modifier Game pour fonctionner avec la nouvelle implémentation - **Serigne**
+- [X] "Wrapper" Input pour gérer l'aléatoire - **Boris**
+- [X] Dans Game, les améliorations dans une méthode - **Serigne** 
+- [X] Vérifier que tout les tests fonctionnent - **Serigne**
+- [X] Vérifier il ne manque pas de tests - **Serigne**
+- [X] Faire les UML - **Hélio**
+- [X] Faire le ReadMe final - **Mehdi**
+
+
 ### Difficultés rencontrées
+
+La principale difficulté a été la **synchronisation**. Comme nous avons modifié la structure même des tours (héritage), cela a impacté simultanément les actions d'achat, de vente et d'amélioration. Ce travail de groupe a nécessité une communication constante pour éviter les régressions, surtout durant le sprint final pour respecter l'échéance.
