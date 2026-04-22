@@ -5,8 +5,8 @@ top to bottom direction
 ' PARENTS (FORCÉS EN HAUT)
 ' =======================
 
-class Exception
-class RuntimeException
+class Exception << (S,#FF7700) >>
+class RuntimeException << (S,#FF7700) >>
 
 ' on force leur position haute
 Exception -[hidden]-> RuntimeException
@@ -19,10 +19,20 @@ class UnknownCellException {
     + UnknownCellException()
     + UnknownCellException(message : String)
 }
+note right of UnknownCellException
+  Checked Exception: 
+  Utilisée lors de l'accès à une position 
+  hors du plateau (Board).
+end note
 
 class MaxIterationReachedException {
     + MaxIterationReachedException(message : String)
 }
+note right of MaxIterationReachedException
+  Runtime Exception: 
+  Sécurité pour interrompre les boucles 
+  divergentes ou les calculs trop longs.
+end note
 
 ' =======================
 ' HERITAGE
@@ -30,5 +40,6 @@ class MaxIterationReachedException {
 
 UnknownCellException --|> Exception
 MaxIterationReachedException --|> RuntimeException
+Exception <|-- RuntimeException
 
 @enduml
