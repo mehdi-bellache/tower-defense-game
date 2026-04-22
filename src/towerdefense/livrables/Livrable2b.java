@@ -1,8 +1,8 @@
 package towerdefense.livrables ;
 
+import towerdefense.boards.RandomBoard ;
 import towerdefense.game.BloonTowerDefenseGame ;
 import towerdefense.game.InteractiveGame ;
-import towerdefense.boards.RandomBoard ;
 
 
 /**
