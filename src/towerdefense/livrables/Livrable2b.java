@@ -1,7 +1,7 @@
 package towerdefense.livrables ;
 
-
-import towerdefense.BloonTowerDefenseGame ;
+import towerdefense.game.BloonTowerDefenseGame ;
+import towerdefense.game.InteractiveGame ;
 import towerdefense.boards.RandomBoard ;
 
 
@@ -48,7 +48,7 @@ public class Livrable2b{
 
 
             RandomBoard board = new RandomBoard(colRowPath, colRowPath, colRowPath); 
-            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, colRowPath) ;
+            BloonTowerDefenseGame game = new InteractiveGame(board, true, colRowPath) ;
 
             game.play();
         }
@@ -74,7 +74,7 @@ public class Livrable2b{
 
 
             RandomBoard board = new RandomBoard(colRow, colRow, path); 
-            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, path) ;
+            BloonTowerDefenseGame game = new InteractiveGame(board, true, path) ;
             game.play();
         }
 
@@ -99,7 +99,7 @@ public class Livrable2b{
             }    
 
             RandomBoard board = new RandomBoard(row, col, path);
-            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, path) ;
+            BloonTowerDefenseGame game = new InteractiveGame(board, true, path) ;
             game.play();
 
 
