@@ -23,11 +23,11 @@ public class ActionsFilter extends FiltersTools<PlayerAction>{
     };
 
     /**
-     * Returns only the towers that cost less or equal to the available money.
+     * Returns <code>true</code> if the action is feasible, and <code>false</code> otherwise (the action defines itself if it is feasible)
      *
-     * @param tower the given tower to check with the player's wallet
+     * @param action the given action to check if its feasible or not
      * 
-     * @return True only if the given tower costs less or equal to the player's money.
+     * @return true if the action is feasible, false otherwise
      */
     @Override
     public boolean matches(PlayerAction action) {

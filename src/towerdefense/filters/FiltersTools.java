@@ -6,6 +6,7 @@ import towerdefense.player.Player;
 
 /**
  * The "tools" used by the filters have been defined; other methods could be implemented later.
+ * @param <T> A generic type defining the type of filter, and therefore the type of object the filter will sort.
  */
 public abstract class FiltersTools<T> implements Filter<T>{
     
@@ -44,9 +45,7 @@ public abstract class FiltersTools<T> implements Filter<T>{
 
     /**
      * Applying a filter to a list of objects
-     * @param <T> the type of these items
      * @param items the list of elements that we will pass through the filter
-     * @param filter the filter used to sort these elements
      * @return the list of items meeting the filter conditions
      */
     public List<T> applyFilter(List<T> items){
@@ -76,6 +75,7 @@ public abstract class FiltersTools<T> implements Filter<T>{
             while(i < filters.size() && isMatching){
                 Filter<T> filter = filters.get(i);
                 isMatching = filter.matches(item);
+                i++;
             }
 
             if(isMatching){

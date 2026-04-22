@@ -5,8 +5,7 @@ import towerdefense.player.Player ;
 
 /**
  * This interface is for actions in the game.
- * It helps to buy, sell, or upgrade towers.
- * 
+ * It helps to buy, sell, upgrade towers and other actions needed for the game.
  */
 public interface PlayerAction {
 
@@ -21,6 +20,9 @@ public interface PlayerAction {
     /**
      * Checks if the action is feasible.
      * This method determines whether or not the action is displayed in the main menu.
+     * @param player the player for whom this filter is used
+     * @param board the game board on which the game is played, and therefore this filter applies
+     * Note : The answer from this method depends on one, both, or neither of these two parameters.
      * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
      */
     public boolean isFeasible(Player player, Board board);

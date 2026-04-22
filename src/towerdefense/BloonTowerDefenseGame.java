@@ -1,25 +1,19 @@
 package towerdefense;
 
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.balloons.Balloon;
 import towerdefense.balloons.generator.RandomBalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
-import towerdefense.player.actions.BuyTowerAction;
-import towerdefense.player.actions.BuyUpgradeAction;
-import towerdefense.player.actions.SellUpgradeAction;
+import towerdefense.player.actions.*;
 import towerdefense.projectiles.ExtraBombProjectile;
 import towerdefense.towers.Tower;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
-import towerdefense.towers.tools.evolutions.statmodifier.CadenceStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.ProjectileStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.RangeStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
+import towerdefense.towers.tools.evolutions.Upgradeable;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.RandomListChooser;
 
@@ -35,10 +29,15 @@ public class BloonTowerDefenseGame {
     private int currentRound;
     /** Current time / "tick" of the game */
     private int currentTick;
-    /** TEMPORARY: Number of balloons required (Deliverable2) */
+    /** TEMPORARY: Number of balloons required (Deliverable2->5) */
     private int balloonNumber;
+    /** Random ListChooser for Upgradeable towers (Delivrable 5) */
+    private RandomListChooser<Upgradeable> UpgradeableLC;
+    /** Random ListChooser for StatModifier (Delivrable 5) */
+    private RandomListChooser<StatModifier> StatModifierLC;
     /* List of all upgrades available */
     private List<StatModifier> upgradesAvailable;
+
 
     /**
      * Initialize the Bloon Tower Defense game
@@ -53,6 +52,9 @@ public class BloonTowerDefenseGame {
         this.currentRound = 0;
         this.currentTick = 0;
         this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
+
+        this.UpgradeableLC = new RandomListChooser<>();
+        this.StatModifierLC = new RandomListChooser<>();
 
         // Initialization of all available upgrades
         this.initUpgrades();
@@ -83,7 +85,9 @@ public class BloonTowerDefenseGame {
             System.out.println(board.getTextualRepresentation());
         }
         while (player.getLife() > 0 && this.currentRound < 10) {
-            /* Player choice : */
+            
+            
+            /* Player choice :  <- Interactive game*/ 
             /* Choose tower */
             /* Buy/Sell tower */
             /* Upgrade tower */
@@ -272,15 +276,15 @@ public class BloonTowerDefenseGame {
         if (this.currentRound <= 5) {
             System.out.println("Applying random evolution via BuyUpgradeAction...");
             BuyUpgradeAction upgradeAction = new BuyUpgradeAction(
-                new RandomListChooser<>(), 
-                new RandomListChooser<>()
+                this.UpgradeableLC,
+                this.StatModifierLC
             );
             upgradeAction.action(player, this.board);
         } else {
             System.out.println("Removing random evolution via SellUpgradeAction...");
             SellUpgradeAction sellAction = new SellUpgradeAction(
-                new RandomListChooser<>(), 
-                new RandomListChooser<>(),
+                this.UpgradeableLC,
+                this.StatModifierLC,
                 towerManager
             );
             sellAction.action(player, this.board);

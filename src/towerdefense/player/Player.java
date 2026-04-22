@@ -1,9 +1,5 @@
 package towerdefense.player;
 
-import towerdefense.boards.Board ;
-import towerdefense.towers.Tower ;
-import towerdefense.towers.tools.evolutions.Upgradeable;
-import towerdefense.towers.tools.evolutions.statmodifier.StatModifier ;
 /**
  * Represents a player in the Bloon Tower Defense game
  */
@@ -21,8 +17,6 @@ public class Player {
 
     /**
      * Constructs a player without parameters, and therefore uses default values
-     * @param life player's health points at initialization
-     * @param money player's money at initialization
      */
     public Player(){
         this.life = DEFAULT_LIFE;

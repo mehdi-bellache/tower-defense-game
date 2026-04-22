@@ -6,7 +6,15 @@ import towerdefense.towers.Tower;
 import towerdefense.towers.towerwitheffect.SlowTower;
 import towerdefense.util.Position;
 
+/**
+ * Define the specific characteristics of a Slow tower
+ */
 public class SlowSpec implements TowerSpec {
+
+    /**
+     * Built the specific details of a Slow tower, it is used by the tower factory.
+     */
+    public SlowSpec(){}
 
     /**
      * Get cost of a Slow Tower
@@ -28,6 +36,14 @@ public class SlowSpec implements TowerSpec {
         Tower t = new SlowTower(pos, null);
         t.setStrategy(new FirstOutStrategy(t, board));
         return t;
+    }
+    /**
+     * Returns the name of the tower for display in menus.
+     * @return the name of the tower
+     */
+    @Override
+    public String toString() {
+        return "SlowTower (Price: " + getCost() + ")";
     }
     
 }

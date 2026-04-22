@@ -3,7 +3,7 @@ package towerdefense.player.actions;
 import java.util.*;
 
 import towerdefense.boards.Board;
-import towerdefense.filters.*;
+import towerdefense.filters.ActionsFilter;
 import towerdefense.player.Player;
 import towerdefense.towers.Tower;
 import towerdefense.towers.specs.TowerSpec;

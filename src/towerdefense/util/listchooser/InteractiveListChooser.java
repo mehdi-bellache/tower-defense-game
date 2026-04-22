@@ -1,7 +1,18 @@
 package towerdefense.util.listchooser;
 import java.util.List;
 
+/**
+ * Answer selector, allows the user to provide an answer from a given list of possibilities.
+ *  @param <T> A generic type defining the type of of the list that the list chooser will process
+ */
 public class InteractiveListChooser<T> implements ListChooser<T> {
+
+	/** 
+	 * Build an interactive listchooser
+	 */
+	public InteractiveListChooser(){}
+
+
 	/**
 	 * Allows one to choose an item from a list of items of type T.
 	 * If the list of items is empty, null is returned.

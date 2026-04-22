@@ -7,6 +7,11 @@ import java.util.Random;
  * to simulate user inputs
  */
 public class Wrapper {
+
+    /**
+     * Build an Input Wrapper
+     */
+    public Wrapper(){}
     
     /* attribut for the random instance  */
     private static final Random random = new Random();

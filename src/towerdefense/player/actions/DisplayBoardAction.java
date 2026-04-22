@@ -39,7 +39,7 @@ public class DisplayBoardAction implements PlayerAction {
     /**
      * Verify that the action of displaying the table is possible or not
      * 
-     * @see PlayerAction#isFeasible()
+     * @see PlayerAction#isFeasible(Player, Board)
      * 
      * @return Always <code>True</code>
      */

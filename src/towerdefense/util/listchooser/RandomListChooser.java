@@ -4,7 +4,16 @@ import java.util.Random;
 
 import towerdefense.util.Wrapper;
 
+/**
+ * Random answer selector, chooses a random answer from a given list of possibilities
+ *  @param <T> A generic type defining the type of of the list that the list chooser will process
+ */
 public class RandomListChooser<T> implements ListChooser<T> {
+
+	/**
+	 * Constructs a RandomListChooser
+	 */
+	public RandomListChooser(){}
 	
 	private Random random = new Random();	
 	

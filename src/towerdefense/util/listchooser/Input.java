@@ -6,11 +6,13 @@ import java.util.Scanner;
 /**
  * A utility class for entering strings or integers on standard input
  */
-
 public class Input {
 	
 	private Scanner scanner; 
 
+	/**
+	 * Constructs an Input instance to collect what the user writes in the terminal
+	 */
 	public Input() {
 	   this.scanner = new Scanner(System.in);
 	}

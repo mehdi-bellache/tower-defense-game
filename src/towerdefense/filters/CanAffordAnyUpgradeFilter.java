@@ -4,6 +4,9 @@ import towerdefense.player.Player;
 import towerdefense.towers.tools.evolutions.Upgradeable;
 import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 
+/**
+ * This filter allows to checks if it's possible to buy at least one upgrade for a tower from the upgrades not yet purchased.
+ */
 public class CanAffordAnyUpgradeFilter extends FiltersTools<Upgradeable>{
 
     

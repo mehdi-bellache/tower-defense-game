@@ -1,12 +1,20 @@
 package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
-import towerdefense.strategy.*;
+import towerdefense.strategy.BombStrategy;
 import towerdefense.towers.Tower;
-import towerdefense.towers.towerwithprojectiles.*;
+import towerdefense.towers.towerwithprojectiles.BombTower;
 import towerdefense.util.Position;
 
+/**
+ * Define the specific characteristics of a Bomb tower
+ */
 public class BombSpec implements TowerSpec {
+
+    /**
+     * Built the specific details of a bomb tower, it is used by the tower factory.
+     */
+    public BombSpec(){}
 
     /**
      * Get cost of a Bomb Tower
@@ -28,6 +36,15 @@ public class BombSpec implements TowerSpec {
         Tower t = new BombTower(pos, null);
         t.setStrategy(new BombStrategy(t, board));
         return t;
+    }
+
+    /**
+     * Returns the name of the tower for display in menus.
+     * @return the name of the tower
+     */
+    @Override
+    public String toString() {
+        return "BombTower (Price: " + getCost() + ")";
     }
     
 }
