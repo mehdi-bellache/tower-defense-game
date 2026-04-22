@@ -4,6 +4,9 @@
 ' ROOT (simple)
 ' =====================================================
 abstract class Tower {
+    # baseRange : int
+    # baseCadence : int
+    + {abstract} act(tick : int) : void
 }
 
 ' =====================================================
@@ -11,9 +14,29 @@ abstract class Tower {
 ' =====================================================
 
 interface ProjectileTower {
+    + getProjectile() : Projectile
+    + getDamage() : int
+    + applyDamage() : void
+    + act(currentTick : int) : void
+    + equals(o : Object) : boolean
 }
 
-interface Upgradeable {
+interface Upgradeable <<interface>> {
+    + getCadence() : int
+    + getRange() : int
+    + addToBoard(board : Board) : void
+    + getActiveUpgrades() : List<StatModifier>
+    + getAllowedUpgrades() : List<StatModifier>
+    + getPurchasableUpgrades() : List<StatModifier>
+    + addUpgrade(upgrade : StatModifier) : void
+    + removeUpgrade(upgrade : StatModifier) : void
+    + hasUpgrade(upgrade : StatModifier) : boolean
+    + canAcceptUpgrade(upgrade : StatModifier) : boolean
+    + addAllowedUpgrade(upgrade : StatModifier) : void
+    + buyUpgrade(p : Player, upgrade : StatModifier) : void
+    + sellUpgrade(p : Player, upgrade : StatModifier) : void
+    + getTextualRepresentation() : String
+    + getSymbol() : String
 }
 
 ' =====================================================
@@ -21,21 +44,13 @@ interface Upgradeable {
 ' =====================================================
 
 abstract class BaseProjectileTower {
-    - projectileLogic : ProjectileTowerLogic
-
+    # projectileLogic : ProjectileTowerLogic
     + BaseProjectileTower(cost : int, range : int, cadence : int, position : Position, strategy : Strategy, projectile : Projectile)
-
-    + getProjectile() : Projectile
-    + applyDamage() : void
-    + act(currentTick : int) : void
-    + equals(o : Object) : boolean
+    + getProjectile() : Projectile <<override>>
+    + applyDamage() : void <<override>>
+    + act(currentTick : int) : void <<override>>
+   
 }
-
-Tower <|-- BaseProjectileTower
-ProjectileTower <|.. BaseProjectileTower
-
-' NOTE : ProjectileTowerLogic n'est PAS une classe UML visible
-' -> juste un attribut
 
 
 ' =====================================================
@@ -43,19 +58,15 @@ ProjectileTower <|.. BaseProjectileTower
 ' =====================================================
 
 abstract class BaseUpgradeableProjectileTower {
-    - upgradeLogic : UpgradeableLogic
-    - baseCost : int
-
+    # upgradeLogic : UpgradeableLogic
+    # baseCost : int
     + BaseUpgradeableProjectileTower(cost : int, range : int, cadence : int, position : Position, strategy : Strategy, projectile : Projectile)
-
-    + getCadence() : int
-    + getRange() : int
+    + getCadence() : int <<override>>
+    + getRange() : int <<override>>
     + getDamage() : int
-
     + getActiveUpgrades() : List<StatModifier>
     + getAllowedUpgrades() : List<StatModifier>
     + getPurchasableUpgrades() : List<StatModifier>
-
     + addToBoard(board : Board) : void
     + addUpgrade(upgrade : StatModifier) : void
     + removeUpgrade(upgrade : StatModifier) : void
@@ -64,17 +75,11 @@ abstract class BaseUpgradeableProjectileTower {
     + addAllowedUpgrade(upgrade : StatModifier) : void
     + buyUpgrade(p : Player, upgrade : StatModifier) : void
     + sellUpgrade(p : Player, upgrade : StatModifier) : void
-
     + getTextualRepresentation() : String
+    + toString() : String
     + sell() : int
 }
 
-Tower <|-- BaseUpgradeableProjectileTower
-BaseProjectileTower <|-- BaseUpgradeableProjectileTower
-Upgradeable <|.. BaseUpgradeableProjectileTower
-
-' UpgradeableLogic = déjà dessiné ailleurs -> PAS détaillé
-' ProjectileTowerLogic = attribut uniquement
 
 
 ' =====================================================
@@ -82,34 +87,65 @@ Upgradeable <|.. BaseUpgradeableProjectileTower
 ' =====================================================
 
 class BombTower {
+    - {static} COST : int = 600
+    - {static} BASE_RANGE : int = 150
+    - {static} BASE_CADANCE : int = 16
+    - {static} BASE_PROJECTILE : Projectile
+    --
     + BombTower(position : Position, strategy : Strategy)
-    + getPurchasableUpgrades() : List<StatModifier>
-    + getSymbol() : String
+    + getPurchasableUpgrades() : List<StatModifier> <<override>>
+    + getSymbol() : String <<override>>
 }
 
 class GorrillaTower {
+    - {static} COST : int = 1200
+    - {static} BASE_RANGE : int = 200
+    - {static} BASE_CADANCE : int = 10
+    - {static} BASE_PROJECTILE : Projectile
+    --
     + GorrillaTower(position : Position, strategy : Strategy)
-    + getPurchasableUpgrades() : List<StatModifier>
-    + getSymbol() : String
+    + getPurchasableUpgrades() : List<StatModifier> <<override>>
+    + getSymbol() : String <<override>>
 }
 
 class MonkeyDartTower {
+    - {static} COST : int = 200
+    - {static} BASE_RANGE : int = 100
+    - {static} BASE_CADANCE : int = 5
+    - {static} BASE_PROJECTILE : Projectile
+    --
     + MonkeyDartTower(position : Position, strategy : Strategy)
-    + getPurchasableUpgrades() : List<StatModifier>
-    + getSymbol() : String
+    + getPurchasableUpgrades() : List<StatModifier> <<override>>
+    + getSymbol() : String <<override>>
 }
 
 class NeedleTower {
+    - {static} COST : int = 350
+    - {static} BASE_RANGE : int = 80
+    - {static} BASE_CADANCE : int = 7
+    - {static} BASE_PROJECTILE : Projectile
+    --
     + NeedleTower(position : Position, strategy : Strategy)
-    + getPurchasableUpgrades() : List<StatModifier>
-    + getSymbol() : String
+    + getPurchasableUpgrades() : List<StatModifier> <<override>>
+    + getSymbol() : String <<override>>
 }
 
 class SniperMonkeyTower {
+    - {static} COST : int = 500
+    - {static} BASE_RANGE : int = -1
+    - {static} BASE_CADANCE : int = 10
+    - {static} BASE_PROJECTILE : Projectile
+    --
     + SniperMonkeyTower(position : Position, strategy : Strategy)
-    + getPurchasableUpgrades() : List<StatModifier>
-    + getSymbol() : String
+    + getPurchasableUpgrades() : List<StatModifier> <<override>>
+    + getSymbol() : String <<override>>
 }
+
+Tower <|-- BaseProjectileTower
+ProjectileTower <|.. BaseProjectileTower
+
+BaseProjectileTower <|-- BaseUpgradeableProjectileTower
+Upgradeable <|.. BaseUpgradeableProjectileTower
 
 BaseUpgradeableProjectileTower <|-- BombTower
 BaseUpgradeableProjectileTower <|-- GorrillaTower
