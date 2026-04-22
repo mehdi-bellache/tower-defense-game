@@ -4,11 +4,11 @@ class TowerManager {
     - generator : TowerGenerator
     - player : Player
     - board : Board
-
     + TowerManager(generator : TowerGenerator, player : Player, board : Board)
-
     + getAvailableSpecs() : List<TowerSpec>
     + buyTower(x : double, y : double, choice : TowerSpec) : boolean
+    + sellTower(board : Board, tower : Tower) : void
+    + sellUpgrade(tower : Upgradeable, upgrade : StatModifier) : void
 }
 
 @enduml
