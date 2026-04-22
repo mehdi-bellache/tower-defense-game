@@ -1,16 +1,15 @@
 @startuml
 
 class Player {
-  - DEFAULT_LIFE : int
-  - DEFAULT_MONEY : int
+  - {static} DEFAULT_LIFE : int = 20
+  - {static} DEFAULT_MONEY : int = 2500
 
   - life : int
   - money : int
-  - game : BloonTowerDefenseGame
-  - board : Board
+  
 
-  + Player(game : BloonTowerDefenseGame)
-  + Player(life : int, money : int, game : BloonTowerDefenseGame)
+  + Player()
+  + Player(life : int, money : int)
 
   + getLife() : int
   + getMoney() : int
@@ -23,8 +22,6 @@ class Player {
   + spendMoney(amount : int) : void
   + gainMoney(amount : int) : void
 
-  + sellTower(board : Board, tower : Tower) : void
-  + sellUpgrade(tower : Upgradeable, upgrade : StatModifier) : void
 }
 
 @enduml
