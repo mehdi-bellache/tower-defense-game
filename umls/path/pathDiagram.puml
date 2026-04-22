@@ -8,13 +8,13 @@ class Path {
 
   + addCell(cell : Cell) : void
   + removeCell(index : int) : void
+  + clear() : void
   + getCell(index : int) : Cell
   + size() : int
   + isEmpty() : boolean
   + getStart() : Cell
   + getEnd() : Cell
   + contains(cell : Cell) : boolean
-  + clear() : void
   + getCells() : List<Cell>
 }
 
