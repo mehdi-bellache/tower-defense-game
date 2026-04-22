@@ -8,37 +8,27 @@ abstract class Tower {
     # lastShootTime : int
     # position : Position
     # strategy : Strategy
-
     + Tower(cost : int, baseRange : int, cadence : int, position : Position, strategy : Strategy)
-
     + getCost() : int
     + getCadence() : int
     + getRange() : int
     + getLastShootTime() : int
     + getPosition() : Position
     + getStrategy() : Strategy
-
     + getTargets() : List<Balloon>
-
     + setLastShootTime(lastShootTime : int) : void
     + setPosition(position : Position) : void
     + setStrategy(strategy : Strategy) : void
-
     + addToBoard(board : Board) : void
-
     + hasInfiniteRange() : boolean
     + getCellsInRange(board : Board) : List<Cell>
-    + isInRange(balloon : Balloon, board : Board) : boolean
+    # isInRange(balloon : Balloon, board : Board) : boolean
     + canShoot(currentTick : int) : boolean
-
     + equals(o : Object) : boolean
-
     + sell() : int
-
-    + act(tick : int) : void {abstract}
-
+    + {abstract} act(tick : int) : void 
     + getTextualRepresentation() : String
-    + toString() : String
+    + toString() : String <<override>>
     + getSymbol() : String
 }
 
