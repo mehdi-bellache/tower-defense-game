@@ -95,19 +95,26 @@ public class InteractionManager {
      * Choices will be made randomly or interactively depending on the game's implementation.
      * @param player the current player
      * @param board the current board being played on
+     * @return boolean value, true if an action was made and false if the action choosen is the quit Menu
      */
-    public void runMainMenu(Player player, Board board) {
+    public boolean runMainMenu(Player player, Board board) {
 
         List<PlayerAction> currentlyAvailableActions = actionsFilter.applyFilter(this.availableActions);
 
 
-        this.mainLC.choose("/**********************************/\n" + 
+        PlayerAction choosenAction = this.mainLC.choose("/**********************************/\n" + 
                            "/*                                */\n" + 
                            "/*           MAIN MENU            */\n" +
                            "/*                                */\n" +
                            "/**********************************/\n"        
         , currentlyAvailableActions);
-
+        while (true){
+            if(choosenAction!=null){
+                choosenAction.action(player, board);
+                return true;
+            }
+            return false;
+        }
  
     }
 }
