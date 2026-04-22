@@ -8,12 +8,19 @@ import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.RandomListChooser;
 
 
+/**
+ * A random Tower Defense game with random action selections that inherits from BloonTowerDefenseGame
+ * 
+ * @see BloonTowerDefenseGame
+ */
 public class RandomGame extends BloonTowerDefenseGame {
-    
+
+    /** Creates the random game with a board, debug mode, and number of balloons. */
     public RandomGame(Board board, boolean debug, int balloonNumber) {
         super(board, debug, balloonNumber);
     }
 
+    /** Sets up the game at the beginning: creates the player and prepares the towers */
     @Override
     protected void setupGame() {
         this.player = new Player(100, 5000); // random values
@@ -23,11 +30,13 @@ public class RandomGame extends BloonTowerDefenseGame {
         System.out.println("Round Started ! You have " + player.getMoney() + " Gold.");
     }
 
+
+    /**
+     * Happens before each round: shows bot info, lets the player manage towers and starts the next wave
+     */
     @Override
     protected void preRoundActions() {
         System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");
-
-        // should be changer from interactive to random.
         
         RandomListChooser<PlayerAction> mainLC = new RandomListChooser<>();
         InteractionManager interactionManager = new InteractionManager(
