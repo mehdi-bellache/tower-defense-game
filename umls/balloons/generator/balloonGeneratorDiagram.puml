@@ -26,6 +26,7 @@ class GenerateZephyr {
 }
 
 class RandomBalloonGenerator {
+  - factories : List<Function<Path, Balloon>>
   + RandomBalloonGenerator()
   + generateBalloons(nbBalloon : int, board : Board) : void
 }
@@ -37,5 +38,6 @@ BalloonGenerator <|.. GenerateCumulus
 BalloonGenerator <|.. GenerateStratus
 BalloonGenerator <|.. GenerateZephyr
 BalloonGenerator <|.. RandomBalloonGenerator
+
 
 @enduml
