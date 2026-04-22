@@ -1,7 +1,8 @@
 package towerdefense.livrables ;
 
-import towerdefense.BloonTowerDefenseGame ;
 import towerdefense.boards.ClassicalBoard ;
+import towerdefense.game.BloonTowerDefenseGame ;
+import towerdefense.game.RandomGame ;
 
 
 
@@ -46,7 +47,7 @@ public class Livrable2a{
             }
 
             ClassicalBoard board = new ClassicalBoard(colRowBalloon, colRowBalloon); 
-            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, colRowBalloon) ;
+            BloonTowerDefenseGame game = new RandomGame(board, true, colRowBalloon) ;
             game.play();
 
         }
@@ -67,7 +68,7 @@ public class Livrable2a{
                 return;
             }
             ClassicalBoard board = new ClassicalBoard(rowBalloon, col);
-            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, rowBalloon) ;
+            BloonTowerDefenseGame game = new RandomGame(board, true, rowBalloon) ;
             game.play();
 
         }
@@ -92,7 +93,7 @@ public class Livrable2a{
             }    
             
             ClassicalBoard board = new ClassicalBoard(row, col);
-            BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons) ;
+            BloonTowerDefenseGame game = new RandomGame(board, true, nbBalloons) ;
             game.play();
 
         }

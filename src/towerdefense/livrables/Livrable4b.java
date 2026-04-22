@@ -1,7 +1,8 @@
 package towerdefense.livrables;
 
-import towerdefense.BloonTowerDefenseGame;
 import towerdefense.boards.RandomBoard;
+import towerdefense.game.BloonTowerDefenseGame ;
+import towerdefense.game.RandomGame ;
 import towerdefense.towers.tools.generator.RandomTowerGenerator;
 
 public class Livrable4b {
@@ -37,7 +38,7 @@ public class Livrable4b {
         }
          
         // Generate the game
-        BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbPaths); // As many paths as balloons
+        BloonTowerDefenseGame game = new RandomGame(board, true, nbPaths); // As many paths as balloons
 
         // Generate all towers, two times
         RandomTowerGenerator randomTowerGenerator = new RandomTowerGenerator(board);

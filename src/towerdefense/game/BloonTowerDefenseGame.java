@@ -95,7 +95,7 @@ public abstract class BloonTowerDefenseGame {
             board.visualDisplay();
 
             /* Balloons travels the path */
-            while (!(board.getActiveBalloons().isEmpty())) {
+            while (!board.getActiveBalloons().isEmpty()){
 
                 /* Balloons moving and towers shooting on balloons */
                 tick();
@@ -106,6 +106,10 @@ public abstract class BloonTowerDefenseGame {
                 board.visualDisplay();
                 this.clearUnusedBalloons();
                 
+            }
+
+            if (this.currentRound == 10) {
+                player.dealDamage(player.getLife());
             }
             
 
