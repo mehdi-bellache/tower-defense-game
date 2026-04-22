@@ -8,13 +8,21 @@ import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.InteractiveListChooser;
 
 
-
+/**
+ * A Tower Defense game with interactive actions.
+ * It inherits from BloonTowerDefenseGame and and lets the player make choices during gameplay.
+ *
+ * @see BloonTowerDefenseGame
+ */
 public class InteractiveGame extends BloonTowerDefenseGame {
-    
+
+
+    /** Creates An interactive game with a board, debug mode, and number of balloons. */    
     public  InteractiveGame(Board board, boolean debug, int balloonNumber) {
         super(board, debug, balloonNumber);
     }
 
+    /** Sets up the game at the beginning: creates the player and prepares the towers */
     @Override
     protected void setupGame() {
         this.player = new Player(100, 5000); // random values
@@ -24,6 +32,10 @@ public class InteractiveGame extends BloonTowerDefenseGame {
         System.out.println("Round Started ! You have " + player.getMoney() + " Gold.");
     }
 
+
+    /**
+     * Happens before each round: shows Player info, lets the player manage towers and starts the wave
+     */
     @Override
     protected void preRoundActions() {
         System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");

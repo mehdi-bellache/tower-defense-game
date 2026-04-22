@@ -9,13 +9,14 @@ import towerdefense.util.listchooser.RandomListChooser;
 
 
 /**
- * A random Tower Defense game with random action selections that inherits from BloonTowerDefenseGame
- * 
+ * A Tower Defense game with random actions.
+ * It inherits from BloonTowerDefenseGame and uses random choices during gameplay.
+ *
  * @see BloonTowerDefenseGame
  */
 public class RandomGame extends BloonTowerDefenseGame {
 
-    /** Creates the random game with a board, debug mode, and number of balloons. */
+    /** Creates A random game with a board, debug mode, and number of balloons. */
     public RandomGame(Board board, boolean debug, int balloonNumber) {
         super(board, debug, balloonNumber);
     }
@@ -32,7 +33,7 @@ public class RandomGame extends BloonTowerDefenseGame {
 
 
     /**
-     * Happens before each round: shows bot info, lets the player manage towers and starts the next wave
+     * Happens before each round: shows bot info, lets the bot manage towers and starts the wave
      */
     @Override
     protected void preRoundActions() {
