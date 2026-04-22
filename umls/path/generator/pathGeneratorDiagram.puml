@@ -6,13 +6,12 @@
 abstract class GeneratePath {
   # board : Board
   # path : Path
-
+  ..
   + GeneratePath(board : Board)
 
   + getBoard() : Board
   + getPath() : Path
-
-  + generate() : void
+  {abstract} + generate() : void
 }
 
 ' =========================
@@ -20,19 +19,19 @@ abstract class GeneratePath {
 ' =========================
 class GenerateDebugPath {
   + GenerateDebugPath(board : Board)
-  + generate() : void
+  + generate() : void <<override>>
 }
 
 class GenerateMultiplePath {
   + GenerateMultiplePath(board : Board)
-  + generate() : void
+  + generate() : void <<override>>
 
   - addToPath(path : Path, r : int, c : int) : void
 }
 
 class GenerateOnePath {
   + GenerateOnePath(board : Board)
-  + generate() : void
+  + generate() : void <<override>>
 
   - getNextCellPath(currentCell : Cell) : Cell
 }
