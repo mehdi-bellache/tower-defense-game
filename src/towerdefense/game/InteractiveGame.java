@@ -29,7 +29,7 @@ public class InteractiveGame extends BloonTowerDefenseGame {
     /** Sets up the game at the beginning: creates the player and prepares the towers */
     @Override
     protected void setupGame() {
-        this.player = new Player(100, 5000); // random values
+        this.player = new Player(100, 1000000); // Random values for delivrable, will be change
         TowerGenerator towerGenerator = new TowerGenerator(this.board);
         this.towerManager = new TowerManager(towerGenerator, this.player, this.board);
         
