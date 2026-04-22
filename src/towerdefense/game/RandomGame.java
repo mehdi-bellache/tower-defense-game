@@ -8,9 +8,9 @@ import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.RandomListChooser;
 
 
-public class randomGame extends BloonTowerDefenseGame {
+public class RandomGame extends BloonTowerDefenseGame {
     
-    public randomGame(Board board, boolean debug, int balloonNumber) {
+    public RandomGame(Board board, boolean debug, int balloonNumber) {
         super(board, debug, balloonNumber);
     }
 
