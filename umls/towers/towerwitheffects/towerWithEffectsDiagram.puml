@@ -3,7 +3,7 @@
 ' =====================
 ' Interface
 ' =====================
-interface EffectTower {
+interface EffectTower <<interface>>{
     + getEffect() : Effect
     + act(currentTick : int) : void
 }
@@ -12,15 +12,19 @@ interface EffectTower {
 ' Abstract class (TOP)
 ' =====================
 abstract class Tower
+{
+    + {abstract} act(currentTick : int) : void
+    + {abstract} getSymbol() : String
+}
 
 ' =====================
 ' Helper class (independent)
 ' =====================
 class EffectTowerLogic {
     - EFFECT : Effect
-
     + EffectTowerLogic(effect : Effect)
     + getEffect() : Effect
+    # applyEffect(targets : List<Balloon>) : void
     + act(targets : List, canShoot : boolean) : void
 }
 
@@ -28,29 +32,29 @@ class EffectTowerLogic {
 ' Concrete classes (BOTTOM)
 ' =====================
 class FreezeTower {
-    - COST : int
-    - BASE_RANGE : int
-    - BASE_CADANCE : int
-    - BASE_EFFECT : Effect
+    - {static} COST : int = 400
+    - {static} BASE_RANGE : int=  100
+    - {static} BASE_CADANCE : int = 12
+    - {static} BASE_EFFECT : Effect = FREEZE
     - effectLogic : EffectTowerLogic
-
-    + FreezeTower(position, strategy)
-    + getEffect() : Effect
-    + act(currentTick : int) : void
-    + getSymbol() : String
+    --
+    + FreezeTower(position : Position, strategy : Strategy)
+    + getEffect() : Effect <<override>>
+    + act(currentTick : int) : void <<override>>
+    + getSymbol() : String <<override>>
 }
 
 class SlowTower {
-    - COST : int
-    - BASE_RANGE : int
-    - BASE_CADANCE : int
-    - BASE_EFFECT : Effect
+    - {static} COST : int = 500
+    - {static} BASE_RANGE : int = 100
+    - {static} BASE_CADANCE : int = 15
+    - {static} BASE_EFFECT : Effect = SLOWED
     - effectLogic : EffectTowerLogic
 
-    + SlowTower(position, strategy)
-    + getEffect() : Effect
-    + act(currentTick : int) : void
-    + getSymbol() : String
+    + SlowTower(position : Position, strategy : Strategy)
+    + getEffect() : Effect <<override>>
+    + act(currentTick : int) : void <<override>>
+    + getSymbol() : String <<override>>
 }
 
 ' =====================
