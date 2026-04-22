@@ -1,54 +1,41 @@
 @startuml
 
-interface Upgradeable {
-
-    + int getCadence()
-    + int getRange()
-
-    + void addToBoard(Board board)
-
-    + List<StatModifier> getActiveUpgrades()
-    + List<StatModifier> getAllowedUpgrades()
-    + List<StatModifier> getPurchasableUpgrades()
-
-    + void addUpgrade(StatModifier upgrade)
-    + void removeUpgrade(StatModifier upgrade)
-    + boolean hasUpgrade(StatModifier upgrade)
-    + boolean canAcceptUpgrade(StatModifier upgrade)
-
-    + void addAllowedUpgrade(StatModifier upgrade)
-
-    + void buyUpgrade(Player p, StatModifier upgrade)
-    + void sellUpgrade(Player p, StatModifier upgrade)
-
-    + String getTextualRepresentation()
-    + String getSymbol()
+interface Upgradeable <<interface>>{
+   + getCadence() : int
+    + getRange() : int
+    + addToBoard(board : Board) : void
+    + getActiveUpgrades() : List<StatModifier>
+    + getAllowedUpgrades() : List<StatModifier>
+    + getPurchasableUpgrades() : List<StatModifier>
+    + addUpgrade(upgrade : StatModifier) : void
+    + removeUpgrade(upgrade : StatModifier) : void
+    + hasUpgrade(upgrade : StatModifier) : boolean
+    + canAcceptUpgrade(upgrade : StatModifier) : boolean
+    + addAllowedUpgrade(upgrade : StatModifier) : void
+    + buyUpgrade(p : Player, upgrade : StatModifier) : void
+    + sellUpgrade(p : Player, upgrade : StatModifier) : void
+    + getTextualRepresentation() : String
+    + getSymbol() : String
 }
 
 class UpgradeableLogic {
 
-    - List<StatModifier> activeUpgrades
-    - List<StatModifier> allowedUpgrades
-
+    # activeUpgrades : List<StatModifier>
+    # allowedUpgrades : List<StatModifier>
+    --
     + UpgradeableLogic()
-
-    + double valuesUpgrader(int baseValue, String upgradeType)
-
-    + List<StatModifier> getActiveUpgrades()
-    + List<StatModifier> getAllowedUpgrades()
-    + List<StatModifier> getPurchasableUpgrades()
-
-    + void addUpgrade(StatModifier upgrade)
-    + void removeUpgrade(StatModifier upgrade)
-    + boolean hasUpgrade(StatModifier upgrade)
-    + boolean canAcceptUpgrade(StatModifier upgrade)
-
-    + void addAllowedUpgrade(StatModifier upgrade)
-
-    + void buyUpgrade(Player p, StatModifier upgrade)
-    + void sellUpgrade(Player p, StatModifier upgrade)
-
-    + int calculateSellPrice(int baseCost)
+    + valuesUpgrader(baseValue : int, upgradeType : String) : double
+    + getActiveUpgrades() : List<StatModifier>
+    + getAllowedUpgrades() : List<StatModifier>
+    + getPurchasableUpgrades() : List<StatModifier>
+    + addUpgrade(upgrade : StatModifier) : void
+    + removeUpgrade(upgrade : StatModifier) : void
+    + hasUpgrade(upgrade : StatModifier) : boolean
+    + canAcceptUpgrade(upgrade : StatModifier) : boolean
+    + addAllowedUpgrade(upgrade : StatModifier) : void
+    + buyUpgrade(p : Player, upgrade : StatModifier) : void
+    + sellUpgrade(p : Player, upgrade : StatModifier) : void
+    + calculateSellPrice(baseCost : int) : int
 }
 
 @enduml
