@@ -8,9 +8,10 @@ public interface BalloonGenerator {
   /**
    * abstract methode that serve to generate balloons on a given board
    * 
-   * @param nbBalloon the number of balloons to generate on the board
-   * @param board     the board where to generate the balloons on
+   * @param nbBalloon number of balloons that will be generated
+   * @param board     the selected board where the balloons will be placed
+   * @param gameLevel The game level at the start of the game (can be ignored by static generators).
    */
-  public void generateBalloons(int nbBalloon, Board board);
+  public void generateBalloons(int nbBalloon, Board board, int gameLevel);
 
 }
