@@ -1,8 +1,7 @@
 package towerdefense.game;
+import towerdefense.balloons.generator.EvolvingBalloonGenerator;
 import towerdefense.boards.Board;
-import towerdefense.player.Player;
-import towerdefense.player.actions.InteractionManager;
-import towerdefense.player.actions.PlayerAction;
+import towerdefense.player.actions.*;
 import towerdefense.towers.tools.TowerManager;
 import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.RandomListChooser;
@@ -29,9 +28,9 @@ public class RandomGame extends BloonTowerDefenseGame {
     /** Sets up the game at the beginning: creates the player and prepares the towers */
     @Override
     protected void setupGame() {
-        this.player = new Player(100, 1000000); // Random values for delivrable, will be change
         TowerGenerator towerGenerator = new TowerGenerator(this.board);
         this.towerManager = new TowerManager(towerGenerator, this.player, this.board);
+        this.balloonGenerator = new EvolvingBalloonGenerator();
         
         System.out.println("Round Started ! You have " + player.getMoney() + " Gold.");
     }
