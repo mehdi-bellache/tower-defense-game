@@ -106,4 +106,12 @@ public class Player {
         this.money += amount;
     }
 
+    /**
+     * Returns true if the player is still alive, returns false otherwise
+     * @return true if the player is still alive, returns false otherwise
+     */
+    public boolean isAlive(){
+        return this.life > 0;
+    }
+
 }
