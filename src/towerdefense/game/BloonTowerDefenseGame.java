@@ -4,7 +4,7 @@ package towerdefense.game;
 import java.util.*;
 
 import towerdefense.balloons.Balloon;
-import towerdefense.balloons.generator.RandomBalloonGenerator;
+import towerdefense.balloons.generator.*;
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.projectiles.ExtraBombProjectile;
@@ -25,7 +25,7 @@ public abstract class BloonTowerDefenseGame {
     protected int currentRound;
     /** Current time / "tick" of the game */
     protected int currentTick;
-    /** balloonNumber the Number of balloons required (temporary used for Deliverable 2 to 5) */
+    /** balloonNumber the Number of balloons required for a certain round */
     protected int balloonNumber;
     /* List of all upgrades available */
     protected List<StatModifier> upgradesAvailable;
@@ -33,22 +33,28 @@ public abstract class BloonTowerDefenseGame {
     protected Player player;
     /* attribut for the towerManager */
     protected TowerManager towerManager;
-
+    /** Balloon generator */
+    protected BalloonGenerator balloonGenerator;
+    /** The current level of the game (Balloons with a level lower than or equal to this value may appear) */
+    protected int gameLevel;
+    /** random used to generate a number of balloons per round */
+    protected Random random;
 
     /**
      * Initialize the Bloon Tower Defense game
      * 
      * @param board         the board on which we play
      * @param debug         if debug = <code>True</code> then debug information will be displayed
-     * @param balloonNumber the desired number of balloons
      */
-    public BloonTowerDefenseGame(Board board, boolean debug, int balloonNumber) {
+    public BloonTowerDefenseGame(Board board, boolean debug) {
         this.board = board;
         this.debug = debug;
         this.currentRound = 0;
         this.currentTick = 0;
-        this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
+        this.balloonNumber = 0; 
+        this.gameLevel = 1;
         this.player = new Player(GameConstants.PLAYER_STARTING_LIFE, GameConstants.PLAYER_STARTING_MONEY);
+        this.random = new Random();
         // Initialization of all available upgrades
         this.initUpgrades();
     }
@@ -66,22 +72,26 @@ public abstract class BloonTowerDefenseGame {
      */
     public void play() {
         
+        // Setup generators
         setupGame();
-        RandomBalloonGenerator balloonRandomGenerator = new RandomBalloonGenerator();
         
         if(this.debug){
             System.out.println(board.getTextualRepresentation());
         }
-        while (this.player.getLife() > 0 && this.currentRound < 10) {
+        while (this.player.isAlive()) {
             
             /* Actions before starting the round */
             preRoundActions();
         
             /* Start the round */
             this.currentRound += 1;
+            
 
             /* Generate balloons */
-            balloonRandomGenerator.generateBalloons(this.balloonNumber, board); // <- In board.activeBalloonsList
+            nbBalloonsPerRound();
+            gameLevelEnhancer();
+            this.balloonGenerator.generateBalloons(this.balloonNumber, this.board,this.gameLevel);
+            
 
             /* ------- INITIAL BOARD [Before Round] ------- */
             if (this.debug) {
@@ -129,38 +139,24 @@ public abstract class BloonTowerDefenseGame {
 
     /**
      * Remove balloons that are no longer active : 
-     * - shut-down balloons
-     * - balloons that have reached the finish line
+     * - shut-down balloons (Give money to the player)
+     * - balloons that have reached the finish line (Remove some of the player's health)
+     * 
+     * See the Game Design file for more infos (Spec_BloonTDG.md)
      */
     public void removeInactiveBalloons(){
-        clearDeadBalloons();
-        clearArrivedBalloons();
-    }
-
-    /**
-     * Remove the balloons that have been shot down and give money to the player
-     */
-    private void clearDeadBalloons() {
-        int nbBalloonsBefore = board.getActiveBalloons().size();
-        board.getActiveBalloons().removeIf(balloon -> balloon.isDead());
-        this.player.gainMoney((nbBalloonsBefore - board.getActiveBalloons().size()) * 100); // Constant for the moment
-    }
-
-    /**
-     * Remove the balloons that have completed the path and remove some of the player's health.
-     */
-    private void clearArrivedBalloons(){
-        int nbBalloonsBefore = board.getActiveBalloons().size();
-        board.getActiveBalloons().removeIf(balloon -> balloon.isFinishedPath());
-        this.player.dealDamage((nbBalloonsBefore - board.getActiveBalloons().size()) * 1); // Constant for the moment
-
+        for(Balloon b: board.getActiveBalloons()){
+            if(b.isDead()){
+                this.player.gainMoney((int)(b.getLife() * 20));
+            }
+            if(b.isFinishedPath()){
+                this.player.dealDamage((int)b.getLife());
+            }
+        }
+        board.getActiveBalloons().removeIf(balloon -> balloon.isDead() || balloon.isFinishedPath());
     }
 
     
-
-    /* <<< DEBUG METHODS >>> */
-
-
 
     /**
      * Get the current round of the game
@@ -180,7 +176,108 @@ public abstract class BloonTowerDefenseGame {
         return this.currentTick;
     }
 
+    /**
+     * Setting up the game by initializing instances of generators and tools that do not change during gameplay.
+     */
+    protected abstract void setupGame();
 
+    /**
+     * manages all of the prerounds Actions
+     */
+    protected abstract void preRoundActions();
+
+
+
+    /**********************************/
+    /*       Upgrades Methods         */
+    /**********************************/
+    
+    
+    /**
+     * Initializes the list of all upgrades available in the game.
+     * <p> This method is designed to be overridden by subclasses or specialized 
+     * game modes to define a custom set of available upgrades.</p>
+     */
+    protected void initUpgrades() {
+        this.upgradesAvailable = new ArrayList<>(List.of(
+            // Bomb Tower
+            new PowerStatModifier("damage", 1.0, false, 200),
+            new RangeStatModifier("range", 1.50, true, 250),
+            new CadenceStatModifier("cadence", 0.75, true, 300),
+            new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()),
+            
+            // Gorilla Tower
+            new RangeStatModifier("range", 1.50, true, 400),
+            new PowerStatModifier("damage", 2.0, false, 600),
+            new CadenceStatModifier("cadence", 0.33, true, 1000),
+            
+            // MonkeyDartTower
+            new RangeStatModifier("range", 1.25, true, 100),
+            new CadenceStatModifier("cadence", 0.75, true, 150),
+            new PowerStatModifier("damage", 1.0, false, 100),
+            
+            // NeedleTower
+            new RangeStatModifier("range", 1.20, true, 150),
+            new CadenceStatModifier("cadence", 0.75, true, 200), 
+            
+            // SniperMonkeyTower
+            new CadenceStatModifier("cadence", 0.75, true, 200),
+            new PowerStatModifier("damage", 2.0, false, 300)
+        ));
+    }
+
+    /**
+     * [DEV PURPOSE]
+     * Sets the list of available upgrades for the game.
+     * This allows developers to completely replace the default upgrade set.
+     * @param upgrades the new list of StatModifier to be available
+     */
+    public void setUpgradesAvailable(List<StatModifier> upgrades) {
+        this.upgradesAvailable = new ArrayList<>(upgrades);
+    }
+
+    /**
+     * [DEV PURPOSE]
+     * Adds a single upgrade to the existing list of available upgrades.
+     * Useful for developers who want to extend the default set without replacing it.
+     * @param upgrade the StatModifier to add to the game
+     */
+    public void addUpgradeAvailable(StatModifier upgrade) {
+        if (this.upgradesAvailable == null) {
+            this.upgradesAvailable = new ArrayList<>();
+           }
+        this.upgradesAvailable.add(upgrade);
+    }
+
+    
+    /**********************************/
+    /*     Balloons Wave Methods      */
+    /**********************************/
+
+    /**
+     * Calculate the number of balloons to deploy for the round
+     * 
+     * See the Game Design file for more infos (Spec_BloonTDG.md)
+     */
+    protected void nbBalloonsPerRound(){
+        this.balloonNumber = 5 + (this.currentRound * 3) + this.random.nextInt(6);
+    }
+
+    /**
+     * Increases the game level after a certain number of rounds
+     * 
+     * See the Game Design file for more infos (Spec_BloonTDG.md)
+     */
+    public void gameLevelEnhancer(){
+        if(this.currentRound % 3 == 0){
+            this.gameLevel += 1;
+        }
+    }
+
+
+    /**********************************/
+    /*         Debug Methods          */
+    /**********************************/
 
     /**
      * [DEBUG PURPOSE]
@@ -199,68 +296,5 @@ public abstract class BloonTowerDefenseGame {
         debugResult += "\n\n---------- END DEBUG ----------";
         return debugResult;
     }
-    
-    /**
-     * Initializes the list of all upgrades available in the game.
-     * <p> This method is designed to be overridden by subclasses or specialized 
-     * game modes to define a custom set of available upgrades.</p>
-     */
-    protected  void initUpgrades() {
-    this.upgradesAvailable = new ArrayList<>(List.of(
-        // Bomb Tower
-        new PowerStatModifier("damage", 1.0, false, 200),
-        new RangeStatModifier("range", 1.50, true, 250),
-        new CadenceStatModifier("cadence", 0.75, true, 300),
-        new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()),
-        
-        // Gorilla Tower
-        new RangeStatModifier("range", 1.50, true, 400),
-        new PowerStatModifier("damage", 2.0, false, 600),
-        new CadenceStatModifier("cadence", 0.33, true, 1000),
-        
-        // MonkeyDartTower
-        new RangeStatModifier("range", 1.25, true, 100),
-        new CadenceStatModifier("cadence", 0.75, true, 150),
-        new PowerStatModifier("damage", 1.0, false, 100),
-        
-        // NeedleTower
-        new RangeStatModifier("range", 1.20, true, 150),
-        new CadenceStatModifier("cadence", 0.75, true, 200), 
-        
-        // SniperMonkeyTower
-        new CadenceStatModifier("cadence", 0.75, true, 200),
-        new PowerStatModifier("damage", 2.0, false, 300)
-    ));
-    }
-
-    /**
-     * Sets the list of available upgrades for the game.
-     * This allows developers to completely replace the default upgrade set.
-     * @param upgrades the new list of StatModifier to be available
-     */
-    public void setUpgradesAvailable(List<StatModifier> upgrades) {
-        this.upgradesAvailable = new ArrayList<>(upgrades);
-    }
-
-    /**
-     * Adds a single upgrade to the existing list of available upgrades.
-     * Useful for developers who want to extend the default set without replacing it.
-     * @param upgrade the StatModifier to add to the game
-     */
-    public void addUpgradeAvailable(StatModifier upgrade) {
-        if (this.upgradesAvailable == null) {
-            this.upgradesAvailable = new ArrayList<>();
-           }
-        this.upgradesAvailable.add(upgrade);
-    }
-
-    /**
-     * method that setup the game,towergenerator and towermanager
-     */
-    protected abstract void setupGame();
-    /**
-     * manages all of the prerounds Actions
-     */
-    protected abstract void preRoundActions();
 
 }
