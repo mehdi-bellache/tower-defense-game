@@ -12,25 +12,39 @@ public class Livrable6b {
 
     public static void main(String[] args) {
 
-        if (args.length < 3) {
-            System.out.println("Usage: java Livrable6b <rows> <columns> <nbPaths>");
+        if (args.length < 2) {
+            System.err.println("Usage: java Livrable6b <rows> <columns>");
             return;
         }
-
-        int rows = Integer.parseInt(args[0]);
-        int cols = Integer.parseInt(args[1]);
-        int nbPaths = Integer.parseInt(args[2]);
-
-        // Generate the board
-        Board board = new RandomBoard(rows, cols, nbPaths);
+        if (args.length > 2) {
+            System.out.println("Usage: java Livrable6b <rows> <columns>\n\tWarning: Other elements ignored\n");
+        }
 
 
-        BloonTowerDefenseGame game = new InteractiveGame(board, true);
-        game.play();
+        try{
+            int rows = Integer.parseInt(args[0]);
+            int cols = Integer.parseInt(args[1]);
+            int nbPaths = Integer.parseInt(args[2]);
+
+            if (rows <= 0 || cols <= 0) {
+                System.err.println("Error: Dimensions must be positive integers.");
+                return;
+            }
+
+            if(nbPaths <= 0){
+                System.err.println("Error: The number of paths must be strictly positive.");
+                return;
+            }
+
+            // Generate the board
+            Board board = new RandomBoard(rows, cols, nbPaths);
+            BloonTowerDefenseGame game = new RandomGame(board, true);
+            game.play();
+        } catch(NumberFormatException e){
+            System.err.println("Usage: java Livrable6b <rows> <columns>\n\tError: Please enter valid integers.");
+            return;
+        }
     }
 
 
-
-    
-    
 }
