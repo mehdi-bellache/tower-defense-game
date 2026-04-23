@@ -41,6 +41,9 @@ public abstract class Balloon {
     /**the exacat position of the balloon int the cell */
     protected  Position exactPosition;
 
+    /** Damage level / "danger" level of this balloon */
+    protected int damageLevel;
+
     /**
      * Creates a balloon following a given trajectory.
      *
@@ -57,6 +60,7 @@ public abstract class Balloon {
         this.life = this.getDefaultLife();
         Position startPos = trajectory.getCell(0).getPosition();
         this.exactPosition = new Position(startPos.getX(), startPos.getY());
+        this.damageLevel = (int) Math.ceil((this.life * 1.5) + (this.speed * 0.5) - 1); // Level calculation
     }
 
     /* << GETTERS & SETTERS >> */
@@ -70,7 +74,7 @@ public abstract class Balloon {
         return this.trajectory.getCell(currentIndex);
     }
     /**
-     * Return the exact posotion of balloon in the cell
+     * Return the exact position of balloon in the cell
      * @return the exact position of the balloon
      */
     public Position getPosition(){
@@ -135,6 +139,14 @@ public abstract class Balloon {
             return this.speed * this.effect.getSpeedEffect();
         }
         return this.speed;
+    }
+
+    /**
+     * Get the level of damage / "danger level" of this balloon
+     * @return the level of damage of this balloon
+     */
+    public int getDamageLevel(){
+        return this.damageLevel;
     }
 
     /**
