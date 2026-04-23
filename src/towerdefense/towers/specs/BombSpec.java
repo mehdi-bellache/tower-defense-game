@@ -1,6 +1,7 @@
 package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.BombStrategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.BombTower;
@@ -22,7 +23,7 @@ public class BombSpec implements TowerSpec {
      */
     @Override
     public int getCost() {
-        return 600;
+        return GameConstants.BOMB_TOWER_COST;
     }
 
     /**

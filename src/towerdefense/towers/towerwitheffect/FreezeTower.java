@@ -1,5 +1,6 @@
 package towerdefense.towers.towerwitheffect;
 
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.util.*;
@@ -12,13 +13,13 @@ import towerdefense.util.*;
 public class FreezeTower extends Tower implements EffectTower {
 
     /** The cost for this type of tower */
-    private static final int COST = 400;
-    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_RANGE = 100;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_CADANCE = 12;
+    private static final int COST = GameConstants.FREEZE_TOWER_COST;
+    /* The range at the intialization for this type of tower */
+    private static final int BASE_RANGE = GameConstants.FREEZE_TOWER_RANGE;
+    /* The cadance at the intialization for this type of tower */
+    private static final int BASE_CADANCE = GameConstants.FREEZE_TOWER_CADANCE;
     /* The effect at the intialization for this type of tower */
-    private static final Effect BASE_EFFECT = Effect.FREEZE;
+    private static final Effect BASE_EFFECT = GameConstants.FREEZE_TOWER_EFFECT;
 
     /** The "Effect logic" that will be used to fulfill the methods requested by EffectTower interface */
     private final EffectTowerLogic effectLogic = new EffectTowerLogic(BASE_EFFECT);

@@ -1,6 +1,7 @@
 package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.GorrillaTower;
@@ -23,7 +24,7 @@ public class GorillaSpec implements TowerSpec {
      */
     @Override
     public int getCost() {
-        return 1200;
+        return GameConstants.GORILLA_TOWER_COST;
     }
 
     /**

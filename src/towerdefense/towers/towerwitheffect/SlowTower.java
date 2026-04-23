@@ -1,5 +1,6 @@
 package towerdefense.towers.towerwitheffect;
 
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.util.*;
@@ -12,13 +13,13 @@ import towerdefense.util.*;
 public class SlowTower extends Tower implements EffectTower {
 
     /** The cost for this type of tower */
-    private static final int COST = 500;
-    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_RANGE = 100;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_CADANCE = 15;
+    private static final int COST = GameConstants.SLOW_TOWER_COST;
+    /* The range at the intialization for this type of tower  */
+    private static final int BASE_RANGE = GameConstants.SLOW_TOWER_RANGE;
+    /* The cadance at the intialization for this type of tower */
+    private static final int BASE_CADANCE = GameConstants.SLOW_TOWER_CADANCE;
     /* The effect at the intialization for this type of tower */
-    private static final Effect BASE_EFFECT = Effect.SLOWED;
+    private static final Effect BASE_EFFECT = GameConstants.SLOW_TOWER_EFFECT;
 
     /** The "Effect logic" that will be used to fulfill the methods requested by EffectTower interface */
     private final EffectTowerLogic effectLogic = new EffectTowerLogic(BASE_EFFECT);

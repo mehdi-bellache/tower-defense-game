@@ -1,6 +1,7 @@
 package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.towerwitheffect.SlowTower;
@@ -22,7 +23,7 @@ public class SlowSpec implements TowerSpec {
      */
     @Override
     public int getCost() {
-        return 500;
+        return GameConstants.SLOW_TOWER_COST;
     }
 
     /**

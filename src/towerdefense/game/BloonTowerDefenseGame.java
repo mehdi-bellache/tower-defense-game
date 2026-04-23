@@ -48,6 +48,7 @@ public abstract class BloonTowerDefenseGame {
         this.currentRound = 0;
         this.currentTick = 0;
         this.balloonNumber = balloonNumber; /* Temporary for Deliverable2 and 3*/
+        this.player = new Player(GameConstants.PLAYER_STARTING_LIFE, GameConstants.PLAYER_STARTING_MONEY);
         // Initialization of all available upgrades
         this.initUpgrades();
     }

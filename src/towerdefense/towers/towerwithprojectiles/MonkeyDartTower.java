@@ -2,7 +2,8 @@ package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
 
-import towerdefense.projectiles.*;
+import towerdefense.game.GameConstants;
+import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
@@ -18,13 +19,13 @@ import towerdefense.util.Position;
 public class MonkeyDartTower extends BaseUpgradeableProjectileTower{
 
     /** The cost for this type of tower */
-    private static final int COST = 200;
-    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_RANGE = 100;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_CADANCE = 5;
-    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final Projectile BASE_PROJECTILE = new DartProjectile();
+    private static final int COST = GameConstants.MONKEY_TOWER_COST;
+    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_RANGE = GameConstants.MONKEY_TOWER_RANGE;
+    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_CADANCE = GameConstants.MONKEY_TOWER_CADANCE;
+    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final Projectile BASE_PROJECTILE = GameConstants.MONKEY_TOWER_PROJECTILE;
 
 
     /***

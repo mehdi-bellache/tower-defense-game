@@ -1,15 +1,17 @@
 package towerdefense.projectiles;
 
+import towerdefense.game.GameConstants;
+
 /**
  *  This class generates bomb-type projectiles; by definition, its purpose is to hit multiple balloons at once.
  */
 public class BombProjectile extends Projectile {
     /** Default damage constant for balloons in this area */
-    private static final int DEFAULT_DAMAGE_ZONE = 1;
+    private static final int DEFAULT_DAMAGE_ZONE = GameConstants.BOMB_DAMAGE_ZONE;
     /** constant of the default Damage */
-    private static final int DEFAULT_DAMAGE = 2;
+    private static final int DEFAULT_DAMAGE = GameConstants.BOMB_DAMAGE;
     /** damage zone by the bomb */
-    private int damageZone;
+    protected int damageZone;
 
     /**
      * constructor for the BombProjectile class

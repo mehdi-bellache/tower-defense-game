@@ -2,7 +2,8 @@ package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
 
-import towerdefense.projectiles.*;
+import towerdefense.game.GameConstants;
+import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
@@ -18,13 +19,13 @@ import towerdefense.util.Position;
 public class GorrillaTower extends BaseUpgradeableProjectileTower{
 
     /** The cost for this type of tower */
-    private static final int COST = 1200;
-    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_RANGE = 200;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_CADANCE = 10;
-    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final Projectile BASE_PROJECTILE = new SharpDartProjectile();
+    private static final int COST = GameConstants.GORILLA_TOWER_COST;
+    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_RANGE = GameConstants.GORILLA_TOWER_RANGE;
+    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_CADANCE = GameConstants.GORILLA_TOWER_CADANCE;
+    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final Projectile BASE_PROJECTILE = GameConstants.GORILLA_TOWER_PROJECTILE;
 
 
     /***

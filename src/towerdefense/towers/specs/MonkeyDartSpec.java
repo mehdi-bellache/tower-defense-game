@@ -1,6 +1,7 @@
 package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.MonkeyDartTower;
@@ -23,7 +24,7 @@ public class MonkeyDartSpec implements TowerSpec {
      */
     @Override
     public int getCost() {
-        return 200;
+        return GameConstants.MONKEY_TOWER_COST;
     }
 
     /**

@@ -2,7 +2,8 @@ package towerdefense.towers.towerwithprojectiles;
 
 import java.util.List;
 
-import towerdefense.projectiles.*;
+import towerdefense.game.GameConstants;
+import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
@@ -18,13 +19,13 @@ import towerdefense.util.Position;
 public class NeedleTower extends BaseUpgradeableProjectileTower {
 
     /** The cost for this type of tower */
-    private static final int COST = 350;
-    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_RANGE = 80;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_CADANCE = 7;
-    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final Projectile BASE_PROJECTILE = new NeedleProjectile();
+    private static final int COST = GameConstants.NEEDLE_TOWER_COST;
+    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_RANGE = GameConstants.NEEDLE_TOWER_RANGE;
+    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_CADANCE = GameConstants.NEEDLE_TOWER_CADANCE;
+    /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final Projectile BASE_PROJECTILE = GameConstants.NEEDLE_TOWER_PROJECTILE;
 
 
     /**
