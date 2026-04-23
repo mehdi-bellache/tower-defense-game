@@ -27,8 +27,8 @@ public class GeneratorCumulusTest{
 
     @Test
     public void testGeneratorCumulusWithInvalidNbBalloons(){
-        this.generator.generateBalloons(-4,this.board1);
-        this.generator.generateBalloons(0, this.board2);
+        this.generator.generateBalloons(-4,this.board1,1);
+        this.generator.generateBalloons(0, this.board2,1);
         assertEquals(0, this.board1.getActiveBalloons().size());
         assertEquals(0, this.board2.getActiveBalloons().size());
     }
@@ -36,8 +36,8 @@ public class GeneratorCumulusTest{
 
     @Test
     public void testGeneratorCumulusWithValidNbBalloons(){
-        this.generator.generateBalloons(60,this.board1);
-        this.generator.generateBalloons(10, this.board2);
+        this.generator.generateBalloons(60,this.board1,1);
+        this.generator.generateBalloons(10, this.board2,1);
         assertEquals(60, this.board1.getActiveBalloons().size());
         assertEquals(10, this.board2.getActiveBalloons().size());
     }
