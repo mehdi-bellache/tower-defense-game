@@ -9,7 +9,6 @@ public class BloonTowerDefenseMain {
     public static void main(String[] args) {
         int width = 10;
         int height = 10;
-        int balloonNumber = 20;
 
         System.out.println("=== WELCOME TO THE TOWER DEFENSE GAME ===");
         try {
@@ -17,15 +16,13 @@ public class BloonTowerDefenseMain {
             width = Input.readInt();
             System.out.print("Height ? : ");
             height = Input.readInt();
-            System.out.print("NB OF BALLOONS : ");
-            balloonNumber = Input.readInt();
         } catch (IOException e) {
             System.out.println("Invalid Input.");
         }
 
         Board board = new ClassicalBoard(width, height);
         
-        BloonTowerDefenseGame myGame = new InteractiveGame(board, false, balloonNumber);
+        BloonTowerDefenseGame myGame = new InteractiveGame(board, false);
         myGame.play();
     }
 }
