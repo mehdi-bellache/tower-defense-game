@@ -203,6 +203,7 @@ fabric.properties
 *.nar
 *.ear
 *.zip
+!Livrables_Archives.zip
 *.tar.gz
 *.rar
 
