@@ -1,14 +1,11 @@
 package towerdefense;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-import towerdefense.boards.Board;
-import towerdefense.boards.ClassicalBoard;
-import towerdefense.strategy.FirstOutStrategy;
-import towerdefense.strategy.Strategy;
-import towerdefense.towers.towerwitheffect.FreezeTower;
-import towerdefense.towers.towerwitheffect.SlowTower;
+import towerdefense.boards.*;
+import towerdefense.game.*;
+import towerdefense.strategy.*;
+import towerdefense.towers.towerwitheffect.*;
 import towerdefense.towers.towerwithprojectiles.*;
 import towerdefense.util.Position;
 
@@ -29,9 +26,8 @@ public class debugTowerDefenseMain {
     public static void main(String[] args) {
         int rows = 10;
         int cols = 10;
-        int nbBalloons = 3;
         Board board = new ClassicalBoard(rows, cols);
-        BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons);
+        BloonTowerDefenseGame game = new RandomGame(board, true);
         Position[] positions = {
             new Position(1, 1), new Position(1, 3), new Position(1, 5),
             new Position(3, 1), new Position(3, 3), new Position(3, 5),
