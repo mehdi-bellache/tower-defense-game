@@ -81,7 +81,8 @@ public class TowerManager {
         Position position = new Position(x, y);
 
         if(!this.board.getAllowTowersOnPath() && this.board.getCell(position).isOnPath()){
-            System.out.println("the position entered is a path position.");
+            this.board.visualDisplay(); // Should be dependent on the board itself
+            System.out.println("The position entered is a path position.");
             return false ;
         }
 
@@ -110,9 +111,8 @@ public class TowerManager {
         if (tower == null || board == null) {
             return;
         }
-        int refund = (int) (tower.sell());
+        int refund = (int) (tower.sell(board));
         this.player.gainMoney(refund);
-        board.getAllActiveTowers().remove(tower);
         System.out.println("Tower sold for " + refund + ". New balance: " + this.player.getMoney());
     }
 
