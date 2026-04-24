@@ -75,8 +75,11 @@ public class BuyTowerAction implements PlayerAction {
         return !this.towerManager.getAvailableSpecs().isEmpty();
     }
 
+    /**
+     * @see PlayerAction#toString()
+     */
     @Override
     public String toString(){
-        return "Tower Bought";
+        return "Tower Shop";
     }
 }

@@ -101,9 +101,12 @@ public class SellUpgradeAction implements PlayerAction {
 
     }
 
+    /**
+     * @see PlayerAction#toString()
+     */
     @Override
     public String toString(){
-        return "Upgrade Sold";
+        return "Upgrade Seller";
     }
     
 }

@@ -94,8 +94,11 @@ public class BuyUpgradeAction implements PlayerAction {
         return !canAffordAnyUpgradeFilter.applyFilter(board.getActiveUpgradableTowers()).isEmpty();
     }
     
+    /**
+     * @see PlayerAction#toString()
+     */
     @Override
     public String toString(){
-        return "Upgrade Bought";
+        return "Upgrade Shop";
     }
 }
