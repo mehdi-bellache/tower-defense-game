@@ -60,10 +60,7 @@ public abstract class Projectile {
      * @param target the balloon to hit
      */
     public void hit(Balloon target) {
-
-        double newLife = target.getLife() - this.damage;
-        target.setLife(newLife);
-
+        target.shoot(this.damage);
     }
 
 }
