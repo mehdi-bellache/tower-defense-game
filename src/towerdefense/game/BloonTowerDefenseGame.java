@@ -204,7 +204,7 @@ public abstract class BloonTowerDefenseGame {
             new PowerStatModifier("damage", 1.0, false, 200),
             new RangeStatModifier("range", 1.50, true, 250),
             new CadenceStatModifier("cadence", 0.75, true, 300),
-            new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()),
+            new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile(this.board)),
             
             // Gorilla Tower
             new RangeStatModifier("range", 1.50, true, 400),
