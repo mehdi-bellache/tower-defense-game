@@ -2,7 +2,7 @@ package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
 import towerdefense.game.GameConstants;
-import towerdefense.strategy.BombStrategy;
+import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.BombTower;
 import towerdefense.util.Position;
@@ -35,7 +35,7 @@ public class BombSpec implements TowerSpec {
     @Override
     public Tower create(Position pos, Board board) {
         Tower t = new BombTower(pos, null);
-        t.setStrategy(new BombStrategy(t, board));
+        t.setStrategy(new FirstOutStrategy(t, board));
         return t;
     }
 
