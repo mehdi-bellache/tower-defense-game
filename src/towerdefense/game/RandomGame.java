@@ -32,7 +32,7 @@ public class RandomGame extends BloonTowerDefenseGame {
         this.towerManager = new TowerManager(towerGenerator, this.player, this.board);
         this.balloonGenerator = new EvolvingBalloonGenerator();
         
-        System.out.println("Round Started ! You have " + player.getMoney() + " Gold.");
+        System.out.println("[BOT] Round Started ! You have " + player.getMoney() + " Gold.");
     }
 
     /**
@@ -47,42 +47,16 @@ public class RandomGame extends BloonTowerDefenseGame {
             this.board, this.player, this.towerManager.getGenerator(), mainLC, true, true
         );
 
-        // On définit un nombre d'actions (par exemple 3)
-        // Cela remplace le "while(inMenu)" qui ne s'arrête jamais
-        int actionsToPerform = 3; 
+        System.out.println("[BOT] Manage your Towers. Choose '0 - back' in the menu to START the game.");
         
-        for (int i = 0; i < actionsToPerform; i++) {
-            System.out.println("Action aléatoire n°" + (i+1));
-            // On exécute l'action choisie au hasard par le ListChooser
-            interactionManager.runMainMenu(this.player, this.board);
+        boolean inMenu = true;
+        while (inMenu) {
+            this.board.visualDisplay();
+            System.out.println("\nMoney : " + player.getMoney() + " | HP : " + player.getLife());
+            inMenu = interactionManager.runMainMenu(this.player, this.board);
         }
-
-        System.out.println("Fin de la phase de préparation automatique.");
+        
+        System.out.println("[BOT] The wave of balloons is about to begin! Get ready! 🔥");
     }
 
-
-    
-
-    /**
-     * Happens before each round: shows bot info, lets the bot manage towers and starts the wave
-     */
-    // @Override
-    // protected void preRoundActions() {
-    //     System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");
-        
-    //     RandomListChooser<PlayerAction> mainLC = new RandomListChooser<>();
-    //     InteractionManager interactionManager = new InteractionManager(
-    //         this.board, this.player, this.towerManager.getGenerator(), mainLC, true, true
-    //     );
-
-    //     System.out.println("Manage your Towers. Choose '0 - back' in the menu.");
-        
-    //     boolean inMenu = true;
-    //     while (inMenu) {
-    //         System.out.println("\nArgent : " + player.getMoney() + " | Vies : " + player.getLife());
-    //         inMenu = interactionManager.runMainMenu(this.player, this.board);
-    //     }
-        
-    //     System.out.println("Lancement de la vague de ballons ! Préparez-vous !");
-    // }
 }
