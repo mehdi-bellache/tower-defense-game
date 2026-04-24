@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import towerdefense.boards.ClassicalBoard;
+import towerdefense.boards.DebugBoard;
 import towerdefense.player.Player;
 import towerdefense.towers.Tower;
 import towerdefense.towers.specs.TowerSpec;
@@ -12,14 +12,14 @@ import towerdefense.towers.tools.generator.TowerGenerator;
 
 public class TowerManagerTest {
 
-    private ClassicalBoard board;
+    private DebugBoard board;
     private Player player;
     private TowerGenerator generator;
     private TowerManager manager;
 
     @BeforeEach
     public void before() {
-        board = new ClassicalBoard(5, 5);
+        board = new DebugBoard();
         player = new Player(1000, 1000);
         generator = new TowerGenerator(board);
         manager = new TowerManager(generator, player, board);
