@@ -1,7 +1,5 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.List;
-
 import towerdefense.game.GameConstants;
 import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
@@ -40,19 +38,6 @@ public class GorrillaTower extends BaseUpgradeableProjectileTower{
         this.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 600));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.33, true, 1000));
     } 
-
-    /**
-     * Get upgrades that the tower doesn't yet have
-     * @return the list of upgrades that the tower does not yet have
-     */
-    @Override
-    public List<StatModifier> getPurchasableUpgrades() {
-        return List.of(
-            new RangeStatModifier("range", 1.50, true, 400),
-            new PowerStatModifier("damage", 2.0, false, 600),
-            new CadenceStatModifier("cadence", 0.33, true, 1000)
-        );
-    }
     
     /**
      * @see Tower#getSymbol()

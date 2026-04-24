@@ -1,9 +1,7 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.List;
-
 import towerdefense.game.GameConstants;
-import towerdefense.projectiles.*;
+import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.tools.evolutions.Upgradeable;
@@ -38,18 +36,6 @@ public class SniperMonkeyTower extends BaseUpgradeableProjectileTower{
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
         upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
     }
-
-    /**
-     * Get upgrades that the tower doesn't yet have
-     * @return the list of upgrades that the tower does not yet have
-     */
-    @Override
-    public List<StatModifier> getPurchasableUpgrades() {
-        return List.of(
-            new CadenceStatModifier("cadence", 0.75, true, 200),
-            new PowerStatModifier("damage", 2.0, false, 300)
-        );
-}
 
     /**
      * @see Tower#getSymbol()
