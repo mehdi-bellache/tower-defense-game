@@ -12,11 +12,11 @@ public class Livrable6b {
 
     public static void main(String[] args) {
 
-        if (args.length < 2) {
-            System.err.println("Usage: java Livrable6b <rows> <columns>");
+        if (args.length < 3) {
+            System.err.println("Usage: java Livrable6b <rows> <columns> <nbPaths>");
             return;
         }
-        if (args.length > 2) {
+        if (args.length > 3) {
             System.out.println("Usage: java Livrable6b <rows> <columns>\n\tWarning: Other elements ignored\n");
         }
 
@@ -41,7 +41,7 @@ public class Livrable6b {
             BloonTowerDefenseGame game = new RandomGame(board, true);
             game.play();
         } catch(NumberFormatException e){
-            System.err.println("Usage: java Livrable6b <rows> <columns>\n\tError: Please enter valid integers.");
+            System.err.println("Usage: java Livrable6b <rows> <columns> <nbPaths>\n\tError: Please enter valid integers.");
             return;
         }
     }
