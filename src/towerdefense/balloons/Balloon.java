@@ -259,7 +259,7 @@ public abstract class Balloon {
      * @return a textual representation of this balloon
      */
     public String getTextualRepresentation(){
-        return "Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife() + " / Current Effect : " + this.getEffect() ; 
+        return "Balloon Type : " + this.getClass().getName() +" / Current Position : " + this.getCurrentCell().getPosition() +  " / Current Speed : " + this.getSpeed() + " / Current Life : " + this.getLife() + " / Current Effect : " + this.getEffect() ; 
     }
 
 
