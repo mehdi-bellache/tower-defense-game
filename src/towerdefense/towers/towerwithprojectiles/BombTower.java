@@ -36,7 +36,7 @@ public class BombTower extends BaseUpgradeableProjectileTower{
      */
     public BombTower(Position position, Strategy strategy) {
         super(COST, BASE_RANGE, BASE_CADENCE, position, strategy,BASE_PROJECTILE);
-        this.setProjectile(new BombProjectile(strategy.getBoard()));
+        this.setProjectile(new BombProjectile(this.strategy.getBoard()));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 200));
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 300));
