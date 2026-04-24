@@ -217,15 +217,14 @@ public abstract class Tower {
 
     }
 
-
-    // << Upgrade Managment >> //
-
     /**
      * Returns the amount of money earned when selling the tower.
-     *
+     * The tower is removed from the board
+     * @param board The board on which the tower is sold
      * @return half of the original cost
      */
-    public int sell() {
+    public int sell(Board board) {
+        board.getAllActiveTowers().remove(this);
         return this.cost / 2;
     }
 

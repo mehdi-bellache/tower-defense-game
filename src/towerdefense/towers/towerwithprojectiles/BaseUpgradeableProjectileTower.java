@@ -211,10 +211,16 @@ public abstract class BaseUpgradeableProjectileTower extends BaseProjectileTower
 
     /**
      * Returns 50% of the total gold invested (base cost + all active upgrades).
+     * 
+     * @param board The board on which the tower is sold
      * @return the refund amount for this tower.
+     * 
+     * @see Tower#sell(Board)
      */
     @Override
-    public int sell() {
+    public int sell(Board board) {
+        board.getAllActiveTowers().remove(this);
+        board.getActiveUpgradableTowers().remove(this);
         return this.upgradeLogic.calculateSellPrice(this.baseCost);
     }
 }
