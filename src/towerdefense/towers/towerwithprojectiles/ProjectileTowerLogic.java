@@ -69,11 +69,15 @@ public class ProjectileTowerLogic {
      * @see Tower#act
      * 
      * @param targets the balloons on which the damage will be applied
-     * @param canShoot allows the tower to fire or not
+
      */
-    public void act(List<Balloon> targets, boolean canShoot) {
-        if (canShoot && (!targets.isEmpty())) {            
+    public void act(Tower t, int currentTick) {
+        List<Balloon> targets = t.getTargets();
+        System.out.println("Balloons in range : " + targets.size());
+        if(t.canShoot(currentTick) && !t.getTargets().isEmpty()){
             applyDamage(targets);
+            t.setLastShootTime(currentTick);
         }
+        
     }
 }

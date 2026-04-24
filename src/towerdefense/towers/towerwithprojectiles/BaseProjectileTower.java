@@ -64,10 +64,9 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
      */
     @Override
     public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
-        this.setLastShootTime(currentTick);
-
+        projectileLogic.act(this, currentTick);
     }
+
     /**
      * Override the Tower's method to check if the two objects have the same projectile.
      * @see Tower#equals(Object)
