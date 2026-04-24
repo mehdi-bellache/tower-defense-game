@@ -1,5 +1,6 @@
 package towerdefense.projectiles;
 
+import towerdefense.boards.Board;
 import towerdefense.game.GameConstants;
 
 /**
@@ -7,7 +8,7 @@ import towerdefense.game.GameConstants;
  * multiple targets in an area. The extra bomb is a more powerful version of the
  * bomb.
  */
-public class ExtraBombProjectile extends BombProjectile {
+public class ExtraBombProjectile extends DamageZoneProjectile {
 
     /** Default damage constant for balloons in this area */
     private static final int DEFAULT_DAMAGE_ZONE = GameConstants.EXTRA_BOMB_DAMAGE_ZONE;
@@ -17,15 +18,10 @@ public class ExtraBombProjectile extends BombProjectile {
     /**
      * constructor for the ExtraBombProjectile class
      */
-    public ExtraBombProjectile() {
-        super();
-        this.damage = DEFAULT_DAMAGE;
-        this.damageZone = DEFAULT_DAMAGE_ZONE;
+    public ExtraBombProjectile(Board board) {
+        super(DEFAULT_DAMAGE,DEFAULT_DAMAGE_ZONE,board);
     }
 
-    @Override
-    public String toString() {
-        return this.getClass().getName();
-    }
+    
 
 }
