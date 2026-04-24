@@ -4,7 +4,7 @@ import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
-import towerdefense.util.listchooser.ListChooser;
+import towerdefense.util.listchooser.*;
 
 
 /**
@@ -50,8 +50,10 @@ public class BuyTowerAction implements PlayerAction {
 
         while(towerSpec != null && !purchaseSuccessful && attempts < 100){
 
-            int x = this.towerSpecLC.chooseInt("enter the coordinates x-axis:", board.getColumns());
-            int y = this.towerSpecLC.chooseInt("enter the coordinates y-axis:", board.getRows());
+            System.out.println("enter the coordinate for the row: ");
+            int x = Input.readIntInRange(0,board.getRows());
+            System.out.println("enter the coordinates for the column: ");
+            int y = Input.readIntInRange(0,board.getColumns());
 
             if(towerManager.buyTower(x, y, towerSpec)){
                 purchaseSuccessful = true ;
