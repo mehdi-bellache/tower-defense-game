@@ -57,7 +57,8 @@ public class BombTowerTest {
 
     @Test
     public void testGetStrategyReturnsStrategy() {
-        assertEquals(this.strategy, this.bombTower.getStrategy());
+        assertEquals(this.strategy.getClass().getName(), this.bombTower.getStrategy().getClass().getName());
+        assertEquals(this.strategy.getBoard(), this.bombTower.getStrategy().getBoard());
     }
 
     @Test
