@@ -203,7 +203,7 @@ public abstract class Tower {
      * @return true if enough time passed since last shot
      */
     public boolean canShoot(int currentTick) {
-        return (currentTick - lastShootTime) >= getCadence();
+        return (lastShootTime == 0) || ((currentTick - lastShootTime) >= getCadence());
     }
 
 
