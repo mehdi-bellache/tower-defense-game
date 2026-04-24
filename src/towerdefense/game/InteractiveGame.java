@@ -47,40 +47,15 @@ public class InteractiveGame extends BloonTowerDefenseGame {
             this.board, this.player, this.towerManager.getGenerator(), mainLC, false, true
         );
 
-        // On définit un nombre d'actions (par exemple 3)
-        // Cela remplace le "while(inMenu)" qui ne s'arrête jamais
-        int actionsToPerform = 3; 
+        System.out.println("Manage your Towers. Choose '0 - back' in the menu to START the game.");
         
-        for (int i = 0; i < actionsToPerform; i++) {
-            System.out.println("Action aléatoire n°" + (i+1));
-            // On exécute l'action choisie au hasard par le ListChooser
-            interactionManager.runMainMenu(this.player, this.board);
+        boolean inMenu = true;
+        while (inMenu) {
+            System.out.println("\nMoney : " + player.getMoney() + " | HP : " + player.getLife());
+            inMenu = interactionManager.runMainMenu(this.player, this.board);
         }
-
-        System.out.println("Fin de la phase de préparation automatique.");
+        
+        System.out.println("The wave of balloons is about to begin! Get ready! 🔥");
     }
 
-
-
-
-
-    // @Override
-    // protected void preRoundActions() {
-    //     System.out.println("\n=== STARTING - ROUND " + (this.currentRound + 1) + " ===");
-        
-    //     InteractiveListChooser<PlayerAction> mainLC = new InteractiveListChooser<>();
-    //     InteractionManager interactionManager = new InteractionManager(
-    //         this.board, this.player, this.towerManager.getGenerator(), mainLC, false, true
-    //     );
-
-    //     System.out.println("Manage your Towers. Choose '0 - back' in the menu.");
-        
-    //     boolean inMenu = true;
-    //     while (inMenu) {
-    //         System.out.println("\nArgent : " + player.getMoney() + " | Vies : " + player.getLife());
-    //         inMenu = interactionManager.runMainMenu(this.player, this.board);
-    //     }
-        
-    //     System.out.println("Lancement de la vague de ballons ! Préparez-vous !");
-    // }
 }
