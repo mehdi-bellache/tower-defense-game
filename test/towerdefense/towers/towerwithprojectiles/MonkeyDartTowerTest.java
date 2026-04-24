@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
+import towerdefense.game.GameConstants;
 import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
@@ -30,17 +31,17 @@ public class MonkeyDartTowerTest {
 
     @Test
     public void testGetCost() {
-        assertEquals(200, this.monkeyDartTower.getCost());
+        assertEquals(GameConstants.MONKEY_TOWER_COST, this.monkeyDartTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(100, this.monkeyDartTower.getRange());
+        assertEquals(GameConstants.MONKEY_TOWER_RANGE, this.monkeyDartTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(5, this.monkeyDartTower.getCadence());
+        assertEquals(GameConstants.MONKEY_TOWER_CADENCE, this.monkeyDartTower.getCadence());
     }
 
     @Test

@@ -20,8 +20,8 @@ public class MonkeyDartTower extends BaseUpgradeableProjectileTower{
     private static final int COST = GameConstants.MONKEY_TOWER_COST;
     /* The range at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final int BASE_RANGE = GameConstants.MONKEY_TOWER_RANGE;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature) */
-    private static final int BASE_CADANCE = GameConstants.MONKEY_TOWER_CADANCE;
+    /* The cadence at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_CADENCE = GameConstants.MONKEY_TOWER_CADENCE;
     /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final Projectile BASE_PROJECTILE = GameConstants.MONKEY_TOWER_PROJECTILE;
 
@@ -33,7 +33,7 @@ public class MonkeyDartTower extends BaseUpgradeableProjectileTower{
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public MonkeyDartTower(Position position, Strategy strategy) {
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
+        super(COST, BASE_RANGE, BASE_CADENCE, position, strategy,BASE_PROJECTILE);
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.25, true, 100));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 150));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 100));

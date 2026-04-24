@@ -20,8 +20,8 @@ public class SniperMonkeyTower extends BaseUpgradeableProjectileTower{
     private static final int COST = GameConstants.SNIPER_TOWER_COST;
     /* The range at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final int BASE_RANGE = GameConstants.SNIPER_TOWER_RANGE;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature) */
-    private static final int BASE_CADANCE = GameConstants.SNIPER_TOWER_CADANCE;
+    /* The cadence at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_CADENCE = GameConstants.SNIPER_TOWER_CADENCE;
     /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final Projectile BASE_PROJECTILE = GameConstants.SNIPER_TOWER_PROJECTILE;
 
@@ -32,7 +32,7 @@ public class SniperMonkeyTower extends BaseUpgradeableProjectileTower{
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public SniperMonkeyTower(Position position, Strategy strategy) {
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
+        super(COST, BASE_RANGE, BASE_CADENCE, position, strategy,BASE_PROJECTILE);
         upgradeLogic.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
         upgradeLogic.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 300));
     }

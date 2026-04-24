@@ -16,8 +16,8 @@ public class FreezeTower extends Tower implements EffectTower {
     private static final int COST = GameConstants.FREEZE_TOWER_COST;
     /* The range at the intialization for this type of tower */
     private static final int BASE_RANGE = GameConstants.FREEZE_TOWER_RANGE;
-    /* The cadance at the intialization for this type of tower */
-    private static final int BASE_CADANCE = GameConstants.FREEZE_TOWER_CADANCE;
+    /* The cadence at the intialization for this type of tower */
+    private static final int BASE_CADENCE = GameConstants.FREEZE_TOWER_CADENCE;
     /* The effect at the intialization for this type of tower */
     private static final Effect BASE_EFFECT = GameConstants.FREEZE_TOWER_EFFECT;
 
@@ -32,7 +32,7 @@ public class FreezeTower extends Tower implements EffectTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public FreezeTower(Position position, Strategy strategy) {
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy);
+        super(COST, BASE_RANGE, BASE_CADENCE, position, strategy);
     }
 
     /**********************************/

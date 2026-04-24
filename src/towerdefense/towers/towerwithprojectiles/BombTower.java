@@ -21,8 +21,8 @@ public class BombTower extends BaseUpgradeableProjectileTower{
     private static final int COST = GameConstants.BOMB_TOWER_COST;
     /* The range at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final int BASE_RANGE = GameConstants.BOMB_TOWER_RANGE;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature) */
-    private static final int BASE_CADANCE = GameConstants.BOMB_TOWER_CADANCE;
+    /* The cadence at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_CADENCE = GameConstants.BOMB_TOWER_CADENCE;
     /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final Projectile BASE_PROJECTILE = GameConstants.BOMB_TOWER_PROJECTILE;
 
@@ -35,7 +35,7 @@ public class BombTower extends BaseUpgradeableProjectileTower{
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public BombTower(Position position, Strategy strategy) {
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
+        super(COST, BASE_RANGE, BASE_CADENCE, position, strategy,BASE_PROJECTILE);
         this.setProjectile(new BombProjectile(strategy.getBoard()));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 200));
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));

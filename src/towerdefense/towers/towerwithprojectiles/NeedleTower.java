@@ -20,8 +20,8 @@ public class NeedleTower extends BaseUpgradeableProjectileTower {
     private static final int COST = GameConstants.NEEDLE_TOWER_COST;
     /* The range at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final int BASE_RANGE = GameConstants.NEEDLE_TOWER_RANGE;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature) */
-    private static final int BASE_CADANCE = GameConstants.NEEDLE_TOWER_CADANCE;
+    /* The cadence at the intialization for this type of tower (Can be improved with Upgrade feature) */
+    private static final int BASE_CADENCE = GameConstants.NEEDLE_TOWER_CADENCE;
     /* The projectile at the intialization for this type of tower (Can be improved with Upgrade feature) */
     private static final Projectile BASE_PROJECTILE = GameConstants.NEEDLE_TOWER_PROJECTILE;
 
@@ -35,7 +35,7 @@ public class NeedleTower extends BaseUpgradeableProjectileTower {
      */
     public NeedleTower(Position position, Strategy strategy) {
         
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
+        super(COST, BASE_RANGE, BASE_CADENCE, position, strategy,BASE_PROJECTILE);
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.20, true, 150));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 200));
     }
