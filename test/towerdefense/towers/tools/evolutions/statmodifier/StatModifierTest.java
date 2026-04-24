@@ -20,7 +20,7 @@ public class StatModifierTest {
         this.rangeStatModifier = new RangeStatModifier("range", 25, false, 100) ;
         this.powerStatModifier = new PowerStatModifier("power", 1, false, 250) ;
         this.cadenceStatModifier = new CadenceStatModifier("cadence", 25, false, 150) ;
-        this.extraBombProjectile = new ExtraBombProjectile() ;
+        this.extraBombProjectile = new ExtraBombProjectile(null) ;
         this.projectileStatModifier = new ProjectileStatModifier("projectile", 400, this.extraBombProjectile ) ;
     }
 
