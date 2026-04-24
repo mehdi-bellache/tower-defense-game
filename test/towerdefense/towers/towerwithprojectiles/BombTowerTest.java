@@ -114,7 +114,7 @@ public class BombTowerTest {
 
    @Test
     public void testBombTowerDamageAOE() {
-        this.strategy = new BombStrategy(this.bombTower, this.board);  
+        this.strategy = new FirstOutStrategy(this.bombTower, this.board);  
         this.bombTower.setStrategy(this.strategy);
         
         Path path = this.board.getPathOfIndex(0);
