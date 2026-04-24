@@ -77,12 +77,12 @@ public class MonkeyDartTowerTest {
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.monkeyDartTower.canShoot(1300));
+        assertTrue(this.monkeyDartTower.canShoot(GameConstants.MONKEY_TOWER_CADENCE));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.monkeyDartTower.canShoot(2));
+        assertFalse(this.monkeyDartTower.canShoot(GameConstants.MONKEY_TOWER_CADENCE - 1));
     }
 
     @Test

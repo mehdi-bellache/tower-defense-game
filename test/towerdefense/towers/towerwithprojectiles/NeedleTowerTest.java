@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
+import towerdefense.game.GameConstants;
 import towerdefense.projectiles.*;
 import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
@@ -30,17 +31,17 @@ public class NeedleTowerTest {
 
     @Test
     public void testGetCost() {
-        assertEquals(350, this.needleTower.getCost());
+        assertEquals(GameConstants.NEEDLE_TOWER_COST, this.needleTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(80, this.needleTower.getRange());
+        assertEquals(GameConstants.NEEDLE_TOWER_RANGE, this.needleTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(7, this.needleTower.getCadence());
+        assertEquals(GameConstants.NEEDLE_TOWER_CADENCE, this.needleTower.getCadence());
     }
 
     @Test
@@ -77,12 +78,12 @@ public class NeedleTowerTest {
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.needleTower.canShoot(1300));
+        assertTrue(this.needleTower.canShoot(GameConstants.NEEDLE_TOWER_CADENCE));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.needleTower.canShoot(5));
+        assertFalse(this.needleTower.canShoot(GameConstants.NEEDLE_TOWER_CADENCE - 1));
     }
 
     @Test

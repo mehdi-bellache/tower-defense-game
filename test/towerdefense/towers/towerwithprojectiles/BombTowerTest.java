@@ -6,9 +6,11 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
+import towerdefense.game.GameConstants;
 import towerdefense.projectiles.BombProjectile;
 import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
+import towerdefense.towers.specs.BombSpec;
 import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 import towerdefense.path.Path;
@@ -23,25 +25,24 @@ public class BombTowerTest {
     public void before() {
         this.board = new DebugBoard();
         this.position = new Position(4, 0);
-        this.bombTower = new BombTower(this.position, null);
+        this.bombTower = (BombTower) new BombSpec().create(position, board); // Force the tower to be a Bomb Tower
         this.strategy = new FirstOutStrategy(this.bombTower, this.board);
-        this.bombTower.setStrategy(this.strategy);
         this.board.addTower(bombTower);
     }
 
     @Test
     public void testGetCost() {
-        assertEquals(600, this.bombTower.getCost());
+        assertEquals(GameConstants.BOMB_TOWER_COST, this.bombTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(150, this.bombTower.getRange());
+        assertEquals(GameConstants.BOMB_TOWER_RANGE, this.bombTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(16, this.bombTower.getCadence());
+        assertEquals(GameConstants.BOMB_TOWER_CADENCE, this.bombTower.getCadence());
     }
 
     @Test
@@ -77,12 +78,12 @@ public class BombTowerTest {
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.bombTower.canShoot(2000));
+        assertTrue(this.bombTower.canShoot(GameConstants.BOMB_TOWER_CADENCE));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.bombTower.canShoot(9));
+        assertFalse(this.bombTower.canShoot(GameConstants.BOMB_TOWER_CADENCE - 1));
     }
 
     @Test
