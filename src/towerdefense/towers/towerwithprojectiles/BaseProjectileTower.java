@@ -31,6 +31,7 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
         super(cost, range, cadence, position, strategy);
         this.projectileLogic = new ProjectileTowerLogic(projectile);
     }
+
     /**
      * return the projectile of ProjecileTower
      * 
@@ -39,6 +40,14 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
     @Override
     public Projectile getProjectile() {
         return projectileLogic.getProjectile();
+    }
+
+    /**
+     * Set a new projectile for this tower
+     * @param newProjectile the new projectile to use with this tower
+     */
+    public void setProjectile(Projectile newProjectile){
+        projectileLogic.setProjectile(newProjectile);
     }
 
     /**

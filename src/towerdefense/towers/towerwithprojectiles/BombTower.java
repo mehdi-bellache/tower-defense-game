@@ -38,10 +38,11 @@ public class BombTower extends BaseUpgradeableProjectileTower{
      */
     public BombTower(Position position, Strategy strategy) {
         super(COST, BASE_RANGE, BASE_CADANCE, position, strategy,BASE_PROJECTILE);
+        this.setProjectile(new BombProjectile(strategy.getBoard()));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 1.0, false, 200));
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 250));
         this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.75, true, 300));
-        this.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile()));
+        this.addAllowedUpgrade(new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile(strategy.getBoard())));
     }
 
     /**
@@ -54,7 +55,7 @@ public class BombTower extends BaseUpgradeableProjectileTower{
             new PowerStatModifier("damage", 1.0, false, 200),
             new RangeStatModifier("range", 1.50, true, 250),
             new CadenceStatModifier("cadence", 0.75, true, 300),
-            new ProjectileStatModifier("projectile", 400, new towerdefense.projectiles.ExtraBombProjectile())
+            new ProjectileStatModifier("projectile", 400, new ExtraBombProjectile(strategy.getBoard()))
         );
     }
 

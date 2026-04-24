@@ -36,7 +36,7 @@ public final class GameConstants {
      public static final int BOMB_TOWER_COST = 600;
      public static final int BOMB_TOWER_RANGE = 150;
      public static final int BOMB_TOWER_CADANCE = 16;
-     public static final Projectile BOMB_TOWER_PROJECTILE = new BombProjectile();
+     public static final Projectile BOMB_TOWER_PROJECTILE = null; // /!\ Board must be initialized
 
      // Gorilla Tower  
     public static final int GORILLA_TOWER_COST = 300;
