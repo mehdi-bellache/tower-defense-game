@@ -62,7 +62,7 @@ public class TowerManagerTest {
         Tower tower = board.getAllActiveTowers().get(0);
 
         double moneyBefore = player.getMoney();
-        int refund = (int) tower.sell();
+        int refund = (int) tower.sell(board);
 
         manager.sellTower(board, tower);
 

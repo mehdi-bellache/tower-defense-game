@@ -28,7 +28,7 @@ public class SellTowerActionTest {
     public void testSellTowerRemovesItFromBoard() {
         var towers = board.getAllActiveTowers();
         var selected = towers.get(0); 
-        int refund = selected.sell();
+        int refund = selected.sell(board);
         player.gainMoney(refund);
         board.getAllActiveTowers().remove(selected);
         assertFalse(board.getAllActiveTowers().contains(tower));                
@@ -41,7 +41,7 @@ public class SellTowerActionTest {
         tower.addUpgrade(upgrade); 
         int moneyBefore = player.getMoney();
         var selected = board.getAllActiveTowers().get(0);
-        int refund = selected.sell();
+        int refund = selected.sell(board);
         player.gainMoney(refund);
         board.getAllActiveTowers().remove(selected);
         assertEquals(moneyBefore + 150, player.getMoney());
