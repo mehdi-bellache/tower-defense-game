@@ -2,16 +2,18 @@ package towerdefense.util;
 
 import java.util.Random;
 
+import towerdefense.util.listchooser.Input;
+
 /**
  * Class to manage entries
  * to simulate user inputs
  */
-public class Wrapper {
+public class RandomInputManager extends Input {
 
     /**
      * Build an Input Wrapper
      */
-    public Wrapper(){}
+    public RandomInputManager(){}
     
     /* attribut for the random instance  */
     private static final Random random = new Random();
