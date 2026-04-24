@@ -4,6 +4,7 @@ import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
+import towerdefense.util.RandomInputManager;
 import towerdefense.util.listchooser.*;
 
 
@@ -22,15 +23,20 @@ public class BuyTowerAction implements PlayerAction {
      */
     private ListChooser<TowerSpec> towerSpecLC ;
 
+    /** Do the player's inputs need to be simulated? */
+    private boolean isSimulatedInput;
+
     /** 
      *  Constructor that builds a BuyTowerAction object and initializes the list of available the towerManager and towerSpecLC. 
      * 
      * @param towerManager that stores all the recipes that the player can afford
      * @param towerSpecLC a listChooser that used to choose a towerSpec from a list
      */
-    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC){
+    public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC,boolean isRandom){
         this.towerManager = towerManager;
         this.towerSpecLC = towerSpecLC ;
+        this.isSimulatedInput = isRandom;
+        
     }
 
 
@@ -50,10 +56,18 @@ public class BuyTowerAction implements PlayerAction {
 
         while(towerSpec != null && !purchaseSuccessful && attempts < 100){
 
-            System.out.println("enter the coordinate for the row: ");
-            int x = Input.readIntInRange(0,board.getRows());
-            System.out.println("enter the coordinates for the column: ");
-            int y = Input.readIntInRange(0,board.getColumns());
+            int x,y;
+            if(this.isSimulatedInput){
+                x = RandomInputManager.getRandomInt(board.getRows());
+                y = RandomInputManager.getRandomInt(board.getColumns());
+            } else {
+                System.out.println("enter the coordinate for the row: ");
+                x = Input.readIntInRange(0,board.getRows());
+                System.out.println("enter the coordinates for the column: ");
+                y = Input.readIntInRange(0,board.getColumns());
+            }
+
+            
 
             if(towerManager.buyTower(x, y, towerSpec)){
                 purchaseSuccessful = true ;

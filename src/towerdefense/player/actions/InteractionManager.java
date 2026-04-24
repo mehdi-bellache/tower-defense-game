@@ -27,6 +27,9 @@ public class InteractionManager {
     /** The action filter used to launch the main menu and only display actions that the player can perform */
     private ActionsFilter actionsFilter;
 
+    /** Choice between text and "graphic" display */
+    private boolean isVisualDisplay;
+
 
     /**
      * Create the interaction menu for a player, with their "set" of towers purchasable on a certain board.
@@ -46,10 +49,10 @@ public class InteractionManager {
         this.towerManager = new TowerManager(generator, player, board);
         this.mainLC = mainLC;
         this.actionsFilter = new ActionsFilter(player, board);
+        this.isVisualDisplay = isVisualDisplay;
 
 
         this.availableActions = new ArrayList<>();   
-        this.availableActions.add(new DisplayBoardAction(isVisualDisplay));
         initAvailableActions(isRandom);
 
     }
@@ -82,9 +85,11 @@ public class InteractionManager {
             upgradeableTowerLC = new InteractiveListChooser<>();
             upgradeLC = new InteractiveListChooser<>();
             towerLC = new InteractiveListChooser<>();
+
+            this.availableActions.add(new DisplayBoardAction(this.isVisualDisplay));
         }
 
-        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC));
+        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC,isRandom));
         this.availableActions.add(new BuyUpgradeAction(upgradeableTowerLC,upgradeLC));
         this.availableActions.add(new SellTowerAction(towerLC, this.towerManager));
         this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC, this.towerManager));
