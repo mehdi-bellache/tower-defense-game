@@ -147,10 +147,10 @@ public abstract class BloonTowerDefenseGame {
     public void removeInactiveBalloons(){
         for(Balloon b: board.getActiveBalloons()){
             if(b.isDead()){
-                this.player.gainMoney((int)(b.getLife() * 20));
+                this.player.gainMoney((int)(b.getDefaultLife() * 20));
             }
             if(b.isFinishedPath()){
-                this.player.dealDamage((int)b.getLife());
+                this.player.dealDamage((int)b.getDefaultLife());
             }
         }
         board.getActiveBalloons().removeIf(balloon -> balloon.isDead() || balloon.isFinishedPath());
