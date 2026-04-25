@@ -80,6 +80,7 @@ public class FreezeTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
+        this.freezeTower.setLastShootTime(1);
         assertFalse(this.freezeTower.canShoot(GameConstants.FREEZE_TOWER_CADENCE-1));
     }
 

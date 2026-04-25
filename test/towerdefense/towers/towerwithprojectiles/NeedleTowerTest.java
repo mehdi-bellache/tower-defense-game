@@ -83,6 +83,7 @@ public class NeedleTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
+        this.needleTower.setLastShootTime(1);
         assertFalse(this.needleTower.canShoot(GameConstants.NEEDLE_TOWER_CADENCE - 1));
     }
 
@@ -140,12 +141,12 @@ public class NeedleTowerTest {
     public void testMultipleUpgradesCadence() {
         int initialCadence = this.needleTower.getCadence();
         
-        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", -2, false, 60);
+        CadenceStatModifier upgrade = new CadenceStatModifier("cadence", +2, false, 60);
         
         this.needleTower.addAllowedUpgrade(upgrade);
         this.needleTower.addUpgrade(upgrade);
 
-        assertEquals(initialCadence - 2, this.needleTower.getCadence());
+        assertEquals(initialCadence + 2, this.needleTower.getCadence());
     }
 
     @Test

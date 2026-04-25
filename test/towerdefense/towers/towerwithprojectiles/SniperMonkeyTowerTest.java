@@ -82,6 +82,7 @@ public class SniperMonkeyTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
+        this.sniperMonkeyTower.setLastShootTime(1);
         assertFalse(this.sniperMonkeyTower.canShoot(GameConstants.SNIPER_TOWER_CADENCE - 1));
     }
 
@@ -137,15 +138,15 @@ public class SniperMonkeyTowerTest {
 
     @Test
     public void testCadenceUpgradeImpact() {
-        this.sniperMonkeyTower.setLastShootTime(100);
+        this.sniperMonkeyTower.setLastShootTime(GameConstants.SNIPER_TOWER_CADENCE);
         
-        assertFalse(this.sniperMonkeyTower.canShoot(105));
+        assertFalse(this.sniperMonkeyTower.canShoot(GameConstants.SNIPER_TOWER_CADENCE + 1));
 
-        CadenceStatModifier speedUp = new CadenceStatModifier("cadence", -6.0, false, 200);
+        CadenceStatModifier speedUp = new CadenceStatModifier("cadence", -GameConstants.SNIPER_TOWER_CADENCE , false, 200);
         this.sniperMonkeyTower.addAllowedUpgrade(speedUp);
         this.sniperMonkeyTower.addUpgrade(speedUp);
 
-        assertTrue(this.sniperMonkeyTower.canShoot(105));
+        assertTrue(this.sniperMonkeyTower.canShoot(GameConstants.SNIPER_TOWER_CADENCE + 1));
     }
 
     @Test

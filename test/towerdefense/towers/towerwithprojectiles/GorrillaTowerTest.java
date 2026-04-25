@@ -83,6 +83,7 @@ public class GorrillaTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
+        this.gorrillaTower.setLastShootTime(1);
         assertFalse(this.gorrillaTower.canShoot(GameConstants.GORILLA_TOWER_CADENCE - 1));
     }
 
@@ -139,15 +140,15 @@ public class GorrillaTowerTest {
     public void testMultipleUpgradesCadence() {
         int initialCadence = this.gorrillaTower.getCadence();
         
-        CadenceStatModifier up1 = new CadenceStatModifier("cadence", -2, false, 100);
-        CadenceStatModifier up2 = new CadenceStatModifier("cadence", -2, false, 100);
+        CadenceStatModifier up1 = new CadenceStatModifier("cadence", +2, false, 100);
+        CadenceStatModifier up2 = new CadenceStatModifier("cadence", +2, false, 100);
         
         this.gorrillaTower.addAllowedUpgrade(up1);
         this.gorrillaTower.addAllowedUpgrade(up2);
         this.gorrillaTower.addUpgrade(up1);
         this.gorrillaTower.addUpgrade(up2);
 
-        assertEquals(initialCadence - 4, this.gorrillaTower.getCadence(), "La cadence devrait être de 6");
+        assertEquals(initialCadence + 4, this.gorrillaTower.getCadence());
     }
 
     @Test

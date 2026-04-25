@@ -84,6 +84,7 @@ public class BombTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
+        this.bombTower.setLastShootTime(1);
         assertFalse(this.bombTower.canShoot(GameConstants.BOMB_TOWER_CADENCE - 1));
     }
 
@@ -132,7 +133,7 @@ public class BombTowerTest {
 
     
         assertEquals(0, balloonA.getLife(), 0.001, "The tower failed to shoot balloonA");
-        //balloon B ?
+        assertEquals(0, balloonB.getLife(), 0.001, "The tower failed to shoot balloonB");
     }
     @Test
     public void testEvolutionRange() {
@@ -159,13 +160,13 @@ public class BombTowerTest {
 
     @Test
     public void testEvolutionCadenceMultiplier() {
-
+        int initialCadence = this.bombTower.getCadence();
         CadenceStatModifier upgrade = new CadenceStatModifier("cadence", 0.5, true, 200);
         
         this.bombTower.addAllowedUpgrade(upgrade);
         this.bombTower.addUpgrade(upgrade);
 
-        assertEquals(8, this.bombTower.getCadence());
+        assertEquals((int) Math.round(initialCadence * 0.5), this.bombTower.getCadence());
     }
 
     @Test

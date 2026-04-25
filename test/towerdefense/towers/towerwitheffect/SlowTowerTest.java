@@ -80,6 +80,7 @@ public class SlowTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
+        this.slowTower.setLastShootTime(GameConstants.SLOW_TOWER_CADENCE);
         assertFalse(this.slowTower.canShoot(GameConstants.SLOW_TOWER_CADENCE-1));
     }
 

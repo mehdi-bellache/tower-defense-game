@@ -82,6 +82,7 @@ public class MonkeyDartTowerTest {
 
     @Test
     public void testCanShootReturnsFalse() {
+        this.monkeyDartTower.setLastShootTime(1);
         assertFalse(this.monkeyDartTower.canShoot(GameConstants.MONKEY_TOWER_CADENCE - 1));
     }
 
