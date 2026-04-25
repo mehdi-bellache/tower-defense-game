@@ -86,13 +86,15 @@ public class InteractionManager {
             upgradeLC = new InteractiveListChooser<>();
             towerLC = new InteractiveListChooser<>();
 
+            // Displaying the game board and the sale option is only available for the interactive game.
             this.availableActions.add(new DisplayBoardAction(this.isVisualDisplay));
+            this.availableActions.add(new SellTowerAction(towerLC, this.towerManager));
+            this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC, this.towerManager));
         }
 
         this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC,isRandom));
         this.availableActions.add(new BuyUpgradeAction(upgradeableTowerLC,upgradeLC));
-        this.availableActions.add(new SellTowerAction(towerLC, this.towerManager));
-        this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC, this.towerManager));
+        
     }
 
     /**
