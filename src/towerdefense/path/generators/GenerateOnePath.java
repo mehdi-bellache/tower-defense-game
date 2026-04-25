@@ -14,6 +14,10 @@ import towerdefense.util.exceptions.MaxIterationReachedException;
  */
 public class GenerateOnePath extends GeneratePath {
 
+    /** Additional number of cells for the path 
+     * (The path is a minimum size equal to the number of columns by default) */
+    protected int minAdditionalCell;
+
     /**
      * Creates a path generator for a board.
      *
@@ -21,6 +25,7 @@ public class GenerateOnePath extends GeneratePath {
      */
     public GenerateOnePath(Board board) {
         super(board);
+        this.minAdditionalCell = 2; //An arbitrary number, must be less than the total number of cells
     }
 
     /**
@@ -37,34 +42,35 @@ public class GenerateOnePath extends GeneratePath {
     public void generate() {
         boolean validPath = false;
         int attempts = 0;
-        int MAX_ATTEMPTS = 100;
+        int MAX_ATTEMPTS = 1000;
 
         while (!validPath && attempts < MAX_ATTEMPTS) {
 
             this.path = new Path();
             attempts ++;
             
-            try {
+        
+            try{
+                // Starting left
                 int startRow = (int) (Math.random() * board.getRows());
                 Cell currCell = board.getGrid()[startRow][0];
-
                 this.path.addCell(currCell);
 
-                int minLength = board.getRows();
-
-                // Other conditions will need to be added here to obtain a more complex and controllable path 
-                // (go to the right edge, top, bottom / Minimum number of cells for the path...).
-                while (this.path.size() < minLength || !board.isOnBorder(currCell)) {
-                    Cell nextCell = getNextCellPath(currCell);
-                    this.path.addCell(nextCell);
-                    currCell = nextCell;
+                // Ending right
+                while(currCell.getPosition().getX() < this.board.getColumns() - 1){
+                    Cell newCell = getNextCellPath(currCell);
+                    this.path.addCell(newCell);
+                    currCell = newCell;
                 }
 
-                validPath = true;
-
-            } catch (IllegalStateException e) {
-                this.path.clear(); // Remove the cells from the path and take away their status
-            } 
+                if(this.path.size() >= board.getColumns() + this.minAdditionalCell){
+                    validPath = true;
+                } else{
+                    this.path.clear(); // Remove the cells from the path and take away their status  
+                } 
+            } catch (IllegalStateException e) { // If getNextCellPath isn't finding a new cell
+                this.path.clear(); 
+            }
         }
 
         if(!validPath){
@@ -77,7 +83,7 @@ public class GenerateOnePath extends GeneratePath {
 
     /**
      * Returns a randomly selected next cell among the valid neighbours of the current cell.
-     * A valid neighboring cell is a cell above, below, to the right, or to the left of the current cell that is not one of the neighbors.
+     * A valid neighboring cell is a cell above, below or to the right of the current cell that is not one of the neighbors.
      * The neighboring cell is obviously on the board.
      *
      * @param currentCell the current cell in the path
@@ -87,10 +93,20 @@ public class GenerateOnePath extends GeneratePath {
     private Cell getNextCellPath(Cell currentCell) {
         List<Cell> potentialNeighbours = new ArrayList<>();
         List<Cell> adjacentCells = board.getAdjacentCells(currentCell,1,false);  
+        double currentY = currentCell.getPosition().getY();
 
         for (Cell cell : adjacentCells) {
-            if (!cell.isOnPath()) {
-                potentialNeighbours.add(cell);
+            // Not on path and not on the left
+            double cellY = cell.getPosition().getY();
+            if (!cell.isOnPath() && cellY >= currentY) {
+
+                // Favor cell on the right
+                if(cellY > currentY){
+                    potentialNeighbours.add(cell);
+                    potentialNeighbours.add(cell);
+                } else{
+                    potentialNeighbours.add(cell);
+                }
             }
         }
 
