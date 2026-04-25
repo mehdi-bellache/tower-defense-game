@@ -57,7 +57,7 @@ public class GenerateOnePath extends GeneratePath {
                 this.path.addCell(currCell);
 
                 // Ending right
-                while(currCell.getPosition().getX() < this.board.getColumns() - 1){
+                while(currCell.getPosition().getY() < this.board.getColumns() - 1){
                     Cell newCell = getNextCellPath(currCell);
                     this.path.addCell(newCell);
                     currCell = newCell;
@@ -74,7 +74,7 @@ public class GenerateOnePath extends GeneratePath {
         }
 
         if(!validPath){
-            throw new MaxIterationReachedException("Unable to generate a valid path after" + MAX_ATTEMPTS +  "iterations.\n Hint: Try changing the board or generation settings.");
+            throw new MaxIterationReachedException("Unable to generate a valid path after " + MAX_ATTEMPTS +  " iterations.\n Hint: Try changing the board or generation settings.");
         }
 
         // Add to the board
