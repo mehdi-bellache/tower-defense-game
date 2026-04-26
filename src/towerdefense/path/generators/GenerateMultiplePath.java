@@ -61,7 +61,7 @@ public class GenerateMultiplePath extends GeneratePath {
                 int start, end, step;
                 if (!(isReversed)) {
                     start = 0;
-                    end = board.getRows() - 1;
+                    end = board.getRows();
                     step = 1;
                 } else {
                     start = board.getRows() - 1;
