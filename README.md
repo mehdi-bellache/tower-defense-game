@@ -21,9 +21,8 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 ### Liste des UML
 
 
-**Voir le fichier** [Details UMLs](/UMLs/Details_UMLs.pdf)
+**Voir le fichier** [UMLs](/UMLs/)
 
-*Le fichier est **à jour** pour le Livrable 4, il est toute fois possible de consulter nos UMLs ici  -> [Notre UML](https://lucid.app/lucidchart/691fc627-9ab1-4d8a-9394-962e2c26e809/edit?view_items=CJtyf3MmPtho%2CVkSnGXb~hx95%2CeItytzTrvchP%2CYItyOP8ffj_j%2CfSgqWVdMO868%2CBnjnSNqZ-Sc_%2CNmSnQK81ku1e&page=0_0&invitationId=inv_adfeb370-4c46-4202-afb4-04b4ac389879)*
 
 
 ### Menu Rapide
@@ -33,9 +32,12 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 - [Livrable 3](#livrable-3)
 - [Livrable 4](#livrable-4)
 - [Livrable 5](#livrable-5)
+- [Livrable 6](#livrable-6)
 
 
-### Utilisation du MakeFile
+### Utilisation Générale du MakeFile
+
+Pour utiliser le Makefile, faite un `git pull` du projet puis placez-vous ensuite dans le dossier *`l2s4-projet-2026`*
 
 #### **Génération de la documentation**
 ```bash
@@ -50,7 +52,7 @@ make classes
 ```bash
 make tests
 ```
-#### **Génération des executables**
+#### **Génération des exécutables**
 ```bash
 make jar
 ```
@@ -58,17 +60,12 @@ make jar
 ```bash
 make runtests
 ```
-#### **Exécution des executables**
-Livrable 4 :
-```bash
-make run<A|B><N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
-```
-Livrable 5 :
-```bash
-make run<N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
-```
+#### **Exécution des exécutables**
+- Livrable 4 : [Commandes d'execution](#exécution-des-exécutables---livrable-4)
 
-*Exemple :*
+- Livrable 5 : [Commandes d'execution](#exécution-de-lexécutable---livrable-5)
+
+*Exemples :*
 
 - Pour le livrable 4
 
@@ -101,15 +98,11 @@ make clean
 
 ---
 
-### Instructions :
+### Instructions par lignes de commandes [OBSOLETE] :
 
 > [!WARNING]
-> A partir du Livrable 4, il est fortement recommandé d'utiliser le **MakeFile**, voir son utilisation ci-dessus
+> A partir du Livrable 4, il est nécessaire d'utiliser le **MakeFile**, voir son utilisation ci-dessus
 
-
-<br>
-
- `git pull`  *placez-vous ensuite dans le dossier `l2s4-projet-2026`*
 
 ##### Générer la documentation :
 
@@ -487,7 +480,14 @@ Bonne journée :) !
 
 ### Instructions
 
-**Voir [utilisation du MakeFile](#utilisation-du-makefile)**
+**Voir [utilisation générale du MakeFile](#utilisation-générale-du-makefile)**
+
+#### **Exécution des exécutables - Livrable 4**
+```bash
+make run<A|B><N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
+```
+
+
 
 ### Atteinte des objectifs
 
@@ -523,7 +523,12 @@ Bonne soirée :) !
 
 ### Instructions
 
-**Voir [utilisation du MakeFile](#utilisation-du-makefile)**
+**Voir [utilisation du MakeFile](#utilisation-générale-du-makefile)**
+
+#### **Exécution de l'exécutable - Livrable 5**
+```bash
+make run<N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
+```
 
 ### Atteinte des objectifs
 
@@ -546,9 +551,38 @@ Perfectionner le Livrable 5 pour rendre un projet stable, finis et correspondant
 
 ## Livrable 6
 
+**Voir [utilisation du MakeFile](#utilisation-générale-du-makefile)**
+
+#### **Exécution des exécutables - Livrable 6**
+Permet de jouer sur le plateau à un seul chemin en mode **Intéractif**
+```bash
+make runTDG_I_A ARGS="<nbLignes> <nbColonnes>"
+```
+
+Permet de jouer sur le plateau à un seul chemin en mode **Aléatoire**
+```bash
+make runTDG_R_A ARGS="<nbLignes> <nbColonnes>"
+```
+<br>
+
+Permet de jouer sur le plateau à chemins multiples en mode **Intéractif**
+```bash
+make runTDG_I_A ARGS="<nbLignes> <nbColonnes> <nbPaths>"
+```
+
+Permet de jouer sur le plateau à chemins multiples en mode **Aléatoire**
+```bash
+make runTDG_R_A ARGS="<nbLignes> <nbColonnes> <nbPaths>"
+```
+
 ### Atteinte des objectifs
 
-### Difficultés restant à résoudre
+Ce livrable complète et clot ce projet de Bloon Tower Defense Game, la boucle de jeu est fonctionnelle pour tout les types de plateaux, ballons, tours, projectiles et modes de jeux déjà réalisé. 
+De manière plus générale le projet répond, nous l'espérons, aux attentes du sujet. Aucun bugs dans la documentation ou dans le processus de gameplay n'a était retrouvé.
+
+### Difficultés restantes non-résolues
+
+Aucune difficultés restantes hormis le regret de ne pas avoir pu aller plus loin.
 
 ---
 

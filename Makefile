@@ -53,19 +53,19 @@ $(DOCS_DIR)/index.html: $(SOURCES) | directories
 docs: $(DOCS_DIR)/index.html
 
 
-$(JAR_DIR)/TDGInteractiveA.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/TDGInteractiveA.jar $(TDGInteractiveA) -C $(CLASS_DIR) .
+$(JAR_DIR)/towerdefense-a-interactive.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-a-interactive.jar $(TDGInteractiveA) -C $(CLASS_DIR) .
 
-$(JAR_DIR)/TDGInteractiveB.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/TDGInteractiveB.jar $(TDGInteractiveB) -C $(CLASS_DIR) .
+$(JAR_DIR)/towerdefense-b-interactive.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-b-interactive.jar $(TDGInteractiveB) -C $(CLASS_DIR) .
 
-$(JAR_DIR)/TDGRandomA.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/TDGRandomA.jar $(TDGRandomA) -C $(CLASS_DIR) .
+$(JAR_DIR)/towerdefense-a-random.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-a-random.jar $(TDGRandomA) -C $(CLASS_DIR) .
 
-$(JAR_DIR)/TDGRandomB.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/TDGRandomB.jar $(TDGRandomB) -C $(CLASS_DIR) .
+$(JAR_DIR)/towerdefense-b-random.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-b-random.jar $(TDGRandomB) -C $(CLASS_DIR) .
 
-jar: $(JAR_DIR)/TDGInteractiveA.jar $(JAR_DIR)/TDGInteractiveB.jar $(JAR_DIR)/TDGRandomA.jar $(JAR_DIR)/TDGRandomB.jar
+jar: $(JAR_DIR)/towerdefense-a-interactive.jar $(JAR_DIR)/towerdefense-b-interactive.jar $(JAR_DIR)/towerdefense-a-random.jar $(JAR_DIR)/towerdefense-b-random.jar
 
 
 $(TEST_SENTINEL): $(BUILD_SENTINEL) $(TEST_SOURCES)
@@ -77,17 +77,17 @@ tests: $(TEST_SENTINEL)
 runtests: tests
 	$(JAVA) -jar $(JUNIT) -classpath $(CLASS_DIR) -scan-classpath
 
-runTDG_I_A : $(JAR_DIR)/TDGInteractiveA.jar
-	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveA.jar $(ARGS)
+runTDG_I_A : $(JAR_DIR)/towerdefense-a-interactive.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-a-interactive.jar $(ARGS)
 
-runTDG_I_B : $(JAR_DIR)/TDGInteractiveB.jar
-	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveB.jar $(ARGS)
+runTDG_I_B : $(JAR_DIR)/towerdefense-b-interactive.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-b-interactive.jar $(ARGS)
 
-runTDG_R_A : $(JAR_DIR)/TDGRandomA.jar
-	$(JAVA) -jar $(JAR_DIR)/TDGRandomA.jar $(ARGS)
+runTDG_R_A : $(JAR_DIR)/towerdefense-a-random.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-a-random.jar $(ARGS)
 
-runTDG_R_B : $(JAR_DIR)/TDGRandomB.jar
-	$(JAVA) -jar $(JAR_DIR)/TDGRandomB.jar $(ARGS)
+runTDG_R_B : $(JAR_DIR)/towerdefense-b-random.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-b-random.jar $(ARGS)
 
 
 clean:
