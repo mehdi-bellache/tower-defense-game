@@ -40,7 +40,7 @@ public class RandomGame extends BloonTowerDefenseGame {
      */
     @Override
     protected void preRoundActions() {
-        System.out.println("\n=== PRÉPARATION - ROUND " + (this.currentRound + 1) + " ===");
+        System.out.println("\n=== PREPARATION - ROUND " + (this.currentRound + 1) + " ===");
         
         RandomListChooser<PlayerAction> mainLC = new RandomListChooser<>();
         InteractionManager interactionManager = new InteractionManager(
@@ -51,7 +51,12 @@ public class RandomGame extends BloonTowerDefenseGame {
         
         boolean inMenu = true;
         while (inMenu) {
-            this.board.visualDisplay();
+            if(this.isVisualDisplay){
+                this.board.visualDisplay();
+            } else {
+                this.board.display();
+            }
+            
             System.out.println("\nMoney : " + player.getMoney() + " | HP : " + player.getLife());
             inMenu = interactionManager.runMainMenu(this.player, this.board);
         }

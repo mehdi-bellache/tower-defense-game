@@ -41,7 +41,7 @@ public class InteractiveGame extends BloonTowerDefenseGame {
      */
     @Override
     protected void preRoundActions() {
-        System.out.println("\n=== PRÉPARATION - ROUND " + (this.currentRound + 1) + " ===");
+        System.out.println("\n=== PREPARATION - ROUND " + (this.currentRound + 1) + " ===");
         
         InteractiveListChooser<PlayerAction> mainLC = new InteractiveListChooser<>();
         InteractionManager interactionManager = new InteractionManager(
