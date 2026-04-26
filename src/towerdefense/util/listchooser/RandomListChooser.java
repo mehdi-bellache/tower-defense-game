@@ -32,6 +32,7 @@ public class RandomListChooser<T> implements ListChooser<T> {
 		if (list.isEmpty()) {
 			return null;
 		}
+
 		System.out.println(msg);
 		System.out.print("[0 - none");
 		int index = 1;
@@ -39,9 +40,16 @@ public class RandomListChooser<T> implements ListChooser<T> {
 			System.out.print(", " + (index++) + " - " + element);
 		}
 		System.out.println("]");
-		int indexElement = random.nextInt(list.size());
-		System.out.println("The element with index " + indexElement + " was chosen\n");
-		return list.get(indexElement);
+
+		int choice = random.nextInt(list.size() + 1);
+
+		if (choice == 0) {
+			System.out.println("The element 0 (none) was chosen\n");
+			return null;
+		}
+
+		System.out.println("The element with index " + choice + " was chosen\n");
+		return list.get(choice-1);
 	}
 	/**
 	 * Automatically generates a random integer without user intervention.

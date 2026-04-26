@@ -58,7 +58,7 @@ public class BuyUpgradeAction implements PlayerAction {
         while(selectedUpgrade == null){
             // Select a tower
             if(!towerToDiplay.isEmpty()){
-                selectedTower = this.towerLC.choose("Choose a tower to upgrade:", board.getActiveUpgradableTowers()); // Need to select only towers who can still be upgrade
+                selectedTower = this.towerLC.choose("Choose a tower to upgrade:", towerToDiplay); 
                 if(selectedTower == null){
                     // Back to main menu
                     return ;
@@ -66,10 +66,14 @@ public class BuyUpgradeAction implements PlayerAction {
             }
             else{ // Double security
                 System.out.println("This tower can't be upgrade, all the upgrades were purchased.");
+                return;
             }
             
             List<StatModifier> purchasableUpgrade = selectedTower.getPurchasableUpgrades();
-
+            if (purchasableUpgrade.isEmpty()) {
+                System.out.println("No upgrades available for this specific tower.");
+                return;
+            }
             // Select an upgrade
             selectedUpgrade = this.upgradeLC.choose("Choose an upgrade for this tower :", purchasableUpgrade);   
         }
@@ -90,8 +94,11 @@ public class BuyUpgradeAction implements PlayerAction {
      */
     @Override
     public boolean isFeasible(Player player, Board board){
-        CanAffordAnyUpgradeFilter canAffordAnyUpgradeFilter = new CanAffordAnyUpgradeFilter(player);
-        return !canAffordAnyUpgradeFilter.applyFilter(board.getActiveUpgradableTowers()).isEmpty();
+        List<Filter<Upgradeable>> conditions = new ArrayList<>(List.of(
+            new StillUpgreadableTowerFilter(),
+            new CanAffordAnyUpgradeFilter(player)
+        ));
+        return !FiltersTools.applyFiltersList(board.getActiveUpgradableTowers(), conditions).isEmpty();
     }
     
     /**
