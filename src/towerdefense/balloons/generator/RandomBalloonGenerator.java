@@ -12,13 +12,6 @@ import towerdefense.path.Path;
  */
 public class RandomBalloonGenerator implements BalloonGenerator {
 
-    protected final List<Function<Path,Balloon>> factories = List.of(
-        CumulusBalloon::new,
-        ZephyrBalloon::new,
-        StratusBalloon::new
-        // Add here new types of Balloons ("recipes") /!\ Sorted by level /!\
-    );
-
     /**
      * Generates balloons randomly of the following types:
      * - ZephyrBalloon
@@ -27,6 +20,7 @@ public class RandomBalloonGenerator implements BalloonGenerator {
      */
     public RandomBalloonGenerator() {
     }
+
 
     /**
      * Randomly generate a number of balloons and place them on the path(s) of the
@@ -39,6 +33,7 @@ public class RandomBalloonGenerator implements BalloonGenerator {
     @Override
     public void generateBalloons(int nbBalloon, Board board, int gameLevel) {
         Random random = new Random();
+        List<Function<Path, Balloon>> factories = this.getRecipes(); 
         for (int i = 0; i < nbBalloon; i++){
             // Select a random path from those on the board.
             Path randomPath = board.getPathOfIndex(random.nextInt(board.getNbPath()));
@@ -48,6 +43,21 @@ public class RandomBalloonGenerator implements BalloonGenerator {
             Balloon b = randomFactory.apply(randomPath);
             board.getActiveBalloons().add(b);
         }
+    }
+
+
+    /**
+     * Get the basic balloon recipes
+     * 
+     * @see BalloonGenerator#getRecipes()
+     */
+    @Override
+    public List<Function<Path, Balloon>> getRecipes() {
+        return List.of(
+            CumulusBalloon::new,
+            ZephyrBalloon::new,
+            StratusBalloon::new
+        );
     }
 }
 

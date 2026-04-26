@@ -1,7 +1,11 @@
 package towerdefense.balloons.generator;
 
-import towerdefense.boards.*;
+import java.util.List;
+import java.util.function.Function;
+
 import towerdefense.balloons.*;
+import towerdefense.boards.Board;
+import towerdefense.path.Path;
 
 /**
  * A class for GenerateCumulus that implements BalloonGenerator
@@ -32,6 +36,20 @@ public class GenerateCumulus implements BalloonGenerator {
             int pathIndex = b % nbPath;
             board.addBalloon(new CumulusBalloon(board.getPathOfIndex(pathIndex)));
         }
+    }
+
+    /**
+     * Get the basic balloon recipes
+     * 
+     * @see BalloonGenerator#getRecipes()
+     */
+    @Override
+    public List<Function<Path, Balloon>> getRecipes() {
+        return List.of(
+            CumulusBalloon::new,
+            ZephyrBalloon::new,
+            StratusBalloon::new
+        );
     }
 
 }

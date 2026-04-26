@@ -1,6 +1,11 @@
 package towerdefense.balloons.generator;
 
-import towerdefense.boards.*;
+import java.util.List;
+import java.util.function.Function;
+
+import towerdefense.balloons.Balloon;
+import towerdefense.boards.Board;
+import towerdefense.path.Path;
 
 /** An interface for BalloonGenerator */
 public interface BalloonGenerator {
@@ -13,5 +18,12 @@ public interface BalloonGenerator {
    * @param gameLevel The game level at the start of the game (can be ignored by static generators).
    */
   public void generateBalloons(int nbBalloon, Board board, int gameLevel);
+
+  /**
+   * Returns the list of balloon recipes.
+   * Can be overridden to add new balloon types (/!\ They're sorted by level /!\ ).
+   * @return the list of balloon recipes
+   */
+  public List<Function<Path,Balloon>> getRecipes();
 
 }

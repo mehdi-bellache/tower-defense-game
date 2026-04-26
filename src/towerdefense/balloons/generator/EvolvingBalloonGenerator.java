@@ -1,6 +1,6 @@
 package towerdefense.balloons.generator;
 
-import java.util.Random;
+import java.util.*;
 import java.util.function.Function;
 
 import towerdefense.balloons.Balloon;
@@ -34,6 +34,7 @@ public class EvolvingBalloonGenerator extends RandomBalloonGenerator {
     @Override
     public void generateBalloons(int nbBalloon, Board board, int gameLevel){
         Random random = new Random();
+        List<Function<Path, Balloon>> factories = this.getRecipes(); 
         int totalTypes = factories.size();
         
         
