@@ -52,6 +52,6 @@ public class BuyUpgradeActionTest {
 
     @Test
     void testToString() {
-        assertEquals("Upgrade Bought", upgradeAction.toString());
+        assertEquals("Upgrade Shop", upgradeAction.toString());
     }
 }

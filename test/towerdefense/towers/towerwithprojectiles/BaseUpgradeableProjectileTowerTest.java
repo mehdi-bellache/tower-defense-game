@@ -1,31 +1,24 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.*;
 
 import towerdefense.boards.ClassicalBoard;
+import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
-import towerdefense.player.Player;
-import towerdefense.strategy.FirstOutStrategy; 
-import towerdefense.strategy.Strategy;
-import towerdefense.towers.tools.evolutions.statmodifier.PowerStatModifier;
-import towerdefense.towers.tools.evolutions.statmodifier.StatModifier;
 
 public class BaseUpgradeableProjectileTowerTest {
 
     private MonkeyDartTower tower; 
     private ClassicalBoard board;
-    private Player player;
+
 
     @BeforeEach
     void before() {
         board = new ClassicalBoard(10, 10);
-        player = new Player(100, 1000);
-        
         Position pos = new Position(5, 5);
         tower = new MonkeyDartTower(pos, null); 
-        Strategy strat = new FirstOutStrategy(tower, board);
         
     }
 
@@ -54,6 +47,6 @@ public class BaseUpgradeableProjectileTowerTest {
         tower.addUpgrade(new PowerStatModifier("power", 1.0, false, upgradeCost));
         
         int expectedSellPrice = (int) ((costBase + upgradeCost) * 0.5);
-        assertEquals(expectedSellPrice, tower.sell());
+        assertEquals(expectedSellPrice, tower.sell(board));
     }
 }
