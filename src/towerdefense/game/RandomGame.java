@@ -19,7 +19,6 @@ public class RandomGame extends BloonTowerDefenseGame {
      * 
      * @param board the board used to play the game
      * @param debug <code>true</code> debug mode activated, <code>false</code>otherwise
-     * @param balloonNumber the number of balloons in the game
      */
     public RandomGame(Board board, boolean debug) {
         super(board, debug);

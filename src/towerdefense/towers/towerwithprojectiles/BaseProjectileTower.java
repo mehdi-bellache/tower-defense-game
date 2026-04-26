@@ -60,7 +60,7 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
 
     /**
      * Apply damage to balloons if the tower can shoot
-     * @see ProjectileTowerLogic#act(List, boolean)
+     * @see ProjectileTowerLogic#act(Tower, int)
      */
     @Override
     public void act(int currentTick) {

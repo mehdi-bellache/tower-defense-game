@@ -4,12 +4,20 @@ import towerdefense.boards.*;
 import towerdefense.game.*;
 
 /**
- * 
+ * Final deliverable of the Bloons Tower Defense Game project
+ * Create a RandomBoard in random mode. 
  */
 public class Livrable6b {
 
+    /**
+     * Private constructor of the deliverable (usage of main method)
+     */
     private Livrable6b(){}
 
+    /**
+     * Launch the game in Random mode on the Random Board (Multiple straight paths placed randomly)
+     * @param args 3 expected arguments: rows columns nbPaths (Excepted dimensions and number of paths for the board)
+     */
     public static void main(String[] args) {
 
         if (args.length < 3) {

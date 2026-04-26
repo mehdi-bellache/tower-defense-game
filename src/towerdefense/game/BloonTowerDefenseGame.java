@@ -27,11 +27,11 @@ public abstract class BloonTowerDefenseGame {
     protected int currentTick;
     /** balloonNumber the Number of balloons required for a certain round */
     protected int balloonNumber;
-    /* List of all upgrades available */
+    /** List of all upgrades available */
     protected List<StatModifier> upgradesAvailable;
-    /* attribut for player */
+    /** attribut for player */
     protected Player player;
-    /* attribut for the towerManager */
+    /** attribut for the towerManager */
     protected TowerManager towerManager;
     /** Balloon generator */
     protected BalloonGenerator balloonGenerator;

@@ -5,7 +5,15 @@ import towerdefense.game.InteractiveGame;
 import towerdefense.util.listchooser.Input;
 import java.io.IOException;
 
+/**
+ * A class that creates an interactive Classical Board based on dimensions specified by the player in the console.
+ * (Alternative to deliverables)
+ */
 public class BloonTowerDefenseMain {
+    /**
+     * Start the ClassicalBoard customization and then launch it
+     * @param args No arguments are expected.
+     */
     public static void main(String[] args) {
         int width = 10;
         int height = 10;

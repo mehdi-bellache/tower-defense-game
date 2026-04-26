@@ -68,8 +68,8 @@ public class ProjectileTowerLogic {
      * 
      * @see Tower#act
      * 
-     * @param targets the balloons on which the damage will be applied
-
+     * @param t The tower that will launch the projectile
+     * @param currentTick the current turn of the game (determines whether the tower can shoot or not)
      */
     public void act(Tower t, int currentTick) {
         List<Balloon> targets = t.getTargets();

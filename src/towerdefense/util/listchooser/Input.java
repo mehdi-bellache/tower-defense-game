@@ -40,6 +40,12 @@ public class Input {
 		}
 	}
 
+	/**
+	 * Reads an integer from standard input and checks that the given element corresponds to an integer.
+	 * Displays an error message unless the input is an int
+	 * 
+	 * @return an integer read from the standard input
+	 */
 	public static int readIntVerified() {
 		int attemps = 0;
 		while (attemps < 100) {

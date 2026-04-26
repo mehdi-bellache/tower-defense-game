@@ -6,13 +6,24 @@ import towerdefense.balloons.Balloon;
 import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
 
+/**
+ * 
+ */
 public abstract class DamageZoneProjectile extends Projectile {
 
     private Board board;
 
-    /** damage zone by the bomb */
+    /** Damage zone by the bomb */
     protected int damageZone;
 
+    /**
+     * Creates a Projectile instance with area-of-effect damage.
+     * Note: This is an abstract class; please create a projectile that implements this class.
+     * 
+     * @param damage Damage that the projectile inflicts on the targeted balloon
+     * @param damageZone Projectile impact zone (will cause the same damage as the projectile on the target ball)
+     * @param board Board on which the projectile will have an impact
+     */
     public DamageZoneProjectile(double damage,int damageZone, Board board) {
         super(damage);
         this.board = board;
@@ -38,7 +49,7 @@ public abstract class DamageZoneProjectile extends Projectile {
     }
 
     /**
-     * getter for the damage zone
+     * Getter for the damage zone
      * 
      * @return the damage zone
      */
@@ -46,6 +57,11 @@ public abstract class DamageZoneProjectile extends Projectile {
         return this.damageZone;
     }
 
+    /**
+     * Textual representation of the class (Returns the class name)
+     * 
+     * @see Projectile#toString()
+     */
     @Override
     public String toString() {
         return this.getClass().getName();

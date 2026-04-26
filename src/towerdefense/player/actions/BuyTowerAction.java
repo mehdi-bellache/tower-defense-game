@@ -31,12 +31,12 @@ public class BuyTowerAction implements PlayerAction {
      * 
      * @param towerManager that stores all the recipes that the player can afford
      * @param towerSpecLC a listChooser that used to choose a towerSpec from a list
+     * @param isRandom If set to true, the game will start without the player being able to place their tower (which will be placed randomly).
      */
     public BuyTowerAction(TowerManager towerManager, ListChooser<TowerSpec> towerSpecLC,boolean isRandom){
         this.towerManager = towerManager;
         this.towerSpecLC = towerSpecLC ;
         this.isSimulatedInput = isRandom;
-        
     }
 
 

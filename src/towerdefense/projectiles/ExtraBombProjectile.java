@@ -17,6 +17,8 @@ public class ExtraBombProjectile extends DamageZoneProjectile {
 
     /**
      * constructor for the ExtraBombProjectile class
+     * 
+     * @param board the board on which the projectile is played
      */
     public ExtraBombProjectile(Board board) {
         super(DEFAULT_DAMAGE,DEFAULT_DAMAGE_ZONE,board);

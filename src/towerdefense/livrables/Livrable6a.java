@@ -4,12 +4,20 @@ import towerdefense.boards.*;
 import towerdefense.game.*;
 
 /**
- * 
+ * Final deliverable of the Bloons Tower Defense Game project
+ * Create a ClassicalBoard in interactive mode. 
  */
 public class Livrable6a {
 
+    /**
+     * Private constructor of the deliverable (usage of main method)
+     */
     private Livrable6a(){}
 
+    /**
+     * Launch the game in Interactive mode on the Classical Board (A single randomly generated path)
+     * @param args 2 expected arguments: rows columns (Excepted dimensions for the board)
+     */
     public static void main(String[] args) {
 
         if (args.length < 2) {
