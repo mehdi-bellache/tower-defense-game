@@ -25,19 +25,19 @@ public abstract class BloonTowerDefenseGame {
     protected int currentRound;
     /** Current time / "tick" of the game */
     protected int currentTick;
-    /** balloonNumber the Number of balloons required for a certain round */
+    /** Number of balloons required for a certain round */
     protected int balloonNumber;
     /** List of all upgrades available */
     protected List<StatModifier> upgradesAvailable;
-    /** attribut for player */
+    /** Attribute for the player */
     protected Player player;
-    /** attribut for the towerManager */
+    /** Attribute for the towerManager */
     protected TowerManager towerManager;
     /** Balloon generator */
     protected BalloonGenerator balloonGenerator;
     /** The current level of the game (Balloons with a level lower than or equal to this value may appear) */
     protected int gameLevel;
-    /** random used to generate a number of balloons per round */
+    /** Random used to generate a number of balloons per round */
     protected Random random;
 
     /**

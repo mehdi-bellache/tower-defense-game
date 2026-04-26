@@ -6,7 +6,7 @@ import towerdefense.towers.Tower;
 import towerdefense.util.*;
 
 /**
- * class for FreezeTower that extends from EffectTower
+ * class for FreezeTower that implements EffectTowerLogic
  * 
  * @see EffectTowerLogic
  */

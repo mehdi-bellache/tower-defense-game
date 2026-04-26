@@ -9,7 +9,7 @@ import towerdefense.towers.tools.evolutions.statmodifier.*;
 import towerdefense.util.Position;
 
 /**
- * class for BombeTower that extends from ProjectileTower and implements
+ * class for BombTower that extends from ProjectileTower and implements
  * Upgradeable
  * 
  * @see ProjectileTowerLogic

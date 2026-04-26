@@ -8,7 +8,7 @@ import towerdefense.cell.Cell;
 import towerdefense.towers.Tower;
 
 /**
- * A class strategy that chooses the ball closest to the exit; the strategy is
+ * A class strategy that chooses the balloon closest to the exit; the strategy is
  * applied to a tower.
  */
 public class FirstOutStrategy implements Strategy {

@@ -5,10 +5,12 @@ import towerdefense.util.Effect;
 
 /**
  * Constants of the different game elements:
- * - Towers
- * - Projectiles
- * - Balloons
- * - Player
+ * <ul>
+ *  <li> Towers </li>
+ *  <li> Projectiles </li>
+ *  <li> Balloons </li>
+ *  <li> Player</li> 
+ * </ul>
  * These data are fixed. Therefore, it is not possible to modify the basic elements of the game.
  */
 public final class GameConstants {

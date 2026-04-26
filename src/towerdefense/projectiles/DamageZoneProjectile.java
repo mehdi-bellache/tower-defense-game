@@ -7,10 +7,11 @@ import towerdefense.boards.Board;
 import towerdefense.cell.Cell;
 
 /**
- * 
+ * Defines the projectiles that cause area damage
  */
 public abstract class DamageZoneProjectile extends Projectile {
 
+    /** The board on which the projectile will impact */
     private Board board;
 
     /** Damage zone by the bomb */

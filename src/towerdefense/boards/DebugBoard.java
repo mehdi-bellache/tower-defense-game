@@ -9,7 +9,7 @@ import towerdefense.path.generators.*;
 public class DebugBoard extends Board {
 
     /**
-     * Create a classical board and generates its path
+     * Create a debug board and generates a single straight path through the middle of the board
      */
     public DebugBoard() {
         super(10, 10, 1, false);

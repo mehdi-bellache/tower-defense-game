@@ -6,7 +6,7 @@ import towerdefense.towers.Tower;
 import towerdefense.util.*;
 
 /**
- * class for SlowTower that extends from EffectTower
+ * class for SlowTower that implements EffectTowerLogic
  * 
  * @see EffectTowerLogic
  */

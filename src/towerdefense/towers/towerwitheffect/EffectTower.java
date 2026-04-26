@@ -4,7 +4,7 @@ import towerdefense.towers.Tower;
 import towerdefense.util.Effect;
 
 /**
- * Interface imposing the "contract" for a tower to be a tower casting an effect
+ * Interface imposing the "contract" for a tower to be a tower applying an effect to balloons
  */
 public interface EffectTower {
     
