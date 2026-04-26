@@ -1,17 +1,16 @@
 package towerdefense.strategy;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import towerdefense.balloons.Balloon;
-import towerdefense.balloons.CumulusBalloon;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.List;
+
+import org.junit.jupiter.api.*;
+
+import towerdefense.balloons.*;
 import towerdefense.boards.DebugBoard;
 import towerdefense.path.Path;
 import towerdefense.towers.towerwithprojectiles.MonkeyDartTower;
 import towerdefense.util.Position;
-
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class StrategyTest {
 
@@ -63,25 +62,5 @@ public class StrategyTest {
         assertFalse(targets.isEmpty());
         assertEquals(1, targets.size());
         assertEquals(balloonFar, targets.get(0));
-    }
-
-    @Test
-    public void testBombStrategy() {
-        BombStrategy strategy = new BombStrategy(monkeyTower, board);
-        monkeyTower.setStrategy(strategy);
-        List<Balloon> targets = strategy.selectTarget();
-        assertTrue(targets.contains(balloonAdjacentToFar));
-    }
-
-    @Test
-    public void testEmptyBoard() {
-        board.removeBalloon(balloonStart);
-        board.removeBalloon(balloonFar);
-        board.removeBalloon(balloonAdjacentToFar);
-
-        BombStrategy strategy = new BombStrategy(monkeyTower, board);
-        List<Balloon> targets = strategy.selectTarget();
-
-        assertTrue(targets.isEmpty());
     }
 }

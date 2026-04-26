@@ -1,21 +1,19 @@
 package towerdefense.util.listchooser;
 
 
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * A utility class for entering strings or integers on standard input
  */
 public class Input {
 	
-	private Scanner scanner; 
+	private static Scanner scanner = new Scanner(System.in); 
 
 	/**
 	 * Constructs an Input instance to collect what the user writes in the terminal
 	 */
-	public Input() {
-	   this.scanner = new Scanner(System.in);
-	}
+	public Input() {}
 	
 	/**
 	 * Allows entry of a string on standard input
@@ -23,11 +21,7 @@ public class Input {
 	 * @return the string entered
 	 */
 	public static String readString() {
-      return new Input().localReadString();
-	}
-	
-	private String localReadString() {
-		return this.scanner.next();
+		return scanner.next();
 	}
 
 	
@@ -38,17 +32,50 @@ public class Input {
 	 * @throws java.io.IOException exception
 	 */
 	public static int readInt() throws java.io.IOException {
-	   return new Input().localReadInt();
-	}
-	
-	private int localReadInt() throws java.io.IOException {
-		try {
-			return this.scanner.nextInt();
+	   try {
+			return scanner.nextInt();
 		} catch (Exception e) {
-			this.scanner.skip(".*");
+			scanner.next();
 			throw new java.io.IOException();
 		}
-	}	
+	}
+
+	/**
+	 * Reads an integer from standard input and checks that the given element corresponds to an integer.
+	 * Displays an error message unless the input is an int
+	 * 
+	 * @return an integer read from the standard input
+	 */
+	public static int readIntVerified() {
+		int attemps = 0;
+		while (attemps < 100) {
+			try {
+				return scanner.nextInt();
+			} catch (InputMismatchException e) {
+				System.err.println("Error: Please enter an integer.\n");
+				scanner.next(); 
+				attemps++;
+			}
+		}
+		throw new IllegalArgumentException("\nError: Too many integer input attempts (100), restart the game.\n\t"+
+			"Hint 1: There is an input problem.\n\t"+
+			"Hint 2: The player fell asleep at the keyboard.\n");
+	}
+
+	/**
+	 * Requesting an integer within a range
+	 * @param min the lower bound of the interval (include)
+	 * @param max the upper bound of the interval (non-include)
+	 * @return an integer within a range
+	 */
+	public static int readIntInRange(int min, int max){
+		int value = readIntVerified();
+		while(value < min || value >= max){
+			System.out.println("Please enter an integer in the range ["+ min + "," + (max - 1) +"] : ");
+			value = readIntVerified();
+		}
+		return value;
+	}
 
 	/**
 	 * Allows entry of a double on standard input
@@ -57,56 +84,17 @@ public class Input {
 	 * @throws java.io.IOException exception
 	 */
 	public static double readDouble() throws java.io.IOException {
-	   return new Input().localReadDouble();
-	}
-	
-	private double localReadDouble() throws java.io.IOException {
-		try {
-			return this.scanner.nextDouble();
+	   try {
+			return scanner.nextDouble();
 		} catch (Exception e) {
-			this.scanner.skip(".*");
+			scanner.next();
 			throw new java.io.IOException();
 		}
-	}	
+	}
 	
-} // Input
+}
 
-//
-//
-//import java.util.Scanner;
-//
-///**
-// * Une classe utilitaire pour la saisie de cha�nes ou d'entiers sur l'entr�e
-// * standard.
-// */
-//
-//public class Input {
-//	private static Scanner scanner = new Scanner(System.in);
-//
-//	/**
-//	 * permet la saisie d'une chaîne sur l'entrée standard
-//	 * 
-//	 * @return la chaîne saisie
-//	 */
-//	public static String readString() {
-//		return Input.scanner.next();
-//	}
-//
-//	/**
-//	 * permet la saisie d'un entier sur l'entrée standard
-//	 * 
-//	 * @return l'entier saisi
-//	 */
-//	public static int readInt() throws java.io.IOException {
-//		try {
-//			return Input.scanner.nextInt();
-//		} catch (Exception e) {
-//			Input.scanner.skip(".*");
-//			throw new java.io.IOException();
-//		}
-//	}	
-//	
-//	// pour le test
+//	// Test
 //	public static void main(String[] args) {
 //		try {
 //			System.out.print(" chaine : ? ");
@@ -118,4 +106,4 @@ public class Input {
 //		} catch (java.io.IOException e) {
 //		}
 //	}
-//} // Input
+

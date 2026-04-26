@@ -1,7 +1,6 @@
 package towerdefense.boards;
 
-import towerdefense.path.generators.GenerateDebugPath;
-import towerdefense.path.generators.GeneratePath;
+import towerdefense.path.generators.*;
 
 /**
  * Generates a debug board to verify the proper functioning of the various game
@@ -10,7 +9,7 @@ import towerdefense.path.generators.GeneratePath;
 public class DebugBoard extends Board {
 
     /**
-     * Create a classical board and generates its path
+     * Create a debug board and generates a single straight path through the middle of the board
      */
     public DebugBoard() {
         super(10, 10, 1, false);

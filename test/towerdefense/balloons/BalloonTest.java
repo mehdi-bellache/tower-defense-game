@@ -31,6 +31,23 @@ public class  BalloonTest{
     }
 
     @Test
+    public void initializationIsValid(){
+        assertEquals(balloon.getPosition(), trajectory.getCell(0).getPosition());
+        int damageLevel = (int) Math.ceil((balloon.getLife() * 1.5) + (balloon.getSpeed() * 0.5) - 1);
+        assertEquals(balloon.getDamageLevel(), damageLevel);
+        assertEquals(balloon.getEffect(), Effect.NONE);
+
+        
+        assertEquals(balloon.toString(), "B");
+        String textualRepresentation = "Balloon Type : towerdefense.balloons.CumulusBalloon / Current Position : (x:0.0,y:0.0) / Current Speed : 1.0 / Current Life : 1.0 / Current Effect : NONE";
+        assertEquals(balloon.getTextualRepresentation(), textualRepresentation);
+    
+        balloon.setLife(15.0);
+        assertEquals(balloon.getLife(), 15.0);
+    
+    }
+
+    @Test
     public void testInitialCell() {
         assertEquals(trajectory.getCell(0), balloon.getCurrentCell());
     }

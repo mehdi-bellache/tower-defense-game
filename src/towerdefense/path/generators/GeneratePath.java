@@ -1,7 +1,7 @@
 package towerdefense.path.generators;
 
+import towerdefense.boards.Board;
 import towerdefense.path.Path;
-import towerdefense.boards.*;
 
 /**
  * Abstract class responsible for generating a path on a board.

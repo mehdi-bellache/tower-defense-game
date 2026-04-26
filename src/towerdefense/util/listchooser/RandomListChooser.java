@@ -1,8 +1,7 @@
 package towerdefense.util.listchooser;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
-import towerdefense.util.Wrapper;
+import towerdefense.util.RandomInputManager;
 
 /**
  * Random answer selector, chooses a random answer from a given list of possibilities
@@ -33,6 +32,7 @@ public class RandomListChooser<T> implements ListChooser<T> {
 		if (list.isEmpty()) {
 			return null;
 		}
+
 		System.out.println(msg);
 		System.out.print("[0 - none");
 		int index = 1;
@@ -40,7 +40,16 @@ public class RandomListChooser<T> implements ListChooser<T> {
 			System.out.print(", " + (index++) + " - " + element);
 		}
 		System.out.println("]");
-		return list.get(random.nextInt(list.size()));
+
+		int choice = random.nextInt(list.size() + 1);
+
+		if (choice == 0) {
+			System.out.println("The element 0 (none) was chosen\n");
+			return null;
+		}
+
+		System.out.println("The element with index " + choice + " was chosen\n");
+		return list.get(choice-1);
 	}
 	/**
 	 * Automatically generates a random integer without user intervention.
@@ -51,7 +60,7 @@ public class RandomListChooser<T> implements ListChooser<T> {
 	 */
 	@Override
 	public int chooseInt(String message, int bound) {
-    return Wrapper.getRandomInt(bound);
-}
+		return RandomInputManager.getRandomInt(bound);
+	}
 
 }

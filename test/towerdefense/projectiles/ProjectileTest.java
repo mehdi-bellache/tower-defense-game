@@ -18,9 +18,10 @@ public class ProjectileTest {
     @BeforeEach
     public void setUp() {
         dart = new DartProjectile();
-        bomb = new BombProjectile();
+        
         
         DebugBoard board = new DebugBoard();
+        bomb = new BombProjectile(board);
         Path path = new Path();
         int midRow = Math.round(board.getRows() / 2);
         for (int col = 0; col < board.getColumns(); col++) {

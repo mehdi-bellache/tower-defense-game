@@ -21,9 +21,8 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 ### Liste des UML
 
 
-**Voir le fichier** [Details UMLs](/UMLs/Details_UMLs.pdf)
+**Voir le fichier** [UMLs](/UMLs/)
 
-*Le fichier est **à jour** pour le Livrable 4, il est toute fois possible de consulter nos UMLs ici  -> [Notre UML](https://lucid.app/lucidchart/691fc627-9ab1-4d8a-9394-962e2c26e809/edit?view_items=CJtyf3MmPtho%2CVkSnGXb~hx95%2CeItytzTrvchP%2CYItyOP8ffj_j%2CfSgqWVdMO868%2CBnjnSNqZ-Sc_%2CNmSnQK81ku1e&page=0_0&invitationId=inv_adfeb370-4c46-4202-afb4-04b4ac389879)*
 
 
 ### Menu Rapide
@@ -33,8 +32,12 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 - [Livrable 3](#livrable-3)
 - [Livrable 4](#livrable-4)
 - [Livrable 5](#livrable-5)
+- [Livrable 6](#livrable-6)
 
-### Utilisation du MakeFile
+
+### Utilisation Générale du MakeFile
+
+Pour utiliser le Makefile, faite un `git pull` du projet puis placez-vous ensuite dans le dossier *`l2s4-projet-2026`*
 
 #### **Génération de la documentation**
 ```bash
@@ -49,7 +52,7 @@ make classes
 ```bash
 make tests
 ```
-#### **Génération des executables**
+#### **Génération des exécutables**
 ```bash
 make jar
 ```
@@ -57,17 +60,19 @@ make jar
 ```bash
 make runtests
 ```
-#### **Exécution des executables**
-```bash
-make run<A|B><N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
-```
-**Exemples :** 
-- **Pour le livrable 4**
+#### **Exécution des exécutables**
+- Livrable 4 : [Commandes d'execution](#exécution-des-exécutables---livrable-4)
+
+- Livrable 5 : [Commandes d'execution](#exécution-de-lexécutable---livrable-5)
+
+*Exemples :*
+
+- Pour le livrable 4
 
 ```bash
 make runA4 ARGS="10 10 5"
 ```
-- **Pour le livrable5**
+- Pour le livrable5
 ```bash
 make run5 ARGS="10 10 5"
 ```
@@ -93,15 +98,11 @@ make clean
 
 ---
 
-### Instructions :
+### Instructions par lignes de commandes [OBSOLETE] :
 
 > [!WARNING]
-> A partir du Livrable 4, il est fortement recommandé d'utiliser le **MakeFile**, voir son utilisation ci-dessus
+> A partir du Livrable 4, il est nécessaire d'utiliser le **MakeFile**, voir son utilisation ci-dessus
 
-
-<br>
-
- `git pull`  *placez-vous ensuite dans le dossier `l2s4-projet-2026`*
 
 ##### Générer la documentation :
 
@@ -479,7 +480,14 @@ Bonne journée :) !
 
 ### Instructions
 
-**Voir [utilisation du MakeFile](#utilisation-du-makefile)**
+**Voir [utilisation générale du MakeFile](#utilisation-générale-du-makefile)**
+
+#### **Exécution des exécutables - Livrable 4**
+```bash
+make run<A|B><N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
+```
+
+
 
 ### Atteinte des objectifs
 
@@ -515,10 +523,27 @@ Bonne soirée :) !
 
 ### Instructions
 
-**Voir [utilisation du MakeFile](#utilisation-du-makefile)**
+**Voir [utilisation du MakeFile](#utilisation-générale-du-makefile)**
 
+#### **Exécution de l'exécutable - Livrable 5**
+```bash
+make run<N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
+```
 
 ### Atteinte des objectifs
+
+Livrable 5 – Bilan du projet
+
+Pour le livrable 5, on a réussi à tout terminer dans les temps. L’équipe a bien travaillé et les tâches étaient bien réparties. On était organisés et on avançait rapidement après chaque attribution. Le projet correspond bien à ce que le livrable demande, même si on était un peu surpris parce que ce livrable était assez long. On a quand même réussi à s’adapter et à bien avancer.
+On a travaillé de manière structurée et modulaire, en réfléchissant ensemble sur comment faire les tâches. On a aussi ajusté certaines idées selon les retours du prof, ce qui nous a parfois un peu perturbés mais au final ça nous a aidés à améliorer le projet. Il reste seulement quelques petites choses à faire, comme l’affichage graphique.
+Pour la communication, on avait en général deux réunions principales par semaine : une avec le prof et une entre nous. On se retrouvait soit à M5, soit sur Discord. Et si on avait besoin d’une troisième réunion dans la semaine, on la faisait sur Discord en appel vidéo pour mieux organiser et clarifier les choses. Globalement, deux réunions par semaine suffisaient, et on n’en faisait une troisième que si c’était nécessaire.
+Globalement, la communication était simple et efficace. Il n’y avait pas vraiment de conflits dans l’équipe, on discutait calmement et on prenait les décisions ensemble.
+On a aussi amélioré notre code par rapport aux anciens livrables grâce aux idées du prof, surtout sur les tours, les projectiles et les effets. Hélio et Serigne ont beaucoup contribué sur ces parties, ce qui a permis d’améliorer le projet.
+Pour les améliorations futures, on veut continuer à faire évoluer le projet petit à petit. Une amélioration importante serait de faire un affichage graphique, ce qui serait un vrai plus.
+On arrive presque à la fin du projet, c’est quasiment le dernier livrable et la fin de tout le travail. Le fait d’avoir un leader dans le groupe nous a aussi beaucoup aidés à mieux organiser le travail et gérer le temps.
+On remercie le prof pour son accompagnement et ses conseils tout au long du projet. Un grand merci également à toute l’équipe : Boris, Hélio et Serigne. C’était une très bonne expérience de travailler ensemble, d’apprendre à mieux communiquer et de partager nos idées. On a vraiment progressé en équipe et ça a été un plaisir de collaborer sur ce projet.
+
+
 
 Pour ce livrable, nous avons réussi à stabiliser le moteur de jeu et à répondre aux exigences de scénarisation des 10 manches. Bien que le développement ait été intense et finalisé dans un sprint serré, le livrable est désormais pleinement fonctionnel.
 
@@ -543,9 +568,38 @@ La principale difficulté a été la **synchronisation**. Comme nous avons modif
 
 ## Livrable 6
 
+**Voir [utilisation du MakeFile](#utilisation-générale-du-makefile)**
+
+#### **Exécution des exécutables - Livrable 6**
+Permet de jouer sur le plateau à un seul chemin en mode **Intéractif**
+```bash
+make runTDG_I_A ARGS="<nbLignes> <nbColonnes>"
+```
+
+Permet de jouer sur le plateau à un seul chemin en mode **Aléatoire**
+```bash
+make runTDG_R_A ARGS="<nbLignes> <nbColonnes>"
+```
+<br>
+
+Permet de jouer sur le plateau à chemins multiples en mode **Intéractif**
+```bash
+make runTDG_I_A ARGS="<nbLignes> <nbColonnes> <nbPaths>"
+```
+
+Permet de jouer sur le plateau à chemins multiples en mode **Aléatoire**
+```bash
+make runTDG_R_A ARGS="<nbLignes> <nbColonnes> <nbPaths>"
+```
+
 ### Atteinte des objectifs
 
-### Difficultés restant à résoudre
+Ce livrable complète et clot ce projet de Bloon Tower Defense Game, la boucle de jeu est fonctionnelle pour tout les types de plateaux, ballons, tours, projectiles et modes de jeux déjà réalisé. 
+De manière plus générale le projet répond, nous l'espérons, aux attentes du sujet. Aucun bugs dans la documentation ou dans le processus de gameplay n'a était retrouvé.
+
+### Difficultés restantes non-résolues
+
+Aucune difficultés restantes hormis le regret de ne pas avoir pu aller plus loin.
 
 ---
 
@@ -1151,27 +1205,27 @@ Cela a donc eu un impact sur la progression et sur l’organisation du travail.
 
 <u>**Répartition des tâches :**</u>
 
-- [ ] Modifier les livrables 5 pour en garder qu'un seul nommé `Livrable5` et refaire la documentation - **Boris**
-- [ ] Ajouter l'implémentation des classes `BaseProjectileTower` et `BaseProjectileUpgradeTower` - **Serigne**
-- [ ] Mettre la méthode `sell` dans `UpgradeableLogic` - **Serigne**
-- [ ] Retirer les booleens des actions - **Boris**
-- [ ] Supprimer `QuitAction` - **Boris**
-- [ ] Faire des constructeurs pour les actions, prenant en paramètre les `ListChooser` - **Mehdi** 
-- [ ] Méthode `initRecipes` dans `TowerGenerator` - **Hélio**
-- [ ] Mettre à jour les filtres - **Hélio**
-- [ ] Mettre à jour `BuyUpgradeAction` avec les filtres - **Hélio**
-- [ ] Refaire `action` de `BuyTowerAction` avec la nouvelle implémentation - **Mehdi**
-- [ ] Mettre les méthodes de ventes dans le `TowerManager` au lieu du joueur - **Hélio**
-- [ ] Modifier Game pour fonctionner avec la nouvelle implémentation - **Serigne**
-- [ ] "Wrapper" Input pour gérer l'aléatoire - **Boris**
-- [ ] Dans Game, les améliorations dans une méthode - **Serigne** 
+- [X] Modifier les livrables 5 pour en garder qu'un seul nommé `Livrable5` et refaire la documentation - **Boris**
+- [X] Ajouter l'implémentation des classes `BaseProjectileTower` et `BaseProjectileUpgradeTower` - **Serigne**
+- [X] Mettre la méthode `sell` dans `UpgradeableLogic` - **Serigne**
+- [X] Retirer les booleens des actions - **Boris**
+- [X] Supprimer `QuitAction` - **Boris**
+- [X] Faire des constructeurs pour les actions, prenant en paramètre les `ListChooser` - **Mehdi** 
+- [X] Méthode `initRecipes` dans `TowerGenerator` - **Hélio**
+- [X] Mettre à jour les filtres - **Hélio**
+- [X] Mettre à jour `BuyUpgradeAction` avec les filtres - **Hélio**
+- [X] Refaire `action` de `BuyTowerAction` avec la nouvelle implémentation - **Mehdi**
+- [X] Mettre les méthodes de ventes dans le `TowerManager` au lieu du joueur - **Hélio**
+- [X] Modifier Game pour fonctionner avec la nouvelle implémentation - **Serigne**
+- [X] "Wrapper" Input pour gérer l'aléatoire - **Boris**
+- [X] Dans Game, les améliorations dans une méthode - **Serigne** 
 
 **OBJECTIF D'ACCOMPLISSEMENT : Jeudi avant 23:59 09/04/26**
 
 - [ ] Vérifier que tout les tests fonctionnent - **Serigne**
 - [ ] Vérifier il ne manque pas de tests - **Serigne**
 - [ ] Faire les UML - **Hélio**
-- [ ] Faire le ReadMe final - **Mehdi**
+- [X]**(50%)** Faire le ReadMe final - **Mehdi**
 
 
 
@@ -1199,4 +1253,4 @@ Cela a donc eu un impact sur la progression et sur l’organisation du travail.
 
 ### Difficultés rencontrées
 
-La principale difficulté a été la **synchronisation**. Comme nous avons modifié la structure même des tours (héritage), cela a impacté simultanément les actions d'achat, de vente et d'amélioration. Ce travail de groupe a nécessité une communication constante pour éviter les régressions, surtout durant le sprint final pour respecter l'échéance.
+Comme pour certains livrables précèdent. Un manque d'anticipation flagrant (au vu du temps alloué pour le faire) menant à des modifications de dernières minutes.

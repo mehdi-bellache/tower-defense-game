@@ -352,8 +352,6 @@ public abstract class Board {
                 } else {
                     dataOfALine += ("| " + this.grid[i][j] + " |");
                 }
-
-                // This code can be improve to get a better asymptotic complexity using HashMap (Not the priority)
             }
 
             
@@ -364,6 +362,7 @@ public abstract class Board {
             dataOfALine = "";
         }
         System.out.println(separator);
+        System.out.println("\n\t________________________\n");
     }
 
     /**
@@ -417,6 +416,7 @@ public abstract class Board {
             System.out.println((i) + " " + spaceBuffer + dataOfALine);
             dataOfALine = "";
         }
+        System.out.println("\n\t________________________\n");
     }
 
 
@@ -451,7 +451,7 @@ public abstract class Board {
     public String getBalloonsStillAlive() {
         if (!(this.activeBalloonsList.isEmpty())) {
             String tab_rep = "[";
-            // String data = "";
+            String data = "";
             Balloon lastBalloon = this.activeBalloonsList.get(this.activeBalloonsList.size() - 1);
             for (Balloon balloon : this.activeBalloonsList) {
                 if (balloon.equals(lastBalloon)) {
@@ -459,9 +459,9 @@ public abstract class Board {
                 } else {
                     tab_rep += " " + balloon.getStatus() + " |";
                 }
-                // data += balloon.getTextualRepresentation() + "\n";
+                data += balloon.getTextualRepresentation() + "\n";
             }
-            return "\n\n--- Balloons Info ---\n Status : \n" + tab_rep + "]"; //\n Data : \n" + data;
+            return "\n\n--- Balloons Info ---\n Status : \n" + tab_rep + "]\n Data : \n" + data;
         }
         return "No Balloons active !";
 

@@ -27,6 +27,9 @@ public class InteractionManager {
     /** The action filter used to launch the main menu and only display actions that the player can perform */
     private ActionsFilter actionsFilter;
 
+    /** Choice between text and "graphic" display */
+    private boolean isVisualDisplay;
+
 
     /**
      * Create the interaction menu for a player, with their "set" of towers purchasable on a certain board.
@@ -46,10 +49,10 @@ public class InteractionManager {
         this.towerManager = new TowerManager(generator, player, board);
         this.mainLC = mainLC;
         this.actionsFilter = new ActionsFilter(player, board);
+        this.isVisualDisplay = isVisualDisplay;
 
 
         this.availableActions = new ArrayList<>();   
-        this.availableActions.add(new DisplayBoardAction(isVisualDisplay));
         initAvailableActions(isRandom);
 
     }
@@ -82,12 +85,16 @@ public class InteractionManager {
             upgradeableTowerLC = new InteractiveListChooser<>();
             upgradeLC = new InteractiveListChooser<>();
             towerLC = new InteractiveListChooser<>();
+
+            // Displaying the game board and the sale option is only available for the interactive game.
+            this.availableActions.add(new DisplayBoardAction(this.isVisualDisplay));
+            this.availableActions.add(new SellTowerAction(towerLC, this.towerManager));
+            this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC, this.towerManager));
         }
 
-        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC));
+        this.availableActions.add(new BuyTowerAction(this.towerManager, towerSpecLC,isRandom));
         this.availableActions.add(new BuyUpgradeAction(upgradeableTowerLC,upgradeLC));
-        this.availableActions.add(new SellTowerAction(towerLC, this.towerManager));
-        this.availableActions.add(new SellUpgradeAction(upgradeableTowerLC,upgradeLC, this.towerManager));
+        
     }
 
     /**
@@ -95,19 +102,26 @@ public class InteractionManager {
      * Choices will be made randomly or interactively depending on the game's implementation.
      * @param player the current player
      * @param board the current board being played on
+     * @return boolean value, true if an action was made and false if the action choosen is the quit Menu
      */
-    public void runMainMenu(Player player, Board board) {
+    public boolean runMainMenu(Player player, Board board) {
 
         List<PlayerAction> currentlyAvailableActions = actionsFilter.applyFilter(this.availableActions);
 
 
-        this.mainLC.choose("/**********************************/\n" + 
+        PlayerAction choosenAction = this.mainLC.choose("/**********************************/\n" + 
                            "/*                                */\n" + 
                            "/*           MAIN MENU            */\n" +
                            "/*                                */\n" +
                            "/**********************************/\n"        
         , currentlyAvailableActions);
-
+        while (true){
+            if(choosenAction!=null){
+                choosenAction.action(player, board);
+                return true;
+            }
+            return false;
+        }
  
     }
 }

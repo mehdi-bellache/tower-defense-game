@@ -1,6 +1,7 @@
 package towerdefense.towers.specs;
 
 import towerdefense.boards.Board;
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.towers.Tower;
 import towerdefense.towers.towerwithprojectiles.NeedleTower;
@@ -22,7 +23,7 @@ public class NeedleSpec implements TowerSpec {
      */
     @Override
     public int getCost() {
-        return 350;
+        return GameConstants.NEEDLE_TOWER_COST;
     }
 
     /**
@@ -36,6 +37,14 @@ public class NeedleSpec implements TowerSpec {
         Tower t = new NeedleTower(pos, null);
         t.setStrategy(new FirstOutStrategy(t, board));
         return t;
+    }
+    /**
+     * Returns the name of the tower for display in menus.
+     * @return the name of the tower
+     */
+    @Override
+    public String toString() {
+        return "NeedleTower (Price: " + getCost() + ")";
     }
     
 }

@@ -1,8 +1,0 @@
-@startuml
-
-class debugTowerDefenseMain {
-    + debugTowerDefenseMain()
-    + main(args : String[]) : void
-}
-
-@enduml

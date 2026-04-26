@@ -26,5 +26,11 @@ public interface PlayerAction {
      * @return <code>True</code> if the action is feasible given the game conditions, <code>False</code> otherwise
      */
     public boolean isFeasible(Player player, Board board);
+
+    /**
+     * Get a textual representation of this action
+     * @return a textual representation of this action
+     */
+    public String toString();
     
 }

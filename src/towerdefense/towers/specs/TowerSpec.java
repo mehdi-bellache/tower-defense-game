@@ -6,7 +6,7 @@ import towerdefense.util.Position;
 
 /**
  * Collects information from towers, this metadata is useful for player selection 
- * [Will also store all the "identifying" information of a tower and will be passed as a parameter to Tower]
+ * [DEV - Can also store all the "identifying" information of a tower and can be passed as a parameter to Tower]
  */
 public interface TowerSpec {
 

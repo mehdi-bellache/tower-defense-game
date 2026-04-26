@@ -42,8 +42,7 @@ public class GenerateMultiplePath extends GeneratePath {
                 // Define the start, the end and the step depending of isReversed
                 int start, end, step;
                 if (!(isReversed)) {
-                    start = 0; // Is saw we can do : int start = isReversed ? board.getColumns() - 1 : 0; (Ask
-                               // if it's ok)
+                    start = 0; 
                     end = board.getColumns();
                     step = 1;
                 } else {
@@ -62,7 +61,7 @@ public class GenerateMultiplePath extends GeneratePath {
                 int start, end, step;
                 if (!(isReversed)) {
                     start = 0;
-                    end = board.getRows() - 1;
+                    end = board.getRows();
                     step = 1;
                 } else {
                     start = board.getRows() - 1;

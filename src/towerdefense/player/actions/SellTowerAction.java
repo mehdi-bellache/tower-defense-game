@@ -68,9 +68,12 @@ public class SellTowerAction implements PlayerAction {
         return !board.getAllActiveTowers().isEmpty();
     }
 
+    /**
+     * @see PlayerAction#toString()
+     */
     @Override
     public String toString(){
-        return "Tower Sold";
+        return "Tower Seller";
     }
     
 }

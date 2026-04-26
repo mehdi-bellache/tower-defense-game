@@ -203,7 +203,7 @@ public abstract class Tower {
      * @return true if enough time passed since last shot
      */
     public boolean canShoot(int currentTick) {
-        return (currentTick - lastShootTime) >= getCadence();
+        return (lastShootTime == 0) || ((currentTick - lastShootTime) >= getCadence());
     }
 
 
@@ -217,15 +217,14 @@ public abstract class Tower {
 
     }
 
-
-    // << Upgrade Managment >> //
-
     /**
      * Returns the amount of money earned when selling the tower.
-     *
+     * The tower is removed from the board
+     * @param board The board on which the tower is sold
      * @return half of the original cost
      */
-    public int sell() {
+    public int sell(Board board) {
+        board.getAllActiveTowers().remove(this);
         return this.cost / 2;
     }
 

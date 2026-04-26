@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.*;
 import towerdefense.util.*;
 
@@ -28,17 +29,17 @@ public class FreezeTowerTest {
 
     @Test
     public void testGetCost() {
-        assertEquals(400, this.freezeTower.getCost());
+        assertEquals(GameConstants.FREEZE_TOWER_COST, this.freezeTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(100, this.freezeTower.getRange());
+        assertEquals(GameConstants.FREEZE_TOWER_RANGE, this.freezeTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(12, this.freezeTower.getCadence());
+        assertEquals(GameConstants.FREEZE_TOWER_CADENCE, this.freezeTower.getCadence());
     }
 
     @Test
@@ -74,12 +75,13 @@ public class FreezeTowerTest {
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.freezeTower.canShoot(1600));
+        assertTrue(this.freezeTower.canShoot(GameConstants.FREEZE_TOWER_CADENCE));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.freezeTower.canShoot(8));
+        this.freezeTower.setLastShootTime(1);
+        assertFalse(this.freezeTower.canShoot(GameConstants.FREEZE_TOWER_CADENCE-1));
     }
 
     @Test
@@ -87,7 +89,7 @@ public class FreezeTowerTest {
         Balloon balloon = new CumulusBalloon(this.board.getPathOfIndex(0));
         this.board.getActiveBalloons().add(balloon);
         
-        this.freezeTower.act(1600);
+        this.freezeTower.act(GameConstants.FREEZE_TOWER_CADENCE);
 
         assertEquals(Effect.FREEZE, balloon.getEffect());
     }

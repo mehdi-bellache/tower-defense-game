@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
+import towerdefense.game.GameConstants;
 import towerdefense.projectiles.VerySharpDartProjectile;
 import towerdefense.strategy.*;
 import towerdefense.towers.Tower;
@@ -30,17 +31,17 @@ public class SniperMonkeyTowerTest {
 
     @Test
     public void testGetCost() {
-        assertEquals(500, this.sniperMonkeyTower.getCost());
+        assertEquals(GameConstants.SNIPER_TOWER_COST, this.sniperMonkeyTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(-1, this.sniperMonkeyTower.getRange());
+        assertEquals(GameConstants.SNIPER_TOWER_RANGE, this.sniperMonkeyTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(10, this.sniperMonkeyTower.getCadence());
+        assertEquals(GameConstants.SNIPER_TOWER_CADENCE, this.sniperMonkeyTower.getCadence());
     }
 
     @Test
@@ -76,12 +77,13 @@ public class SniperMonkeyTowerTest {
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.sniperMonkeyTower.canShoot(2200));
+        assertTrue(this.sniperMonkeyTower.canShoot(GameConstants.SNIPER_TOWER_CADENCE));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.sniperMonkeyTower.canShoot(7));
+        this.sniperMonkeyTower.setLastShootTime(1);
+        assertFalse(this.sniperMonkeyTower.canShoot(GameConstants.SNIPER_TOWER_CADENCE - 1));
     }
 
     @Test
@@ -136,15 +138,15 @@ public class SniperMonkeyTowerTest {
 
     @Test
     public void testCadenceUpgradeImpact() {
-        this.sniperMonkeyTower.setLastShootTime(100);
+        this.sniperMonkeyTower.setLastShootTime(GameConstants.SNIPER_TOWER_CADENCE);
         
-        assertFalse(this.sniperMonkeyTower.canShoot(105));
+        assertFalse(this.sniperMonkeyTower.canShoot(GameConstants.SNIPER_TOWER_CADENCE + 1));
 
-        CadenceStatModifier speedUp = new CadenceStatModifier("cadence", -6.0, false, 200);
+        CadenceStatModifier speedUp = new CadenceStatModifier("cadence", -GameConstants.SNIPER_TOWER_CADENCE , false, 200);
         this.sniperMonkeyTower.addAllowedUpgrade(speedUp);
         this.sniperMonkeyTower.addUpgrade(speedUp);
 
-        assertTrue(this.sniperMonkeyTower.canShoot(105));
+        assertTrue(this.sniperMonkeyTower.canShoot(GameConstants.SNIPER_TOWER_CADENCE + 1));
     }
 
     @Test

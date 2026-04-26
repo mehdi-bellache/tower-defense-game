@@ -47,4 +47,12 @@ public class DisplayBoardAction implements PlayerAction {
     public boolean isFeasible(Player player, Board board){
         return true;
     }
+
+    /**
+     * @see PlayerAction#toString()
+     */
+    @Override
+    public String toString(){
+        return "Display Board";
+    }
 }

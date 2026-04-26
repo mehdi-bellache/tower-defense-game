@@ -1,7 +1,5 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.List;
-
 import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
@@ -31,6 +29,7 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
         super(cost, range, cadence, position, strategy);
         this.projectileLogic = new ProjectileTowerLogic(projectile);
     }
+
     /**
      * return the projectile of ProjecileTower
      * 
@@ -39,6 +38,14 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
     @Override
     public Projectile getProjectile() {
         return projectileLogic.getProjectile();
+    }
+
+    /**
+     * Set a new projectile for this tower
+     * @param newProjectile the new projectile to use with this tower
+     */
+    public void setProjectile(Projectile newProjectile){
+        projectileLogic.setProjectile(newProjectile);
     }
 
     /**
@@ -51,14 +58,13 @@ public abstract class BaseProjectileTower extends Tower implements ProjectileTow
 
     /**
      * Apply damage to balloons if the tower can shoot
-     * @see ProjectileTowerLogic#act(List, boolean)
+     * @see ProjectileTowerLogic#act(Tower, int)
      */
     @Override
     public void act(int currentTick) {
-        projectileLogic.act(this.getTargets(), this.canShoot(currentTick));
-        this.setLastShootTime(currentTick);
-
+        projectileLogic.act(this, currentTick);
     }
+
     /**
      * Override the Tower's method to check if the two objects have the same projectile.
      * @see Tower#equals(Object)

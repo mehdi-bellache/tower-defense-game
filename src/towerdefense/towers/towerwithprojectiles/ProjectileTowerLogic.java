@@ -14,7 +14,7 @@ import towerdefense.towers.Tower;
 public class ProjectileTowerLogic {
 
     /**  A projectile that represent the weapon to shoot the balloons */
-    private Projectile projectile;
+    protected Projectile projectile;
 
     /***
      * Building a ProjectileTower object with the projectile that is used by the tower
@@ -35,6 +35,14 @@ public class ProjectileTowerLogic {
     }
 
     /**
+     * Set a new projectile for this tower
+     * @param newProjectile the new projectile to use with this tower
+     */
+    public void setProjectile(Projectile newProjectile){
+        this.projectile = newProjectile;
+    }
+
+    /**
      * get the base damage of the tower
      * 
      * @return the base damage of the tower
@@ -50,7 +58,7 @@ public class ProjectileTowerLogic {
      */
     protected void applyDamage(List<Balloon> targets) {
         for (Balloon balloon : targets) {
-            balloon.shoot(this.getDamage());
+            projectile.hit(balloon);
         }
     }
 
@@ -60,12 +68,15 @@ public class ProjectileTowerLogic {
      * 
      * @see Tower#act
      * 
-     * @param targets the balloons on which the damage will be applied
-     * @param canShoot allows the tower to fire or not
+     * @param t The tower that will launch the projectile
+     * @param currentTick the current turn of the game (determines whether the tower can shoot or not)
      */
-    public void act(List<Balloon> targets, boolean canShoot) {
-        if (canShoot && (!targets.isEmpty())) {            
+    public void act(Tower t, int currentTick) {
+        List<Balloon> targets = t.getTargets();
+        if(t.canShoot(currentTick) && !t.getTargets().isEmpty()){
             applyDamage(targets);
+            t.setLastShootTime(currentTick);
         }
+        
     }
 }

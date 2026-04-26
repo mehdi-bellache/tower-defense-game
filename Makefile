@@ -1,4 +1,4 @@
-### Makefile Optimized for Livrable5 ###
+### Makefile Optimized for Livrable6 ###
 
 # --------- VARIABLES ---------
 
@@ -15,10 +15,13 @@ JAVADOC = javadoc
 
 JUNIT = junit-console.jar
 
-DELIVRABLE_5 = towerdefense.livrables.Livrable5
+TDGInteractiveA = towerdefense.livrables.TDGInteractiveA
+TDGInteractiveB = towerdefense.livrables.TDGInteractiveB
+TDGRandomA = towerdefense.livrables.TDGRandomA
+TDGRandomB = towerdefense.livrables.TDGRandomB
 ARGS =
 
-# Fichiers témoins pour suivre l'état de la compilation
+
 BUILD_SENTINEL = $(CLASS_DIR)/.build_success
 TEST_SENTINEL = $(CLASS_DIR)/.tests_compiled_success
 
@@ -27,7 +30,7 @@ TEST_SOURCES = $(shell find $(TEST_DIR) -name "*.java")
 
 # --------- TARGETS ---------
 
-.PHONY: all clean runtests run5 directories classes jar docs tests
+.PHONY: all clean runtests runTDG_I_A runTDG_I_B runTDG_R_A runTDG_R_B directories classes jar docs tests
 
 all: jar docs
 
@@ -50,10 +53,19 @@ $(DOCS_DIR)/index.html: $(SOURCES) | directories
 docs: $(DOCS_DIR)/index.html
 
 
-$(JAR_DIR)/Livrable5.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/Livrable5.jar $(DELIVRABLE_5) -C $(CLASS_DIR) .
+$(JAR_DIR)/towerdefense-a-interactive.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-a-interactive.jar $(TDGInteractiveA) -C $(CLASS_DIR) .
 
-jar: $(JAR_DIR)/Livrable5.jar 
+$(JAR_DIR)/towerdefense-b-interactive.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-b-interactive.jar $(TDGInteractiveB) -C $(CLASS_DIR) .
+
+$(JAR_DIR)/towerdefense-a-random.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-a-random.jar $(TDGRandomA) -C $(CLASS_DIR) .
+
+$(JAR_DIR)/towerdefense-b-random.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/towerdefense-b-random.jar $(TDGRandomB) -C $(CLASS_DIR) .
+
+jar: $(JAR_DIR)/towerdefense-a-interactive.jar $(JAR_DIR)/towerdefense-b-interactive.jar $(JAR_DIR)/towerdefense-a-random.jar $(JAR_DIR)/towerdefense-b-random.jar
 
 
 $(TEST_SENTINEL): $(BUILD_SENTINEL) $(TEST_SOURCES)
@@ -65,8 +77,18 @@ tests: $(TEST_SENTINEL)
 runtests: tests
 	$(JAVA) -jar $(JUNIT) -classpath $(CLASS_DIR) -scan-classpath
 
-run5 : $(JAR_DIR)/Livrable5.jar
-	$(JAVA) -jar $(JAR_DIR)/Livrable5.jar $(ARGS)
+runTDG_I_A : $(JAR_DIR)/towerdefense-a-interactive.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-a-interactive.jar $(ARGS)
+
+runTDG_I_B : $(JAR_DIR)/towerdefense-b-interactive.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-b-interactive.jar $(ARGS)
+
+runTDG_R_A : $(JAR_DIR)/towerdefense-a-random.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-a-random.jar $(ARGS)
+
+runTDG_R_B : $(JAR_DIR)/towerdefense-b-random.jar
+	$(JAVA) -jar $(JAR_DIR)/towerdefense-b-random.jar $(ARGS)
+
 
 clean:
 	rm -rf $(CLASS_DIR) $(DOCS_DIR) $(JAR_DIR)

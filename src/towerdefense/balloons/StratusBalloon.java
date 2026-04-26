@@ -1,5 +1,6 @@
 package towerdefense.balloons;
 
+import towerdefense.game.GameConstants;
 import towerdefense.path.Path;
 
 /**
@@ -10,9 +11,9 @@ import towerdefense.path.Path;
 public class StratusBalloon extends Balloon {
 
     /** The default life point(s) of this type of balloon */
-    private static final double DEFAULT_LIFE = 2.0;
+    private static final double DEFAULT_LIFE = GameConstants.STRATUS_LIFE;
     /** The default speed of this type of balloon */
-    private static final double DEFAULT_SPEED = 0.5;
+    private static final double DEFAULT_SPEED = GameConstants.STRATUS_SPEED;
 
     /**
      * Construct a StratusBalloon following a path / trajectory

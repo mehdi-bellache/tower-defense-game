@@ -1,24 +1,25 @@
 package towerdefense.towers.towerwitheffect;
 
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;
 import towerdefense.util.*;
 
 /**
- * class for FreezeTower that extends from EffectTower
+ * class for FreezeTower that implements EffectTowerLogic
  * 
  * @see EffectTowerLogic
  */
 public class FreezeTower extends Tower implements EffectTower {
 
     /** The cost for this type of tower */
-    private static final int COST = 400;
-    /* The range at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_RANGE = 100;
-    /* The cadance at the intialization for this type of tower (Can be improved with Upgrade feature */
-    private static final int BASE_CADANCE = 12;
+    private static final int COST = GameConstants.FREEZE_TOWER_COST;
+    /* The range at the intialization for this type of tower */
+    private static final int BASE_RANGE = GameConstants.FREEZE_TOWER_RANGE;
+    /* The cadence at the intialization for this type of tower */
+    private static final int BASE_CADENCE = GameConstants.FREEZE_TOWER_CADENCE;
     /* The effect at the intialization for this type of tower */
-    private static final Effect BASE_EFFECT = Effect.FREEZE;
+    private static final Effect BASE_EFFECT = GameConstants.FREEZE_TOWER_EFFECT;
 
     /** The "Effect logic" that will be used to fulfill the methods requested by EffectTower interface */
     private final EffectTowerLogic effectLogic = new EffectTowerLogic(BASE_EFFECT);
@@ -31,7 +32,7 @@ public class FreezeTower extends Tower implements EffectTower {
      * @param strategy the strategy that is used to select the balloons to shoot
      */
     public FreezeTower(Position position, Strategy strategy) {
-        super(COST, BASE_RANGE, BASE_CADANCE, position, strategy);
+        super(COST, BASE_RANGE, BASE_CADENCE, position, strategy);
     }
 
     /**********************************/

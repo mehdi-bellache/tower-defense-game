@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 
 import towerdefense.balloons.*;
 import towerdefense.boards.*;
+import towerdefense.game.GameConstants;
 import towerdefense.strategy.*;
 import towerdefense.util.*;
 
@@ -28,17 +29,17 @@ public class SlowTowerTest {
 
     @Test
     public void testGetCost() {
-        assertEquals(500, this.slowTower.getCost());
+        assertEquals(GameConstants.SLOW_TOWER_COST, this.slowTower.getCost());
     }
 
     @Test
     public void testGetRange() {
-        assertEquals(100, this.slowTower.getRange());
+        assertEquals(GameConstants.SLOW_TOWER_RANGE, this.slowTower.getRange());
     }
 
     @Test
     public void testGetCadence() {
-        assertEquals(15, this.slowTower.getCadence());
+        assertEquals(GameConstants.SLOW_TOWER_CADENCE, this.slowTower.getCadence());
     }
 
     @Test
@@ -74,12 +75,13 @@ public class SlowTowerTest {
 
     @Test
     public void testCanShootReturnsTrue() {
-        assertTrue(this.slowTower.canShoot(1600));
+        assertTrue(this.slowTower.canShoot(GameConstants.SLOW_TOWER_CADENCE));
     }
 
     @Test
     public void testCanShootReturnsFalse() {
-        assertFalse(this.slowTower.canShoot(8));
+        this.slowTower.setLastShootTime(GameConstants.SLOW_TOWER_CADENCE);
+        assertFalse(this.slowTower.canShoot(GameConstants.SLOW_TOWER_CADENCE-1));
     }
 
     @Test

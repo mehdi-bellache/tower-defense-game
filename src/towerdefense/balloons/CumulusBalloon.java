@@ -1,5 +1,6 @@
 package towerdefense.balloons;
 
+import towerdefense.game.GameConstants;
 import towerdefense.path.Path;
 
 /**
@@ -9,9 +10,9 @@ import towerdefense.path.Path;
 public class CumulusBalloon extends Balloon {
 
     /** The default life point(s) of this type of balloon */
-    private static final double DEFAULT_LIFE = 1.0;
+    private static final double DEFAULT_LIFE = GameConstants.CUMULUS_LIFE;
     /** The default speed of this type of balloon */
-    private static final double DEFAULT_SPEED = 1.0;
+    private static final double DEFAULT_SPEED = GameConstants.CUMULUS_SPEED;
 
     /**
      * Construct a CumulusBallon following a path / trajectory

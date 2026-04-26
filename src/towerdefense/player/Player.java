@@ -1,14 +1,16 @@
 package towerdefense.player;
 
+import towerdefense.game.GameConstants;
+
 /**
  * Represents a player in the Bloon Tower Defense game
  */
 public class Player {
     
     /** Default health points of a player */
-    private static final int DEFAULT_LIFE = 20;
+    private static final int DEFAULT_LIFE = GameConstants.PLAYER_STARTING_LIFE;
     /** Default money given to the player */
-    private static final int DEFAULT_MONEY = 2500;
+    private static final int DEFAULT_MONEY = GameConstants.PLAYER_STARTING_MONEY;
 
     /** Health points of a player */
     private int life;
@@ -102,6 +104,14 @@ public class Player {
      */
     public void gainMoney(int amount) {
         this.money += amount;
+    }
+
+    /**
+     * Returns true if the player is still alive, returns false otherwise
+     * @return true if the player is still alive, returns false otherwise
+     */
+    public boolean isAlive(){
+        return this.life > 0;
     }
 
 }

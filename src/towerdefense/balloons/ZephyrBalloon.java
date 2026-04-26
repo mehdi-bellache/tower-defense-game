@@ -1,5 +1,6 @@
 package towerdefense.balloons;
 
+import towerdefense.game.GameConstants;
 import towerdefense.path.Path;
 
 /**
@@ -10,9 +11,9 @@ import towerdefense.path.Path;
 public class ZephyrBalloon extends Balloon {
 
     /** The default life point(s) of this type of balloon */
-    private static final double DEFAULT_LIFE = 0.8;
+    private static final double DEFAULT_LIFE = GameConstants.ZEPHYR_LIFE;
     /** The default speed of this type of balloon */
-    private static final double DEFAULT_SPEED = 1.5;
+    private static final double DEFAULT_SPEED = GameConstants.ZEPHYR_SPEED;
 
     /**
      * Construct a ZephyrBalloon following a path / trajectory
