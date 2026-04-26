@@ -1,6 +1,5 @@
 package towerdefense.util.listchooser;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 import towerdefense.util.RandomInputManager;
 

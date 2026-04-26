@@ -1,7 +1,5 @@
 package towerdefense.towers.towerwithprojectiles;
 
-import java.util.List;
-
 import towerdefense.projectiles.Projectile;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.Tower;

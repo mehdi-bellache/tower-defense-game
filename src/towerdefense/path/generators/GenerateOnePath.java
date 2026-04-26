@@ -1,10 +1,9 @@
 package towerdefense.path.generators;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import towerdefense.boards.Board;
-import towerdefense.cell.*;
+import towerdefense.cell.Cell;
 import towerdefense.path.Path;
 import towerdefense.util.exceptions.MaxIterationReachedException;
 

@@ -4,7 +4,7 @@ package towerdefense.game;
 import java.util.*;
 
 import towerdefense.balloons.Balloon;
-import towerdefense.balloons.generator.*;
+import towerdefense.balloons.generator.BalloonGenerator;
 import towerdefense.boards.Board;
 import towerdefense.player.Player;
 import towerdefense.projectiles.ExtraBombProjectile;

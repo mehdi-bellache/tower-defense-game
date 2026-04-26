@@ -24,11 +24,11 @@ public class RandomBalloonGenerator implements BalloonGenerator {
 
     /**
      * Randomly generate a number of balloons and place them on the path(s) of the
-     * selected board.
+     * selected board. (does not depend on the current level of the game)
      * 
      * @param nbBalloon number of balloons that will be generated
      * @param board     the selected board where the balloons will be placed
-     * @param gameLevel The game level at the start of the game
+     * @param gameLevel The game level at the start of the round
      */
     @Override
     public void generateBalloons(int nbBalloon, Board board, int gameLevel) {

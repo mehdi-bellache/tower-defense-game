@@ -11,7 +11,7 @@ import towerdefense.path.Path;
 public interface BalloonGenerator {
 
   /**
-   * abstract methode that serve to generate balloons on a given board
+   * abstract method that serve to generate balloons on a given board
    * 
    * @param nbBalloon number of balloons that will be generated
    * @param board     the selected board where the balloons will be placed

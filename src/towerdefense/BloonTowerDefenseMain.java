@@ -1,9 +1,9 @@
 package towerdefense;
-import towerdefense.boards.*;
-import towerdefense.game.BloonTowerDefenseGame;
-import towerdefense.game.InteractiveGame;
-import towerdefense.util.listchooser.Input;
 import java.io.IOException;
+
+import towerdefense.boards.*;
+import towerdefense.game.*;
+import towerdefense.util.listchooser.Input;
 
 /**
  * A class that creates an interactive Classical Board based on dimensions specified by the player in the console.

@@ -1,7 +1,6 @@
 package towerdefense.boards;
 
-import towerdefense.path.generators.GenerateDebugPath;
-import towerdefense.path.generators.GeneratePath;
+import towerdefense.path.generators.*;
 
 /**
  * Generates a debug board to verify the proper functioning of the various game
