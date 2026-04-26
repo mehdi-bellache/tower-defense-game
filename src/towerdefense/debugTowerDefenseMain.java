@@ -5,6 +5,7 @@ import java.util.List;
 
 import towerdefense.boards.Board;
 import towerdefense.boards.ClassicalBoard;
+import towerdefense.game.*;
 import towerdefense.strategy.FirstOutStrategy;
 import towerdefense.strategy.Strategy;
 import towerdefense.towers.towerwitheffect.FreezeTower;
@@ -31,7 +32,7 @@ public class debugTowerDefenseMain {
         int cols = 10;
         int nbBalloons = 3;
         Board board = new ClassicalBoard(rows, cols);
-        BloonTowerDefenseGame game = new BloonTowerDefenseGame(board, true, nbBalloons);
+        BloonTowerDefenseGame game = new InteractiveGame(board, true, nbBalloons);
         Position[] positions = {
             new Position(1, 1), new Position(1, 3), new Position(1, 5),
             new Position(3, 1), new Position(3, 3), new Position(3, 5),

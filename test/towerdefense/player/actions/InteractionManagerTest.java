@@ -8,7 +8,6 @@ import towerdefense.boards.ClassicalBoard;
 import towerdefense.player.Player;
 import towerdefense.towers.tools.generator.TowerGenerator;
 import towerdefense.util.listchooser.RandomListChooser;
-import java.util.ArrayList;
 
 public class InteractionManagerTest {
 
