@@ -32,6 +32,7 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 - [Livrable 2](#livrable-2)
 - [Livrable 3](#livrable-3)
 - [Livrable 4](#livrable-4)
+- [Livrable 5](#livrable-5)
 
 
 ### Utilisation du MakeFile
@@ -58,10 +59,26 @@ make jar
 make runtests
 ```
 #### **Exécution des executables**
+Livrable 4 :
 ```bash
 make run<A|B><N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
 ```
-**Exemple : `make runA4 ARGS="10 10 5"`**
+Livrable 5 :
+```bash
+make run<N°livrable> ARGS="<nbLignes> <nbColonnes> <nbBallons>"
+```
+
+*Exemple :*
+
+- Pour le livrable 4
+
+```bash
+make runA4 ARGS="10 10 5"
+```
+- Pour le livrable5
+```bash
+make run5 ARGS="10 10 5"
+```
 
 <br>
 
@@ -504,9 +521,28 @@ Bonne soirée :) !
 
 ## Livrable 5
 
+### Instructions
+
+**Voir [utilisation du MakeFile](#utilisation-du-makefile)**
+
 ### Atteinte des objectifs
 
+Livrable 5 – Bilan du projet
+
+Pour le livrable 5, on a réussi à tout terminer dans les temps. L’équipe a bien travaillé et les tâches étaient bien réparties. On était organisés et on avançait rapidement après chaque attribution. Le projet correspond bien à ce que le livrable demande, même si on était un peu surpris parce que ce livrable était assez long. On a quand même réussi à s’adapter et à bien avancer.
+On a travaillé de manière structurée et modulaire, en réfléchissant ensemble sur comment faire les tâches. On a aussi ajusté certaines idées selon les retours du prof, ce qui nous a parfois un peu perturbés mais au final ça nous a aidés à améliorer le projet. Il reste seulement quelques petites choses à faire, comme l’affichage graphique.
+Pour la communication, on avait en général deux réunions principales par semaine : une avec le prof et une entre nous. On se retrouvait soit à M5, soit sur Discord. Et si on avait besoin d’une troisième réunion dans la semaine, on la faisait sur Discord en appel vidéo pour mieux organiser et clarifier les choses. Globalement, deux réunions par semaine suffisaient, et on n’en faisait une troisième que si c’était nécessaire.
+Globalement, la communication était simple et efficace. Il n’y avait pas vraiment de conflits dans l’équipe, on discutait calmement et on prenait les décisions ensemble.
+On a aussi amélioré notre code par rapport aux anciens livrables grâce aux idées du prof, surtout sur les tours, les projectiles et les effets. Hélio et Serigne ont beaucoup contribué sur ces parties, ce qui a permis d’améliorer le projet.
+Pour les améliorations futures, on veut continuer à faire évoluer le projet petit à petit. Une amélioration importante serait de faire un affichage graphique, ce qui serait un vrai plus.
+On arrive presque à la fin du projet, c’est quasiment le dernier livrable et la fin de tout le travail. Le fait d’avoir un leader dans le groupe nous a aussi beaucoup aidés à mieux organiser le travail et gérer le temps.
+On remercie le prof pour son accompagnement et ses conseils tout au long du projet. Un grand merci également à toute l’équipe : Boris, Hélio et Serigne. C’était une très bonne expérience de travailler ensemble, d’apprendre à mieux communiquer et de partager nos idées. On a vraiment progressé en équipe et ça a été un plaisir de collaborer sur ce projet.
+
+
+
 ### Difficultés restant à résoudre
+
+Perfectionner le Livrable 5 pour rendre un projet stable, finis et correspondant aux attentes finales
 
 ## Livrable 6
 
@@ -1118,30 +1154,34 @@ Cela a donc eu un impact sur la progression et sur l’organisation du travail.
 
 <u>**Répartition des tâches :**</u>
 
-- [ ] Modifier les livrables 5 pour en garder qu'un seul nommé `Livrable5` et refaire la documentation - **Boris**
-- [ ] Ajouter l'implémentation des classes `BaseProjectileTower` et `BaseProjectileUpgradeTower` - **Serigne**
-- [ ] Mettre la méthode `sell` dans `UpgradeableLogic` - **Serigne**
-- [ ] Retirer les booleens des actions - **Boris**
-- [ ] Supprimer `QuitAction` - **Boris**
-- [ ] Faire des constructeurs pour les actions, prenant en paramètre les `ListChooser` - **Mehdi** 
-- [ ] Méthode `initRecipes` dans `TowerGenerator` - **Hélio**
-- [ ] Mettre à jour les filtres - **Hélio**
-- [ ] Mettre à jour `BuyUpgradeAction` avec les filtres - **Hélio**
-- [ ] Refaire `action` de `BuyTowerAction` avec la nouvelle implémentation - **Mehdi**
-- [ ] Mettre les méthodes de ventes dans le `TowerManager` au lieu du joueur - **Hélio**
-- [ ] Modifier Game pour fonctionner avec la nouvelle implémentation - **Serigne**
-- [ ] "Wrapper" Input pour gérer l'aléatoire - **Boris**
-- [ ] Dans Game, les améliorations dans une méthode - **Serigne** 
+- [X] Modifier les livrables 5 pour en garder qu'un seul nommé `Livrable5` et refaire la documentation - **Boris**
+- [X] Ajouter l'implémentation des classes `BaseProjectileTower` et `BaseProjectileUpgradeTower` - **Serigne**
+- [X] Mettre la méthode `sell` dans `UpgradeableLogic` - **Serigne**
+- [X] Retirer les booleens des actions - **Boris**
+- [X] Supprimer `QuitAction` - **Boris**
+- [X] Faire des constructeurs pour les actions, prenant en paramètre les `ListChooser` - **Mehdi** 
+- [X] Méthode `initRecipes` dans `TowerGenerator` - **Hélio**
+- [X] Mettre à jour les filtres - **Hélio**
+- [X] Mettre à jour `BuyUpgradeAction` avec les filtres - **Hélio**
+- [X] Refaire `action` de `BuyTowerAction` avec la nouvelle implémentation - **Mehdi**
+- [X] Mettre les méthodes de ventes dans le `TowerManager` au lieu du joueur - **Hélio**
+- [X] Modifier Game pour fonctionner avec la nouvelle implémentation - **Serigne**
+- [X] "Wrapper" Input pour gérer l'aléatoire - **Boris**
+- [X] Dans Game, les améliorations dans une méthode - **Serigne** 
 
 **OBJECTIF D'ACCOMPLISSEMENT : Jeudi avant 23:59 09/04/26**
 
 - [ ] Vérifier que tout les tests fonctionnent - **Serigne**
 - [ ] Vérifier il ne manque pas de tests - **Serigne**
 - [ ] Faire les UML - **Hélio**
-- [ ] Faire le ReadMe final - **Mehdi**
+- [X]**(50%)** Faire le ReadMe final - **Mehdi**
 
 
 
 ### Ce qui a été réalisé
 
+Nous avons réalisé les derniers éléments permettant de respecter les consignes du Livrable 5
+
 ### Difficultés rencontrées
+
+Comme pour certains livrables précèdent. Un manque d'anticipation flagrant (au vu du temps alloué pour le faire) menant à des modifications de dernières minutes.
