@@ -352,8 +352,6 @@ public abstract class Board {
                 } else {
                     dataOfALine += ("| " + this.grid[i][j] + " |");
                 }
-
-                // This code can be improve to get a better asymptotic complexity using HashMap (Not the priority)
             }
 
             
@@ -364,6 +362,7 @@ public abstract class Board {
             dataOfALine = "";
         }
         System.out.println(separator);
+        System.out.println("\n\t________________________\n");
     }
 
     /**
@@ -417,6 +416,7 @@ public abstract class Board {
             System.out.println((i) + " " + spaceBuffer + dataOfALine);
             dataOfALine = "";
         }
+        System.out.println("\n\t________________________\n");
     }
 
 
