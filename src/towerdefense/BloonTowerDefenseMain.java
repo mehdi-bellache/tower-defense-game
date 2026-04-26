@@ -30,7 +30,7 @@ public class BloonTowerDefenseMain {
 
         Board board = new ClassicalBoard(width, height);
         
-        BloonTowerDefenseGame myGame = new InteractiveGame(board, false);
+        BloonTowerDefenseGame myGame = new InteractiveGame(board, false, false);
         myGame.play();
     }
 }

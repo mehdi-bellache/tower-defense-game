@@ -27,7 +27,7 @@ public class debugTowerDefenseMain {
         int rows = 10;
         int cols = 10;
         Board board = new ClassicalBoard(rows, cols);
-        BloonTowerDefenseGame game = new RandomGame(board, true);
+        BloonTowerDefenseGame game = new RandomGame(board, true, false);
         Position[] positions = {
             new Position(1, 1), new Position(1, 3), new Position(1, 5),
             new Position(3, 1), new Position(3, 3), new Position(3, 5),
