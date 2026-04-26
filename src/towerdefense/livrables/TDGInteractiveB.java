@@ -5,27 +5,27 @@ import towerdefense.game.*;
 
 /**
  * Final deliverable of the Bloons Tower Defense Game project
- * Create a RandomBoard in random mode. 
+ * Create a RandomBoard in interactive mode. 
  */
-public class Livrable6b {
+public class TDGInteractiveB {
 
     /**
      * Private constructor of the deliverable (usage of main method)
      */
-    private Livrable6b(){}
+    private TDGInteractiveB(){}
 
     /**
-     * Launch the game in Random mode on the Random Board (Multiple straight paths placed randomly)
+     * Launch the game in Interactive mode on the Random Board (Multiple straight paths placed randomly)
      * @param args 3 expected arguments: rows columns nbPaths (Excepted dimensions and number of paths for the board)
      */
     public static void main(String[] args) {
 
         if (args.length < 3) {
-            System.err.println("Usage: java Livrable6b <rows> <columns> <nbPaths>");
+            System.err.println("Usage: java TDGInteractiveB <rows> <columns> <nbPaths>");
             return;
         }
         if (args.length > 3) {
-            System.out.println("Usage: java Livrable6b <rows> <columns>\n\tWarning: Other elements ignored\n");
+            System.out.println("Usage: java TDGInteractiveB <rows> <columns>\n\tWarning: Other elements ignored\n");
         }
 
 
@@ -46,13 +46,22 @@ public class Livrable6b {
 
             // Generate the board
             Board board = new RandomBoard(rows, cols, nbPaths);
-            BloonTowerDefenseGame game = new RandomGame(board, true);
+
+            BloonTowerDefenseGame game = new InteractiveGame(board, true);
             game.play();
+
         } catch(NumberFormatException e){
-            System.err.println("Usage: java Livrable6b <rows> <columns> <nbPaths>\n\tError: Please enter valid integers.");
+            System.err.println("Usage: java TDGInteractiveB <rows> <columns> <nbPaths>\n\tError: Please enter valid integers.");
             return;
         }
+        
+
+        
     }
 
+    
 
+
+    
+    
 }

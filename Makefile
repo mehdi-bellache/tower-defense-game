@@ -15,11 +15,13 @@ JAVADOC = javadoc
 
 JUNIT = junit-console.jar
 
-DELIVRABLE_6A = towerdefense.livrables.Livrable6a
-DELIVRABLE_6B= towerdefense.livrables.Livrable6b
+TDGInteractiveA = towerdefense.livrables.TDGInteractiveA
+TDGInteractiveB = towerdefense.livrables.TDGInteractiveB
+TDGRandomA = towerdefense.livrables.TDGRandomA
+TDGRandomB = towerdefense.livrables.TDGRandomB
 ARGS =
 
-# Fichiers témoins pour suivre l'état de la compilation
+
 BUILD_SENTINEL = $(CLASS_DIR)/.build_success
 TEST_SENTINEL = $(CLASS_DIR)/.tests_compiled_success
 
@@ -28,7 +30,7 @@ TEST_SOURCES = $(shell find $(TEST_DIR) -name "*.java")
 
 # --------- TARGETS ---------
 
-.PHONY: all clean runtests run6a run6b directories classes jar docs tests
+.PHONY: all clean runtests runTDG_I_A runTDG_I_B runTDG_R_A runTDG_R_B directories classes jar docs tests
 
 all: jar docs
 
@@ -51,13 +53,19 @@ $(DOCS_DIR)/index.html: $(SOURCES) | directories
 docs: $(DOCS_DIR)/index.html
 
 
-$(JAR_DIR)/Livrable6a.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/Livrable6a.jar $(DELIVRABLE_6A) -C $(CLASS_DIR) .
+$(JAR_DIR)/TDGInteractiveA.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/TDGInteractiveA.jar $(TDGInteractiveA) -C $(CLASS_DIR) .
 
-$(JAR_DIR)/Livrable6b.jar: $(BUILD_SENTINEL)
-	$(JAR) cvfe $(JAR_DIR)/Livrable6b.jar $(DELIVRABLE_6B) -C $(CLASS_DIR) .
+$(JAR_DIR)/TDGInteractiveB.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/TDGInteractiveB.jar $(TDGInteractiveB) -C $(CLASS_DIR) .
 
-jar: $(JAR_DIR)/Livrable6a.jar $(JAR_DIR)/Livrable6b.jar 
+$(JAR_DIR)/TDGRandomA.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/TDGRandomA.jar $(TDGRandomA) -C $(CLASS_DIR) .
+
+$(JAR_DIR)/TDGRandomB.jar: $(BUILD_SENTINEL)
+	$(JAR) cvfe $(JAR_DIR)/TDGRandomB.jar $(TDGRandomB) -C $(CLASS_DIR) .
+
+jar: $(JAR_DIR)/TDGInteractiveA.jar $(JAR_DIR)/TDGInteractiveB.jar $(JAR_DIR)/TDGRandomA.jar $(JAR_DIR)/TDGRandomB.jar
 
 
 $(TEST_SENTINEL): $(BUILD_SENTINEL) $(TEST_SOURCES)
@@ -69,11 +77,18 @@ tests: $(TEST_SENTINEL)
 runtests: tests
 	$(JAVA) -jar $(JUNIT) -classpath $(CLASS_DIR) -scan-classpath
 
-run6a : $(JAR_DIR)/Livrable6a.jar
-	$(JAVA) -jar $(JAR_DIR)/Livrable6a.jar $(ARGS)
+runTDG_I_A : $(JAR_DIR)/TDGInteractiveA.jar
+	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveA.jar $(ARGS)
 
-run6b : $(JAR_DIR)/Livrable6b.jar
-	$(JAVA) -jar $(JAR_DIR)/Livrable6b.jar $(ARGS)
+runTDG_I_B : $(JAR_DIR)/TDGInteractiveB.jar
+	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveB.jar $(ARGS)
+
+runTDG_R_A : $(JAR_DIR)/TDGRandomA.jar
+	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveA.jar $(ARGS)
+
+runTDG_R_B : $(JAR_DIR)/TDGRandomB.jar
+	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveB.jar $(ARGS)
+
 
 clean:
 	rm -rf $(CLASS_DIR) $(DOCS_DIR) $(JAR_DIR)

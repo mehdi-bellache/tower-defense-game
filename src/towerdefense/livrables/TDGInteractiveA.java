@@ -7,12 +7,12 @@ import towerdefense.game.*;
  * Final deliverable of the Bloons Tower Defense Game project
  * Create a ClassicalBoard in interactive mode. 
  */
-public class Livrable6a {
+public class TDGInteractiveA {
 
     /**
      * Private constructor of the deliverable (usage of main method)
      */
-    private Livrable6a(){}
+    private TDGInteractiveA(){}
 
     /**
      * Launch the game in Interactive mode on the Classical Board (A single randomly generated path)
@@ -21,11 +21,11 @@ public class Livrable6a {
     public static void main(String[] args) {
 
         if (args.length < 2) {
-            System.err.println("Usage: java Livrable6a <rows> <columns>");
+            System.err.println("Usage: java TDGInteractiveA <rows> <columns>");
             return;
         }
          if (args.length > 2) {
-            System.out.println("Usage: java Livrable6a <rows> <columns>\n\tWarning: Other elements ignored\n");
+            System.out.println("Usage: java TDGInteractiveA <rows> <columns>\n\tWarning: Other elements ignored\n");
         }
 
 
@@ -45,7 +45,7 @@ public class Livrable6a {
             game.play();
 
         } catch(NumberFormatException e){
-            System.err.println("Usage: java Livrable6a <rows> <columns>\n\tError: Please enter valid integers.");
+            System.err.println("Usage: java TDGInteractiveA <rows> <columns>\n\tError: Please enter valid integers.");
             return;
         }
         
