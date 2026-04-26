@@ -19,9 +19,10 @@ public class InteractiveGame extends BloonTowerDefenseGame {
     /** Creates An interactive game with a board, debug mode, and number of balloons.
      * @param board the board used to play the game
      * @param debug <code>true</code> debug mode activated, <code>false</code>otherwise
+     * @param isVisualDisplay <code>true</code> board display with emoji activated, <code>false</code> textual display enabled
      */    
-    public  InteractiveGame(Board board, boolean debug) {
-        super(board, debug);
+    public  InteractiveGame(Board board, boolean debug, boolean isVisualDisplay) {
+        super(board, debug, isVisualDisplay);
     }
 
     /** Sets up the game at the beginning: creates the player and prepares the towers */
@@ -44,7 +45,7 @@ public class InteractiveGame extends BloonTowerDefenseGame {
         
         InteractiveListChooser<PlayerAction> mainLC = new InteractiveListChooser<>();
         InteractionManager interactionManager = new InteractionManager(
-            this.board, this.player, this.towerManager.getGenerator(), mainLC, false, true
+            this.board, this.player, this.towerManager.getGenerator(), mainLC, false, this.isVisualDisplay
         );
 
         System.out.println("Manage your Towers. Choose '0 - back' in the menu to START the game.");
@@ -55,7 +56,7 @@ public class InteractiveGame extends BloonTowerDefenseGame {
             inMenu = interactionManager.runMainMenu(this.player, this.board);
         }
         
-        System.out.println("The wave of balloons is about to begin! Get ready! 🔥");
+        System.out.println("The wave of balloons is about to begin! Get ready! 🔥\n\t________________________\n");
     }
 
 }

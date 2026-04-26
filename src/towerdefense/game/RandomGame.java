@@ -19,9 +19,10 @@ public class RandomGame extends BloonTowerDefenseGame {
      * 
      * @param board the board used to play the game
      * @param debug <code>true</code> debug mode activated, <code>false</code>otherwise
+     * @param isVisualDisplay <code>true</code> board display with emoji activated, <code>false</code> textual display enabled
      */
-    public RandomGame(Board board, boolean debug) {
-        super(board, debug);
+    public RandomGame(Board board, boolean debug, boolean isVisualDisplay) {
+        super(board, debug, isVisualDisplay);
     }
 
     /** Sets up the game at the beginning: creates the player and prepares the towers */
@@ -43,7 +44,7 @@ public class RandomGame extends BloonTowerDefenseGame {
         
         RandomListChooser<PlayerAction> mainLC = new RandomListChooser<>();
         InteractionManager interactionManager = new InteractionManager(
-            this.board, this.player, this.towerManager.getGenerator(), mainLC, true, true
+            this.board, this.player, this.towerManager.getGenerator(), mainLC, true, this.isVisualDisplay
         );
 
         System.out.println("[BOT] Manage your Towers. Choose '0 - back' in the menu to START the game.");

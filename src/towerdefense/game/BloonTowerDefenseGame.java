@@ -39,14 +39,17 @@ public abstract class BloonTowerDefenseGame {
     protected int gameLevel;
     /** Random used to generate a number of balloons per round */
     protected Random random;
+    /** <code>true</code> board display with emoji activated, <code>false</code> textual display enabled */
+    protected boolean isVisualDisplay;
 
     /**
      * Initialize the Bloon Tower Defense game
      * 
      * @param board         the board on which we play
      * @param debug         if debug = <code>True</code> then debug information will be displayed
+     * @param isVisualDisplay <code>true</code> board display with emoji activated, <code>false</code> textual display enabled
      */
-    public BloonTowerDefenseGame(Board board, boolean debug) {
+    public BloonTowerDefenseGame(Board board, boolean debug, boolean isVisualDisplay) {
         this.board = board;
         this.debug = debug;
         this.currentRound = 0;
@@ -55,6 +58,8 @@ public abstract class BloonTowerDefenseGame {
         this.gameLevel = 1;
         this.player = new Player(GameConstants.PLAYER_STARTING_LIFE, GameConstants.PLAYER_STARTING_MONEY);
         this.random = new Random();
+        this.isVisualDisplay = isVisualDisplay;
+
         // Initialization of all available upgrades
         this.initUpgrades();
     }
@@ -94,21 +99,34 @@ public abstract class BloonTowerDefenseGame {
             
 
             /* ------- INITIAL BOARD [Before Round] ------- */
+            /* Debug ? */
             if (this.debug) {
                 System.out.println(allInformationsDebug());
             }
-            board.visualDisplay();
+            /* Visual display? */
+            if(this.isVisualDisplay){
+                board.visualDisplay();
+            } else {
+                board.display();
+            }
+            
 
             /* Balloons travels the path */
             while (!(board.getActiveBalloons().isEmpty()) && this.player.getLife() > 0) {
 
                 /* Balloons moving and towers shooting on balloons */
                 tick();
+                
                 /* Debug ? */
                 if (this.debug) {
                     System.out.println(allInformationsDebug());
                 }
-                board.visualDisplay();
+                /* Visual display? */
+                if(this.isVisualDisplay){
+                    board.visualDisplay();
+                } else {
+                    board.display();
+                }
                 this.removeInactiveBalloons();
                 
             }

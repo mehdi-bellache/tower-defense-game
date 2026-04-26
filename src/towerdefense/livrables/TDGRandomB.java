@@ -46,7 +46,7 @@ public class TDGRandomB {
 
             // Generate the board
             Board board = new RandomBoard(rows, cols, nbPaths);
-            BloonTowerDefenseGame game = new RandomGame(board, true);
+            BloonTowerDefenseGame game = new RandomGame(board, false, true);
             game.play();
         } catch(NumberFormatException e){
             System.err.println("Usage: java TDGRandomB <rows> <columns> <nbPaths>\n\tError: Please enter valid integers.");

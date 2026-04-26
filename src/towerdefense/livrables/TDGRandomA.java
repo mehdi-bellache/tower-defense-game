@@ -41,7 +41,7 @@ public class TDGRandomA {
 
             // Generate the board
             Board board = new ClassicalBoard(rows, cols);
-            BloonTowerDefenseGame game = new RandomGame(board, true);
+            BloonTowerDefenseGame game = new RandomGame(board, false,true);
             game.play();
         } catch(NumberFormatException e){
             System.err.println("Usage: java TDGRandomA <rows> <columns>\n\tError: Please enter valid integers.");

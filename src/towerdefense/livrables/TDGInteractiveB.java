@@ -47,7 +47,7 @@ public class TDGInteractiveB {
             // Generate the board
             Board board = new RandomBoard(rows, cols, nbPaths);
 
-            BloonTowerDefenseGame game = new InteractiveGame(board, true);
+            BloonTowerDefenseGame game = new InteractiveGame(board, false,true);
             game.play();
 
         } catch(NumberFormatException e){
