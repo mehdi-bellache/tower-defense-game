@@ -165,19 +165,19 @@ Danger Level = $\lceil{(Life×1.5)+(Speed×0.5)−1} \rceil$
 - **Money Reward:** Life×20 (per balloon destroyed)
 
 - **Life Penalty:** Losing a balloon reduces HP by the balloon's **Life** value.
-  
+
 - **Selling a tower:** 50% of the tower's initial price is refunded to the player.
-  
+
 - **Selling an upgrade:** 50% of the initial upgrade price is refunded to the player.
 
->[!NOTE]
+> [!NOTE]
 > If the tower sold has purchased upgrades, 50% of the total cost is refunded to the player.
 
 ### Wave Generation & Progression
 
 The game difficulty scales based on the current Round:
 
-- **Total Balloons per Round:** $5+(Round×3)+random(0,5)$
+- **Total Balloons per Round:** $15 + Round + random(0,5)$
 
 - **Difficulty Jump:** Every **3 rounds**, the Game Level increases, allowing higher-level balloons to spawn.
 

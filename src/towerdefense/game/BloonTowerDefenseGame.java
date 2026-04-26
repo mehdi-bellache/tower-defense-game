@@ -260,7 +260,7 @@ public abstract class BloonTowerDefenseGame {
      * See the Game Design file for more infos (Spec_BloonTDG.md)
      */
     protected void nbBalloonsPerRound(){
-        this.balloonNumber = this.currentRound  + this.random.nextInt(6);
+        this.balloonNumber = 15 + this.currentRound  + this.random.nextInt(6);
     }
 
     /**
