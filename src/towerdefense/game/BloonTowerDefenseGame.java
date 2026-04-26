@@ -209,7 +209,7 @@ public abstract class BloonTowerDefenseGame {
             // Gorilla Tower
             new RangeStatModifier("range", 1.50, true, 400),
             new PowerStatModifier("damage", 2.0, false, 600),
-            new CadenceStatModifier("cadence", 0.33, true, 1000),
+            new CadenceStatModifier("cadence", 0.30, true, 1000),
             
             // MonkeyDartTower
             new RangeStatModifier("range", 1.25, true, 100),

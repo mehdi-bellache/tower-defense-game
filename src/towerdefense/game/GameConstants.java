@@ -60,11 +60,21 @@ public final class GameConstants {
      /** GORILLA TOWER COST  */ 
     public static final int GORILLA_TOWER_COST = 300;
     /** GORILLA TOWER RANGE  */ 
-    public static final int GORILLA_TOWER_RANGE = 80;
+    public static final int GORILLA_TOWER_RANGE = 200;
     /** GORILLA TOWER CADENCE  */
     public static final int GORILLA_TOWER_CADENCE = 4;
     /** GORILLA TOWER PROJECTILE  */
     public static final Projectile GORILLA_TOWER_PROJECTILE = new SharpDartProjectile();
+
+    // Slow Tower  
+     /** SLOW TOWER COST  */ 
+     public static final int SLOW_TOWER_COST = 400;
+     /** SLOW TOWER RANGE  */ 
+     public static final int SLOW_TOWER_RANGE = 100;
+     /** SLOW TOWER CADENCE  */
+     public static final int SLOW_TOWER_CADENCE = 3;
+     /** SLOW TOWER PROJECTILE  */
+     public static final Effect SLOW_TOWER_EFFECT = Effect.SLOWED;
 
      // Freeze Tower  
      /** FREEZE TOWER COST  */ 
@@ -76,15 +86,7 @@ public final class GameConstants {
      /** FREEZE TOWER PROJECTILE  */
      public static final Effect FREEZE_TOWER_EFFECT = Effect.FREEZE;
 
-     // Slow Tower  
-     /** SLOW TOWER COST  */ 
-     public static final int SLOW_TOWER_COST = 400;
-     /** SLOW TOWER RANGE  */ 
-     public static final int SLOW_TOWER_RANGE = 100;
-     /** SLOW TOWER CADENCE  */
-     public static final int SLOW_TOWER_CADENCE = 3;
-     /** SLOW TOWER PROJECTILE  */
-     public static final Effect SLOW_TOWER_EFFECT = Effect.SLOWED;
+     
 
     // Projectiles
     /** DART DAMAGE */

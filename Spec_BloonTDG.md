@@ -6,11 +6,11 @@
 
 *The reliable entry-level choice.*
 
-- **Cost:** 200 $
+- **Cost:** 200 Gold
 
 - **Range:** 100
 
-- **Fire Rate (Cooldown):** **7 Ticks** (Medium-Fast)
+- **Fire Rate (Cooldown):** **2 Ticks** (Medium-Fast)
 
 - **Projectile:** Dart
 
@@ -30,11 +30,11 @@
 
 *Lower range but good fire rate.*
 
-- **Cost:** 300 $
+- **Cost:** 300 Gold
 
 - **Range:** 80
 
-- **Fire Rate (Cooldown):** **5 Ticks** (Fast)
+- **Fire Rate (Cooldown):** **1 Ticks** (Fast)
 
 - **Projectile:** Needle
 
@@ -52,11 +52,11 @@
 
 *Infinite range but slow reload.*
 
-- **Cost:** 500 $
+- **Cost:** 500 Gold
 
 - **Range:** Infinite
 
-- **Fire Rate (Cooldown):** **10 Ticks** (Slow)
+- **Fire Rate (Cooldown):** **5 Ticks** (Slow)
 
 - **Projectile:** Very Sharp Dart
 
@@ -74,11 +74,11 @@
 
 *Deals area damage.*
 
-- **Cost:** 600 $
+- **Cost:** 600 Gold
 
 - **Range:** 150
 
-- **Fire Rate (Cooldown):** **16 Ticks** (Very Slow)
+- **Fire Rate (Cooldown):** **5 Ticks** (Slow)
 
 - **Projectile:** Bomb
 
@@ -100,11 +100,11 @@
 
 *Expensive but devastating in the right hands.*
 
-- **Cost:** 1500 $
+- **Cost:** 300 Gold
 
 - **Range:** 200
 
-- **Fire Rate (Cooldown):** **10 Ticks** (Medium)
+- **Fire Rate (Cooldown):** **4 Ticks** (Medium)
 
 - **Projectile:** Sharp Dart
 
@@ -122,10 +122,10 @@
 
 ### Support Towers
 
-| Tower            | Cost  | Range | Speed Rate | Effect                   |
-| ---------------- | ----- | ----- | ---------- | ------------------------ |
-| **Slow Tower**   | 400 $ | 100   | 10         | Slows movement speed     |
-| **Freeze Tower** | 500 $ | 100   | 15         | Freezes targets in place |
+| Tower            | Cost     | Range | Speed Rate | Effect                   |
+| ---------------- | -------- | ----- | ---------- | ------------------------ |
+| **Slow Tower**   | 400 Gold | 100   | 10         | Slows movement speed     |
+| **Freeze Tower** | 500 Gold | 100   | 15         | Freezes targets in place |
 
 ---
 
@@ -160,7 +160,7 @@ Danger Level = $\lceil{(Life×1.5)+(Speed×0.5)−1} \rceil$
 
 - **Starting Life:** 20 HP
 
-- **Starting Money:** 800 $
+- **Starting Money:** 800 Gold
 
 - **Money Reward:** Life×20 (per balloon destroyed)
 

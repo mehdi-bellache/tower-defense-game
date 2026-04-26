@@ -36,7 +36,7 @@ public class GorrillaTower extends BaseUpgradeableProjectileTower{
         super(COST, BASE_RANGE, BASE_CADENCE, position, strategy,BASE_PROJECTILE);
         this.addAllowedUpgrade(new RangeStatModifier("range", 1.50, true, 400));
         this.addAllowedUpgrade(new PowerStatModifier("damage", 2.0, false, 600));
-        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.33, true, 1000));
+        this.addAllowedUpgrade(new CadenceStatModifier("cadence", 0.30, true, 1000));
     } 
     
     /**
