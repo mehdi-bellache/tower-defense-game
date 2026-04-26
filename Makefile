@@ -84,10 +84,10 @@ runTDG_I_B : $(JAR_DIR)/TDGInteractiveB.jar
 	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveB.jar $(ARGS)
 
 runTDG_R_A : $(JAR_DIR)/TDGRandomA.jar
-	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveA.jar $(ARGS)
+	$(JAVA) -jar $(JAR_DIR)/TDGRandomA.jar $(ARGS)
 
 runTDG_R_B : $(JAR_DIR)/TDGRandomB.jar
-	$(JAVA) -jar $(JAR_DIR)/TDGInteractiveB.jar $(ARGS)
+	$(JAVA) -jar $(JAR_DIR)/TDGRandomB.jar $(ARGS)
 
 
 clean:
