@@ -10,6 +10,13 @@ import towerdefense.util.listchooser.Input;
  * (Alternative to deliverables)
  */
 public class BloonTowerDefenseMain {
+
+    /**
+     * Private Constructor of BloonTowerDefenseMain (Use main)
+     */
+    private BloonTowerDefenseMain(){}
+
+
     /**
      * Start the ClassicalBoard customization and then launch it
      * @param args No arguments are expected.

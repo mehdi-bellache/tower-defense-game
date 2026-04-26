@@ -15,6 +15,9 @@ import towerdefense.util.Effect;
  */
 public final class GameConstants {
 
+    /** Private constructor of GameConstants (final class) */
+    private GameConstants(){};
+
     // Towers
      // Monkey Dart Tower 
      /** MONKEY TOWER COST  */ 
