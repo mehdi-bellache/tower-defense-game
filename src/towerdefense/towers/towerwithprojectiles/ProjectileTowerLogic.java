@@ -73,7 +73,6 @@ public class ProjectileTowerLogic {
      */
     public void act(Tower t, int currentTick) {
         List<Balloon> targets = t.getTargets();
-        System.out.println("Balloons in range : " + targets.size());
         if(t.canShoot(currentTick) && !t.getTargets().isEmpty()){
             applyDamage(targets);
             t.setLastShootTime(currentTick);
