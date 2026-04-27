@@ -31,7 +31,6 @@ public class InteractionManagerTest {
         systemIn = System.in;
         systemOut = System.out;
         System.setOut(new PrintStream(new ByteArrayOutputStream()));   // diverts System.out
-        System.out.println("NE SERA PAS VISIBLE SUR LA SORTIE STANDARD");
     }
     @AfterClass // restauration of System.in and Syetm.out
     public static void restoreSystemInOut() throws IOException {

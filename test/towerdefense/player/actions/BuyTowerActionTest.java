@@ -13,7 +13,7 @@ import towerdefense.player.Player;
 import towerdefense.towers.specs.TowerSpec;
 import towerdefense.towers.tools.TowerManager;
 import towerdefense.towers.tools.generator.TowerGenerator;
-import towerdefense.util.listchooser.RandomListChooser;
+import towerdefense.util.listchooser.InteractiveListChooser;
 
 public class BuyTowerActionTest {
 
@@ -21,7 +21,7 @@ public class BuyTowerActionTest {
     private Player player;
     private Board board;
     private TowerManager towerManager;
-    private RandomListChooser<TowerSpec> mockChooser;
+    private InteractiveListChooser<TowerSpec> mockChooser;
 
     //Simulate Input
     private static InputStream systemIn;
@@ -33,7 +33,6 @@ public class BuyTowerActionTest {
         systemIn = System.in;
         systemOut = System.out;
         System.setOut(new PrintStream(new ByteArrayOutputStream()));   // diverts System.out
-        System.out.println("NE SERA PAS VISIBLE SUR LA SORTIE STANDARD");
     }
     @AfterClass // restauration of System.in and Syetm.out
     public static void restoreSystemInOut() throws IOException {
@@ -62,7 +61,7 @@ public class BuyTowerActionTest {
         towerManager = new TowerManager(generator, player, board);
         
         
-        mockChooser = new RandomListChooser<>();
+        mockChooser = new InteractiveListChooser<TowerSpec>();
         buyAction = new BuyTowerAction(towerManager, mockChooser,false); 
     }
 
