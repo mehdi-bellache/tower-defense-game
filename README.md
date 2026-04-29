@@ -34,6 +34,8 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 - [Livrable 5](#livrable-5)
 - [Livrable 6](#livrable-6)
 
+[Un accès à la présentation orale](/Presentation_Oral_TDG.pdf)
+
 
 ### Utilisation Générale du MakeFile
 
@@ -584,12 +586,12 @@ make runTDG_R_A ARGS="<nbLignes> <nbColonnes>"
 
 Permet de jouer sur le plateau à chemins multiples en mode **Intéractif**
 ```bash
-make runTDG_I_A ARGS="<nbLignes> <nbColonnes> <nbPaths>"
+make runTDG_I_B ARGS="<nbLignes> <nbColonnes> <nbPaths>"
 ```
 
 Permet de jouer sur le plateau à chemins multiples en mode **Aléatoire**
 ```bash
-make runTDG_R_A ARGS="<nbLignes> <nbColonnes> <nbPaths>"
+make runTDG_R_B ARGS="<nbLignes> <nbColonnes> <nbPaths>"
 ```
 
 ### Atteinte des objectifs
